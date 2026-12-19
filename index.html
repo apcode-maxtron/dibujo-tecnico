@@ -3,394 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dibujo técnico paso a paso</title>
-<meta name="claude:search" content="Página divulgativa en español sobre dibujo técnico: tipos de línea, vistas diédricas, acotación, escalas y formatos de papel. Incluye un dibujo de alzado, planta y perfil con vistas resaltables y una calculadora de escalas. Aspecto de plano con cuadrícula y cajetín.">
+<title>CEFYPO · Dibujo técnico</title>
+<meta name="description" content="Material y ejercicios de dibujo técnico para Bachillerato y FP: geometría, sistemas de representación y dibujo normalizado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* Plan: plano de delineante. Papel frío con cuadrícula, tinta azul marino, acotaciones en rojo.
-   Layout: una columna de lectura de 880px, secciones separadas por filetes, cajetín en la cabecera. */
-:root{
-  --bg:#f5f7fa; --paper:#ffffff; --ink:#16213a; --muted:#52607a; --line:#c9d3e3;
-  --accent:#1f4fa8; --dim:#c0392b; --grid:rgba(31,79,168,.07);
-  --font-d:'Barlow Condensed','Arial Narrow',sans-serif;
-  --font-b:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
-  --font-m:'IBM Plex Mono',ui-monospace,Consolas,monospace;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0d1830; --paper:#132244; --ink:#e8eefb; --muted:#9fb0cf; --line:#2a3d66;
-    --accent:#8ab4ff; --dim:#ff8a7a; --grid:rgba(138,180,255,.08); color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0d1830; --paper:#132244; --ink:#e8eefb; --muted:#9fb0cf; --line:#2a3d66;
-  --accent:#8ab4ff; --dim:#ff8a7a; --grid:rgba(138,180,255,.08); color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background-color:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font-b);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:24px 24px}
-h1,h2,h3{font-family:var(--font-d);font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
-a{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<style>
-.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink)}
-.top-in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:16px 24px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
-.brand{font:700 22px/1 var(--font-d);letter-spacing:.04em;text-transform:uppercase}
-.top nav{display:flex;gap:6px 18px;flex-wrap:wrap;font:500 13px/1.2 var(--font-m)}
-.top nav a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
-.top nav a:hover{border-bottom-color:var(--dim)}
-</style>
 <header class="top">
   <div class="top-in">
-    <span class="brand">Dibujo técnico</span>
+    <a class="brand" href="index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="cefypo-logo.jpg" alt="CEFYPO"></span><span>Dibujo técnico</span></a>
     <nav aria-label="Secciones">
-      <a href="#lineas">Líneas</a>
-      <a href="#vistas">Vistas</a>
-      <a href="#acotacion">Acotación</a>
-      <a href="#escalas">Escalas</a>
-      <a href="#formatos">Formatos</a>
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="geometria.html">Geometría</a>
+      <a href="normalizado.html">Dibujo normalizado</a>
     </nav>
   </div>
 </header>
-
-<style>
-.wrap{max-width:880px;margin:0 auto;padding:0 16px}
-.hero{padding:48px 0 32px;display:grid;gap:28px}
-.hero h1{font-size:clamp(40px,8vw,72px);letter-spacing:-.01em}
-.hero p.lead{font-size:20px;max-width:60ch;margin:0;color:var(--muted)}
-.cajetin{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);background:var(--paper);max-width:620px}
-.cajetin div{padding:8px 12px;border-right:1px solid var(--ink);min-width:0}
-.cajetin div:last-child{border-right:0}
-.cajetin small{display:block;font:500 10px/1.2 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.cajetin b{font:600 20px/1.3 var(--font-d);letter-spacing:.02em}
-@media (max-width:560px){
-  .cajetin{grid-template-columns:repeat(2,1fr)}
-  .cajetin div:nth-child(2){border-right:0}
-  .cajetin div:nth-child(-n+2){border-bottom:1px solid var(--ink)}
-}
-</style>
 <main class="wrap">
+<style>.hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}@media (max-width:720px){.hero-in{grid-template-columns:1fr}}</style>
 <section class="hero">
-  <h1>Dibujo técnico, explicado paso a paso</h1>
-  <p class="lead">Un plano es un texto escrito con líneas. Si conoces las reglas, cualquier persona puede leerlo igual que tú lo dibujaste. Esta página recorre esas reglas desde cero.</p>
+  <div class="hero-in">
+    <div style="display:grid;gap:20px">
+      <h1>Dibujo técnico para Bachillerato y FP</h1>
+      <p class="lead">Si eres estudiante de Bachillerato, universitario o de Grado Medio o Superior y tienes problemas con Dibujo Técnico, aquí encontrarás material actualizado, ejercicios y respuesta a las dudas que suelen surgir con esta materia.</p>
+    </div>
+    <img class="hero-logo" src="cefypo-logo.jpg" alt="CEFYPO, Centro de Formación y Preparación Online" width="400" height="225">
+  </div>
   <div class="cajetin" aria-label="Datos de la página">
+    <div><small>Autor</small><b>Álvaro Patrón</b></div>
     <div><small>Materia</small><b>Dibujo técnico</b></div>
-    <div><small>Escala</small><b>1:1</b></div>
-    <div><small>Formato</small><b>A4</b></div>
+    <div><small>Nivel</small><b>Bach. y FP</b></div>
     <div><small>Estado</small><b>En construcción</b></div>
   </div>
 </section>
-
-<style>
-.sec{padding:40px 0;border-top:2px solid var(--ink)}
-.sec h2{font-size:clamp(30px,5vw,42px);margin-bottom:6px}
-.sec .kicker{font:500 12px/1 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
-.sec p{max-width:66ch}
-.card{background:var(--paper);border:1px solid var(--line);padding:16px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
-.two h3{font-size:24px;margin-bottom:4px}
-.two p{margin:0;font-size:16px;color:var(--muted)}
-</style>
-<section class="sec" id="intro">
-  <p class="kicker">Para empezar</p>
-  <h2>Qué es y para qué sirve</h2>
-  <p>El dibujo técnico es el lenguaje con el que se describe un objeto antes de fabricarlo o construirlo: su forma, sus medidas y cómo encaja con otras piezas. Funciona porque todos usamos las mismas normas, y no depende del idioma de quien lo lea.</p>
-  <div class="two">
-    <div class="card"><h3>Representar</h3><p>Mostrar la forma del objeto con vistas, cortes y secciones, de modo que no quepan dudas.</p></div>
-    <div class="card"><h3>Acotar</h3><p>Dar las dimensiones exactas que hacen falta para fabricarlo, ni una más ni una menos.</p></div>
-    <div class="card"><h3>Normalizar</h3><p>Usar líneas, escalas y formatos comunes, recogidos en normas UNE-EN ISO.</p></div>
+<section class="sec" id="curso">
+  <p class="kicker">El curso</p>
+  <h2>Siete bloques, 55 capítulos</h2>
+  <p>El curso sigue el temario de 2.º de Bachillerato. Los bloques marcados están ya disponibles, y el resto se irán publicando poco a poco.</p>
+  <div class="bloques">
+<article class="bloque">
+  <span class="meta">17 capítulos</span>
+  <h3>Geometría</h3>
+  <p>Geometría plana, tangencias, cónicas y transformaciones, hasta homología y afinidad.</p>
+  <div><span class="pill ok">Ejercicios de homología y afinidad</span></div>
+  <details class="caps"><summary>Ver capítulos</summary><ul><li>Definiciones geométricas básicas</li><li>Triángulos, construcciones avanzadas</li><li>Cuadriláteros</li><li>Polígonos regulares y estrellados</li><li>Proporcionalidad</li><li>Semejanza</li><li>Equivalencias</li><li>Circunferencia. Relaciones constantes</li><li>Transformaciones geométricas</li><li>Estudio sistemático de tangencias. Apolonio</li><li>Curvas cónicas. Elipse</li><li>Curvas cónicas. Hipérbola</li><li>Curvas cónicas. Parábola</li><li>Curvas técnicas</li><li>Proyectividad</li><li>Homología plana</li><li>Afinidad plana</li></ul></details>
+  <a class="go" href="geometria.html">Entrar →</a>
+</article>
+<article class="bloque">
+  <span class="meta">13 capítulos</span>
+  <h3>Sistema diédrico</h3>
+  <p>Punto, recta y plano, intersecciones, abatimientos, giros y poliedros.</p>
+  <div><span class="pill">Próximamente</span></div>
+  <details class="caps"><summary>Ver capítulos</summary><ul><li>El punto</li><li>Representación de la recta</li><li>El plano</li><li>Intersecciones</li><li>Paralelismo</li><li>Perpendicularidad</li><li>Distancias entre elementos geométricos</li><li>Abatimientos de planos</li><li>Cambios de planos de proyección</li><li>Teoría de giros</li><li>Teoría general de ángulos</li><li>Representación de superficies</li><li>Los poliedros regulares</li></ul></details>
+  
+</article>
+<article class="bloque">
+  <span class="meta">5 capítulos</span>
+  <h3>Sistema axonométrico</h3>
+  <p>Representación de formas y cuerpos en axonometría.</p>
+  <div><span class="pill">Próximamente</span></div>
+  <details class="caps"><summary>Ver capítulos</summary><ul><li>Fundamentos</li><li>Intersecciones</li><li>Paralelismo</li><li>Representación de formas y cuerpos</li><li>Distancias</li></ul></details>
+  
+</article>
+<article class="bloque">
+  <span class="meta">5 capítulos</span>
+  <h3>Perspectiva caballera</h3>
+  <p>Fundamentos, intersecciones y representación de cuerpos.</p>
+  <div><span class="pill">Próximamente</span></div>
+  <details class="caps"><summary>Ver capítulos</summary><ul><li>Fundamentos</li><li>Intersecciones</li><li>Paralelismo</li><li>Cuerpos y formas planas</li><li>Distancias</li></ul></details>
+  
+</article>
+<article class="bloque">
+  <span class="meta">4 capítulos</span>
+  <h3>Sistema cónico</h3>
+  <p>Punto, recta y plano en perspectiva cónica.</p>
+  <div><span class="pill">Próximamente</span></div>
+  <details class="caps"><summary>Ver capítulos</summary><ul><li>Punto, recta y plano. Fundamentos</li><li>Intersecciones</li><li>Paralelismo</li><li>Representaciones de formas planas</li></ul></details>
+  
+</article>
+<article class="bloque">
+  <span class="meta">2 capítulos</span>
+  <h3>Planos acotados</h3>
+  <p>Fundamentos y representación del plano.</p>
+  <div><span class="pill">Próximamente</span></div>
+  <details class="caps"><summary>Ver capítulos</summary><ul><li>Fundamentos</li><li>El plano</li></ul></details>
+  
+</article>
+<article class="bloque">
+  <span class="meta">9 capítulos</span>
+  <h3>Dibujo normalizado</h3>
+  <p>Formatos, escalas, vistas, cortes, acotación y perspectivas.</p>
+  <div><span class="pill ok">Introducción disponible</span></div>
+  <details class="caps"><summary>Ver capítulos</summary><ul><li>Materiales de dibujo y formatos</li><li>Escalas</li><li>Proyecciones diédricas. Aplicaciones al dibujo técnico</li><li>Cortes y secciones</li><li>Acotación normalizada</li><li>Perspectiva isométrica</li><li>Perspectiva caballera</li><li>Dimétrica y trimétrica</li><li>Perspectiva cónica</li></ul></details>
+  <a class="go" href="normalizado.html">Entrar →</a>
+</article>
   </div>
-</section>
-
-<style>
-.tbl{overflow-x:auto;margin:20px 0;border:1px solid var(--line);background:var(--paper)}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font:500 11px/1.2 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:transparent}
-tr:last-child td{border-bottom:0}
-td.num,th.num{font-variant-numeric:tabular-nums}
-.sample{width:150px}
-.sample svg{display:block;width:140px;height:14px}
-.tag{font:500 12px/1 var(--font-m);color:var(--muted)}
-</style>
-<section class="sec" id="lineas">
-  <p class="kicker">Tema 1</p>
-  <h2>Tipos de línea</h2>
-  <p>Cada línea tiene un significado. Con solo mirar su trazo sabes si es un borde visible, una arista oculta o un eje de simetría. En la práctica se trabaja con dos grosores en proporción 2:1: uno grueso, habitualmente de 0,5 mm, y uno fino, de 0,25 mm.</p>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Muestra</th><th>Línea</th><th>Se usa para</th></tr></thead>
-      <tbody>
-        <tr>
-          <td class="sample"><svg viewBox="0 0 140 14" aria-hidden="true"><line x1="0" y1="7" x2="140" y2="7" stroke="currentColor" stroke-width="3"/></svg></td>
-          <td>Continua gruesa <span class="tag">tipo 01</span></td>
-          <td>Contornos y aristas visibles.</td>
-        </tr>
-        <tr>
-          <td class="sample"><svg viewBox="0 0 140 14" aria-hidden="true"><line x1="0" y1="7" x2="140" y2="7" stroke="currentColor" stroke-width="1.3"/></svg></td>
-          <td>Continua fina <span class="tag">tipo 01</span></td>
-          <td>Líneas de cota, líneas auxiliares y rayado de cortes.</td>
-        </tr>
-        <tr>
-          <td class="sample"><svg viewBox="0 0 140 14" aria-hidden="true"><line x1="0" y1="7" x2="140" y2="7" stroke="currentColor" stroke-width="1.6" stroke-dasharray="9 4"/></svg></td>
-          <td>Discontinua <span class="tag">tipo 02</span></td>
-          <td>Contornos y aristas ocultas, las que no se ven desde donde miras.</td>
-        </tr>
-        <tr>
-          <td class="sample"><svg viewBox="0 0 140 14" aria-hidden="true"><line x1="0" y1="7" x2="140" y2="7" stroke="currentColor" stroke-width="1.3" stroke-dasharray="22 4 3 4"/></svg></td>
-          <td>Trazo y punto fina <span class="tag">tipo 04</span></td>
-          <td>Ejes de simetría y de revolución. En su versión gruesa en los extremos marca los planos de corte.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Cuando dos líneas coinciden en el mismo sitio, manda la más importante: primero la continua gruesa, después la discontinua y por último el eje.</p>
-</section>
-
-<style>
-.fig{margin:24px 0;background:var(--paper);border:1px solid var(--line);padding:16px}
-.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;color:var(--ink)}
-.fig figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:66ch}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.seg button{font:500 13px/1 var(--font-m);padding:9px 14px;background:transparent;color:var(--ink);border:1px solid var(--ink);cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.v{transition:opacity .2s}
-.dim-on .v:not(.on){opacity:.18}
-.t-out{stroke:currentColor;stroke-width:2.2;fill:none}
-.t-hid{stroke:currentColor;stroke-width:1.2;fill:none;stroke-dasharray:6 3}
-.t-axis{stroke:currentColor;stroke-width:.9;fill:none;stroke-dasharray:14 3 2 3}
-.t-proj{stroke:var(--accent);stroke-width:.7;fill:none;stroke-dasharray:1 3}
-.t-dim{stroke:var(--dim);stroke-width:.9;fill:none}
-.t-txt{font:500 11px var(--font-m);fill:var(--dim);text-anchor:middle}
-.t-lab{font:500 10px var(--font-m);fill:var(--muted);text-anchor:middle;letter-spacing:.1em}
-.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:10px;max-width:66ch}
-.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
-.steps li::before{content:counter(s);font:600 20px/1 var(--font-d);border:1.5px solid var(--ink);width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
-</style>
-<section class="sec" id="vistas">
-  <p class="kicker">Tema 2</p>
-  <h2>Vistas: alzado, planta y perfil</h2>
-  <p>Un objeto en tres dimensiones se describe con varias vistas planas. Las tres principales son el <b>alzado</b> (lo ves de frente), la <b>planta</b> (desde arriba) y el <b>perfil</b> (desde un lado). En Europa se usa el sistema del primer diedro: la planta se dibuja debajo del alzado y la vista lateral izquierda, a su derecha.</p>
-  <figure class="fig">
-    <div class="seg" role="group" aria-label="Resaltar vista">
-      <button type="button" data-view="all" aria-pressed="true">Todas</button>
-      <button type="button" data-view="alzado" aria-pressed="false">Alzado</button>
-      <button type="button" data-view="planta" aria-pressed="false">Planta</button>
-      <button type="button" data-view="perfil" aria-pressed="false">Perfil</button>
-    </div>
-    <svg id="vistasSvg" viewBox="0 0 372 304" role="img" aria-label="Bloque rectangular de 60 por 40 por 30 con un agujero vertical de diámetro 14, dibujado en alzado, planta y perfil izquierdo">
-      <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--dim)"/></marker>
-      </defs>
-      <!-- líneas de proyección -->
-      <line class="t-proj" x1="109" y1="150" x2="109" y2="204"/>
-      <line class="t-proj" x1="151" y1="150" x2="151" y2="204"/>
-      <!-- ALZADO -->
-      <g class="v" data-v="alzado">
-        <rect class="t-out" x="40" y="30" width="180" height="120"/>
-        <line class="t-hid" x1="109" y1="30" x2="109" y2="150"/>
-        <line class="t-hid" x1="151" y1="30" x2="151" y2="150"/>
-        <line class="t-axis" x1="130" y1="22" x2="130" y2="158"/>
-        <text class="t-lab" x="130" y="168">ALZADO</text>
-      </g>
-      <!-- PERFIL -->
-      <g class="v" data-v="perfil">
-        <rect class="t-out" x="250" y="30" width="90" height="120"/>
-        <line class="t-hid" x1="274" y1="30" x2="274" y2="150"/>
-        <line class="t-hid" x1="316" y1="30" x2="316" y2="150"/>
-        <line class="t-axis" x1="295" y1="22" x2="295" y2="158"/>
-        <text class="t-lab" x="295" y="168">PERFIL</text>
-      </g>
-      <!-- PLANTA -->
-      <g class="v" data-v="planta">
-        <rect class="t-out" x="40" y="180" width="180" height="90"/>
-        <circle class="t-out" cx="130" cy="225" r="21"/>
-        <line class="t-axis" x1="32" y1="225" x2="228" y2="225"/>
-        <line class="t-axis" x1="130" y1="174" x2="130" y2="278"/>
-        <text class="t-lab" x="130" y="292">PLANTA</text>
-      </g>
-      <!-- COTAS -->
-      <g>
-        <line class="t-dim" x1="40" y1="28" x2="40" y2="11"/>
-        <line class="t-dim" x1="220" y1="28" x2="220" y2="11"/>
-        <line class="t-dim" x1="40" y1="16" x2="220" y2="16" marker-start="url(#arr)" marker-end="url(#arr)"/>
-        <text class="t-txt" x="130" y="12" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">60</text>
-
-        <line class="t-dim" x1="38" y1="30" x2="21" y2="30"/>
-        <line class="t-dim" x1="38" y1="150" x2="21" y2="150"/>
-        <line class="t-dim" x1="26" y1="30" x2="26" y2="150" marker-start="url(#arr)" marker-end="url(#arr)"/>
-        <text class="t-txt" transform="translate(21 90) rotate(-90)" x="0" y="0">40</text>
-
-        <line class="t-dim" x1="250" y1="28" x2="250" y2="11"/>
-        <line class="t-dim" x1="340" y1="28" x2="340" y2="11"/>
-        <line class="t-dim" x1="250" y1="16" x2="340" y2="16" marker-start="url(#arr)" marker-end="url(#arr)"/>
-        <text class="t-txt" x="295" y="12">30</text>
-
-        <path class="t-dim" d="M145,210 L175,192 L232,192" marker-start="url(#arr)"/>
-        <text class="t-txt" x="250" y="196">Ø14</text>
-      </g>
-    </svg>
-    <figcaption>Bloque de 60 × 30 × 40 mm con un agujero vertical de Ø14. El agujero se ve como un círculo en la planta y como dos líneas discontinuas en alzado y perfil, porque queda oculto dentro de la pieza. Las líneas azules punteadas muestran cómo se proyecta una vista sobre otra.</figcaption>
-  </figure>
-  <p>Cómo se lee, en tres pasos:</p>
-  <ol class="steps">
-    <li><span>Empieza por el alzado, la vista que mejor define la pieza. Las demás se colocan a partir de él.</span></li>
-    <li><span>Alinea las vistas. Lo que ves en la planta cae en vertical bajo el alzado, y lo del perfil queda a la misma altura.</span></li>
-    <li><span>Dibuja solo las vistas necesarias. Si con dos se entiende la pieza, no hace falta una tercera.</span></li>
-  </ol>
-</section>
-
-<style>
-.rules{display:grid;gap:12px;padding:0;margin:20px 0;list-style:none;max-width:66ch}
-.rules li{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--dim);padding:12px 16px}
-.rules b{font-family:var(--font-d);font-size:20px;font-weight:600;display:block}
-.rules span{color:var(--muted);font-size:16px}
-</style>
-<section class="sec" id="acotacion">
-  <p class="kicker">Tema 3</p>
-  <h2>Acotación</h2>
-  <p>Acotar es escribir las medidas sobre el dibujo. El ejemplo anterior ya sigue las reglas básicas de la norma UNE-EN ISO 129-1, que se resumen en cinco ideas.</p>
-  <ul class="rules">
-    <li><b>Sin unidades</b><span>Las cotas se expresan en milímetros y no se escribe «mm». Si usas otra unidad, hay que indicarlo en el plano.</span></li>
-    <li><b>Línea de cota fina, con flechas</b><span>Se dibuja paralela a lo que mide, y las líneas auxiliares sobresalen un poco de ella.</span></li>
-    <li><b>Una sola vez</b><span>Cada medida aparece una vez en todo el plano. Repetirla invita a errores si luego cambia.</span></li>
-    <li><b>Donde mejor se vea</b><span>Acota en la vista donde el elemento se reconoce con más claridad, no en la discontinua.</span></li>
-    <li><b>Símbolos que ahorran palabras</b><span>Ø antes de un diámetro, R antes de un radio, y el texto siempre legible desde abajo o desde la derecha.</span></li>
-  </ul>
-</section>
-
-<style>
-.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:end}
-.calc label{display:grid;gap:6px;font:500 12px/1.2 var(--font-m);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.calc input,.calc select{font:500 18px/1.2 var(--font-b);padding:10px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;width:100%}
-.out{border:2px solid var(--ink);padding:10px 14px;background:var(--paper)}
-.out small{display:block;font:500 11px/1.2 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.out b{font:600 32px/1.2 var(--font-d);font-variant-numeric:tabular-nums}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
-.chips li{font:500 13px/1 var(--font-m);border:1px solid var(--line);padding:7px 10px;background:var(--paper)}
-.chips b{color:var(--accent)}
-</style>
-<section class="sec" id="escalas">
-  <p class="kicker">Tema 4</p>
-  <h2>Escalas</h2>
-  <p>Un edificio no cabe en un papel a tamaño real, y un reloj es demasiado pequeño para verse bien. La escala dice cuánto se ha reducido o ampliado el dibujo respecto a la realidad: en 1:50, un metro real se dibuja con 20 mm.</p>
-  <ul class="chips" aria-label="Escalas normalizadas">
-    <li><b>Ampliación</b> 50:1 · 20:1 · 10:1 · 5:1 · 2:1</li>
-    <li><b>Natural</b> 1:1</li>
-    <li><b>Reducción</b> 1:2 · 1:5 · 1:10 · 1:20 · 1:50 · 1:100 · 1:200 · 1:500 · 1:1000</li>
-  </ul>
-  <form class="fig calc" id="calc" onsubmit="return false">
-    <label for="realMm">Medida real (mm)
-      <input id="realMm" type="number" inputmode="decimal" min="0" step="any" value="5000">
-    </label>
-    <label for="escala">Escala
-      <select id="escala">
-        <option value="50">50:1</option>
-        <option value="20">20:1</option>
-        <option value="10">10:1</option>
-        <option value="5">5:1</option>
-        <option value="2">2:1</option>
-        <option value="1">1:1</option>
-        <option value="0.5">1:2</option>
-        <option value="0.2">1:5</option>
-        <option value="0.1">1:10</option>
-        <option value="0.05">1:20</option>
-        <option value="0.02" selected>1:50</option>
-        <option value="0.01">1:100</option>
-        <option value="0.005">1:200</option>
-        <option value="0.002">1:500</option>
-        <option value="0.001">1:1000</option>
-      </select>
-    </label>
-    <div class="out" aria-live="polite"><small>Se dibuja con</small><b id="papel">100 mm</b></div>
-  </form>
-  <p>El cálculo es una multiplicación: medida en el papel = medida real × escala. Para pasar de la escala al factor, 1:50 equivale a multiplicar por 1/50.</p>
-</section>
-
-<style>
-.paper-sizes{display:flex;align-items:flex-end;gap:12px;margin:24px 0;overflow-x:auto;padding-bottom:6px}
-.pz{flex:none;border:1.5px solid var(--ink);background:var(--paper);display:grid;place-items:center;font:600 22px/1 var(--font-d);position:relative}
-.pz small{position:absolute;bottom:4px;left:0;right:0;text-align:center;font:400 10px/1 var(--font-m);color:var(--muted)}
-</style>
-<section class="sec" id="formatos">
-  <p class="kicker">Tema 5</p>
-  <h2>Formatos de papel</h2>
-  <p>La serie A parte de una hoja de un metro cuadrado, la A0. Cada formato es la mitad del anterior, y todos conservan la misma proporción entre lados, de 1 a √2. Por eso al doblar una hoja por la mitad el resultado sigue siendo semejante a la original.</p>
-  <div class="paper-sizes" role="img" aria-label="Formatos A4, A3, A2 y A1 dibujados a escala relativa">
-    <div class="pz" style="width:42px;height:59px">A4<small>210×297</small></div>
-    <div class="pz" style="width:59px;height:84px">A3<small>297×420</small></div>
-    <div class="pz" style="width:84px;height:119px">A2<small>420×594</small></div>
-    <div class="pz" style="width:119px;height:168px">A1<small>594×841</small></div>
-  </div>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Formato</th><th class="num">Ancho × alto (mm)</th><th>Uso habitual</th></tr></thead>
-      <tbody>
-        <tr><td>A4</td><td class="num">210 × 297</td><td>Detalles, fichas y memorias.</td></tr>
-        <tr><td>A3</td><td class="num">297 × 420</td><td>Planos de piezas y esquemas.</td></tr>
-        <tr><td>A2</td><td class="num">420 × 594</td><td>Planos de conjunto.</td></tr>
-        <tr><td>A1</td><td class="num">594 × 841</td><td>Planos de obra y proyecto.</td></tr>
-        <tr><td>A0</td><td class="num">841 × 1189</td><td>Planos de gran tamaño.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Todo plano lleva un <b>cajetín</b> en la esquina inferior derecha con el título, la escala, la fecha y el autor. El de la cabecera de esta página es un ejemplo en pequeño.</p>
-</section>
-
-<style>
-.next{padding:40px 0 64px;border-top:2px solid var(--ink)}
-.next h2{font-size:30px;margin-bottom:10px}
-.next ul{margin:0;padding-left:20px;max-width:66ch}
-.next li{margin:4px 0}
-footer{border-top:1px solid var(--ink);background:var(--paper)}
-footer .wrap{padding:14px 16px;font:400 12px/1.5 var(--font-m);color:var(--muted)}
-</style>
-<section class="next" id="proximamente">
-  <h2>Próximamente</h2>
-  <ul>
-    <li>Cortes y secciones, y cómo se rayan.</li>
-    <li>Perspectivas: isométrica y caballera.</li>
-    <li>Tolerancias y acabados superficiales.</li>
-  </ul>
-  <p style="max-width:66ch;color:var(--muted);font-size:15px">Las referencias a normas son un resumen divulgativo. Antes de aplicarlas en un trabajo real, consulta la versión vigente en UNE.</p>
+  <p class="nota">Nos vemos en las aulas.</p>
 </section>
 </main>
-<footer><div class="wrap">Dibujo técnico paso a paso · versión 1 · en construcción</div></footer>
-
-<script>
-(function(){
-  var svg=document.getElementById('vistasSvg');
-  var btns=document.querySelectorAll('.seg button');
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){
-      var v=b.getAttribute('data-view');
-      btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      svg.classList.toggle('dim-on',v!=='all');
-      svg.querySelectorAll('.v').forEach(function(g){
-        g.classList.toggle('on',v==='all'||g.getAttribute('data-v')===v);
-      });
-    });
-  });
-  var real=document.getElementById('realMm'),esc=document.getElementById('escala'),out=document.getElementById('papel');
-  function fmt(n){return (Math.round(n*100)/100).toLocaleString('es-ES',{maximumFractionDigits:2})}
-  function calc(){
-    var r=parseFloat(String(real.value).replace(',','.'));
-    if(isNaN(r)||r<0){out.textContent='—';return}
-    out.textContent=fmt(r*parseFloat(esc.value))+' mm';
-  }
-  real.addEventListener('input',calc);esc.addEventListener('change',calc);calc();
-})();
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<footer><div class="wrap">CEFYPO · Centro de Formación y Preparación Online · Dibujo técnico · en construcción</div></footer>
 </body>
 </html>
