@@ -3,106 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CEFYPO · Dibujo técnico</title>
+<title>Dibujo técnico · Álvaro Patrón · CEFYPO</title>
 <meta name="description" content="Material y ejercicios de dibujo técnico para Bachillerato y FP: geometría, sistemas de representación y dibujo normalizado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="cefypo-logo.jpg" alt="CEFYPO"></span><span>Dibujo técnico</span></a>
+    <a class="brand" href="index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="cefypo-logo.jpg" alt="CEFYPO"></span></a>
     <nav aria-label="Secciones">
       <a href="index.html" aria-current="page">Inicio</a>
       <a href="geometria.html">Geometría</a>
       <a href="normalizado.html">Dibujo normalizado</a>
+      <a href="#dudas">Dudas</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
-<style>.hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}@media (max-width:720px){.hero-in{grid-template-columns:1fr}}</style>
-<section class="hero">
-  <div class="hero-in">
-    <div style="display:grid;gap:20px">
-      <h1>Dibujo técnico para Bachillerato y FP</h1>
-      <p class="lead">Si eres estudiante de Bachillerato, universitario o de Grado Medio o Superior y tienes problemas con Dibujo Técnico, aquí encontrarás material actualizado, ejercicios y respuesta a las dudas que suelen surgir con esta materia.</p>
-    </div>
-    <img class="hero-logo" src="cefypo-logo.jpg" alt="CEFYPO, Centro de Formación y Preparación Online" width="400" height="225">
+
+<!-- ===== 1. Presentación: título, texto y dibujo de homología ===== -->
+<section class="hero portada">
+  <div class="txt">
+    <h1>Dibujo técnico, explicado <em>a regla y compás</em></h1>
+    <p class="lead">Apuntes, láminas de ejercicios y exámenes de Selectividad para 2.º de Bachillerato y FP. El mismo material que uso en clase, ordenado por temas y listo para imprimir.</p>
+    <p class="lead">Lo voy subiendo poco a poco, a medida que lo paso a limpio.</p>
+    <p class="firma"><b>Álvaro Patrón</b> · CEFYPO, Centro de Formación y Preparación Online</p>
   </div>
-  <div class="cajetin" aria-label="Datos de la página">
-    <div><small>Autor</small><b>Álvaro Patrón</b></div>
-    <div><small>Materia</small><b>Dibujo técnico</b></div>
-    <div><small>Nivel</small><b>Bach. y FP</b></div>
-    <div><small>Estado</small><b>En construcción</b></div>
+  <figure class="lamina">
+    <svg viewBox="20 30 430 330" role="img" aria-label="Construcción de una homología: el triángulo ABC y su homólogo A'B'C', con centro O y eje e">
+      <path class="h-aux" d="M70 50 L190 223 M70 50 L362 192 M70 50 L256 282"/>
+      <path class="h-aux" d="M140 159 L340 338 M262 135 L160 336"/>
+      <line class="h-eje" x1="30" y1="330" x2="440" y2="330"/>
+      <polygon class="h-f1" points="150,165 255,140 215,225"/>
+      <polygon class="h-f2" points="183.4,213 350,186.2 248.5,265.4"/>
+      <circle class="h-pt" cx="70" cy="50" r="3.2"/>
+      <circle class="h-doble" cx="328.8" cy="330" r="4"/><circle class="h-doble" cx="165.6" cy="330" r="4"/>
+      <text class="h-lb" x="52" y="46">O</text>
+      <text class="h-lb" x="132" y="166">A</text><text class="h-lb" x="255" y="132">B</text><text class="h-lb" x="222" y="240">C</text>
+      <text class="h-lb b" x="160" y="222">A′</text><text class="h-lb b" x="358" y="186">B′</text><text class="h-lb b" x="254" y="285">C′</text>
+      <text class="h-lb" x="424" y="322">e</text>
+    </svg>
+    <figcaption>Homología plana: cada lado y su homólogo se cortan sobre el eje. Es el tema 16, y tienes las láminas <a href="#descargas">más abajo</a>.</figcaption>
+  </figure>
+</section>
+
+<!-- ===== 2. Material ya disponible ===== -->
+<section class="sec" id="descargas">
+  <h2>Ya puedes descargar</h2>
+  <p class="sub">Tres cosas listas. El resto del temario está en preparación.</p>
+  <div class="descargas">
+    <div class="dl"><h3>Homología plana</h3><p>18 ejercicios del tema y 13 exámenes de Selectividad de Extremadura (2008–2019).</p><div class="det">PDF · 24 páginas · 2,1 MB</div><a class="btn" href="Homologia.pdf" download>Descargar láminas</a></div>
+    <div class="dl"><h3>Afinidad plana</h3><p>9 ejercicios del tema y exámenes de Selectividad de Extremadura (2006–2020).</p><div class="det">PDF · 17 páginas · 1,4 MB</div><a class="btn" href="Afinidad.pdf" download>Descargar láminas</a></div>
+    <div class="dl"><h3>Dibujo normalizado</h3><p>Tipos de línea, vistas, acotación, escalas y formatos, con una calculadora de escalas.</p><div class="det">Página web · introducción</div><a class="enlace" href="normalizado.html">Leer la introducción</a></div>
   </div>
 </section>
-<section class="sec" id="curso">
-  <p class="kicker">El curso</p>
-  <h2>Siete bloques, 55 capítulos</h2>
-  <p>El curso sigue el temario de 2.º de Bachillerato. Los bloques marcados están ya disponibles, y el resto se irán publicando poco a poco.</p>
-  <div class="bloques">
-<article class="bloque">
-  <span class="meta">17 capítulos</span>
-  <h3>Geometría</h3>
-  <p>Geometría plana, tangencias, cónicas y transformaciones, hasta homología y afinidad.</p>
-  <div><span class="pill ok">Ejercicios de homología y afinidad</span></div>
-  <details class="caps"><summary>Ver capítulos</summary><ul><li>Definiciones geométricas básicas</li><li>Triángulos, construcciones avanzadas</li><li>Cuadriláteros</li><li>Polígonos regulares y estrellados</li><li>Proporcionalidad</li><li>Semejanza</li><li>Equivalencias</li><li>Circunferencia. Relaciones constantes</li><li>Transformaciones geométricas</li><li>Estudio sistemático de tangencias. Apolonio</li><li>Curvas cónicas. Elipse</li><li>Curvas cónicas. Hipérbola</li><li>Curvas cónicas. Parábola</li><li>Curvas técnicas</li><li>Proyectividad</li><li>Homología plana</li><li>Afinidad plana</li></ul></details>
-  <a class="go" href="geometria.html">Entrar →</a>
-</article>
-<article class="bloque">
-  <span class="meta">13 capítulos</span>
-  <h3>Sistema diédrico</h3>
-  <p>Punto, recta y plano, intersecciones, abatimientos, giros y poliedros.</p>
-  <div><span class="pill">Próximamente</span></div>
-  <details class="caps"><summary>Ver capítulos</summary><ul><li>El punto</li><li>Representación de la recta</li><li>El plano</li><li>Intersecciones</li><li>Paralelismo</li><li>Perpendicularidad</li><li>Distancias entre elementos geométricos</li><li>Abatimientos de planos</li><li>Cambios de planos de proyección</li><li>Teoría de giros</li><li>Teoría general de ángulos</li><li>Representación de superficies</li><li>Los poliedros regulares</li></ul></details>
-  
-</article>
-<article class="bloque">
-  <span class="meta">5 capítulos</span>
-  <h3>Sistema axonométrico</h3>
-  <p>Representación de formas y cuerpos en axonometría.</p>
-  <div><span class="pill">Próximamente</span></div>
-  <details class="caps"><summary>Ver capítulos</summary><ul><li>Fundamentos</li><li>Intersecciones</li><li>Paralelismo</li><li>Representación de formas y cuerpos</li><li>Distancias</li></ul></details>
-  
-</article>
-<article class="bloque">
-  <span class="meta">5 capítulos</span>
-  <h3>Perspectiva caballera</h3>
-  <p>Fundamentos, intersecciones y representación de cuerpos.</p>
-  <div><span class="pill">Próximamente</span></div>
-  <details class="caps"><summary>Ver capítulos</summary><ul><li>Fundamentos</li><li>Intersecciones</li><li>Paralelismo</li><li>Cuerpos y formas planas</li><li>Distancias</li></ul></details>
-  
-</article>
-<article class="bloque">
-  <span class="meta">4 capítulos</span>
-  <h3>Sistema cónico</h3>
-  <p>Punto, recta y plano en perspectiva cónica.</p>
-  <div><span class="pill">Próximamente</span></div>
-  <details class="caps"><summary>Ver capítulos</summary><ul><li>Punto, recta y plano. Fundamentos</li><li>Intersecciones</li><li>Paralelismo</li><li>Representaciones de formas planas</li></ul></details>
-  
-</article>
-<article class="bloque">
-  <span class="meta">2 capítulos</span>
-  <h3>Planos acotados</h3>
-  <p>Fundamentos y representación del plano.</p>
-  <div><span class="pill">Próximamente</span></div>
-  <details class="caps"><summary>Ver capítulos</summary><ul><li>Fundamentos</li><li>El plano</li></ul></details>
-  
-</article>
-<article class="bloque">
-  <span class="meta">9 capítulos</span>
-  <h3>Dibujo normalizado</h3>
-  <p>Formatos, escalas, vistas, cortes, acotación y perspectivas.</p>
-  <div><span class="pill ok">Introducción disponible</span></div>
-  <details class="caps"><summary>Ver capítulos</summary><ul><li>Materiales de dibujo y formatos</li><li>Escalas</li><li>Proyecciones diédricas. Aplicaciones al dibujo técnico</li><li>Cortes y secciones</li><li>Acotación normalizada</li><li>Perspectiva isométrica</li><li>Perspectiva caballera</li><li>Dimétrica y trimétrica</li><li>Perspectiva cónica</li></ul></details>
-  <a class="go" href="normalizado.html">Entrar →</a>
-</article>
-  </div>
-  <p class="nota">Nos vemos en las aulas.</p>
+
+<!-- ===== 3. Temario completo (índice) ===== -->
+<section class="sec" id="temario">
+  <h2>El temario completo</h2>
+  <p class="sub">Siete bloques y 55 temas, siguiendo el programa de 2.º de Bachillerato.</p>
+  <ol class="indice">
+    <li>
+      <span class="n">I</span>
+      <span class="t"><a href="geometria.html">Geometría</a><small>Polígonos, tangencias, cónicas, homología y afinidad · 17 temas</small></span>
+      <span class="e on">2 temas con láminas</span>
+      <details class="caps"><summary>Ver los temas</summary><ol><li>Definiciones geométricas básicas</li><li>Triángulos, construcciones avanzadas</li><li>Cuadriláteros</li><li>Polígonos regulares y estrellados</li><li>Proporcionalidad</li><li>Semejanza</li><li>Equivalencias</li><li>Circunferencia. Relaciones constantes</li><li>Transformaciones geométricas</li><li>Estudio sistemático de tangencias. Apolonio</li><li>Curvas cónicas. Elipse</li><li>Curvas cónicas. Hipérbola</li><li>Curvas cónicas. Parábola</li><li>Curvas técnicas</li><li>Proyectividad</li><li>Homología plana</li><li>Afinidad plana</li></ol></details>
+    </li>
+    <li>
+      <span class="n">II</span>
+      <span class="t">Sistema diédrico<small>Punto, recta y plano, abatimientos, giros y poliedros · 13 temas</small></span>
+      <span class="e">En preparación</span>
+      <details class="caps"><summary>Ver los temas</summary><ol><li>El punto</li><li>Representación de la recta</li><li>El plano</li><li>Intersecciones</li><li>Paralelismo</li><li>Perpendicularidad</li><li>Distancias entre elementos geométricos</li><li>Abatimientos de planos</li><li>Cambios de planos de proyección</li><li>Teoría de giros</li><li>Teoría general de ángulos</li><li>Representación de superficies</li><li>Los poliedros regulares</li></ol></details>
+    </li>
+    <li>
+      <span class="n">III</span>
+      <span class="t">Sistema axonométrico<small>Representación de formas y cuerpos · 5 temas</small></span>
+      <span class="e">En preparación</span>
+      <details class="caps"><summary>Ver los temas</summary><ol><li>Fundamentos</li><li>Intersecciones</li><li>Paralelismo</li><li>Representación de formas y cuerpos</li><li>Distancias</li></ol></details>
+    </li>
+    <li>
+      <span class="n">IV</span>
+      <span class="t">Perspectiva caballera<small>Fundamentos, intersecciones y cuerpos · 5 temas</small></span>
+      <span class="e">En preparación</span>
+      <details class="caps"><summary>Ver los temas</summary><ol><li>Fundamentos</li><li>Intersecciones</li><li>Paralelismo</li><li>Cuerpos y formas planas</li><li>Distancias</li></ol></details>
+    </li>
+    <li>
+      <span class="n">V</span>
+      <span class="t">Sistema cónico<small>Punto, recta y plano en perspectiva cónica · 4 temas</small></span>
+      <span class="e">En preparación</span>
+      <details class="caps"><summary>Ver los temas</summary><ol><li>Punto, recta y plano. Fundamentos</li><li>Intersecciones</li><li>Paralelismo</li><li>Representaciones de formas planas</li></ol></details>
+    </li>
+    <li>
+      <span class="n">VI</span>
+      <span class="t">Planos acotados<small>Fundamentos y el plano · 2 temas</small></span>
+      <span class="e">En preparación</span>
+      <details class="caps"><summary>Ver los temas</summary><ol><li>Fundamentos</li><li>El plano</li></ol></details>
+    </li>
+    <li>
+      <span class="n">VII</span>
+      <span class="t"><a href="normalizado.html">Dibujo normalizado</a><small>Formatos, escalas, vistas, cortes, acotación y perspectivas · 9 temas</small></span>
+      <span class="e on">Introducción</span>
+      <details class="caps"><summary>Ver los temas</summary><ol><li>Materiales de dibujo y formatos</li><li>Escalas</li><li>Proyecciones diédricas. Aplicaciones al dibujo técnico</li><li>Cortes y secciones</li><li>Acotación normalizada</li><li>Perspectiva isométrica</li><li>Perspectiva caballera</li><li>Dimétrica y trimétrica</li><li>Perspectiva cónica</li></ol></details>
+    </li>
+  </ol>
 </section>
+
+<!-- ===== 4. Dudas y clases particulares ===== -->
+<section class="sec dudas" id="dudas">
+  <blockquote>«El dibujo técnico no se aprende mirando: se aprende con el lápiz en la mano.»</blockquote>
+  <div>
+    <h2>¿Te has atascado?</h2>
+    <p>Casi todo lo que hay aquí son láminas para hacer, no solo para leer. Si en alguna no ves por dónde empezar, escríbeme con el número del ejercicio y te respondo.</p>
+    <p>Y si necesitas algo más continuado, pregúntame también por clases particulares.</p>
+    <!-- ▸ CORREO DE CONTACTO: cambia «correo@pendiente.es» por tu dirección real -->
+    <p><a class="enlace" href="mailto:correo@pendiente.es?subject=Duda%20de%20dibujo%20t%C3%A9cnico">Escribir a Álvaro</a></p>
+  </div>
+</section>
+
 </main>
-<footer><div class="wrap">CEFYPO · Centro de Formación y Preparación Online · Dibujo técnico · en construcción</div></footer>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>Última actualización: diciembre de 2026</span></div></footer>
 </body>
 </html>
