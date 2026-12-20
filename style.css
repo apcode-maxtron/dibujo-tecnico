@@ -206,6 +206,21 @@ td.num,th.num{font-variant-numeric:tabular-nums}
   .pasa .sig{text-align:left}
 }
 
+/* ---------- Apuntes de cada capítulo ---------- */
+.art{max-width:760px}
+.art h2{font-size:28px;margin:40px 0 12px}
+.art h2:first-child{margin-top:0}
+.art p{margin:0 0 14px}
+.defs{padding-left:20px;margin:0 0 18px;max-width:40em}
+.defs li{margin:0 0 8px}
+.defs b{font-weight:600}
+.ejs{padding-left:24px;max-width:40em}
+.ejs li{margin:0 0 10px}
+.formula{font:italic 500 24px/1.4 var(--serif);text-align:center;margin:18px 0!important;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fig.lam svg{max-width:420px}
+a.capa{color:var(--ink)}
+
 /* ---------- Pie de página ---------- */
 footer{border-top:1px solid var(--rule)}
 footer .wrap{padding:26px 28px 40px;font:400 14px/1.6 var(--sans);color:var(--soft);display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}

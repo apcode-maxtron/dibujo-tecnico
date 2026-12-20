@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.6 Inversión · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Una transformación que no conserva la forma de las rectas, pero sí los ángulos. Muy útil en los problemas de tangencias más difíciles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html" aria-current="page">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-04-transformaciones-geometricas.html">Tema 4. Transformaciones geométricas e inversión</a></p>
+  <h1><span class="num-tema">Capítulo 4.6</span>Inversión</h1>
+  <p class="lead">Una transformación que no conserva la forma de las rectas, pero sí los ángulos. Muy útil en los problemas de tangencias más difíciles.</p>
+</section>
+
+<!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
+<article class="sec art">
+<p>La <b>inversión</b> es una transformación geométrica en la que a cada punto A se le asocia otro punto A′ alineado con un punto fijo O, el <b>centro de inversión</b> o polo, de forma que el producto de las distancias del centro a los dos puntos es constante:</p>
+<p class="formula">OA · OA′ = k</p>
+<p>Ese valor constante k es la <b>potencia de inversión</b>. Cuanto más se aleja A del centro, más se acerca A′, para que el producto se mantenga.</p>
+<p>No hay que confundirla con la <a href="5-1-potencia.html">potencia de un punto respecto a una circunferencia</a>. La potencia es una propiedad concreta de un punto y una circunferencia. La inversión, en cambio, es una transformación que se aplica a cualquier punto del plano una vez fijados el centro y la constante.</p>
+
+<h2>Cómo se determina</h2>
+<ul class="defs">
+<li>Dados el centro y la potencia de inversión.</li>
+<li>Dados el centro y un par de puntos inversos.</li>
+<li>Dados dos pares de puntos inversos no alineados.</li>
+</ul>
+
+<h2>Propiedades</h2>
+<ul class="defs">
+<li>Dos puntos inversos están siempre alineados con el centro de inversión.</li>
+<li>Es una transformación <b>isogonal</b>: conserva los ángulos.</li>
+<li>Dos pares de puntos inversos A, A′ y B, B′ no alineados con O están en una misma circunferencia.</li>
+<li>Las rectas AB y A′B′ son <b>antiparalelas</b> respecto a las rectas OA y OB.</li>
+<li>Si k &gt; 0, la inversión es positiva: A y A′ están al mismo lado de O. Si k &lt; 0, es negativa: quedan a lados opuestos.</li>
+</ul>
+<figure class="fig lam"><svg viewBox="20 30 260 200" role="img" aria-label="Inversión de centro O: los puntos A y A prima, B y B prima son inversos; la circunferencia de puntos dobles tiene radio raíz de k">
+<circle class="h-doble" cx="40" cy="150" r="100" stroke-dasharray="6 4"/>
+<path class="h-aux" d="M40 150 L270 150 M40 150 L230 40.3"/>
+<path class="h-f1" style="fill:none" d="M110 150 L178.6 70"/>
+<path class="h-f2" style="fill:none" d="M182.9 150 L94.1 118.75"/>
+<circle class="h-pt" cx="40" cy="150" r="3.2"/>
+<g class="h-pt"><circle cx="110" cy="150" r="3"/><circle cx="178.6" cy="70" r="3"/></g>
+<g fill="var(--blue)"><circle cx="182.9" cy="150" r="3"/><circle cx="94.1" cy="118.75" r="3"/></g>
+<text class="h-lb" x="24" y="168">O</text><text class="h-lb" x="104" y="170">A</text><text class="h-lb b" x="184" y="170">A′</text><text class="h-lb" x="184" y="66">B</text><text class="h-lb b" x="76" y="112">B′</text>
+<text class="h-lb" x="146" y="226" style="fill:var(--red)">radio √k</text>
+</svg><figcaption>Inversión positiva de centro O. A′ y B′ son los inversos de A y B, y los cuatro puntos están en una misma circunferencia. Los puntos de la circunferencia de radio √k son inversos de sí mismos.</figcaption></figure>
+
+<h2>La circunferencia de puntos dobles</h2>
+<p>En una inversión positiva hay puntos que coinciden con su inverso: los que están a distancia √k del centro. Forman la <b>circunferencia de puntos dobles</b> o de autoinversión, de centro O y radio √k.</p>
+<p>Es la herramienta habitual para hallar inversos:</p>
+<ul class="defs">
+<li>Si A está fuera de la circunferencia de puntos dobles, se trazan desde A las tangentes a ella. La cuerda que une los puntos de tangencia corta a OA en A′.</li>
+<li>Si A está dentro, se hace al revés: por A se traza la perpendicular a OA y, en los puntos donde corta a la circunferencia, las tangentes. Se cortan en A′, sobre OA.</li>
+</ul>
+<p>En una <b>inversión negativa</b> no hay puntos dobles ni, por tanto, circunferencia de puntos dobles. Los ejercicios se resuelven con cualquier circunferencia que contenga un par de puntos inversos.</p>
+
+<h2>Figuras inversas</h2>
+<ul class="defs">
+<li>Una <b>recta que pasa por el centro</b> se transforma en sí misma, aunque sus puntos no son dobles: cada uno se transforma en otro de la misma recta.</li>
+<li>Una <b>recta que no pasa por el centro</b> se transforma en una circunferencia que pasa por el centro. Y al revés.</li>
+<li>Una <b>circunferencia que no pasa por el centro</b> se transforma en otra circunferencia que tampoco pasa por él.</li>
+</ul>
+</article>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="4-5-afinidad.html"><small>Capítulo anterior</small>4.5. Afinidad plana</a>
+  <a class="sig" href="tema-04-transformaciones-geometricas.html#material"><small>Para practicar</small>Láminas del tema 4</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>

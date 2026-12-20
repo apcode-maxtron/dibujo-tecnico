@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 Definiciones geométricas básicas y lugares geométricos · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Los elementos con los que se construye todo lo demás, y la idea de lugar geométrico, que está detrás de casi cualquier trazado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html" aria-current="page">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-01-trazados-fundamentales.html">Tema 1. Trazados fundamentales en el plano</a></p>
+  <h1><span class="num-tema">Capítulo 1.1</span>Definiciones geométricas básicas y lugares geométricos</h1>
+  <p class="lead">Los elementos con los que se construye todo lo demás, y la idea de lugar geométrico, que está detrás de casi cualquier trazado.</p>
+</section>
+
+<!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
+<article class="sec art">
+<h2>Los elementos básicos</h2>
+<ul class="defs">
+<li><b>Punto.</b> Es el elemento geométrico más simple. Se nombra con letras mayúsculas: A, B, C…</li>
+<li><b>Recta.</b> Sucesión ilimitada de puntos alineados. También puede entenderse como la intersección de dos planos no paralelos. Se nombra con minúsculas (r, s, t…) o con las dos letras de los puntos por los que pasa.</li>
+<li><b>Semirrecta.</b> Sucesión de puntos alineados limitada por un extremo e ilimitada por el otro.</li>
+<li><b>Segmento.</b> Sucesión de puntos alineados limitada por ambos extremos.</li>
+<li><b>Plano.</b> Superficie determinada por tres puntos no alineados, por dos rectas paralelas, por dos rectas que se cortan o por una recta y un punto exterior a ella. Se nombra con letras griegas: α, β, γ…</li>
+<li><b>Ángulo.</b> Porción del plano limitada por dos semirrectas, los lados, que parten de un punto común, el vértice. Se nombra con tres letras (la del vértice en medio), solo con la del vértice o con una letra griega. Se estudia a fondo en el <a href="1-2-angulos.html">capítulo 1.2</a>.</li>
+</ul>
+
+<h2>Lugares geométricos</h2>
+<p>Un <b>lugar geométrico</b> es el conjunto de todos los puntos que cumplen una misma condición respecto a otros elementos: un punto, dos puntos, un segmento, una recta, una circunferencia… Decir «lugar geométrico de los puntos del plano que…» es lo mismo que decir «el conjunto de puntos que cumplen que…».</p>
+<p>Es importante interiorizar este concepto. Muchos de los trazados auxiliares que hacemos para resolver un ejercicio, y casi todos los razonamientos de los problemas complejos, se apoyan en él. Los más habituales son estos:</p>
+<ul class="defs">
+<li><b>Circunferencia.</b> Lugar geométrico de los puntos del plano que equidistan de otro punto O, el centro, una distancia igual al radio.</li>
+<li><b>Mediatriz.</b> Lugar geométrico de los puntos del plano que equidistan de los extremos de un segmento. Es la recta perpendicular al segmento por su punto medio M.</li>
+<li><b>Bisectriz.</b> Lugar geométrico de los puntos del plano que equidistan de los lados de un ángulo. Es la semirrecta que divide el ángulo en dos partes iguales.</li>
+<li><b>Paralelas a una recta.</b> Lugar geométrico de los puntos del plano que están a una distancia d de una recta r: son dos rectas paralelas a r, una a cada lado.</li>
+<li><b>Plano bisector.</b> Lugar geométrico de los puntos del espacio que equidistan de dos planos que se cortan.</li>
+<li><b>Esfera.</b> Lugar geométrico de los puntos del espacio que equidistan de otro punto.</li>
+</ul>
+<div class="figs">
+<figure class="fig lam"><svg viewBox="30 20 300 260" role="img" aria-label="Mediatriz del segmento AB: cualquier punto P de ella está a la misma distancia de A y de B">
+<path class="h-aux" d="M180 60 m-40 -6 a150 150 0 0 1 80 0 M180 240 m-40 6 a150 150 0 0 0 80 0"/>
+<line class="h-f1" x1="60" y1="150" x2="300" y2="150"/>
+<line class="h-f2" x1="180" y1="30" x2="180" y2="270"/>
+<path class="h-aux" stroke-dasharray="4 4" d="M180 95 L60 150 M180 95 L300 150"/>
+<circle class="h-pt" cx="60" cy="150" r="3.2"/><circle class="h-pt" cx="300" cy="150" r="3.2"/><circle class="h-pt" cx="180" cy="150" r="3"/><circle class="h-doble" cx="180" cy="95" r="4"/>
+<text class="h-lb" x="40" y="168">A</text><text class="h-lb" x="306" y="168">B</text><text class="h-lb" x="186" y="168">M</text><text class="h-lb" x="190" y="92">P</text><text class="h-lb b" x="188" y="40">mediatriz</text>
+</svg><figcaption>Mediatriz de AB. Se traza con dos arcos de igual radio, con centro en A y en B. Cualquier punto P de la mediatriz está igual de lejos de A que de B.</figcaption></figure>
+<figure class="fig lam"><svg viewBox="20 30 340 230" role="img" aria-label="Bisectriz de un ángulo: el punto P está a la misma distancia de los dos lados">
+<path class="h-f1" style="fill:none" d="M340 240 L40 240 L269.8 47.1"/>
+<line class="h-f2" x1="40" y1="240" x2="321.9" y2="137.4"/>
+<path class="h-aux" stroke-dasharray="4 4" d="M227.9 171.6 L227.9 240 M227.9 171.6 L183.9 119.2"/>
+<circle class="h-doble" cx="227.9" cy="171.6" r="4"/>
+<text class="h-lb" x="22" y="256">V</text><text class="h-lb" x="234" y="168">P</text><text class="h-lb b" x="300" y="128">bisectriz</text><text class="h-lb" x="236" y="232">d</text><text class="h-lb" x="190" y="155">d</text>
+</svg><figcaption>Bisectriz del ángulo de vértice V. Cualquier punto P de la bisectriz está a la misma distancia d de los dos lados.</figcaption></figure>
+</div>
+
+<h2>Teorema de Tales</h2>
+<p>Si dos rectas que se cortan son cortadas a su vez por varias rectas paralelas, los segmentos que se determinan sobre una de ellas son proporcionales a los que se determinan sobre la otra.</p>
+<p>Su aplicación más directa es <b>dividir un segmento en partes iguales</b>. Para dividir AB en n partes (cinco en la figura):</p>
+<ol class="steps">
+<li>Por el extremo A se traza una recta cualquiera r.</li>
+<li>Sobre r se llevan n partes iguales de una longitud cualquiera, que no tiene por qué ser 1 cm.</li>
+<li>Se une la última división con el otro extremo, B.</li>
+<li>Por las demás divisiones se trazan paralelas a esa recta. Donde cortan a AB quedan las n partes iguales.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="20 70 340 170" role="img" aria-label="División de un segmento AB en cinco partes iguales con el teorema de Tales">
+<line class="h-f1" x1="40" y1="220" x2="340" y2="220"/>
+<line class="h-aux" x1="40" y1="220" x2="290" y2="75.6"/>
+<line class="h-f2" x1="256.5" y1="95" x2="340" y2="220"/>
+<path class="h-aux" stroke-dasharray="4 4" d="M83.3 195 L100 220 M126.6 170 L160 220 M169.9 145 L220 220 M213.2 120 L280 220"/>
+<g class="h-pt"><circle cx="83.3" cy="195" r="2.6"/><circle cx="126.6" cy="170" r="2.6"/><circle cx="169.9" cy="145" r="2.6"/><circle cx="213.2" cy="120" r="2.6"/><circle cx="256.5" cy="95" r="2.6"/></g>
+<g class="h-doble"><circle cx="100" cy="220" r="3.5"/><circle cx="160" cy="220" r="3.5"/><circle cx="220" cy="220" r="3.5"/><circle cx="280" cy="220" r="3.5"/></g>
+<text class="h-lb" x="24" y="236">A</text><text class="h-lb" x="342" y="236">B</text><text class="h-lb" x="292" y="86">r</text>
+<text class="h-lb" x="76" y="186">1</text><text class="h-lb" x="119" y="161">2</text><text class="h-lb" x="162" y="136">3</text><text class="h-lb" x="205" y="111">4</text><text class="h-lb" x="248" y="86">5</text>
+</svg><figcaption>División del segmento AB en cinco partes iguales. Las paralelas a la recta 5B trasladan a AB la división hecha sobre r.</figcaption></figure>
+
+<h2>Para practicar</h2>
+<ol class="ejs">
+<li>Obtener la bisectriz de un ángulo cuyos lados no se cortan dentro de los límites del dibujo.</li>
+<li>Trazar una recta que, pasando por un punto P, sea concurrente con otras dos rectas r y s que se cortan fuera de los límites del dibujo.</li>
+</ol>
+</article>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="tema-01-trazados-fundamentales.html"><small>Volver al tema</small>Tema 1. Trazados fundamentales en el plano</a>
+  <a class="sig" href="1-2-angulos.html"><small>Capítulo siguiente</small>1.2. Ángulos</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
