@@ -41,16 +41,68 @@
 <li>Por A se traza la perpendicular al lado del ángulo que acabamos de copiar. Equivale a trazar, hacia arriba, el ángulo complementario 90° − α.</li>
 <li>El centro O del arco capaz es el punto donde esa perpendicular corta a la mediatriz. Con centro en O y radio OA se traza el arco de A a B.</li>
 </ol>
-<figure class="fig lam"><svg viewBox="60 50 290 220" role="img" aria-label="Arco capaz del segmento AB bajo 60 grados: desde cualquier punto P del arco se ve AB con el mismo ángulo">
+<figure class="fig lam"><svg id="ac" viewBox="60 38 290 234" role="img" aria-label="Arco capaz del segmento AB bajo 60 grados. Arrastra el punto P por el arco: el ángulo con el que ve el segmento AB sigue siendo 60 grados">
 <path class="h-f2" style="fill:none" d="M100 250 A115.5 115.5 0 1 1 300 250"/>
 <line class="h-f1" x1="100" y1="250" x2="300" y2="250"/>
 <line class="h-eje" x1="200" y1="60" x2="200" y2="265"/>
 <path class="h-aux" stroke-dasharray="4 4" d="M200 192.3 L100 250 M200 192.3 L300 250"/>
-<path class="h-aux" d="M142.3 92.3 L100 250 M142.3 92.3 L300 250"/>
-<path class="h-doble" d="M135.4 118 A27 27 0 0 0 162.5 107.5" fill="none"/>
-<circle class="h-pt" cx="100" cy="250" r="3.2"/><circle class="h-pt" cx="300" cy="250" r="3.2"/><circle class="h-pt" cx="200" cy="192.3" r="3"/><circle class="h-doble" cx="142.3" cy="92.3" r="4"/>
-<text class="h-lb" x="82" y="266">A</text><text class="h-lb" x="306" y="266">B</text><text class="h-lb" x="207" y="190">O</text><text class="h-lb" x="124" y="86">P</text><text class="h-lb" x="146" y="136">60°</text>
-</svg><figcaption>Arco capaz de AB bajo 60°. Desde cualquier punto P del arco azul, el segmento AB se ve con 60°. El ángulo central AOB mide el doble, 120°.</figcaption></figure>
+<path id="ac-lados" class="h-aux" d="M142.3 92.3 L100 250 M142.3 92.3 L300 250"/>
+<path id="ac-marca" class="h-doble" style="fill:none" d="M135.4 118 A27 27 0 0 0 162.5 107.5"/>
+<circle class="h-pt" cx="100" cy="250" r="3.2"/><circle class="h-pt" cx="300" cy="250" r="3.2"/><circle class="h-pt" cx="200" cy="192.3" r="3"/>
+<circle id="ac-asa" cx="142.3" cy="92.3" r="14" fill="transparent" style="cursor:grab" tabindex="0" role="slider" aria-label="Posición del punto P sobre el arco" aria-valuetext="El ángulo APB mide 60 grados"/>
+<circle id="ac-p" class="h-doble" cx="142.3" cy="92.3" r="5" style="fill:var(--card);pointer-events:none"/>
+<text class="h-lb" x="82" y="266">A</text><text class="h-lb" x="306" y="266">B</text><text class="h-lb" x="207" y="190">O</text>
+<text id="ac-pl" class="h-lb" x="124" y="86">P</text><text id="ac-ang" class="h-lb" x="146" y="136">60°</text>
+</svg>
+<script>
+/* Punto P arrastrable sobre el arco capaz: el ángulo APB se recalcula y siempre da 60° */
+(function(){
+  var svg=document.getElementById('ac'); if(!svg) return;
+  var O={x:200,y:192.3}, R=115.5, A={x:100,y:250}, B={x:300,y:250};
+  var t=120*Math.PI/180;               /* posición de P: ángulo sobre el centro O */
+  var MIN=0, MAX=Math.PI;   /* límites para que P no se acerque demasiado a A o a B */
+  var asa=document.getElementById('ac-asa'), p=document.getElementById('ac-p'),
+      lados=document.getElementById('ac-lados'), marca=document.getElementById('ac-marca'),
+      pl=document.getElementById('ac-pl'), ang=document.getElementById('ac-ang');
+  function f(n){return n.toFixed(1);}
+  function dibuja(){
+    var P={x:O.x+R*Math.cos(t), y:O.y-R*Math.sin(t)};
+    p.setAttribute('cx',f(P.x)); p.setAttribute('cy',f(P.y));
+    asa.setAttribute('cx',f(P.x)); asa.setAttribute('cy',f(P.y));
+    lados.setAttribute('d','M'+f(P.x)+' '+f(P.y)+' L100 250 M'+f(P.x)+' '+f(P.y)+' L300 250');
+    var ua={x:A.x-P.x,y:A.y-P.y}, ub={x:B.x-P.x,y:B.y-P.y};
+    var la=Math.hypot(ua.x,ua.y), lb=Math.hypot(ub.x,ub.y);
+    ua.x/=la; ua.y/=la; ub.x/=lb; ub.y/=lb;
+    var r=27, a1={x:P.x+r*ua.x,y:P.y+r*ua.y}, b1={x:P.x+r*ub.x,y:P.y+r*ub.y};
+    var cruz=ua.x*ub.y-ua.y*ub.x;
+    marca.setAttribute('d','M'+f(a1.x)+' '+f(a1.y)+' A27 27 0 0 '+(cruz<0?0:1)+' '+f(b1.x)+' '+f(b1.y));
+    var grados=Math.acos(Math.max(-1,Math.min(1,ua.x*ub.x+ua.y*ub.y)))*180/Math.PI;
+    var bx=ua.x+ub.x, by=ua.y+ub.y, lbis=Math.hypot(bx,by);
+    ang.setAttribute('x',f(P.x+46*bx/lbis-14)); ang.setAttribute('y',f(P.y+46*by/lbis+6));
+    ang.textContent=Math.round(grados)+'°';
+    asa.setAttribute('aria-valuetext','El ángulo APB mide '+Math.round(grados)+' grados');
+    var ox=P.x-O.x, oy=P.y-O.y, lo=Math.hypot(ox,oy);
+    pl.setAttribute('x',f(P.x+18*ox/lo-6)); pl.setAttribute('y',f(P.y+18*oy/lo+6));
+  }
+  function mueve(ev){
+    var pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY;
+    var q=pt.matrixTransform(svg.getScreenCTM().inverse());
+    var nt=Math.atan2(O.y-q.y, q.x-O.x);
+    if(nt<-Math.PI/2) nt+=2*Math.PI;   /* el arco va de B (−30°) a A (210°) pasando por arriba */
+    t=Math.max(MIN,Math.min(MAX,nt)); dibuja();
+  }
+  var arrastrando=false;
+  asa.addEventListener('pointerdown',function(ev){arrastrando=true; asa.setPointerCapture(ev.pointerId); asa.style.cursor='grabbing'; ev.preventDefault();});
+  asa.addEventListener('pointermove',function(ev){if(arrastrando) mueve(ev);});
+  asa.addEventListener('pointerup',function(){arrastrando=false; asa.style.cursor='grab';});
+  asa.addEventListener('keydown',function(ev){
+    var d={ArrowLeft:1,ArrowUp:1,ArrowRight:-1,ArrowDown:-1}[ev.key];
+    if(d){t=Math.max(MIN,Math.min(MAX,t+d*3*Math.PI/180)); dibuja(); ev.preventDefault();}
+  });
+  asa.style.touchAction='none';
+  dibuja();
+})();
+</script><figcaption><b>Prueba a mover el punto P</b> arrastrándolo por el arco azul (o con las flechas del teclado). Esté donde esté, el segmento AB se ve siempre con 60°. El ángulo central AOB mide el doble, 120°.</figcaption></figure>
 <p>El porqué de la construcción está en el <a href="1-2-angulos.html">capítulo 1.2</a>: el ángulo inscrito siempre es la mitad del ángulo central que abarca el mismo arco. Por eso todos los puntos del arco ven AB con el mismo ángulo.</p>
 
 <h2>Para qué sirve</h2>
