@@ -63,15 +63,16 @@
 <li><b>Ángulo interior.</b> Tiene el vértice dentro de la circunferencia. Mide la semisuma del arco que abarcan sus lados y del que abarcan sus prolongaciones.</li>
 <li><b>Ángulo exterior.</b> Tiene el vértice fuera de la circunferencia. Mide la semidiferencia de los dos arcos que abarcan sus lados.</li>
 </ul>
-<figure class="fig lam"><svg viewBox="40 20 260 250" role="img" aria-label="Ángulo central AOB de 140 grados y ángulo inscrito AVB de 70 grados, que abarcan el mismo arco">
+<figure class="fig lam"><svg id="ins" viewBox="40 15 260 255" role="img" aria-label="Ángulo central AOB de 140 grados y ángulo inscrito AVB de 70 grados, que abarcan el mismo arco">
 <circle class="h-f1" style="fill:none" cx="170" cy="150" r="110"/>
 <path class="h-f2" style="fill:none" d="M66.6 187.6 L170 150 L273.4 187.6"/>
-<path class="h-f1" style="fill:none" d="M66.6 187.6 L170 40 L273.4 187.6"/>
-<circle class="h-pt" cx="170" cy="150" r="3"/><circle class="h-pt" cx="170" cy="40" r="3"/><circle class="h-pt" cx="66.6" cy="187.6" r="3"/><circle class="h-pt" cx="273.4" cy="187.6" r="3"/>
-<text class="h-lb" x="48" y="200">A</text><text class="h-lb" x="280" y="200">B</text><text class="h-lb" x="176" y="34">V</text><text class="h-lb b" x="164" y="172">O</text>
-<text class="h-lb b" x="150" y="138">140°</text><text class="h-lb" x="156" y="76">70°</text>
-</svg><figcaption>El ángulo inscrito AVB mide la mitad que el central AOB, porque los dos abarcan el mismo arco AB. Esta relación es la base del arco capaz.</figcaption></figure>
+<path id="ins-l" class="h-f1" style="fill:none" d="M66.6 187.6 L170 40 L273.4 187.6"/>
+<circle class="h-pt" cx="170" cy="150" r="3"/><circle id="ins-p" class="h-doble" cx="170" cy="40" r="5" style="fill:var(--card)"/><circle class="h-pt" cx="66.6" cy="187.6" r="3"/><circle class="h-pt" cx="273.4" cy="187.6" r="3"/>
+<text class="h-lb" x="48" y="200">A</text><text class="h-lb" x="280" y="200">B</text><text id="ins-pl" class="h-lb" x="176" y="34">V</text><text class="h-lb b" x="164" y="172">O</text>
+<text class="h-lb b" x="150" y="138">140°</text><text id="ins-a" class="h-lb" x="156" y="76">70°</text>
+</svg><figcaption>Mueve el punto V por la circunferencia: el ángulo inscrito AVB sigue midiendo 70°, la mitad que el central AOB, porque los dos abarcan el mismo arco AB. Esta relación es la base del arco capaz.</figcaption></figure>
 </article>
+<script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
   <a class="ant" href="1-1-lugares-geometricos.html"><small>Capítulo anterior</small>1.1. Definiciones geométricas básicas y lugares geométricos</a>

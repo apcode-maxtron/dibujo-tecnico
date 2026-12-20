@@ -36,16 +36,16 @@
 <p>Si fijamos un punto P y desde él trazamos rectas secantes a una circunferencia, cada secante la corta en dos puntos: A y A′, B y B′, C y C′… El producto de las distancias de P a cada pareja de puntos es constante, e igual al cuadrado de la distancia de P al punto de tangencia T:</p>
 <p class="formula">PA · PA′ = PB · PB′ = PT²</p>
 <p>Ese valor constante es la <b>potencia</b> del punto P respecto a la circunferencia.</p>
-<figure class="fig lam"><svg viewBox="20 40 340 200" role="img" aria-label="Potencia del punto P: PA por PA prima es igual a PB por PB prima y al cuadrado de PT">
+<figure class="fig lam"><svg id="pot" viewBox="20 40 340 200" role="img" aria-label="Potencia del punto P: PA por PA prima es igual a PB por PB prima y al cuadrado de PT">
 <circle class="h-f1" style="fill:none" cx="230" cy="150" r="80"/>
-<path class="h-aux" d="M40 150 L330 150 M40 150 L310 92.5"/>
+<path class="h-aux" d="M40 150 L330 150"/><path id="pot-s" class="h-aux" d="M40 150 L310 92.5"/>
 <line class="h-f2" x1="40" y1="150" x2="196.3" y2="77.4"/>
 <path class="h-aux" stroke-dasharray="4 4" d="M230 150 L196.3 77.4"/>
 <circle class="h-pt" cx="40" cy="150" r="3.2"/><circle class="h-pt" cx="230" cy="150" r="2.6"/>
-<g class="h-doble"><circle cx="150" cy="150" r="3.5"/><circle cx="310" cy="150" r="3.5"/><circle cx="153.8" cy="125.8" r="3.5"/><circle cx="289.7" cy="96.9" r="3.5"/></g>
+<g class="h-doble"><circle cx="150" cy="150" r="3.5"/><circle cx="310" cy="150" r="3.5"/></g><circle id="pot-b" class="h-doble" cx="153.8" cy="125.8" r="3.5"/><circle id="pot-b2" class="h-doble" cx="289.7" cy="96.9" r="5" style="fill:var(--card)"/>
 <circle class="h-pt" cx="196.3" cy="77.4" r="3.2"/>
-<text class="h-lb" x="22" y="156">P</text><text class="h-lb" x="138" y="170">A</text><text class="h-lb" x="314" y="170">A′</text><text class="h-lb" x="146" y="117">B</text><text class="h-lb" x="292" y="88">B′</text><text class="h-lb b" x="190" y="66">T</text><text class="h-lb" x="236" y="168">C</text>
-</svg><figcaption>Desde P, cualquier secante corta a la circunferencia en dos puntos cuyo producto de distancias a P es el mismo: PA · PA′ = PB · PB′ = PT².</figcaption></figure>
+<text class="h-lb" x="22" y="156">P</text><text class="h-lb" x="138" y="170">A</text><text class="h-lb" x="314" y="170">A′</text><text id="pot-bl" class="h-lb" x="146" y="117">B</text><text id="pot-b2l" class="h-lb" x="292" y="88">B′</text><text class="h-lb b" x="190" y="66">T</text><text class="h-lb" x="236" y="168">C</text>
+</svg><p class="lectura" id="pot-d" aria-live="polite"></p><figcaption>Mueve el punto B′ para girar la secante. Desde P, cualquier secante corta a la circunferencia en dos puntos cuyo producto de distancias a P es el mismo: PA · PA′ = PB · PB′ = PT².</figcaption></figure>
 <p><b>Por qué se cumple.</b> Si desde P trazamos dos secantes, PAA′ y PBB′, los triángulos PAB′ y PBA′ son semejantes, porque los ángulos en A′ y en B′ son inscritos y abarcan el mismo arco. De esa semejanza sale que PA / PB = PB′ / PA′, es decir, PA · PA′ = PB · PB′.</p>
 <p><b>Potencia negativa.</b> Si P está dentro de la circunferencia, el producto de las distancias a los extremos de cualquier cuerda que pase por P también es constante, pero se considera negativo. Si P está sobre la circunferencia, su potencia es cero.</p>
 <p><b>Relación con la media proporcional.</b> Si P está dentro y trazamos por P el diámetro AA′ y la cuerda BB′ perpendicular a él, PB = PB′. Entonces PB² = PA · PA′: la semicuerda PB es la media proporcional de los dos segmentos del diámetro.</p>
@@ -75,6 +75,7 @@
 <li><b>Haz no secante</b>: las circunferencias no se cortan. Sus ortogonales forman un haz secante.</li>
 </ul>
 </article>
+<script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
   <a class="ant" href="tema-05-tangencias-enlaces.html"><small>Volver al tema</small>Tema 5. Tangencias y enlaces</a>

@@ -220,6 +220,7 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .fig.lam svg{max-width:420px}
 a.capa{color:var(--ink)}
+.lectura{font:500 14px/1.5 var(--sans);color:var(--red);text-align:center;margin:6px 0 0;font-variant-numeric:tabular-nums}
 
 /* ---------- Pie de página ---------- */
 footer{border-top:1px solid var(--rule)}

@@ -54,21 +54,21 @@
 <li><b>Esfera.</b> Lugar geométrico de los puntos del espacio que equidistan de otro punto.</li>
 </ul>
 <div class="figs">
-<figure class="fig lam"><svg viewBox="30 20 300 260" role="img" aria-label="Mediatriz del segmento AB: cualquier punto P de ella está a la misma distancia de A y de B">
+<figure class="fig lam"><svg id="med" viewBox="30 20 300 255" role="img" aria-label="Mediatriz del segmento AB: cualquier punto P de ella está a la misma distancia de A y de B">
 <path class="h-aux" d="M180 60 m-40 -6 a150 150 0 0 1 80 0 M180 240 m-40 6 a150 150 0 0 0 80 0"/>
 <line class="h-f1" x1="60" y1="150" x2="300" y2="150"/>
 <line class="h-f2" x1="180" y1="30" x2="180" y2="270"/>
-<path class="h-aux" stroke-dasharray="4 4" d="M180 95 L60 150 M180 95 L300 150"/>
-<circle class="h-pt" cx="60" cy="150" r="3.2"/><circle class="h-pt" cx="300" cy="150" r="3.2"/><circle class="h-pt" cx="180" cy="150" r="3"/><circle class="h-doble" cx="180" cy="95" r="4"/>
-<text class="h-lb" x="40" y="168">A</text><text class="h-lb" x="306" y="168">B</text><text class="h-lb" x="186" y="168">M</text><text class="h-lb" x="190" y="92">P</text><text class="h-lb b" x="188" y="40">mediatriz</text>
-</svg><figcaption>Mediatriz de AB. Se traza con dos arcos de igual radio, con centro en A y en B. Cualquier punto P de la mediatriz está igual de lejos de A que de B.</figcaption></figure>
-<figure class="fig lam"><svg viewBox="20 30 340 230" role="img" aria-label="Bisectriz de un ángulo: el punto P está a la misma distancia de los dos lados">
+<path id="med-l" class="h-aux" stroke-dasharray="4 4" d="M180 95 L60 150 M180 95 L300 150"/>
+<circle class="h-pt" cx="60" cy="150" r="3.2"/><circle class="h-pt" cx="300" cy="150" r="3.2"/><circle class="h-pt" cx="180" cy="150" r="3"/><circle id="med-p" class="h-doble" cx="180" cy="95" r="5" style="fill:var(--card)"/>
+<text class="h-lb" x="40" y="168">A</text><text class="h-lb" x="306" y="168">B</text><text class="h-lb" x="186" y="168">M</text><text id="med-pl" class="h-lb" x="190" y="92">P</text><text class="h-lb b" x="188" y="40">mediatriz</text>
+</svg><p class="lectura" id="med-d" aria-live="polite"></p><figcaption>Mediatriz de AB. Se traza con dos arcos de igual radio, con centro en A y en B. Mueve el punto P por la mediatriz: PA y PB miden siempre lo mismo.</figcaption></figure>
+<figure class="fig lam"><svg id="bis" viewBox="20 30 340 232" role="img" aria-label="Bisectriz de un ángulo: el punto P está a la misma distancia de los dos lados">
 <path class="h-f1" style="fill:none" d="M340 240 L40 240 L269.8 47.1"/>
 <line class="h-f2" x1="40" y1="240" x2="321.9" y2="137.4"/>
-<path class="h-aux" stroke-dasharray="4 4" d="M227.9 171.6 L227.9 240 M227.9 171.6 L183.9 119.2"/>
-<circle class="h-doble" cx="227.9" cy="171.6" r="4"/>
-<text class="h-lb" x="22" y="256">V</text><text class="h-lb" x="234" y="168">P</text><text class="h-lb b" x="300" y="128">bisectriz</text><text class="h-lb" x="236" y="232">d</text><text class="h-lb" x="190" y="155">d</text>
-</svg><figcaption>Bisectriz del ángulo de vértice V. Cualquier punto P de la bisectriz está a la misma distancia d de los dos lados.</figcaption></figure>
+<path id="bis-l" class="h-aux" stroke-dasharray="4 4" d="M227.9 171.6 L227.9 240 M227.9 171.6 L183.9 119.2"/>
+<circle id="bis-p" class="h-doble" cx="227.9" cy="171.6" r="5" style="fill:var(--card)"/>
+<text class="h-lb" x="22" y="256">V</text><text id="bis-pl" class="h-lb" x="234" y="168">P</text><text class="h-lb b" x="300" y="128">bisectriz</text><text id="bis-d1" class="h-lb" x="236" y="232">d</text><text id="bis-d2" class="h-lb" x="190" y="155">d</text>
+</svg><p class="lectura" id="bis-d" aria-live="polite"></p><figcaption>Bisectriz del ángulo de vértice V. Mueve el punto P por la bisectriz: las dos distancias d son siempre iguales.</figcaption></figure>
 </div>
 
 <h2>Teorema de Tales</h2>
@@ -97,6 +97,7 @@
 <li>Trazar una recta que, pasando por un punto P, sea concurrente con otras dos rectas r y s que se cortan fuera de los límites del dibujo.</li>
 </ol>
 </article>
+<script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
   <a class="ant" href="tema-01-trazados-fundamentales.html"><small>Volver al tema</small>Tema 1. Trazados fundamentales en el plano</a>
