@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.5 Afinidad plana · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Un caso particular de la homología en el que el centro está en el infinito. La herramienta típica para pasar de circunferencia a elipse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html" aria-current="page">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-04-transformaciones-geometricas.html">Tema 4. Transformaciones geométricas e inversión</a></p>
+  <h1><span class="num-tema">Capítulo 4.5</span>Afinidad plana</h1>
+  <p class="lead">Un caso particular de la homología en el que el centro está en el infinito. La herramienta típica para pasar de circunferencia a elipse.</p>
+</section>
+
+<!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
+<article class="sec art">
+<p>La <b>afinidad</b> es una transformación geométrica que asocia a cada punto otro punto, a cada recta otra recta y, en general, a cada figura plana otra figura plana. Es una homología cuyo centro es un punto impropio, es decir, está en el infinito. Por eso los rayos que unen puntos afines no concurren en un centro, sino que son paralelos.</p>
+
+<h2>Propiedades</h2>
+<ul class="defs">
+<li>Los puntos afines están alineados según una misma dirección, la <b>dirección de afinidad</b>.</li>
+<li>Las rectas afines se cortan en puntos de una recta fija, el <b>eje de afinidad</b> e. Los puntos del eje son dobles: coinciden con sus afines.</li>
+<li>Al no tener rectas límite, una circunferencia solo puede transformarse en una elipse o en otra circunferencia.</li>
+</ul>
+
+<h2>Cómo se determina</h2>
+<p>Una afinidad queda determinada si se conoce cualquiera de estos grupos de datos:</p>
+<ul class="defs">
+<li>El eje y un par de puntos afines.</li>
+<li>El eje, la dirección y la razón de afinidad.</li>
+<li>Dos figuras afines.</li>
+<li>Dos pares de puntos afines y un punto del eje.</li>
+</ul>
+
+<h2>Figura afín de un triángulo</h2>
+<p>Dados el eje e y el par de puntos afines A y A′, se pide el triángulo afín de ABC:</p>
+<ol class="steps">
+<li>Por todos los vértices se trazan paralelas a AA′, que es la dirección de afinidad.</li>
+<li>Se prolongan los lados AB y AC hasta cortar al eje. Esos puntos de corte son dobles.</li>
+<li>Se unen con A′. Donde esas rectas cortan a las paralelas por B y C se obtienen B′ y C′.</li>
+<li>Uniendo A′, B′ y C′ se obtiene el triángulo afín.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="80 40 260 240" role="img" aria-label="Afinidad de eje e: el triángulo ABC se transforma en A prima B prima C prima; los lados homólogos se cortan sobre el eje">
+<line class="h-eje" x1="90" y1="260" x2="330" y2="260"/>
+<path class="h-aux" d="M120 60 L170 160 M260 110 L297.5 185 M170 200 L185 230"/>
+<path class="h-aux" stroke-dasharray="4 4" d="M170 200 L191.4 260 M185 230 L191.4 260 M170 200 L110 260 M185 230 L110 260"/>
+<polygon class="h-f1" points="120,60 260,110 170,200"/>
+<polygon class="h-f2" points="170,160 297.5,185 185,230"/>
+<circle class="h-doble" cx="191.4" cy="260" r="4"/><circle class="h-doble" cx="110" cy="260" r="4"/>
+<text class="h-lb" x="104" y="58">A</text><text class="h-lb" x="266" y="106">B</text><text class="h-lb" x="150" y="206">C</text>
+<text class="h-lb b" x="176" y="154">A′</text><text class="h-lb b" x="303" y="190">B′</text><text class="h-lb b" x="160" y="236">C′</text>
+<text class="h-lb" x="320" y="252">e</text><text class="h-lb" x="196" y="278">Q</text><text class="h-lb" x="98" y="278">P</text>
+</svg><figcaption>Triángulo ABC y su afín A′B′C′. Cada lado y su afín se cortan sobre el eje e (puntos P y Q), y los puntos afines están en rectas paralelas.</figcaption></figure>
+
+<h2>Transformar un paralelogramo en un cuadrado</h2>
+<p>Se quiere transformar un paralelogramo ABCD en un cuadrado mediante una afinidad de eje e dado.</p>
+<ol class="steps">
+<li>Se prolongan los lados DA y DC hasta cortar al eje en P y Q, y la diagonal DB hasta cortarlo en R. Los tres son puntos dobles.</li>
+<li>En el cuadrado, los lados D′A′ y D′C′ forman 90°. Por tanto D′ está en el <a href="1-3-arco-capaz.html">arco capaz de 90°</a> de PQ, que es la circunferencia de diámetro PQ.</li>
+<li>Además, la diagonal D′B′ es bisectriz de ese ángulo recto. La bisectriz de un ángulo inscrito pasa por el punto medio del arco opuesto, así que se une ese punto medio con R y, donde corta a la circunferencia, está D′.</li>
+<li>DD′ da la dirección de afinidad, y con ella se obtienen el resto de vértices como en el caso del triángulo.</li>
+</ol>
+
+<h2>Transformar una circunferencia en una elipse</h2>
+<p>Dados una circunferencia de centro O, el eje e y un par de puntos afines A y A′:</p>
+<ol class="steps">
+<li>Se trazan paralelas a AA′ por todos los puntos. Se prolonga OA hasta cortar al eje en P. Se une P con A′, y donde corta a la paralela por O se obtiene O′, el centro de la elipse.</li>
+<li>La mediatriz de OO′ corta al eje en M. Con centro en M y radio MO se traza una circunferencia que corta al eje en R y S.</li>
+<li>RO y SO son dos diámetros perpendiculares de la circunferencia cuyos afines, RO′ y SO′, también son perpendiculares. Son las direcciones de los ejes de la elipse.</li>
+<li>Los puntos donde RO y SO cortan a la circunferencia se transforman, con el mismo método, en los vértices de la elipse.</li>
+</ol>
+</article>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="tema-04-transformaciones-geometricas.html"><small>Volver al tema</small>Tema 4. Transformaciones geométricas e inversión</a>
+  <a class="sig" href="4-6-inversion.html"><small>Capítulo siguiente</small>4.6. Inversión</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>

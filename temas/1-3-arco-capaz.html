@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3 Arco capaz · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Un lugar geométrico que aparece una y otra vez en Selectividad, sobre todo en los problemas de triángulos y de tangentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html" aria-current="page">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-01-trazados-fundamentales.html">Tema 1. Trazados fundamentales en el plano</a></p>
+  <h1><span class="num-tema">Capítulo 1.3</span>Arco capaz</h1>
+  <p class="lead">Un lugar geométrico que aparece una y otra vez en Selectividad, sobre todo en los problemas de triángulos y de tangentes.</p>
+</section>
+
+<!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
+<article class="sec art">
+<p>El <b>arco capaz</b> de un segmento AB bajo un ángulo α es el lugar geométrico de los puntos del plano desde los que se ve el segmento AB con ese ángulo α.</p>
+
+<h2>Cómo se traza</h2>
+<ol class="steps">
+<li>Se traza la mediatriz del segmento AB.</li>
+<li>Con vértice en A, se copia el ángulo α a partir del segmento AB, hacia abajo.</li>
+<li>Por A se traza la perpendicular al lado del ángulo que acabamos de copiar. Equivale a trazar, hacia arriba, el ángulo complementario 90° − α.</li>
+<li>El centro O del arco capaz es el punto donde esa perpendicular corta a la mediatriz. Con centro en O y radio OA se traza el arco de A a B.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="60 50 290 220" role="img" aria-label="Arco capaz del segmento AB bajo 60 grados: desde cualquier punto P del arco se ve AB con el mismo ángulo">
+<path class="h-f2" style="fill:none" d="M100 250 A115.5 115.5 0 1 1 300 250"/>
+<line class="h-f1" x1="100" y1="250" x2="300" y2="250"/>
+<line class="h-eje" x1="200" y1="60" x2="200" y2="265"/>
+<path class="h-aux" stroke-dasharray="4 4" d="M200 192.3 L100 250 M200 192.3 L300 250"/>
+<path class="h-aux" d="M142.3 92.3 L100 250 M142.3 92.3 L300 250"/>
+<path class="h-doble" d="M135.4 118 A27 27 0 0 0 162.5 107.5" fill="none"/>
+<circle class="h-pt" cx="100" cy="250" r="3.2"/><circle class="h-pt" cx="300" cy="250" r="3.2"/><circle class="h-pt" cx="200" cy="192.3" r="3"/><circle class="h-doble" cx="142.3" cy="92.3" r="4"/>
+<text class="h-lb" x="82" y="266">A</text><text class="h-lb" x="306" y="266">B</text><text class="h-lb" x="207" y="190">O</text><text class="h-lb" x="124" y="86">P</text><text class="h-lb" x="146" y="136">60°</text>
+</svg><figcaption>Arco capaz de AB bajo 60°. Desde cualquier punto P del arco azul, el segmento AB se ve con 60°. El ángulo central AOB mide el doble, 120°.</figcaption></figure>
+<p>El porqué de la construcción está en el <a href="1-2-angulos.html">capítulo 1.2</a>: el ángulo inscrito siempre es la mitad del ángulo central que abarca el mismo arco. Por eso todos los puntos del arco ven AB con el mismo ángulo.</p>
+
+<h2>Para qué sirve</h2>
+<ul class="defs">
+<li><b>Tangentes desde un punto a una circunferencia.</b> El arco capaz de 90° de un segmento es la circunferencia que tiene ese segmento como diámetro. Si unimos un punto exterior P con el centro de la circunferencia y trazamos el arco capaz de 90° de ese segmento, donde corta a la circunferencia están los puntos de tangencia.</li>
+<li><b>Problemas de triángulos.</b> Cuando el enunciado da un lado y el ángulo opuesto, el vértice que falta está sobre el arco capaz de ese lado bajo ese ángulo. Casi siempre que un problema de triángulos da un ángulo, la solución pasa por aquí.</li>
+</ul>
+
+<h2>Para practicar</h2>
+<ol class="ejs">
+<li>Construir un triángulo ABC conociendo el ángulo A = 60°, el lado a = 40 mm y la altura h<sub>a</sub> = 28 mm.</li>
+<li>Construir un triángulo ABC conocidos dos lados, a = 50 mm y b = 25 mm, y el ángulo A = 60°, opuesto al lado a.</li>
+<li>En cada uno de los puntos A, B y C hay un faro. Determinar la posición de un barco P sabiendo que las visuales desde el barco hacia A y B forman 45°, y hacia B y C forman 60°.</li>
+</ol>
+</article>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="1-2-angulos.html"><small>Capítulo anterior</small>1.2. Ángulos</a>
+  <a class="sig" href="1-4-circunferencia.html"><small>Capítulo siguiente</small>1.4. La circunferencia</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
