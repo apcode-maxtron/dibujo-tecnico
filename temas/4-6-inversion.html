@@ -52,17 +52,17 @@
 <li>Las rectas AB y A′B′ son <b>antiparalelas</b> respecto a las rectas OA y OB.</li>
 <li>Si k &gt; 0, la inversión es positiva: A y A′ están al mismo lado de O. Si k &lt; 0, es negativa: quedan a lados opuestos.</li>
 </ul>
-<figure class="fig lam"><svg viewBox="20 30 260 200" role="img" aria-label="Inversión de centro O: los puntos A y A prima, B y B prima son inversos; la circunferencia de puntos dobles tiene radio raíz de k">
+<figure class="fig lam"><svg id="inv" viewBox="20 20 270 215" role="img" aria-label="Inversión de centro O: los puntos A y A prima, B y B prima son inversos; la circunferencia de puntos dobles tiene radio raíz de k">
 <circle class="h-doble" cx="40" cy="150" r="100" stroke-dasharray="6 4"/>
-<path class="h-aux" d="M40 150 L270 150 M40 150 L230 40.3"/>
-<path class="h-f1" style="fill:none" d="M110 150 L178.6 70"/>
-<path class="h-f2" style="fill:none" d="M182.9 150 L94.1 118.75"/>
+<path id="inv-r" class="h-aux" d="M40 150 L270 150 M40 150 L230 40.3"/>
+<path id="inv-ab" class="h-f1" style="fill:none" d="M110 150 L178.6 70"/>
+<path id="inv-ab2" class="h-f2" style="fill:none" d="M182.9 150 L94.1 118.75"/>
 <circle class="h-pt" cx="40" cy="150" r="3.2"/>
-<g class="h-pt"><circle cx="110" cy="150" r="3"/><circle cx="178.6" cy="70" r="3"/></g>
-<g fill="var(--blue)"><circle cx="182.9" cy="150" r="3"/><circle cx="94.1" cy="118.75" r="3"/></g>
-<text class="h-lb" x="24" y="168">O</text><text class="h-lb" x="104" y="170">A</text><text class="h-lb b" x="184" y="170">A′</text><text class="h-lb" x="184" y="66">B</text><text class="h-lb b" x="76" y="112">B′</text>
+<circle id="inv-a" class="h-doble" cx="110" cy="150" r="5" style="fill:var(--card)"/><circle id="inv-b" class="h-doble" cx="178.6" cy="70" r="5" style="fill:var(--card)"/>
+<circle id="inv-a2" fill="var(--blue)" cx="182.9" cy="150" r="3.2"/><circle id="inv-b2" fill="var(--blue)" cx="94.1" cy="118.75" r="3.2"/>
+<text class="h-lb" x="24" y="168">O</text><text id="inv-al" class="h-lb" x="104" y="170">A</text><text id="inv-a2l" class="h-lb b" x="184" y="170">A′</text><text id="inv-bl" class="h-lb" x="184" y="66">B</text><text id="inv-b2l" class="h-lb b" x="76" y="112">B′</text>
 <text class="h-lb" x="146" y="226" style="fill:var(--red)">radio √k</text>
-</svg><figcaption>Inversión positiva de centro O. A′ y B′ son los inversos de A y B, y los cuatro puntos están en una misma circunferencia. Los puntos de la circunferencia de radio √k son inversos de sí mismos.</figcaption></figure>
+</svg><p class="lectura" id="inv-d" aria-live="polite"></p><figcaption>Inversión positiva de centro O. Mueve A y B: sus inversos A′ y B′ se mueven con ellos y el producto OA · OA′ no cambia, y los cuatro puntos están en una misma circunferencia. Los puntos de la circunferencia de radio √k son inversos de sí mismos.</figcaption></figure>
 
 <h2>La circunferencia de puntos dobles</h2>
 <p>En una inversión positiva hay puntos que coinciden con su inverso: los que están a distancia √k del centro. Forman la <b>circunferencia de puntos dobles</b> o de autoinversión, de centro O y radio √k.</p>
@@ -80,6 +80,7 @@
 <li>Una <b>circunferencia que no pasa por el centro</b> se transforma en otra circunferencia que tampoco pasa por él.</li>
 </ul>
 </article>
+<script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
   <a class="ant" href="4-5-afinidad.html"><small>Capítulo anterior</small>4.5. Afinidad plana</a>
