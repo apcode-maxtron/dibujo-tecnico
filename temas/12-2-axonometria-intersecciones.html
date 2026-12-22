@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.2 Axonometría: intersecciones y paralelismo · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="La recta y el plano en axonometría, intersección de planos y de recta con plano, y paralelismo, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-12-axonometrico.html">Tema 12. Sistemas axonométrico y caballera</a></p>
+  <h1><span class="num-tema">Capítulo 12.2</span>Axonometría: intersecciones y paralelismo</h1>
+  <p class="lead">Los pasos son los mismos que en diédrico. La diferencia es que hay tres caras, y casi siempre basta con dos.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#recta">La recta</a><a href="#plano">El plano</a><a href="#planos">Dos planos</a><a href="#recta-plano">Recta y plano</a><a href="#paralelismo">Paralelismo</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: la recta ===== -->
+<article class="sec art" id="recta">
+<h2>La recta</h2>
+<p>De una recta se dibujan su perspectiva, r, y sus proyecciones sobre las caras: r<sub>1</sub> en XOY, r<sub>2</sub> en XOZ y r<sub>3</sub> en YOZ. Con r y una de ellas está definida.</p>
+<p>Las trazas son los puntos en que la recta corta a las caras. Se buscan donde la perspectiva corta a cada proyección:</p>
+<ul class="rules">
+<li><b>Traza H, en XOY</b><span>r corta a r<sub>1</sub>.</span></li>
+<li><b>Traza V, en XOZ</b><span>r corta a r<sub>2</sub>.</span></li>
+<li><b>Traza W, en YOZ</b><span>r corta a r<sub>3</sub>.</span></li>
+</ul>
+<figure class="fig lam"><svg viewBox="0 0 258 258"  role="img" aria-label="Recta r en isométrica con sus tres proyecciones y sus trazas H y V"><line class="t-lt" x1="138.0" y1="144.0" x2="23.68" y2="210.0"/><line class="t-lt" x1="138.0" y1="144.0" x2="241.92" y2="204.0"/><line class="t-lt" x1="138.0" y1="144.0" x2="138.0" y2="30.0"/><line class="t-out" x1="184.77" y1="213.0" x2="49.67" y2="111.0"/><line class="t-aux" x1="184.77" y1="213.0" x2="49.67" y2="195.0"/><line class="t-aux" x1="101.63" y1="165.0" x2="49.67" y2="111.0"/><line class="t-aux" x1="221.14" y1="192.0" x2="138.0" y2="60.0"/><line class="t-ref" x1="184.77" y1="213.0" x2="101.63" y2="165.0"/><line class="t-ref" x1="184.77" y1="213.0" x2="221.14" y2="192.0"/><line class="t-ref" x1="49.67" y1="111.0" x2="49.67" y2="195.0"/><line class="t-ref" x1="49.67" y1="111.0" x2="138.0" y2="60.0"/><circle class="t-tra" cx="184.77" cy="213.0" r="2.10"/><circle class="t-tra" cx="49.67" cy="111.0" r="2.10"/><circle class="t-pto" cx="138" cy="144" r="2.10"/><text class="t-p t-halo" x="8.44" y="210.27" style="text-anchor:start">X</text><text class="t-p t-halo" x="247.32" y="207.3" style="text-anchor:start">Y</text><text class="t-p t-halo" x="143.4" y="33.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="151.35" y="178.05" style="text-anchor:start">r</text><text class="t-p t-halo" x="106.0" y="218.6" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="55.97" y="152.12" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="188.0" y="125.34" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="176.95" y="227.6" style="text-anchor:start">H</text><text class="t-p t-halo" x="34.42" y="111.27" style="text-anchor:start">V</text><text class="t-p t-halo" x="142.87" y="136.48" style="text-anchor:start">O</text></svg><figcaption>La recta r va de su traza H, en XOY, a su traza V, en XOZ. Las proyecciones, a trazos.</figcaption></figure>
+</article>
+
+<!-- ===== 2. Teoría: el plano ===== -->
+<article class="sec art" id="plano">
+<h2>El plano</h2>
+<p>Un plano α corta a las caras en tres rectas, sus trazas: α<sub>1</sub> en XOY, α<sub>2</sub> en XOZ y α<sub>3</sub> en YOZ. Se juntan dos a dos en los ejes, así que forman un triángulo si el plano corta a los tres.</p>
+<p>Una recta está en el plano si sus trazas están en las trazas del plano: H en α<sub>1</sub>, V en α<sub>2</sub> y W en α<sub>3</sub>. Con dos basta.</p>
+</article>
+
+<!-- ===== 3. Teoría: intersección de planos ===== -->
+<article class="sec art" id="planos">
+<h2>Intersección de dos planos</h2>
+<p>Se cortan las trazas que están en la misma cara: α<sub>1</sub> con β<sub>1</sub> da H, y α<sub>2</sub> con β<sub>2</sub> da V. La recta que une H y V es la intersección.</p>
+<figure class="fig lam"><svg viewBox="0 0 312 264"  role="img" aria-label="Dos planos dados por sus trazas y su recta de intersección"><line class="t-lt" x1="156.0" y1="162.0" x2="20.9" y2="240.0"/><line class="t-lt" x1="156.0" y1="162.0" x2="291.1" y2="240.0"/><line class="t-lt" x1="156.0" y1="162.0" x2="156.0" y2="24.0"/><line class="t-pln" x1="93.65" y1="198.0" x2="275.51" y2="231.0"/><line class="t-pln" x1="93.65" y1="198.0" x2="156.0" y2="48.0"/><line class="t-pln" x1="275.51" y1="231.0" x2="156.0" y2="48.0"/><line class="t-out" x1="36.49" y1="231.0" x2="233.94" y2="207.0"/><line class="t-out" x1="36.49" y1="231.0" x2="156.0" y2="96.0"/><line class="t-out" x1="233.94" y1="207.0" x2="156.0" y2="96.0"/><line class="t-sol" x1="179.63" y1="213.6" x2="118.38" y2="138.49"/><circle class="t-tra" cx="179.63" cy="213.6" r="2.10"/><circle class="t-tra" cx="118.38" cy="138.49" r="2.10"/><circle class="t-pto" cx="156" cy="162" r="2.10"/><text class="t-p t-halo" x="5.66" y="240.27" style="text-anchor:start">X</text><text class="t-p t-halo" x="296.5" y="243.3" style="text-anchor:start">Y</text><text class="t-p t-halo" x="161.4" y="27.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="227.92" y="239.0" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="120.73" y="77.98" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="236.13" y="157.14" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="71.6" y="240.8" style="text-anchor:start">β<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="50.17" y="187.3" style="text-anchor:start">β<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="178.17" y="165.9" style="text-anchor:start">β<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="174.53" y="228.6" style="text-anchor:start">H</text><text class="t-p t-halo" x="103.31" y="130.97" style="text-anchor:start">V</text><text class="t-p t-halo" x="133.94" y="190.17" style="text-anchor:start">i</text><text class="t-p t-halo" x="160.87" y="154.48" style="text-anchor:start">O</text></svg><figcaption>La recta i es la intersección de α y β.</figcaption></figure>
+<p>Si dos trazas se cortan fuera del papel, se usa la tercera cara: α<sub>3</sub> con β<sub>3</sub> da W, que también está en la recta.</p>
+</article>
+
+<!-- ===== 4. Teoría: recta y plano, con figura interactiva ===== -->
+<article class="sec art" id="recta-plano">
+<h2>Intersección de recta y plano</h2>
+<ol class="steps">
+<li>Por la recta r se pasa un plano auxiliar. El más cómodo es el perpendicular a XOY: su traza en esa cara es r<sub>1</sub>, y en las otras dos es paralela al eje Z.</li>
+<li>Se halla la recta s en que el plano auxiliar corta a α.</li>
+<li>El punto I en que s corta a r es la intersección.</li>
+</ol>
+<figure class="fig lam"><svg id="axi" viewBox="0 0 270 240" role="img" aria-label="Intersección de una recta con un plano en isométrica: al mover los puntos en que el plano corta a los ejes, cambia el punto de intersección">
+<path id="axi-e" class="t-lt"/><path id="axi-f" class="t-ref"/><path id="axi-p" class="t-pln"/><path id="axi-s" class="t-aux"/><path id="axi-o" class="t-hid"/><path id="axi-v" class="t-out"/><circle id="axi-m" class="t-pto" r="2.4"/><circle id="axi-n" class="t-pto" r="2.4"/><circle id="axi-h" class="t-pto" r="2.4"/><circle id="axi-w" class="t-pto" r="2.4"/><circle id="axi-i" class="t-tra" r="3.4"/><circle id="axi-a" class="t-pto" r="4"/><circle id="axi-b" class="t-pto" r="4"/><circle id="axi-c" class="t-pto" r="4"/>
+<text id="axi-al" class="t-p t-halo">A</text><text id="axi-bl" class="t-p t-halo">B</text><text id="axi-cl" class="t-p t-halo">C</text><text id="axi-il" class="t-p t-halo">I</text><text id="axi-rl" class="t-p t-halo">r</text><text id="axi-sl" class="t-p t-halo">s</text>
+</svg><p class="lectura" id="axi-t" aria-live="polite"></p><figcaption>Mueve A, B y C, los puntos en que el plano α corta a los ejes. La recta r no cambia. La recta s es la intersección de α con el plano auxiliar, e I está siempre donde s corta a r. Las coordenadas son las del dibujo a su tamaño original.</figcaption></figure>
+</article>
+
+<!-- ===== 5. Teoría: paralelismo ===== -->
+<article class="sec art" id="paralelismo">
+<h2>Paralelismo</h2>
+<ul class="rules">
+<li><b>Dos rectas</b><span>son paralelas si lo son sus perspectivas y también sus proyecciones: r con s, y r<sub>1</sub> con s<sub>1</sub>. Comprobar solo las perspectivas no basta.</span></li>
+<li><b>Dos planos</b><span>son paralelos si lo son sus trazas en cada cara.</span></li>
+<li><b>Recta y plano</b><span>son paralelos si en el plano hay una recta paralela a la dada.</span></li>
+</ul>
+<h3>Plano paralelo a α por un punto P</h3>
+<ol class="steps">
+<li>Por P se traza una recta horizontal h paralela a α<sub>1</sub>: h es paralela a α<sub>1</sub>, y h<sub>1</sub> también, por P<sub>1</sub>.</li>
+<li>h<sub>1</sub> corta al eje X en K<sub>1</sub>. La paralela al eje Z por K<sub>1</sub> corta a h en K, que es la traza de h en XOZ.</li>
+<li>Por K se traza β<sub>2</sub>, paralela a α<sub>2</sub>. Desde los ejes X y Z se completan β<sub>1</sub> y β<sub>3</sub>, paralelas a α<sub>1</sub> y α<sub>3</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 312 270"  role="img" aria-label="Plano beta paralelo a alfa por el punto P"><line class="t-lt" x1="147.0" y1="156.0" x2="19.69" y2="229.5"/><line class="t-lt" x1="147.0" y1="156.0" x2="292.49" y2="240.0"/><line class="t-lt" x1="147.0" y1="156.0" x2="147.0" y2="21.0"/><line class="t-pln" x1="100.23" y1="183.0" x2="201.56" y2="187.5"/><line class="t-pln" x1="100.23" y1="183.0" x2="147.0" y2="108.0"/><line class="t-pln" x1="201.56" y1="187.5" x2="147.0" y2="108.0"/><line class="t-ref" x1="157.39" y1="168.0" x2="157.39" y2="204.0"/><line class="t-sol" x1="35.47" y1="220.39" x2="277.12" y2="231.12"/><line class="t-sol" x1="35.47" y1="220.39" x2="147.0" y2="41.52"/><line class="t-sol" x1="277.12" y1="231.12" x2="147.0" y2="41.52"/><line class="t-ref" x1="157.39" y1="204.0" x2="70.54" y2="200.14"/><line class="t-ref" x1="70.54" y1="200.14" x2="70.54" y2="164.14"/><line class="t-aux" x1="157.39" y1="168.0" x2="70.54" y2="164.14"/><circle class="t-pto" cx="70.54" cy="164.14" r="2.10"/><circle class="t-pto" cx="70.54" cy="200.14" r="2.10"/><circle class="t-tra" cx="157.39" cy="168.0" r="2.10"/><circle class="t-pto" cx="157.39" cy="204.0" r="2.10"/><circle class="t-pto" cx="147" cy="156" r="2.10"/><text class="t-p t-halo" x="4.45" y="229.77" style="text-anchor:start">X</text><text class="t-p t-halo" x="297.89" y="243.3" style="text-anchor:start">Y</text><text class="t-p t-halo" x="152.4" y="24.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="161.54" y="198.45" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="103.94" y="137.98" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="182.71" y="147.09" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="212.32" y="220.44" style="text-anchor:start">β<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="99.44" y="78.72" style="text-anchor:start">β<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="220.49" y="135.66" style="text-anchor:start">β<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="98.9" y="158.55" style="text-anchor:start">h</text><text class="t-p t-halo" x="58.39" y="154.19" style="text-anchor:start">K</text><text class="t-p t-halo" x="74.62" y="214.26" style="text-anchor:start">K<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="152.29" y="151.5" style="text-anchor:start">P</text><text class="t-p t-halo" x="153.01" y="218.6" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="131.93" y="148.48" style="text-anchor:start">O</text></svg><figcaption>El plano β, en rojo, pasa por P y es paralelo a α.</figcaption></figure>
+</article>
+
+<!-- ===== 6. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> En isométrica, halla la intersección de la recta r, que pasa por H y V, con el plano α. Indica qué parte de la recta queda oculta por el plano.</p>
+<figure class="fig lam"><svg viewBox="0 0 312 294"  role="img" aria-label="Datos: el plano alfa y la recta r"><line class="t-lt" x1="150.0" y1="174.0" x2="25.29" y2="246.0"/><line class="t-lt" x1="150.0" y1="174.0" x2="285.1" y2="252.0"/><line class="t-lt" x1="150.0" y1="174.0" x2="150.0" y2="24.0"/><line class="t-pln" x1="46.08" y1="234.0" x2="264.32" y2="240.0"/><line class="t-pln" x1="46.08" y1="234.0" x2="150.0" y2="48.0"/><line class="t-pln" x1="264.32" y1="240.0" x2="150.0" y2="48.0"/><line class="t-out" x1="222.75" y1="264.0" x2="103.23" y2="153.0"/><line class="t-aux" x1="222.75" y1="264.0" x2="103.23" y2="201.0"/><circle class="t-pto" cx="222.75" cy="264.0" r="2.10"/><circle class="t-pto" cx="103.23" cy="153.0" r="2.10"/><circle class="t-pto" cx="103.23" cy="201.0" r="2.10"/><circle class="t-pto" cx="150" cy="174" r="2.10"/><text class="t-p t-halo" x="10.05" y="246.27" style="text-anchor:start">X</text><text class="t-p t-halo" x="290.5" y="255.3" style="text-anchor:start">Y</text><text class="t-p t-halo" x="155.4" y="27.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="61.05" y="249.32" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="115.77" y="66.52" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="215.59" y="143.34" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="197.39" y="230.32" style="text-anchor:start">r</text><text class="t-p t-halo" x="167.21" y="259.22" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="228.15" y="267.3" style="text-anchor:start">H</text><text class="t-p t-halo" x="110.35" y="148.65" style="text-anchor:start">V</text><text class="t-p t-halo" x="91.09" y="189.52" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="154.87" y="166.48" style="text-anchor:start">O</text></svg><figcaption>Datos: el plano α por sus trazas, y la recta r con su proyección r<sub>1</sub>. H está en XOY y V, en XOZ.</figcaption></figure>
+<h3>El punto de intersección</h3>
+<ol class="steps">
+<li>El plano auxiliar pasa por r y es perpendicular a XOY. Su traza en XOY es r<sub>1</sub>, que corta a α<sub>1</sub> en M.</li>
+<li>r<sub>1</sub> llega al eje X en V<sub>1</sub>. Por ahí sube la traza en XOZ, paralela al eje Z, que corta a α<sub>2</sub> en N.</li>
+<li>MN es la recta s. Donde corta a r está I.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 312 294"  role="img" aria-label="El plano auxiliar corta a alfa en la recta s"><line class="t-lt" x1="150.0" y1="174.0" x2="25.29" y2="246.0"/><line class="t-lt" x1="150.0" y1="174.0" x2="285.1" y2="252.0"/><line class="t-lt" x1="150.0" y1="174.0" x2="150.0" y2="24.0"/><line class="t-pln" x1="46.08" y1="234.0" x2="264.32" y2="240.0"/><line class="t-pln" x1="46.08" y1="234.0" x2="150.0" y2="48.0"/><line class="t-pln" x1="264.32" y1="240.0" x2="150.0" y2="48.0"/><line class="t-out" x1="222.75" y1="264.0" x2="103.23" y2="153.0"/><line class="t-ref" x1="222.75" y1="264.0" x2="103.23" y2="201.0"/><line class="t-ref" x1="103.23" y1="201.0" x2="103.23" y2="131.7"/><line class="t-aux" x1="172.43" y1="237.47" x2="103.23" y2="131.7"/><circle class="t-pto" cx="172.43" cy="237.47" r="2.10"/><circle class="t-pto" cx="103.23" cy="131.7" r="2.10"/><circle class="t-tra" cx="138.74" cy="185.97" r="2.10"/><circle class="t-pto" cx="222.75" cy="264.0" r="2.10"/><circle class="t-pto" cx="103.23" cy="153.0" r="2.10"/><circle class="t-pto" cx="103.23" cy="201.0" r="2.10"/><circle class="t-pto" cx="150" cy="174" r="2.10"/><text class="t-p t-halo" x="10.05" y="246.27" style="text-anchor:start">X</text><text class="t-p t-halo" x="290.5" y="255.3" style="text-anchor:start">Y</text><text class="t-p t-halo" x="155.4" y="27.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="61.05" y="249.32" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="115.77" y="66.52" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="215.59" y="143.34" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="197.39" y="230.32" style="text-anchor:start">r</text><text class="t-p t-halo" x="167.21" y="259.22" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="147.3" y="250.67" style="text-anchor:start">M</text><text class="t-p t-halo" x="91.08" y="121.75" style="text-anchor:start">N</text><text class="t-p t-halo" x="124.21" y="150.08" style="text-anchor:start">s</text><text class="t-p t-halo" x="126.59" y="202.53" style="text-anchor:start">I</text><text class="t-p t-halo" x="228.15" y="267.3" style="text-anchor:start">H</text><text class="t-p t-halo" x="88.83" y="173.45" style="text-anchor:start">V</text><text class="t-p t-halo" x="80.89" y="196.65" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="154.87" y="166.48" style="text-anchor:start">O</text></svg><figcaption>La recta s está en los dos planos: en α y en el auxiliar.</figcaption></figure>
+<h3>Lo que se ve</h3>
+<p>I separa la recta en dos partes. V está en la cara XOZ por debajo de α<sub>2</sub>, así que la parte IV queda entre el plano y las caras, y α la tapa. La parte HI queda por delante y se ve.</p>
+<figure class="fig lam"><svg viewBox="0 0 312 294"  role="img" aria-label="La recta r y el plano alfa, con la parte oculta a trazos"><line class="t-lt" x1="150.0" y1="174.0" x2="25.29" y2="246.0"/><line class="t-lt" x1="150.0" y1="174.0" x2="285.1" y2="252.0"/><line class="t-lt" x1="150.0" y1="174.0" x2="150.0" y2="24.0"/><line class="t-pln" x1="46.08" y1="234.0" x2="264.32" y2="240.0"/><line class="t-pln" x1="46.08" y1="234.0" x2="150.0" y2="48.0"/><line class="t-pln" x1="264.32" y1="240.0" x2="150.0" y2="48.0"/><line class="t-out" x1="222.75" y1="264.0" x2="138.74" y2="185.97"/><line class="t-hid" x1="138.74" y1="185.97" x2="103.23" y2="153.0"/><line class="t-ref" x1="222.75" y1="264.0" x2="103.23" y2="201.0"/><line class="t-ref" x1="103.23" y1="201.0" x2="103.23" y2="131.7"/><line class="t-aux" x1="172.43" y1="237.47" x2="103.23" y2="131.7"/><circle class="t-pto" cx="172.43" cy="237.47" r="2.10"/><circle class="t-pto" cx="103.23" cy="131.7" r="2.10"/><circle class="t-tra" cx="138.74" cy="185.97" r="2.10"/><circle class="t-pto" cx="222.75" cy="264.0" r="2.10"/><circle class="t-pto" cx="103.23" cy="153.0" r="2.10"/><circle class="t-pto" cx="103.23" cy="201.0" r="2.10"/><circle class="t-pto" cx="150" cy="174" r="2.10"/><text class="t-p t-halo" x="10.05" y="246.27" style="text-anchor:start">X</text><text class="t-p t-halo" x="290.5" y="255.3" style="text-anchor:start">Y</text><text class="t-p t-halo" x="155.4" y="27.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="61.05" y="249.32" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="115.77" y="66.52" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="215.59" y="143.34" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="197.39" y="230.32" style="text-anchor:start">r</text><text class="t-p t-halo" x="167.21" y="259.22" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="147.3" y="250.67" style="text-anchor:start">M</text><text class="t-p t-halo" x="91.08" y="121.75" style="text-anchor:start">N</text><text class="t-p t-halo" x="124.21" y="150.08" style="text-anchor:start">s</text><text class="t-p t-halo" x="126.59" y="202.53" style="text-anchor:start">I</text><text class="t-p t-halo" x="228.15" y="267.3" style="text-anchor:start">H</text><text class="t-p t-halo" x="88.83" y="173.45" style="text-anchor:start">V</text><text class="t-p t-halo" x="80.89" y="196.65" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="154.87" y="166.48" style="text-anchor:start">O</text></svg><figcaption>La parte IV va a trazos.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: I tiene coordenadas x&nbsp;=&nbsp;17,4, y&nbsp;=&nbsp;13,1, z&nbsp;=&nbsp;11,2 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<div class="tbl"><table style="min-width:0">
+<thead><tr><th>Punto</th><th>x</th><th>y</th><th>z</th></tr></thead>
+<tbody>
+<tr><td>H</td><td class="num">16</td><td class="num">44</td><td class="num">0</td></tr><tr><td>V</td><td class="num">18</td><td class="num">0</td><td class="num">16</td></tr>
+</tbody></table></div>
+<p class="nota">Coordenadas en milímetros, sin reducción, por si quieres repetirlo. El plano α corta a los ejes a 40 mm de O en X, a 44 mm en Y y a 42 mm en Z.</p>
+</article>
+
+<!-- ===== 7. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios en isométrica: recta con plano, dos planos, y un plano paralelo a otro. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Intersecciones y paralelismo en axonometría</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Axonometria-intersecciones.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 8. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>La recta r corta a su proyección r<sub>1</sub> en un punto. ¿Qué punto es?</legend><label><input type="radio" name="p1" value="0"> <span>La traza de r con la cara XOY</span></label><label><input type="radio" name="p1" value="1"> <span>La traza de r con la cara XOZ</span></label><label><input type="radio" name="p1" value="2"> <span>El punto en que r corta al eje Z</span></label><p class="resp" hidden aria-live="polite"><b></b> r<sub>1</sub> está en la cara XOY. Si un punto de r coincide con su proyección r<sub>1</sub>, ese punto está en la cara.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Dónde se cortan las trazas α<sub>1</sub> y α<sub>2</sub> de un plano?</legend><label><input type="radio" name="p2" value="0"> <span>En el eje X</span></label><label><input type="radio" name="p2" value="1"> <span>En el eje Y</span></label><label><input type="radio" name="p2" value="2"> <span>En el eje Z</span></label><p class="resp" hidden aria-live="polite"><b></b> α<sub>1</sub> está en XOY y α<sub>2</sub> en XOZ. Las dos caras comparten el eje X.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Para hallar la intersección de dos planos, ¿qué trazas se cortan?</legend><label><input type="radio" name="p3" value="0"> <span>α<sub>1</sub> con β<sub>2</sub></span></label><label><input type="radio" name="p3" value="1"> <span>Las que están en la misma cara</span></label><label><input type="radio" name="p3" value="2"> <span>Las tres de cada plano entre sí</span></label><p class="resp" hidden aria-live="polite"><b></b> Dos rectas solo se cortan de verdad si están en el mismo plano. Si están en caras distintas, el cruce es solo aparente.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Por r se pasa un plano auxiliar perpendicular a XOY. ¿Cuál es su traza en esa cara?</legend><label><input type="radio" name="p4" value="0"> <span>r</span></label><label><input type="radio" name="p4" value="1"> <span>r<sub>1</sub></span></label><label><input type="radio" name="p4" value="2"> <span>Una paralela al eje X</span></label><p class="resp" hidden aria-live="polite"><b></b> Al ser perpendicular a XOY, todo el plano auxiliar se proyecta sobre r<sub>1</sub>.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Las perspectivas de dos rectas son paralelas en el dibujo. ¿Son paralelas en el espacio?</legend><label><input type="radio" name="p5" value="0"> <span>Sí, siempre</span></label><label><input type="radio" name="p5" value="1"> <span>No, nunca</span></label><label><input type="radio" name="p5" value="2"> <span>Solo si también lo son sus proyecciones</span></label><p class="resp" hidden aria-live="polite"><b></b> Hay que comprobar además una de las proyecciones, por ejemplo r<sub>1</sub> y s<sub>1</sub>.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Dos planos son paralelos. ¿Cómo son sus trazas?</legend><label><input type="radio" name="p6" value="0"> <span>Paralelas en cada cara</span></label><label><input type="radio" name="p6" value="1"> <span>Se cortan en los ejes</span></label><label><input type="radio" name="p6" value="2"> <span>Perpendiculares en cada cara</span></label><p class="resp" hidden aria-live="polite"><b></b> Una cara corta a dos planos paralelos en dos rectas paralelas.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="12-1-axonometria.html"><small>Capítulo anterior</small>12.1. Axonometría: fundamentos</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
