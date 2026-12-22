@@ -889,4 +889,37 @@
     arrastrable(svg,$('cub-e'),'E',function(m){pon((m.x-OX)/E,(OY-m.y)/E);},function(dx,dy){pon(b+(dx>0?.5:dx<0?-.5:0),a-(dy>0?.5:dy<0?-.5:0));});
     aviso(svg,'arrastra el punto E');
   })();
+
+  /* ---------- Perfil de un terreno por la recta AB ---------- */
+  (function(){
+    var svg=$('ter'); if(!svg) return;
+    var OX=15, OY=128, E=2.4, PX=34, PY=218, U=2, V=4.4;   /* plano: origen y escala; perfil: origen y unidades por metro */
+    var a=[17.6,18.7], b=[88,31];                          /* A y B, en metros desde la esquina del plano */
+    function campana(p,h,x,y,m,n){return h*Math.exp(-Math.pow((p[0]-x)/m,2)/2-Math.pow((p[1]-y)/n,2)/2);}
+    function cota(p){return 99+campana(p,14.3,34,26,15,11)+campana(p,8.4,78,25,11,12);}   /* las mismas dos lomas que las curvas dibujadas */
+    function Y(z){return PY-V*(z-100);}
+    function dibuja(){
+      var L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=120, d='', q='', r='', k, i, z0, z, alto=-1e9, x;
+      for(k=100;k<=114;k+=2) r+=linea(PX,Y(k),PX+U*L,Y(k));
+      for(i=0;i<=n;i++){
+        z=cota([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]); alto=Math.max(alto,z);
+        d+=(i?' L':'M')+f(PX+U*L*i/n)+' '+f(Y(z));
+        if(i) for(k=100;k<=114;k+=2) if((z0-k)*(z-k)<0){
+          var t=(i-1+(k-z0)/(z-z0))/n; x=OX+E*(a[0]+(b[0]-a[0])*t); var y=OY-E*(a[1]+(b[1]-a[1])*t);
+          q+=linea(x-2.5,y-2.5,x+2.5,y+2.5)+linea(x-2.5,y+2.5,x+2.5,y-2.5)+linea(PX+U*L*t,Y(k)-3,PX+U*L*t,Y(k)+3);
+        }
+        z0=z;
+      }
+      $('ter-e').setAttribute('d',r); $('ter-s').setAttribute('d',d); $('ter-q').setAttribute('d',q);
+      $('ter-l').setAttribute('d',linea(OX+E*a[0],OY-E*a[1],OX+E*b[0],OY-E*b[1]));
+      [['a',a],['b',b]].forEach(function(w){var X=OX+E*w[1][0], Z=OY-E*w[1][1]; pos($('ter-'+w[0]),X,Z); txt($('ter-'+w[0]+'l'),X+(w[1]===(a[0]<b[0]?a:b)?-19:9),Z-7);});
+      pos($('ter-pa'),PX,Y(cota(a))); pos($('ter-pb'),PX+U*L,Y(cota(b)));
+      $('ter-t').textContent='A está a '+dec(cota(a))+' m, B a '+dec(cota(b))+' m y el punto más alto del perfil, a '+dec(alto)+' m';
+    }
+    function pon(p,o,u,v){u=lim(u,4,96); v=lim(v,4,46); if(Math.hypot(u-o[0],v-o[1])<14) return; p[0]=u; p[1]=v; dibuja();}
+    dibuja();
+    arrastrable(svg,$('ter-a'),'A',function(m){pon(a,b,(m.x-OX)/E,(OY-m.y)/E);},function(dx,dy){pon(a,b,a[0]+dx,a[1]-dy);});
+    arrastrable(svg,$('ter-b'),'B',function(m){pon(b,a,(m.x-OX)/E,(OY-m.y)/E);},function(dx,dy){pon(b,a,b[0]+dx,b[1]-dy);});
+    aviso(svg,'arrastra los puntos A\u00a0y\u00a0B del plano');
+  })();
 })();
