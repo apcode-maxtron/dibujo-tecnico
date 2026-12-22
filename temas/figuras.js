@@ -922,4 +922,49 @@
     arrastrable(svg,$('ter-b'),'B',function(m){pon(b,a,(m.x-OX)/E,(OY-m.y)/E);},function(dx,dy){pon(b,a,b[0]+dx,b[1]-dy);});
     aviso(svg,'arrastra los puntos A\u00a0y\u00a0B del plano');
   })();
+
+  /* ---------- Tangencias: circunferencias por A y B tangentes a una recta ---------- */
+  (function(){
+    var svg=$('tan'); if(!svg) return;
+    var Y=205, a=[135,176], b=[140,146];
+    function calcula(p,q){                 /* devuelve M, la distancia MT y las dos soluciones, o null si no caben en el dibujo */
+      if(Math.abs(p[1]-q[1])<8) return null;
+      var m=p[0]+(Y-p[1])*(q[0]-p[0])/(q[1]-p[1]), ma=Math.hypot(p[0]-m,p[1]-Y), mb=Math.hypot(q[0]-m,q[1]-Y), t=Math.sqrt(ma*mb), s=[];
+      for(var i=-1;i<2;i+=2){
+        var x=m+i*t, h=Y-p[1], r=((p[0]-x)*(p[0]-x)+h*h)/(2*h);
+        if(x<10||x>260||2*r>168||x-r<4||x+r>266) return null;
+        s.push([x,r]);
+      }
+      return {m:m,t:t,ma:ma,mb:mb,s:s};
+    }
+    function dibuja(){
+      var c=calcula(a,b), alto=a[1]<b[1]?a:b;
+      $('tan-m').setAttribute('d',linea(c.m,Y,alto[0]+(alto[0]-c.m)*.15,alto[1]-(Y-alto[1])*.15));
+      var r='';
+      [['1',c.s[0]],['2',c.s[1]]].forEach(function(w){
+        var o=$('tan-c'+w[0]), x=w[1][0], q=w[1][1];
+        o.setAttribute('cx',f(x)); o.setAttribute('cy',f(Y-q)); o.setAttribute('r',f(q)); r+=linea(x,Y,x,Y-q);
+        pos($('tan-t'+w[0]),x,Y); pos($('tan-o'+w[0]),x,Y-q); txt($('tan-t'+w[0]+'l'),x-5,Y+17);
+      });
+      $('tan-r').setAttribute('d',r);
+      pos($('tan-pm'),c.m,Y); txt($('tan-pml'),c.m-6,Y+17);
+      var g=a[0]>b[0]?1:-1;
+      pos($('tan-a'),a[0],a[1]); txt($('tan-al'),a[0]+(g>0?10:-21),a[1]+5); pos($('tan-b'),b[0],b[1]); txt($('tan-bl'),b[0]+(g>0?-21:10),b[1]+5);
+      var K=.5;                            /* milímetros por unidad del dibujo */
+      $('tan-t').textContent='MA = '+dec(c.ma*K)+' mm, MB = '+dec(c.mb*K)+' mm, MT = MU = '+dec(c.t*K)+' mm. MA · MB = MT² = '+num(c.t*c.t*K*K)+' mm²';
+    }
+    function pon(p,o,x,y){
+      x=lim(x,40,230); y=lim(y,60,190);
+      /* si la posición pedida no cabe, se acerca a ella todo lo que puede: en línea recta y luego en horizontal o en vertical */
+      [[1,1],[1,0],[0,1]].forEach(function(w){
+        var d=[w[0]*(x-p[0]),w[1]*(y-p[1])], q=[p[0],p[1]], k, n;
+        for(k=1;k<=40;k++){n=[q[0]+d[0]*k/40,q[1]+d[1]*k/40]; if(Math.hypot(n[0]-o[0],n[1]-o[1])<18||!calcula(n,o)) break; p[0]=n[0]; p[1]=n[1];}
+      });
+      dibuja();
+    }
+    dibuja();
+    arrastrable(svg,$('tan-a'),'A',function(m){pon(a,b,m.x,m.y);},function(dx,dy){pon(a,b,a[0]+3*dx,a[1]+3*dy);});
+    arrastrable(svg,$('tan-b'),'B',function(m){pon(b,a,m.x,m.y);},function(dx,dy){pon(b,a,b[0]+3*dx,b[1]+3*dy);});
+    aviso(svg,'arrastra los puntos A\u00a0y\u00a0B');
+  })();
 })();
