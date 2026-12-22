@@ -505,4 +505,35 @@
       cual=i; b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false');}); dibuja(); sigue();
     });});
   })();
+
+  /* ---------- Axonometría: se mueven los ejes X e Y y cambian el tipo y los coeficientes ---------- */
+  (function(){
+    var svg=$('axo'); if(!svg) return;
+    var OX=135, OY=122, L=62, E=98, MIN=95, b=110, a=130;         /* origen, arista, largo de los ejes, ángulo mínimo, ángulos XOZ e YOZ en grados */
+    var R=Math.PI/180;
+    function dos(n){return n.toFixed(3).replace('.',',');}
+    function junto(t){return t.replace(/ /g,'\u00a0');}           /* para que no se parta al cambiar de línea */
+    function dibuja(){
+      var g=360-a-b, w=[a,b,g].map(function(t){return -Math.sin(2*t*R);}), s=w[0]+w[1]+w[2];
+      var c=w.map(function(t){return Math.sqrt(2*t/s);});          /* coeficientes de X, Y, Z: sus cuadrados suman 2 */
+      var u=[[-Math.sin(b*R),-Math.cos(b*R)],[Math.sin(a*R),-Math.cos(a*R)],[0,-1]];   /* direcciones de los ejes en pantalla */
+      function q(x,y,z){var v=[x*c[0]*L,y*c[1]*L,z*c[2]*L];return [OX+v[0]*u[0][0]+v[1]*u[1][0],OY+v[0]*u[0][1]+v[1]*u[1][1]+v[2]*u[2][1]];}
+      function l(m,n){return linea(m[0],m[1],n[0],n[1]);}
+      var o=q(0,0,0), e=[q(1,0,0),q(0,1,0),q(0,0,1)], h=[q(1,1,0),q(0,1,1),q(1,0,1)], t=q(1,1,1), f=u.map(function(v){return [OX+E*v[0],OY+E*v[1]];});
+      $('axo-e').setAttribute('d',l(e[0],f[0])+l(e[1],f[1])+l(e[2],f[2]));
+      $('axo-o').setAttribute('d',l(o,e[0])+l(o,e[1])+l(o,e[2]));
+      $('axo-v').setAttribute('d',l(e[0],h[0])+l(h[0],e[1])+l(e[1],h[1])+l(h[1],e[2])+l(e[2],h[2])+l(h[2],e[0])+l(h[0],t)+l(h[1],t)+l(h[2],t));
+      pos($('axo-x'),f[0][0],f[0][1]); pos($('axo-y'),f[1][0],f[1][1]);
+      txt($('axo-xl'),f[0][0]-22,f[0][1]+4); txt($('axo-yl'),f[1][0]+12,f[1][1]+4);
+      var tipo=a===b&&b===g?'Isométrica':(a===b||b===g||a===g?'Dimétrica':'Trimétrica');
+      $('axo-t').textContent=[tipo,'XOY '+g+'°','XOZ '+b+'°','YOZ '+a+'°'].map(junto).join(' · ')+'\n'+junto('Coeficientes: X '+dos(c[0])+' · Y '+dos(c[1])+' · Z '+dos(c[2]));
+    }
+    /* ángulo con el eje Z, en grados enteros para poder clavar 120° */
+    function ang(q){return Math.round(Math.acos(lim((OY-q.y)/(Math.hypot(q.x-OX,q.y-OY)||1),-1,1))/R);}
+    function ponX(v){b=lim(v,MIN,360-MIN-a);dibuja();}
+    function ponY(v){a=lim(v,MIN,360-MIN-b);dibuja();}
+    dibuja();
+    arrastrable(svg,$('axo-x'),'X',function(q){if(q.x<OX)ponX(ang(q));},function(dx,dy){ponX(b+(dx+dy>0?1:-1));});
+    arrastrable(svg,$('axo-y'),'Y',function(q){if(q.x>OX)ponY(ang(q));},function(dx,dy){ponY(a+(dy-dx>0?1:-1));});
+  })();
 })();

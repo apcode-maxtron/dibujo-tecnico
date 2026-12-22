@@ -251,7 +251,7 @@ a.capa{color:var(--ink)}
 .mueve{margin:0 0 12px;font:600 14px/1.4 var(--sans);color:var(--red)} /* aviso de las figuras que se pueden mover */
 .asa{fill:var(--red);fill-opacity:.2;stroke:transparent;stroke-width:14;pointer-events:all} /* halo del punto que se arrastra; el borde invisible lo hace más fácil de coger */
 .asa:hover{fill-opacity:.35}
-.lectura{font:500 14px/1.5 var(--sans);color:var(--red);text-align:center;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.lectura{white-space:pre-line;font:500 14px/1.5 var(--sans);color:var(--red);text-align:center;margin:6px 0 0;font-variant-numeric:tabular-nums}
 
 /* ---------- Autoevaluación ---------- */
 .preg{border:0;border-left:2px solid var(--rule);margin:0 0 26px;padding:2px 0 2px 18px;max-width:40em;min-width:0}
