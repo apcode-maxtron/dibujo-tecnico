@@ -605,4 +605,30 @@
     arrastrable(svg,$('sco-r'),'R',function(m){var o=q([A,0,0]);r=lim(((m.x-o[0])*K+(m.y-o[1])*.5)/E,0,A);if(r>A-1)r=A;dibuja();},function(dx,dy){r=lim(r+(dx+dy>0?1:-1),0,A);dibuja();});
     aviso(svg,'arrastra los puntos P,\u00a0Q\u00a0y\u00a0R');
   })();
+
+  /* ---------- Caballera: se mueve un vértice del cubo y cambian el ángulo del eje Y y el coeficiente ---------- */
+  (function(){
+    var svg=$('cab'); if(!svg) return;
+    var OX=146, OY=122, L=84, G=Math.PI/180;                       /* origen y arista del cubo en el dibujo */
+    var a=135, c=.5;                                               /* ángulo XOY en grados y coeficiente */
+    function dibuja(){
+      var u=[-Math.cos(a*G),Math.sin(a*G)];                        /* dirección del eje Y en pantalla */
+      function q(x,y,z){return [OX-L*x+L*c*y*u[0],OY-L*z+L*c*y*u[1]];}
+      function l(m,n){return linea(m[0],m[1],n[0],n[1]);}
+      var O=q(0,0,0), X=q(1,0,0), Y=q(0,1,0), Z=q(0,0,1), XY=q(1,1,0), XZ=q(1,0,1), YZ=q(0,1,1), V=q(1,1,1), f=[OX+106*u[0],OY+106*u[1]];
+      $('cab-e').setAttribute('d',l(X,[OX-106,OY])+l(Z,[OX,OY-108])+l(Y,f));
+      $('cab-o').setAttribute('d',l(O,X)+l(O,Y)+l(O,Z));
+      $('cab-v').setAttribute('d',l(X,XY)+l(X,XZ)+l(XZ,Z)+l(Z,YZ)+l(XZ,V));
+      $('cab-f').setAttribute('d',l(XY,Y)+l(Y,YZ)+l(YZ,V)+l(V,XY));
+      pos($('cab-a'),Y[0],Y[1]); txt($('cab-al'),Y[0]+12,Y[1]-6); txt($('cab-yl'),f[0]+6,f[1]+5);
+      $('cab-t').textContent='Ángulo XOY\u00a0=\u00a0'+a+'° · Coeficiente\u00a0=\u00a0'+c.toFixed(2).replace('.',',');
+    }
+    function pon(g,k){a=lim(g,105,165);c=lim(Math.round(k*20)/20,.3,1);dibuja();}
+    dibuja();
+    arrastrable(svg,$('cab-a'),'A',function(q){
+      var x=q.x-OX, y=q.y-OY, g=Math.round(180-Math.atan2(Math.max(y,1),x)/G);
+      if(Math.abs(g-135)<3) g=135;                                 /* se ajusta a 135° al pasar cerca */
+      pon(g,Math.hypot(x,y)/L);
+    },function(dx,dy){pon(a+dx,c+dy*.05);});
+  })();
 })();

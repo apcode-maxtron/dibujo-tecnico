@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.4 Caballera: fundamentos · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Perspectiva caballera: ejes, ángulo y coeficiente de reducción, cómo medir sobre el eje Y y representación del punto, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-12-axonometrico.html">Tema 12. Sistemas axonométrico y caballera</a></p>
+  <h1><span class="num-tema">Capítulo 12.4</span>Caballera: fundamentos</h1>
+  <p class="lead">Una cara se dibuja tal como es, y la profundidad sale en diagonal y acortada. Es la perspectiva más rápida de empezar.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#que-es">Qué es</a><a href="#ejes">Ejes y coeficiente</a><a href="#mover">Figura para mover</a><a href="#medir">Medir en el eje Y</a><a href="#punto">El punto</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: qué es ===== -->
+<article class="sec art" id="que-es">
+<h2>Una proyección oblicua</h2>
+<p>En la axonometría ortogonal el triedro está inclinado y los rayos llegan perpendiculares al papel. En la caballera es al revés: la cara XOZ se coloca paralela al papel y los rayos llegan inclinados.</p>
+<p>Todo lo que es paralelo a XOZ se ve en verdadera magnitud: medidas, ángulos y circunferencias. Por eso se coloca ahí la cara más complicada de la pieza.</p>
+</article>
+
+<!-- ===== 2. Teoría: ejes y coeficiente ===== -->
+<article class="sec art" id="ejes">
+<h2>Ejes y coeficiente</h2>
+<ul class="rules">
+<li><b>Ejes X y Z</b><span>forman 90° y no se reducen.</span></li>
+<li><b>Eje Y</b><span>da la profundidad. Su ángulo se puede elegir; lo más habitual es que forme 135° con X y con Z.</span></li>
+<li><b>Coeficiente de reducción</b><span>se aplica solo a las medidas del eje Y. Suele ser una fracción sencilla, como 1/2, 2/3 o 3/4.</span></li>
+</ul>
+<p>El ángulo y el coeficiente son independientes, así que el enunciado tiene que dar los dos.</p>
+</article>
+
+<!-- ===== 3. Figura interactiva ===== -->
+<article class="sec art" id="mover">
+<h2>Cambia el ángulo y el coeficiente</h2>
+<figure class="fig lam"><svg id="cab" viewBox="0 0 270 240" role="img" aria-label="Cubo en perspectiva caballera: al mover el vértice A cambian el ángulo del eje Y y el coeficiente de reducción, y la cara frontal no se deforma">
+<path id="cab-e" class="t-lt"/><path id="cab-o" class="t-hid"/><path id="cab-v" class="t-out"/><path id="cab-f" class="t-sol"/><circle id="cab-a" class="t-pto" r="4"/>
+<text id="cab-al" class="t-p t-halo">A</text><text class="t-p t-halo" x="26" y="129">X</text><text class="t-p t-halo" x="156" y="18">Z</text><text id="cab-yl" class="t-p t-halo">Y</text>
+</svg><p class="lectura" id="cab-t" aria-live="polite"></p><figcaption>Mueve A, el vértice del cubo que está en el eje Y. Cambian el ángulo y el coeficiente, pero la cara frontal, en rojo, es siempre un cuadrado. Prueba a acercar el coeficiente a 1: parece que ya no es un cubo.</figcaption></figure>
+</article>
+
+<!-- ===== 4. Teoría: medir ===== -->
+<article class="sec art" id="medir">
+<h2>Cómo medir sobre el eje Y</h2>
+<p>Se puede multiplicar cada medida por el coeficiente. Si hay muchas, es más cómodo hacerlo con paralelas:</p>
+<ol class="steps">
+<li>Desde O se traza una recta auxiliar, (Y). Aquí es vertical, que es donde queda el eje Y al abatir la cara XOY.</li>
+<li>Si el coeficiente es 1/2, se llevan dos unidades iguales sobre (Y) y una sobre Y. Se unen los extremos.</li>
+<li>Las medidas reales se llevan sobre (Y) y se pasan a Y con paralelas a esa recta.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 228 264"  role="img" aria-label="Reducción de las medidas del eje Y a la mitad con una recta auxiliar"><line class="t-lt" x1="102" y1="90" x2="18" y2="90"/><line class="t-lt" x1="102.0" y1="90.0" x2="191.1" y2="179.1"/><line class="t-lt" x1="102" y1="90" x2="102" y2="24"/><line class="t-aux" x1="102" y1="90" x2="102" y2="240"/><line class="t-sol" x1="102" y1="210" x2="144.43" y2="132.43"/><line class="t-ref" x1="102" y1="192" x2="138.06" y2="126.06"/><circle class="t-pto" cx="102" cy="150" r="2.10"/><circle class="t-pto" cx="102" cy="210" r="2.10"/><circle class="t-pto" cx="144.43" cy="132.43" r="2.10"/><circle class="t-tra" cx="102" cy="192" r="2.10"/><circle class="t-tra" cx="138.06" cy="126.06" r="2.10"/><circle class="t-pto" cx="102" cy="90" r="2.10"/><text class="t-p t-halo" x="15.62" y="82.0" style="text-anchor:start">X</text><text class="t-p t-halo" x="196.5" y="182.4" style="text-anchor:start">Y</text><text class="t-p t-halo" x="107.4" y="27.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="107.4" y="243.3" style="text-anchor:start">(Y)</text><text class="t-p t-halo" x="86.76" y="210.27" style="text-anchor:start">2</text><text class="t-p t-halo" x="151.54" y="128.08" style="text-anchor:start">1</text><text class="t-p t-halo" x="77.32" y="192.27" style="text-anchor:start">(y)</text><text class="t-p t-halo" x="136.61" y="114.58" style="text-anchor:start">y</text><text class="t-p t-halo" x="109.11" y="85.65" style="text-anchor:start">O</text></svg><figcaption>La recta roja une el 2 de (Y) con el 1 de Y. La medida real (y) pasa a y con una paralela.</figcaption></figure>
+</article>
+
+<!-- ===== 5. Teoría: el punto ===== -->
+<article class="sec art" id="punto">
+<h2>Representación del punto</h2>
+<p>Es igual que en axonometría: la perspectiva P y las proyecciones P<sub>1</sub> en XOY, P<sub>2</sub> en XOZ y P<sub>3</sub> en YOZ, unidas por paralelas a los ejes. Con P y una de ellas se obtienen las otras.</p>
+<figure class="fig lam"><svg viewBox="0 0 246 234"  role="img" aria-label="Punto P en perspectiva caballera con sus tres proyecciones"><line class="t-lt" x1="138" y1="132" x2="24" y2="132"/><line class="t-lt" x1="138.0" y1="132.0" x2="214.37" y2="208.37"/><line class="t-lt" x1="138" y1="132" x2="138" y2="24"/><line class="t-ref" x1="54.0" y1="132.0" x2="90.06" y2="168.06"/><line class="t-ref" x1="174.06" y1="168.06" x2="90.06" y2="168.06"/><line class="t-ref" x1="54.0" y1="132.0" x2="54.0" y2="66.0"/><line class="t-ref" x1="138.0" y1="66.0" x2="54.0" y2="66.0"/><line class="t-ref" x1="174.06" y1="168.06" x2="174.06" y2="102.06"/><line class="t-ref" x1="138.0" y1="66.0" x2="174.06" y2="102.06"/><line class="t-aux" x1="90.06" y1="102.06" x2="90.06" y2="168.06"/><line class="t-aux" x1="90.06" y1="102.06" x2="54.0" y2="66.0"/><line class="t-aux" x1="90.06" y1="102.06" x2="174.06" y2="102.06"/><circle class="t-pto" cx="54.0" cy="132.0" r="2.10"/><circle class="t-pto" cx="174.06" cy="168.06" r="2.10"/><circle class="t-pto" cx="138.0" cy="66.0" r="2.10"/><circle class="t-pto" cx="90.06" cy="168.06" r="2.10"/><circle class="t-pto" cx="54.0" cy="66.0" r="2.10"/><circle class="t-pto" cx="174.06" cy="102.06" r="2.10"/><circle class="t-tra" cx="90.06" cy="102.06" r="2.10"/><circle class="t-pto" cx="138" cy="132" r="2.10"/><text class="t-p t-halo" x="21.62" y="124.0" style="text-anchor:start">X</text><text class="t-p t-halo" x="219.77" y="211.67" style="text-anchor:start">Y</text><text class="t-p t-halo" x="143.4" y="27.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="78.85" y="182.66" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="49.62" y="58.0" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="179.46" y="105.36" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="92.01" y="92.11" style="text-anchor:start">P</text><text class="t-p t-halo" x="145.11" y="127.65" style="text-anchor:start">O</text></svg><figcaption>P<sub>2</sub> está en la cara XOZ, así que sus coordenadas x y z se miden directamente.</figcaption></figure>
+</article>
+
+<!-- ===== 6. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> En una caballera de coeficiente 2/3, representa el punto P, de coordenadas x&nbsp;=&nbsp;18, y&nbsp;=&nbsp;24, z&nbsp;=&nbsp;22 mm, y sus tres proyecciones.</p>
+<figure class="fig lam"><svg viewBox="0 0 246 240"  role="img" aria-label="Datos: los ejes de una caballera"><line class="t-lt" x1="126" y1="126" x2="24" y2="126"/><line class="t-lt" x1="126.0" y1="126.0" x2="206.61" y2="206.61"/><line class="t-lt" x1="126" y1="126" x2="126" y2="24"/><circle class="t-pto" cx="126" cy="126" r="2.10"/><text class="t-p t-halo" x="21.62" y="118.0" style="text-anchor:start">X</text><text class="t-p t-halo" x="212.01" y="209.91" style="text-anchor:start">Y</text><text class="t-p t-halo" x="131.4" y="27.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="133.11" y="121.65" style="text-anchor:start">O</text></svg><figcaption>Datos: los ejes. El ángulo XOY mide 135°.</figcaption></figure>
+<h3>La reducción</h3>
+<ol class="steps">
+<li>Se traza la recta auxiliar (Y) y se llevan sobre ella tres unidades iguales. Sobre Y se llevan dos.</li>
+<li>Se une el 3 con el 2. Esa es la dirección de todas las paralelas.</li>
+<li>Se llevan 24 mm sobre (Y) y se pasan al eje Y.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 246 276"  role="img" aria-label="La coordenada y reducida a dos tercios"><line class="t-lt" x1="126" y1="126" x2="24" y2="126"/><line class="t-lt" x1="126.0" y1="126.0" x2="206.61" y2="206.61"/><line class="t-lt" x1="126" y1="126" x2="126" y2="24"/><line class="t-aux" x1="126" y1="126" x2="126" y2="252"/><line class="t-sol" x1="126" y1="216" x2="168.43" y2="168.43"/><line class="t-ref" x1="126" y1="198" x2="159.94" y2="159.94"/><circle class="t-pto" cx="126" cy="156" r="2.10"/><circle class="t-pto" cx="126" cy="186" r="2.10"/><circle class="t-pto" cx="126" cy="216" r="2.10"/><circle class="t-pto" cx="147.21" cy="147.21" r="2.10"/><circle class="t-pto" cx="168.43" cy="168.43" r="2.10"/><circle class="t-tra" cx="126" cy="198" r="2.10"/><circle class="t-tra" cx="159.94" cy="159.94" r="2.10"/><circle class="t-pto" cx="126" cy="126" r="2.10"/><text class="t-p t-halo" x="21.62" y="118.0" style="text-anchor:start">X</text><text class="t-p t-halo" x="212.01" y="209.91" style="text-anchor:start">Y</text><text class="t-p t-halo" x="131.4" y="27.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="131.4" y="255.3" style="text-anchor:start">(Y)</text><text class="t-p t-halo" x="110.76" y="216.27" style="text-anchor:start">3</text><text class="t-p t-halo" x="175.54" y="164.08" style="text-anchor:start">2</text><text class="t-p t-halo" x="97.84" y="197.34" style="text-anchor:start">(y)</text><text class="t-p t-halo" x="158.49" y="148.46" style="text-anchor:start">y</text><text class="t-p t-halo" x="133.11" y="121.65" style="text-anchor:start">O</text></svg><figcaption>El punto y marca la coordenada ya reducida.</figcaption></figure>
+<h3>El punto</h3>
+<ol class="steps">
+<li>Sobre X se llevan 18 mm y sobre Z, 22 mm, sin reducir.</li>
+<li>Con paralelas a los ejes se obtienen P<sub>1</sub>, P<sub>2</sub> y P<sub>3</sub>.</li>
+<li>Por P<sub>1</sub> se traza una paralela a Z y por P<sub>2</sub> una paralela a Y. Se cortan en P. La paralela a X por P<sub>3</sub> sirve de comprobación.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 246 240"  role="img" aria-label="El punto P y sus tres proyecciones"><line class="t-lt" x1="126" y1="126" x2="24" y2="126"/><line class="t-lt" x1="126.0" y1="126.0" x2="206.61" y2="206.61"/><line class="t-lt" x1="126" y1="126" x2="126" y2="24"/><line class="t-ref" x1="72.0" y1="126.0" x2="105.94" y2="159.94"/><line class="t-ref" x1="159.94" y1="159.94" x2="105.94" y2="159.94"/><line class="t-ref" x1="72.0" y1="126.0" x2="72.0" y2="60.0"/><line class="t-ref" x1="126.0" y1="60.0" x2="72.0" y2="60.0"/><line class="t-ref" x1="159.94" y1="159.94" x2="159.94" y2="93.94"/><line class="t-ref" x1="126.0" y1="60.0" x2="159.94" y2="93.94"/><line class="t-aux" x1="105.94" y1="93.94" x2="105.94" y2="159.94"/><line class="t-aux" x1="105.94" y1="93.94" x2="72.0" y2="60.0"/><line class="t-aux" x1="105.94" y1="93.94" x2="159.94" y2="93.94"/><circle class="t-pto" cx="72.0" cy="126.0" r="2.10"/><circle class="t-pto" cx="159.94" cy="159.94" r="2.10"/><circle class="t-pto" cx="126.0" cy="60.0" r="2.10"/><circle class="t-pto" cx="105.94" cy="159.94" r="2.10"/><circle class="t-pto" cx="72.0" cy="60.0" r="2.10"/><circle class="t-pto" cx="159.94" cy="93.94" r="2.10"/><circle class="t-tra" cx="105.94" cy="93.94" r="2.10"/><circle class="t-pto" cx="126" cy="126" r="2.10"/><text class="t-p t-halo" x="21.62" y="118.0" style="text-anchor:start">X</text><text class="t-p t-halo" x="212.01" y="209.91" style="text-anchor:start">Y</text><text class="t-p t-halo" x="131.4" y="27.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="94.72" y="174.54" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="67.62" y="52.0" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="165.34" y="97.24" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="107.89" y="83.99" style="text-anchor:start">P</text><text class="t-p t-halo" x="133.11" y="121.65" style="text-anchor:start">O</text></svg><figcaption>P y sus tres proyecciones.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: la coordenada y mide 16,0 mm sobre el eje Y, igual que la distancia de P a P<sub>2</sub>. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+</article>
+
+<!-- ===== 7. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: un punto con la reducción hecha a mano, las proyecciones que faltan de otro y un cubo. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Fundamentos de caballera</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Caballera-fundamentos.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 8. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>En la caballera de este capítulo, ¿qué cara del triedro se ve sin deformar?</legend><label><input type="radio" name="p1" value="0"> <span>XOY</span></label><label><input type="radio" name="p1" value="1"> <span>XOZ</span></label><label><input type="radio" name="p1" value="2"> <span>YOZ</span></label><p class="resp" hidden aria-live="polite"><b></b> XOZ es paralela al plano del cuadro, y lo que es paralelo a él se proyecta en verdadera magnitud.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Sobre qué eje se aplica el coeficiente de reducción?</legend><label><input type="radio" name="p2" value="0"> <span>Sobre el eje X</span></label><label><input type="radio" name="p2" value="1"> <span>Sobre el eje Y</span></label><label><input type="radio" name="p2" value="2"> <span>Sobre los tres</span></label><p class="resp" hidden aria-live="polite"><b></b> X y Z son paralelos al cuadro y no se reducen.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>El coeficiente es 1/2. ¿Cuánto mide en el dibujo una arista de 40 mm paralela al eje Y?</legend><label><input type="radio" name="p3" value="0"> <span>20 mm</span></label><label><input type="radio" name="p3" value="1"> <span>40 mm</span></label><label><input type="radio" name="p3" value="2"> <span>80 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Se multiplica la medida real por el coeficiente: 40 por 1/2.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿En qué se diferencia la caballera de la axonometría ortogonal?</legend><label><input type="radio" name="p4" value="0"> <span>Los rayos de proyección son oblicuos al cuadro</span></label><label><input type="radio" name="p4" value="1"> <span>Los rayos se juntan en un punto</span></label><label><input type="radio" name="p4" value="2"> <span>No tiene ejes</span></label><p class="resp" hidden aria-live="polite"><b></b> En las dos los rayos son paralelos entre sí. En la ortogonal son perpendiculares al cuadro.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Una circunferencia está en un plano paralelo a XOZ. ¿Cómo se ve?</legend><label><input type="radio" name="p5" value="0"> <span>Como una elipse</span></label><label><input type="radio" name="p5" value="1"> <span>Como una circunferencia</span></label><label><input type="radio" name="p5" value="2"> <span>Como un segmento</span></label><p class="resp" hidden aria-live="polite"><b></b> Por eso conviene colocar en esa posición la cara de la pieza que tenga curvas.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Qué dirección tiene la recta que une P con P<sub>2</sub>?</legend><label><input type="radio" name="p6" value="0"> <span>La del eje X</span></label><label><input type="radio" name="p6" value="1"> <span>La del eje Y</span></label><label><input type="radio" name="p6" value="2"> <span>La del eje Z</span></label><p class="resp" hidden aria-live="polite"><b></b> P<sub>2</sub> es la proyección sobre XOZ, y la distancia de P a P<sub>2</sub> es la coordenada y, ya reducida.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="12-3-axonometria-cuerpos.html"><small>Capítulo anterior</small>12.3. Axonometría: formas, cuerpos y distancias</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
