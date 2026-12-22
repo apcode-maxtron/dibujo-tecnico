@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 Cuadriláteros · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Propiedades de los cuadriláteros y construcción de romboides y trapecios a partir de lados y diagonales, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-03-poligonos.html">Tema 3. Polígonos regulares e irregulares</a></p>
+  <h1><span class="num-tema">Capítulo 3.2</span>Cuadriláteros</h1>
+  <p class="lead">Casi todos se dibujan igual: se busca dentro del cuadrilátero, o al lado, un triángulo que sí se pueda construir con los datos.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#tipos">Tipos</a><a href="#circunferencia">Con una circunferencia</a><a href="#paralelogramos">Paralelogramos</a><a href="#trapecios">Trapecios</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: tipos ===== -->
+<article class="sec art" id="tipos">
+<h2>Tipos y diagonales</h2>
+<p>Los <b>paralelogramos</b> tienen los lados paralelos dos a dos, y sus diagonales se cortan en el punto medio. Hay cuatro:</p>
+<ul class="rules">
+<li><b>Cuadrado</b><span>Lados iguales y ángulos rectos. Diagonales iguales y perpendiculares.</span></li>
+<li><b>Rectángulo</b><span>Ángulos rectos. Diagonales iguales.</span></li>
+<li><b>Rombo</b><span>Lados iguales. Diagonales perpendiculares, que son también bisectrices de los ángulos.</span></li>
+<li><b>Romboide</b><span>Lados y ángulos iguales solo dos a dos. Diagonales distintas y oblicuas.</span></li>
+</ul>
+<p>El <b>trapecio</b> tiene solo dos lados paralelos, las bases. Es isósceles si los otros dos son iguales, y rectángulo si uno es perpendicular a las bases. El <b>trapezoide</b> no tiene lados paralelos.</p>
+<p>En cualquier cuadrilátero, los puntos medios de los lados son los vértices de un paralelogramo.</p>
+</article>
+
+<!-- ===== 2. Teoría: con una circunferencia, con figura interactiva ===== -->
+<article class="sec art" id="circunferencia">
+<h2>Cuadriláteros y circunferencias</h2>
+<p>Un cuadrilátero es <b>inscriptible</b> si hay una circunferencia que pasa por sus cuatro vértices. Para eso, los ángulos opuestos tienen que sumar 180°. El motivo está en el <a href="1-3-arco-capaz.html">arco capaz</a>: B y D ven la diagonal AC desde arcos distintos de la misma circunferencia.</p>
+<figure class="fig lam"><svg id="cui" viewBox="0 -10 270 228" role="img" aria-label="Cuadrilátero inscriptible: los ángulos opuestos suman 180° solo si D está en la circunferencia de A, B y C">
+<path id="cui-x" class="t-aux"/><path id="cui-m" class="t-ref"/><path id="cui-n" class="t-out"/><path id="cui-s" class="t-sol"/><circle id="cui-a" class="t-pto" r="2.4"/><circle id="cui-b" class="t-pto" r="2.4"/><circle id="cui-c" class="t-pto" r="2.4"/><circle id="cui-d" class="t-pto" r="4"/>
+<text id="cui-al" class="t-p t-halo">A</text><text id="cui-bl" class="t-p t-halo">B</text><text id="cui-cl" class="t-p t-halo">C</text><text id="cui-dl" class="t-p t-halo">D</text>
+</svg><p class="lectura" id="cui-t" aria-live="polite"></p><figcaption>Mueve D. La circunferencia pasa por A, B y C. Los ángulos B y D suman 180° solo cuando D también está en ella.</figcaption></figure>
+<p>Es <b>circunscriptible</b> si hay una circunferencia tangente a los cuatro lados. Para eso, la suma de dos lados opuestos tiene que ser igual a la suma de los otros dos: AB + CD = BC + DA.</p>
+</article>
+
+<!-- ===== 3. Teoría: paralelogramos ===== -->
+<article class="sec art" id="paralelogramos">
+<h2>Paralelogramos con las diagonales</h2>
+<p>Como las diagonales se cortan en su punto medio, el triángulo AOB tiene por lados AB y la mitad de cada diagonal. Datos: el lado AB y las dos diagonales.</p>
+<ol class="steps">
+<li>Se dibuja AB.</li>
+<li>Con centro en A y radio AC / 2 se traza un arco. Con centro en B y radio BD / 2, otro. Se cortan en O.</li>
+<li>Se prolongan AO y BO la misma distancia, y se obtienen C y D.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 232.528"  role="img" aria-label="Romboide dados un lado y las dos diagonales"><line class="t-out" x1="120.0" y1="200.93" x2="240.0" y2="200.93"/><path class="t-ref" d="M231.5 138.07 A128.0 128.0 0 0 0 196.3 98.15"/><path class="t-ref" d="M240.27 112.93 A88.0 88.0 0 0 0 193.59 126.16"/><line class="t-aux" x1="120.0" y1="200.93" x2="312.0" y2="31.6"/><line class="t-aux" x1="240.0" y1="200.93" x2="192.0" y2="31.6"/><line class="t-sol" x1="240.0" y1="200.93" x2="312.0" y2="31.6"/><line class="t-sol" x1="312.0" y1="31.6" x2="192.0" y2="31.6"/><line class="t-sol" x1="192.0" y1="31.6" x2="120.0" y2="200.93"/><circle class="t-pto" cx="216.0" cy="116.26" r="2.80"/><circle class="t-tra" cx="312.0" cy="31.6" r="2.80"/><circle class="t-tra" cx="192.0" cy="31.6" r="2.80"/><circle class="t-pto" cx="120.0" cy="200.93" r="2.80"/><circle class="t-pto" cx="240.0" cy="200.93" r="2.80"/><text class="t-p t-halo" x="216.14" y="93.23" style="text-anchor:start">O</text><text class="t-p t-halo" x="318.8" y="36.0" style="text-anchor:start">C</text><text class="t-p t-halo" x="185.2" y="20.8" style="text-anchor:start">D</text><text class="t-p t-halo" x="99.6" y="205.33" style="text-anchor:start">A</text><text class="t-p t-halo" x="233.2" y="220.53" style="text-anchor:start">B</text></svg><figcaption>AB = 30 mm, AC = 64 mm y BD = 44 mm.</figcaption></figure>
+<p>En el rombo, el triángulo AOB es rectángulo en O. Basta con dos datos, por ejemplo, el lado y una diagonal.</p>
+</article>
+
+<!-- ===== 4. Teoría: trapecios ===== -->
+<article class="sec art" id="trapecios">
+<h2>Trapecio dados los cuatro lados</h2>
+<p>Se traslada el lado BC hasta que C coincide con D. Queda el triángulo AED, con AE igual a la diferencia de las bases.</p>
+<ol class="steps">
+<li>Sobre la base AB se lleva BE = CD.</li>
+<li>Con centro en A y radio AD se traza un arco. Con centro en E y radio BC, otro. Se cortan en D.</li>
+<li>Por D se traza la paralela a AB y se lleva CD.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 178.216"  role="img" aria-label="Trapecio dados los cuatro lados"><line class="t-out" x1="104.0" y1="146.62" x2="328.0" y2="146.62"/><path class="t-ref" d="M169.29 45.93 A120.0 120.0 0 0 0 122.7 28.08"/><path class="t-ref" d="M171.92 20.99 A136.0 136.0 0 0 0 125.32 53.03"/><line class="t-aux" x1="224.0" y1="146.62" x2="146.93" y2="34.56"/><line class="t-sol" x1="328.0" y1="146.62" x2="250.93" y2="34.56"/><line class="t-sol" x1="250.93" y1="34.56" x2="146.93" y2="34.56"/><line class="t-sol" x1="146.93" y1="34.56" x2="104.0" y2="146.62"/><circle class="t-pto" cx="224.0" cy="146.62" r="2.80"/><circle class="t-tra" cx="146.93" cy="34.56" r="2.80"/><circle class="t-tra" cx="250.93" cy="34.56" r="2.80"/><circle class="t-pto" cx="104.0" cy="146.62" r="2.80"/><circle class="t-pto" cx="328.0" cy="146.62" r="2.80"/><text class="t-p t-halo" x="217.2" y="166.22" style="text-anchor:start">E</text><text class="t-p t-halo" x="135.68" y="20.8" style="text-anchor:start">D</text><text class="t-p t-halo" x="244.13" y="23.76" style="text-anchor:start">C</text><text class="t-p t-halo" x="83.6" y="151.02" style="text-anchor:start">A</text><text class="t-p t-halo" x="334.8" y="151.02" style="text-anchor:start">B</text></svg><figcaption>AB = 56 mm, CD = 26 mm, AD = 30 mm y BC = 34 mm. DE es paralelo a BC.</figcaption></figure>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Dibuja un trapecio de bases AB = 50 mm y CD = 24 mm, con las diagonales AC = 58 mm y BD = 46 mm.</p>
+<h3>El croquis</h3>
+<p>Las dos diagonales se cruzan y no forman un triángulo con las bases. Se traslada BD hasta que D coincide con C: ahora va de E a C, con BE = CD. El triángulo ACE tiene los tres lados conocidos: AC, CE = BD y AE = AB + CD.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 207.416"  role="img" aria-label="Croquis: la diagonal BD trasladada a CE"><line class="t-out" x1="68.0" y1="175.82" x2="268.0" y2="175.82"/><line class="t-ref" x1="68.0" y1="175.82" x2="249.73" y2="31.6"/><line class="t-ref" x1="268.0" y1="175.82" x2="153.73" y2="31.6"/><line class="t-aux" x1="268.0" y1="175.82" x2="364.0" y2="175.82"/><line class="t-aux" x1="249.73" y1="31.6" x2="364.0" y2="175.82"/><line class="t-out" x1="268.0" y1="175.82" x2="249.73" y2="31.6"/><line class="t-out" x1="249.73" y1="31.6" x2="153.73" y2="31.6"/><line class="t-out" x1="153.73" y1="31.6" x2="68.0" y2="175.82"/><circle class="t-pto" cx="364.0" cy="175.82" r="2.80"/><circle class="t-pto" cx="249.73" cy="31.6" r="2.80"/><circle class="t-pto" cx="153.73" cy="31.6" r="2.80"/><circle class="t-pto" cx="68.0" cy="175.82" r="2.80"/><circle class="t-pto" cx="268.0" cy="175.82" r="2.80"/><text class="t-p t-halo" x="370.8" y="180.22" style="text-anchor:start">E</text><text class="t-p t-halo" x="242.93" y="20.8" style="text-anchor:start">C</text><text class="t-p t-halo" x="146.93" y="20.8" style="text-anchor:start">D</text><text class="t-p t-halo" x="47.6" y="180.22" style="text-anchor:start">A</text><text class="t-p t-halo" x="261.2" y="195.42" style="text-anchor:start">B</text></svg><figcaption>El trapecio que se busca y, a trazos, la diagonal BD trasladada.</figcaption></figure>
+<h3>El triángulo</h3>
+<ol class="steps">
+<li>Se dibuja AB = 50 mm y se prolonga hasta E, con BE = 24 mm.</li>
+<li>Con centro en A y radio 58 se traza un arco. Con centro en E y radio 46, otro. Se cortan en C.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 204.448"  role="img" aria-label="El triángulo ACE"><line class="t-out" x1="68.0" y1="188.05" x2="268.0" y2="188.05"/><line class="t-aux" x1="268.0" y1="188.05" x2="364.0" y2="188.05"/><line class="t-aux" x1="249.73" y1="43.83" x2="364.0" y2="188.05"/><path class="t-ref" d="M270.05 74.04 A232.0 232.0 0 0 0 224.93 17.18"/><path class="t-ref" d="M276.51 26.18 A183.99999999999997 183.99999999999997 0 0 0 226.42 65.87"/><line class="t-aux" x1="68.0" y1="188.05" x2="249.73" y2="43.83"/><circle class="t-pto" cx="364.0" cy="188.05" r="2.80"/><circle class="t-tra" cx="249.73" cy="43.83" r="2.80"/><circle class="t-pto" cx="68.0" cy="188.05" r="2.80"/><circle class="t-pto" cx="268.0" cy="188.05" r="2.80"/><text class="t-p t-halo" x="370.8" y="192.45" style="text-anchor:start">E</text><text class="t-p t-halo" x="249.87" y="20.8" style="text-anchor:start">C</text><text class="t-p t-halo" x="47.6" y="192.45" style="text-anchor:start">A</text><text class="t-p t-halo" x="261.2" y="177.25" style="text-anchor:start">B</text></svg><figcaption>AE mide 74 mm, la suma de las bases.</figcaption></figure>
+<h3>El trapecio</h3>
+<ol class="steps">
+<li>Por C se traza la paralela a AB.</li>
+<li>Se lleva CD = 24 mm hacia la izquierda y se unen los vértices.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 219.648"  role="img" aria-label="El trapecio"><line class="t-out" x1="68.0" y1="188.05" x2="268.0" y2="188.05"/><line class="t-aux" x1="268.0" y1="188.05" x2="364.0" y2="188.05"/><line class="t-aux" x1="249.73" y1="43.83" x2="364.0" y2="188.05"/><path class="t-ref" d="M270.05 74.04 A232.0 232.0 0 0 0 224.93 17.18"/><path class="t-ref" d="M276.51 26.18 A183.99999999999997 183.99999999999997 0 0 0 226.42 65.87"/><line class="t-aux" x1="68.0" y1="188.05" x2="249.73" y2="43.83"/><line class="t-sol" x1="268.0" y1="188.05" x2="249.73" y2="43.83"/><line class="t-sol" x1="249.73" y1="43.83" x2="153.73" y2="43.83"/><line class="t-sol" x1="153.73" y1="43.83" x2="68.0" y2="188.05"/><circle class="t-pto" cx="364.0" cy="188.05" r="2.80"/><circle class="t-tra" cx="249.73" cy="43.83" r="2.80"/><circle class="t-tra" cx="153.73" cy="43.83" r="2.80"/><circle class="t-pto" cx="68.0" cy="188.05" r="2.80"/><circle class="t-pto" cx="268.0" cy="188.05" r="2.80"/><text class="t-p t-halo" x="370.8" y="192.45" style="text-anchor:start">E</text><text class="t-p t-halo" x="249.87" y="20.8" style="text-anchor:start">C</text><text class="t-p t-halo" x="146.93" y="33.03" style="text-anchor:start">D</text><text class="t-p t-halo" x="47.6" y="192.45" style="text-anchor:start">A</text><text class="t-p t-halo" x="261.2" y="207.65" style="text-anchor:start">B</text></svg><figcaption>BECD es un paralelogramo, así que BD mide lo mismo que CE.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: AD mide 41,9 mm, BC mide 36,3 mm y la altura, 36,1 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: un romboide con sus diagonales, un trapecio con sus cuatro lados y otro con las bases y las diagonales. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Cuadriláteros</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Cuadrilateros.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>Las diagonales de un cuadrilátero son perpendiculares, distintas y se cortan en su punto medio. ¿Qué es?</legend><label><input type="radio" name="p1" value="0"> <span>Un rectángulo</span></label><label><input type="radio" name="p1" value="1"> <span>Un rombo</span></label><label><input type="radio" name="p1" value="2"> <span>Un romboide</span></label><p class="resp" hidden aria-live="polite"><b></b> Si además fueran iguales, sería un cuadrado.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Un cuadrilátero está inscrito en una circunferencia y el ángulo A mide 70°. ¿Cuánto mide C?</legend><label><input type="radio" name="p2" value="0"> <span>70°</span></label><label><input type="radio" name="p2" value="1"> <span>110°</span></label><label><input type="radio" name="p2" value="2"> <span>290°</span></label><p class="resp" hidden aria-live="polite"><b></b> Los ángulos opuestos suman 180°.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cuándo se puede inscribir una circunferencia en un cuadrilátero convexo?</legend><label><input type="radio" name="p3" value="0"> <span>Cuando los ángulos opuestos suman 180°</span></label><label><input type="radio" name="p3" value="1"> <span>Cuando las sumas de lados opuestos son iguales</span></label><label><input type="radio" name="p3" value="2"> <span>Cuando las diagonales son iguales</span></label><p class="resp" hidden aria-live="polite"><b></b> La primera condición es la de la circunferencia que pasa por los cuatro vértices.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Te dan los cuatro lados de un trapecio. ¿Qué triángulo auxiliar dibujas?</legend><label><input type="radio" name="p4" value="0"> <span>El de la suma de las bases y los otros dos lados</span></label><label><input type="radio" name="p4" value="1"> <span>El de la diferencia de las bases y los otros dos lados</span></label><label><input type="radio" name="p4" value="2"> <span>El de las dos bases y un lado</span></label><p class="resp" hidden aria-live="polite"><b></b> Sale al trasladar uno de los lados no paralelos.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Te dan las bases y las diagonales de un trapecio. ¿Qué triángulo auxiliar dibujas?</legend><label><input type="radio" name="p5" value="0"> <span>El de la suma de las bases y las diagonales</span></label><label><input type="radio" name="p5" value="1"> <span>El de la diferencia de las bases y las diagonales</span></label><label><input type="radio" name="p5" value="2"> <span>El de una base y las diagonales</span></label><p class="resp" hidden aria-live="polite"><b></b> Al trasladar una diagonal, la base se alarga con la otra base.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Unes los puntos medios de los lados de un cuadrilátero cualquiera. ¿Qué figura obtienes?</legend><label><input type="radio" name="p6" value="0"> <span>Un rectángulo</span></label><label><input type="radio" name="p6" value="1"> <span>Un paralelogramo</span></label><label><input type="radio" name="p6" value="2"> <span>Un trapecio</span></label><p class="resp" hidden aria-live="polite"><b></b> Sus lados son paralelos a las diagonales y miden la mitad.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="3-1-triangulos.html"><small>Capítulo anterior</small>3.1. Triángulos</a>
+  <a class="sig" href="4-1-isometrias-homotecia.html"><small>Siguiente capítulo publicado</small>4.1 y 4.2. Isometrías y homotecia</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>

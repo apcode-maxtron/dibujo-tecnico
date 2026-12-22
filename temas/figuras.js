@@ -1263,4 +1263,32 @@
       mueve(x,C[1]+3*dy);
     });
   })();
+
+  /* ---------- Cuadrilátero inscriptible: ángulos opuestos ---------- */
+  (function(){
+    var svg=$('cui'); if(!svg) return;
+    var O=[135,124], R=84, g=122, q=R;      /* centro y radio de la circunferencia; ángulo y distancia de D al centro */
+    function P(a,r){a=a*Math.PI/180; return [O[0]+r*Math.cos(a),O[1]-r*Math.sin(a)];}
+    var A=P(214,R), B=P(326,R), C=P(48,R);
+    $('cui-x').setAttribute('d','M'+(O[0]-R)+' '+O[1]+' a'+R+' '+R+' 0 1 0 '+2*R+' 0 a'+R+' '+R+' 0 1 0 '+(-2*R)+' 0');
+    $('cui-n').setAttribute('d','M'+A.join(' ')+' L'+B.join(' ')+' L'+C.join(' '));
+    [['a',A],['b',B],['c',C]].forEach(function(w){pos($('cui-'+w[0]),w[1][0],w[1][1]);});
+    txt($('cui-al'),A[0]-18,A[1]+13); txt($('cui-bl'),B[0]+8,B[1]+13); txt($('cui-cl'),C[0]+8,C[1]-5);
+    function ang(v,m,n){                    /* ángulo de vértice v y su marca */
+      var a=Math.atan2(m[1]-v[1],m[0]-v[0]), b=Math.atan2(n[1]-v[1],n[0]-v[0]), d=b-a;
+      while(d>Math.PI) d-=2*Math.PI; while(d<-Math.PI) d+=2*Math.PI;
+      return [Math.abs(d)*180/Math.PI,'M'+f(v[0]+18*Math.cos(a))+' '+f(v[1]+18*Math.sin(a))+' A18 18 0 0 '+(d>0?1:0)+' '+f(v[0]+18*Math.cos(b))+' '+f(v[1]+18*Math.sin(b))];
+    }
+    function dibuja(){
+      var D=P(g,q), b=ang(B,A,C), d=ang(D,A,C), en=q===R;
+      $('cui-s').setAttribute('d','M'+C.join(' ')+' L'+D.join(' ')+' L'+A.join(' ')); $('cui-m').setAttribute('d',b[1]+' '+d[1]);
+      var l=P(g,q+19); pos($('cui-d'),D[0],D[1]); txt($('cui-dl'),l[0]-5,l[1]+5);
+      $('cui-t').textContent='B = '+dec(b[0])+'\u00b0. D = '+dec(d[0])+'\u00b0. B + D = '+(en?'180':dec(b[0]+d[0]))+'\u00b0. D est\u00e1 '+(en?'en la circunferencia':q>R?'fuera':'dentro');
+    }
+    function mueve(a,r){g=lim(a,84,178); q=lim(r,52,104); if(Math.abs(q-R)<5) q=R; dibuja();}
+    dibuja();
+    arrastrable(svg,$('cui-d'),'D',function(m){
+      var a=Math.atan2(O[1]-m.y,m.x-O[0])*180/Math.PI; if(a<-90) a+=360; mueve(a,Math.hypot(m.x-O[0],m.y-O[1]));
+    },function(dx,dy){mueve(g-3*dx,q-6*dy);});   /* flechas: izquierda y derecha giran D; arriba y abajo lo alejan o acercan */
+  })();
 })();
