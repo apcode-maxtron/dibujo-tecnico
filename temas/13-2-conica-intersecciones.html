@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.2 Sistema cónico: intersecciones · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Intersección de dos planos, de un plano con el geometral y de recta con plano en el sistema cónico, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-13-conico.html">Tema 13. Sistema cónico</a></p>
+  <h1><span class="num-tema">Capítulo 13.2</span>Sistema cónico: intersecciones</h1>
+  <p class="lead">Trazas con trazas y límites con límites. Con esa regla se resuelven casi todas.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#planos">Dos planos</a><a href="#geometral">Con el geometral</a><a href="#recta">Recta con plano</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: dos planos, con figura interactiva ===== -->
+<article class="sec art" id="planos">
+<h2>Intersección de dos planos</h2>
+<p>El plano α se da por su traza t<sub>α</sub> y su recta límite l<sub>α</sub>, y el plano β, por t<sub>β</sub> y l<sub>β</sub>. La recta de intersección i está en los dos, y de ahí salen sus dos puntos especiales:</p>
+<ul class="rules">
+<li><b>Traza, T</b><span>donde se cortan t<sub>α</sub> y t<sub>β</sub>.</span></li>
+<li><b>Fuga, F</b><span>donde se cortan l<sub>α</sub> y l<sub>β</sub>.</span></li>
+</ul>
+<figure class="fig lam"><svg id="coi" viewBox="0 0 270 240" role="img" aria-label="Intersección de dos planos en sistema cónico: al mover el plano beta cambian la traza y la fuga de la recta de intersección">
+<path id="coi-e" class="t-lt"/><path id="coi-al" class="t-pln"/><path id="coi-be" class="t-out"/><path id="coi-g" class="t-aux"/><path id="coi-i" class="t-sol"/><circle id="coi-tt" class="t-tra" r="3.2"/><circle id="coi-ff" class="t-tra" r="3.2"/><circle id="coi-m" class="t-pto" r="4"/><circle id="coi-n" class="t-pto" r="4"/><circle id="coi-q" class="t-pto" r="4"/>
+<text class="t-p t-halo" x="8" y="179">LT</text><text class="t-p t-halo" x="8" y="100">LH</text><text id="coi-ml" class="t-p t-halo">M</text><text id="coi-nl" class="t-p t-halo">N</text><text id="coi-ql" class="t-p t-halo">Q</text><text id="coi-ttl" class="t-p t-halo">T</text><text id="coi-ffl" class="t-p t-halo">F</text>
+</svg><p class="lectura" id="coi-t" aria-live="polite"></p><figcaption>Mueve M y N, los puntos en que la traza y la recta límite de β cortan a LT y a LH, y gira el plano con Q. El plano α, en azul, no cambia. La recta roja va siempre de T a F. La línea de trazos MN es la intersección de β con el geometral.</figcaption></figure>
+<figure class="fig lam"><svg viewBox="0 0 366 258"  role="img" aria-label="Intersección de dos planos: traza en el cruce de las trazas y fuga en el cruce de las rectas límite"><line class="t-lt" x1="18" y1="216" x2="336" y2="216"/><line class="t-lt" x1="18" y1="114" x2="336" y2="114"/><line class="t-pln" x1="90" y1="241.2" x2="318" y2="81.6"/><line class="t-pln" x1="42" y1="156.0" x2="240" y2="17.4"/><line class="t-out" x1="186" y1="103.8" x2="318" y2="249.0"/><line class="t-out" x1="177" y1="24.9" x2="318" y2="180.0"/><line class="t-sol" x1="225.0" y1="146.7" x2="197.33" y2="47.27"/><circle class="t-tra" cx="225.0" cy="146.7" r="2.10"/><circle class="t-tra" cx="197.33" cy="47.27" r="2.10"/><text class="t-p t-halo" x="341.4" y="219.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="341.4" y="117.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="323.4" y="84.9" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="245.4" y="20.7" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="181.62" y="95.8" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">β</tspan></text><text class="t-p t-halo" x="172.62" y="16.9" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">β</tspan></text><text class="t-p t-halo" x="215.09" y="169.13" style="text-anchor:start">T</text><text class="t-p t-halo" x="197.05" y="31.44" style="text-anchor:start">F</text><text class="t-p t-halo" x="216.21" y="97.26" style="text-anchor:start">i</text></svg><figcaption>La recta i se dibuja uniendo T con F. Más allá de F no hay nada: es su punto del infinito.</figcaption></figure>
+<p>Si t<sub>α</sub> y t<sub>β</sub> son paralelas, i es paralela al cuadro y no tiene T ni F. Se corta a los dos planos con un tercero para hallar un punto común, y por él se traza la paralela a las trazas.</p>
+</article>
+
+<!-- ===== 2. Teoría: con el geometral ===== -->
+<article class="sec art" id="geometral">
+<h2>Un plano con el geometral</h2>
+<p>Es el mismo caso. El geometral tiene por traza LT y por recta límite LH. Entonces:</p>
+<ol class="steps">
+<li>t<sub>α</sub> corta a LT en M, que es la traza de la intersección.</li>
+<li>l<sub>α</sub> corta a LH en N, que es su fuga.</li>
+<li>MN es la recta g, donde el plano α toca el suelo.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 366 252"  role="img" aria-label="Intersección de un plano con el geometral"><line class="t-lt" x1="18" y1="210" x2="336" y2="210"/><line class="t-lt" x1="18" y1="108" x2="336" y2="108"/><line class="t-pln" x1="216" y1="243.6" x2="324" y2="157.2"/><line class="t-pln" x1="54" y1="180.0" x2="252" y2="21.6"/><line class="t-sol" x1="258" y1="210" x2="144" y2="108"/><circle class="t-pto" cx="258" cy="210" r="2.10"/><circle class="t-pto" cx="144" cy="108" r="2.10"/><text class="t-p t-halo" x="341.4" y="213.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="341.4" y="111.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="329.4" y="160.5" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="257.4" y="24.9" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="258.9" y="226.55" style="text-anchor:start">M</text><text class="t-p t-halo" x="135.25" y="96.52" style="text-anchor:start">N</text><text class="t-p t-halo" x="208.11" y="154.65" style="text-anchor:start">g</text></svg><figcaption>La recta g es la intersección de α con el geometral.</figcaption></figure>
+</article>
+
+<!-- ===== 3. Teoría: recta con plano ===== -->
+<article class="sec art" id="recta">
+<h2>Intersección de recta y plano</h2>
+<p>Como en los demás sistemas, se pasa un plano auxiliar ω por la recta. Tiene que cumplir dos condiciones:</p>
+<ul class="rules">
+<li><b>Su traza t<sub>ω</sub></b><span>pasa por T, la traza de la recta.</span></li>
+<li><b>Su recta límite l<sub>ω</sub></b><span>pasa por F, la fuga de la recta, y es paralela a t<sub>ω</sub>.</span></li>
+</ul>
+<p>La dirección se puede elegir. Lo más cómodo suele ser trazarlas verticales: ω es entonces un plano vertical. Después se halla la recta s en que se cortan α y ω. El punto I está donde s corta a r.</p>
+</article>
+
+<!-- ===== 4. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Halla la intersección de la recta r, de traza T y fuga F, con el plano α. Indica qué parte de la recta oculta el plano.</p>
+<figure class="fig lam"><svg viewBox="0 0 372 282"  role="img" aria-label="Datos: el plano alfa y la recta r"><line class="t-lt" x1="18" y1="240" x2="342" y2="240"/><line class="t-lt" x1="18" y1="132" x2="342" y2="132"/><line class="t-pln" x1="54" y1="261.6" x2="312" y2="106.8"/><line class="t-pln" x1="48" y1="186.0" x2="318" y2="24.0"/><line class="t-out" x1="162" y1="138" x2="282" y2="198"/><circle class="t-pto" cx="162" cy="138" r="2.10"/><circle class="t-pto" cx="282" cy="198" r="2.10"/><text class="t-p t-halo" x="347.4" y="243.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="347.4" y="135.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="317.4" y="110.1" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="323.4" y="27.3" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="163.73" y="160.52" style="text-anchor:start">r</text><text class="t-p t-halo" x="147.81" y="147.15" style="text-anchor:start">T</text><text class="t-p t-halo" x="287.4" y="201.3" style="text-anchor:start">F</text></svg><figcaption>Datos: el plano α, por su traza y su recta límite, y la recta r.</figcaption></figure>
+<h3>El punto de intersección</h3>
+<ol class="steps">
+<li>Por T se traza t<sub>ω</sub>, vertical, y por F, l<sub>ω</sub>, también vertical.</li>
+<li>t<sub>ω</sub> corta a t<sub>α</sub> en S. l<sub>ω</sub> corta a l<sub>α</sub> en G.</li>
+<li>SG es la recta s, intersección de α y ω. Corta a r en I.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 372 282"  role="img" aria-label="El plano auxiliar vertical y la recta s en que corta a alfa"><line class="t-lt" x1="18" y1="240" x2="342" y2="240"/><line class="t-lt" x1="18" y1="132" x2="342" y2="132"/><line class="t-pln" x1="54" y1="261.6" x2="312" y2="106.8"/><line class="t-pln" x1="48" y1="186.0" x2="318" y2="24.0"/><line class="t-out" x1="162" y1="138" x2="282" y2="198"/><line class="t-ref" x1="162" y1="123" x2="162" y2="214.8"/><line class="t-ref" x1="282" y1="213" x2="282" y2="27.6"/><line class="t-aux" x1="162" y1="196.8" x2="282" y2="45.6"/><circle class="t-pto" cx="162" cy="138" r="2.10"/><circle class="t-pto" cx="282" cy="198" r="2.10"/><circle class="t-pto" cx="162" cy="196.8" r="2.10"/><circle class="t-pto" cx="282" cy="45.6" r="2.10"/><circle class="t-tra" cx="195.41" cy="154.7" r="2.10"/><text class="t-p t-halo" x="347.4" y="243.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="347.4" y="135.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="317.4" y="110.1" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="323.4" y="27.3" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="166.65" y="162.95" style="text-anchor:start">r</text><text class="t-p t-halo" x="147.81" y="147.15" style="text-anchor:start">T</text><text class="t-p t-halo" x="287.4" y="201.3" style="text-anchor:start">F</text><text class="t-p t-halo" x="167.4" y="218.1" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">ω</tspan></text><text class="t-p t-halo" x="277.62" y="19.6" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">ω</tspan></text><text class="t-p t-halo" x="146.93" y="189.28" style="text-anchor:start">S</text><text class="t-p t-halo" x="266.93" y="38.08" style="text-anchor:start">G</text><text class="t-p t-halo" x="250.35" y="104.49" style="text-anchor:start">s</text><text class="t-p t-halo" x="208.28" y="152.88" style="text-anchor:start">I</text></svg><figcaption>S es la traza de la recta s, y G, su fuga.</figcaption></figure>
+<h3>Lo que se ve</h3>
+<p>T está en el cuadro. En el dibujo queda entre t<sub>α</sub> y l<sub>α</sub>, y los puntos de α que se ven en esa zona están detrás del cuadro. Por tanto T está delante de α y se ve. A partir de I, la recta pasa detrás del plano y queda oculta.</p>
+<figure class="fig lam"><svg viewBox="0 0 372 282"  role="img" aria-label="La recta r y el plano alfa, con la parte oculta a trazos"><line class="t-lt" x1="18" y1="240" x2="342" y2="240"/><line class="t-lt" x1="18" y1="132" x2="342" y2="132"/><line class="t-pln" x1="54" y1="261.6" x2="312" y2="106.8"/><line class="t-pln" x1="48" y1="186.0" x2="318" y2="24.0"/><line class="t-out" x1="162" y1="138" x2="195.41" y2="154.7"/><line class="t-hid" x1="195.41" y1="154.7" x2="282" y2="198"/><line class="t-ref" x1="162" y1="123" x2="162" y2="214.8"/><line class="t-ref" x1="282" y1="213" x2="282" y2="27.6"/><line class="t-aux" x1="162" y1="196.8" x2="282" y2="45.6"/><circle class="t-pto" cx="162" cy="138" r="2.10"/><circle class="t-pto" cx="282" cy="198" r="2.10"/><circle class="t-pto" cx="162" cy="196.8" r="2.10"/><circle class="t-pto" cx="282" cy="45.6" r="2.10"/><circle class="t-tra" cx="195.41" cy="154.7" r="2.10"/><text class="t-p t-halo" x="347.4" y="243.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="347.4" y="135.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="317.4" y="110.1" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="323.4" y="27.3" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="166.65" y="162.95" style="text-anchor:start">r</text><text class="t-p t-halo" x="147.81" y="147.15" style="text-anchor:start">T</text><text class="t-p t-halo" x="287.4" y="201.3" style="text-anchor:start">F</text><text class="t-p t-halo" x="167.4" y="218.1" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">ω</tspan></text><text class="t-p t-halo" x="277.62" y="19.6" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">ω</tspan></text><text class="t-p t-halo" x="146.93" y="189.28" style="text-anchor:start">S</text><text class="t-p t-halo" x="266.93" y="38.08" style="text-anchor:start">G</text><text class="t-p t-halo" x="250.35" y="104.49" style="text-anchor:start">s</text><text class="t-p t-halo" x="208.28" y="152.88" style="text-anchor:start">I</text></svg><figcaption>La parte IF va a trazos.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: I está a 12,5 mm de T y a 28,4 mm por encima de LT. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<p class="nota">Por si quieres repetirlo, en milímetros y contando desde la vertical de T: LH está 36 mm por encima de LT. T está a 34 mm de altura. F, 40 mm a la derecha y a 14 mm de altura. t<sub>α</sub> corta a LT 24 mm a la izquierda, y l<sub>α</sub> corta a LH 8 mm a la izquierda. Las dos suben 6 mm por cada 10 mm hacia la derecha.</p>
+</article>
+
+<!-- ===== 5. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: recta con plano, dos planos, y una recta del geometral con un plano. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Intersecciones en el sistema cónico</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Conica-intersecciones.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 6. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>¿Dónde está la traza de la recta de intersección de α y β?</legend><label><input type="radio" name="p1" value="0"> <span>Donde se cortan t<sub>α</sub> y t<sub>β</sub></span></label><label><input type="radio" name="p1" value="1"> <span>Donde se cortan l<sub>α</sub> y l<sub>β</sub></span></label><label><input type="radio" name="p1" value="2"> <span>Donde se cortan t<sub>α</sub> y l<sub>β</sub></span></label><p class="resp" hidden aria-live="polite"><b></b> Ese punto está en los dos planos y en el cuadro.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Y su punto de fuga?</legend><label><input type="radio" name="p2" value="0"> <span>Donde se cortan t<sub>α</sub> y t<sub>β</sub></span></label><label><input type="radio" name="p2" value="1"> <span>Donde se cortan l<sub>α</sub> y l<sub>β</sub></span></label><label><input type="radio" name="p2" value="2"> <span>Siempre en LH</span></label><p class="resp" hidden aria-live="polite"><b></b> La recta está en los dos planos, así que su fuga está en las dos rectas límite. Solo cae en LH si la recta es horizontal.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Qué dos rectas representan al geometral?</legend><label><input type="radio" name="p3" value="0"> <span>LT como traza y LH como recta límite</span></label><label><input type="radio" name="p3" value="1"> <span>LH como traza y LT como recta límite</span></label><label><input type="radio" name="p3" value="2"> <span>No se puede representar</span></label><p class="resp" hidden aria-live="polite"><b></b> Por eso su intersección con otro plano se halla igual que la de dos planos cualesquiera.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Un plano auxiliar contiene a la recta r. ¿Por dónde tiene que pasar su traza?</legend><label><input type="radio" name="p4" value="0"> <span>Por la fuga de r</span></label><label><input type="radio" name="p4" value="1"> <span>Por la traza de r</span></label><label><input type="radio" name="p4" value="2"> <span>Por P</span></label><p class="resp" hidden aria-live="polite"><b></b> Y su recta límite, por la fuga de r. Las dos se trazan paralelas, en la dirección que convenga.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Las trazas t<sub>α</sub> y t<sub>β</sub> son paralelas entre sí. ¿Cómo es la recta de intersección?</legend><label><input type="radio" name="p5" value="0"> <span>Paralela al cuadro</span></label><label><input type="radio" name="p5" value="1"> <span>Perpendicular al cuadro</span></label><label><input type="radio" name="p5" value="2"> <span>No existe nunca</span></label><p class="resp" hidden aria-live="polite"><b></b> No tiene traza ni fuga. En el dibujo se ve paralela a las trazas.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Cómo son la traza y la recta límite de un plano vertical?</legend><label><input type="radio" name="p6" value="0"> <span>Las dos verticales</span></label><label><input type="radio" name="p6" value="1"> <span>Las dos horizontales</span></label><label><input type="radio" name="p6" value="2"> <span>Perpendiculares entre sí</span></label><p class="resp" hidden aria-live="polite"><b></b> El cuadro también es vertical, y dos planos verticales que se cortan lo hacen en una recta vertical.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="13-1-conica-fundamentos.html"><small>Capítulo anterior</small>13.1. Sistema cónico: fundamentos</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>

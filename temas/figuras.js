@@ -734,4 +734,46 @@
     var b=arrastrable(svg,$('con-d'),'D',function(m){ponD((m.x-OX)/E-px);},function(dx,dy){ponD(d+((dx||-dy)>0?1:-1));});
     aviso(svg,'arrastra los puntos P\u00a0y\u00a0D');
   })();
+
+  /* ---------- Cónica: intersección de dos planos ---------- */
+  (function(){
+    var svg=$('coi'); if(!svg) return;
+    var OX=128, OY=184, E=2.2, H=36, LQ=60;           /* origen en LT, unidades por mm, altura de LH y distancia de M a Q */
+    var AM=-30, AN=-14, AP=.6;                        /* plano α: cortes con LT y con LH, y pendiente */
+    var m=30, n=40, g=115;                            /* plano β: cortes con LT y con LH, y ángulo de sus trazas */
+    var X0=6, X1=264, Y0=10, Y1=222;                  /* zona de dibujo */
+    function c(x,y){return [OX+E*x,OY-E*y];}
+    /* recta que pasa por el punto p con la dirección v, recortada a la zona de dibujo */
+    function rec(p,v){
+      var a=-1e4, b=1e4, k=[[p[0],v[0],X0,X1],[p[1],v[1],Y0,Y1]];
+      k.forEach(function(q){if(Math.abs(q[1])<1e-9) return; var s=(q[2]-q[0])/q[1], t=(q[3]-q[0])/q[1]; a=Math.max(a,Math.min(s,t)); b=Math.min(b,Math.max(s,t));});
+      return linea(p[0]+a*v[0],p[1]+a*v[1],p[0]+b*v[0],p[1]+b*v[1]);
+    }
+    function cruce(p,v,q,w){var d=v[0]*w[1]-v[1]*w[0], t=((q[0]-p[0])*w[1]-(q[1]-p[1])*w[0])/d; return [p[0]+t*v[0],p[1]+t*v[1]];}
+    function dentro(p){return p[0]>X0+4&&p[0]<X1-4&&p[1]>Y0+4&&p[1]<Y1-4;}
+    function pon(id,p,dx,dy,si){
+      $('coi-'+id).style.display=$('coi-'+id+'l').style.display=si?'':'none';
+      pos($('coi-'+id),p[0],p[1]); txt($('coi-'+id+'l'),p[0]+dx,p[1]+dy);
+    }
+    $('coi-e').setAttribute('d',linea(X0,OY,X1,OY)+linea(X0,OY-E*H,X1,OY-E*H));
+    var ta=c(AM,0), la=c(AN,H), va=[1,-AP];
+    $('coi-al').setAttribute('d',rec(ta,va)+rec(la,va));
+    function dibuja(){
+      var r=g*Math.PI/180, v=[Math.cos(r),-Math.sin(r)], M=c(m,0), N=c(n,H), T=cruce(ta,va,M,v), F=cruce(la,va,N,v), a=dentro(T), b=dentro(F);
+      $('coi-be').setAttribute('d',rec(M,v)+rec(N,v));
+      $('coi-g').setAttribute('d',linea(M[0],M[1],N[0],N[1]));
+      $('coi-i').setAttribute('d',a&&b?linea(T[0],T[1],F[0],F[1]):'');
+      pon('m',M,-6,20,true); pon('n',N,8,17,true); pon('q',[M[0]+E*LQ*v[0],M[1]+E*LQ*v[1]],-24,4,true);
+      pon('tt',T,-18,3,a); pon('ff',F,-6,-10,b);
+      $('coi-t').textContent=a&&b?'La recta de intersección va de T a F':(!a&&!b?'T y F quedan':a?'F queda':'T queda')+' fuera del dibujo';
+    }
+    dibuja();
+    var q=function(){}, s=function(){sm();sn();q();};   /* al mover un punto, los demás van detrás */
+    var sm=arrastrable(svg,$('coi-m'),'M',function(p){m=lim((p.x-OX)/E,-12,44);dibuja();s();},function(dx){m=lim(m+(dx>0?1:-1),-12,44);dibuja();s();});
+    var sn=arrastrable(svg,$('coi-n'),'N',function(p){n=lim((p.x-OX)/E,-4,54);dibuja();s();},function(dx){n=lim(n+(dx>0?1:-1),-4,54);dibuja();s();});
+    q=arrastrable(svg,$('coi-q'),'Q',function(p){
+      var M=c(m,0), a=Math.atan2(M[1]-p.y,p.x-M[0])*180/Math.PI; if(a<-90) a+=360; g=lim(a,75,130); dibuja(); s();
+    },function(dx,dy){g=lim(g+((dx||dy)>0?-2:2),75,130);dibuja();s();});
+    aviso(svg,'arrastra los puntos M,\u00a0N\u00a0y\u00a0Q');
+  })();
 })();
