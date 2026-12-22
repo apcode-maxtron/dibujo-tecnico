@@ -1191,4 +1191,26 @@
     dibuja();
     arrastrable(svg,$('mep-h'),'H',function(m){mueve(m.x);},function(dx,dy){mueve(h+2*(dx||-dy));});
   })();
+
+  /* ---------- Triángulo de escalas ---------- */
+  (function(){
+    var svg=$('tue'); if(!svg) return;
+    var x0=22, L=220, y0=24, H=180, i=4;    /* vértice O, base de 10 cm (220 unidades), altura y escala inicial */
+    var V=[[.2,'1:5'],[.25,'1:4'],[.3,'3:10'],[.4,'2:5'],[.5,'1:2'],[.6,'3:5'],[.7,'7:10'],[.75,'3:4'],[.8,'4:5'],[.9,'9:10'],[1,'1:1']];
+    var r='', b=linea(x0,y0,x0,y0+H)+linea(x0,y0+H,x0+L,y0+H), n;
+    for(n=1;n<11;n++){r+=linea(x0,y0,x0+n*L/10,y0+H); b+=linea(x0+n*L/10,y0+H-4,x0+n*L/10,y0+H+4);}
+    $('tue-r').setAttribute('d',r); $('tue-b').setAttribute('d',b);
+    pos($('tue-o'),x0,y0); txt($('tue-ol'),x0+9,y0-3); txt($('tue-al'),x0-3,y0+H+20); txt($('tue-bl'),x0+L-26,y0+H+20);
+    function dibuja(){
+      var k=V[i][0], y=y0+k*H, d=linea(x0,y,x0+k*L,y);
+      for(var j=0;j<11;j++) d+=linea(x0+j*k*L/10,y-4,x0+j*k*L/10,y+4);
+      $('tue-s').setAttribute('d',d); pos($('tue-p'),x0+k*L,y); txt($('tue-pl'),x0+k*L+11,y-7);
+      $('tue-t').textContent='E '+V[i][1]+'. 10 cm reales se dibujan con '+Math.round(100*k)+' mm';
+    }
+    dibuja();
+    arrastrable(svg,$('tue-p'),'P',function(m){
+      var k=((m.x-x0)*L+(m.y-y0)*H)/(L*L+H*H);   /* escala más cercana a la posición del dedo o del ratón */
+      V.forEach(function(v,j){if(Math.abs(v[0]-k)<Math.abs(V[i][0]-k)) i=j;}); dibuja();
+    },function(dx,dy){i=lim(i+(dx||dy),0,V.length-1); dibuja();});
+  })();
 })();
