@@ -158,6 +158,19 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 
 .t-hat{stroke:currentColor;stroke-width:.7;fill:none} /* rayado de los cortes */
 .t-arr{fill:var(--red)} /* flechas de cota */
+/* Figuras de diédrico */
+.t-lt{stroke:currentColor;stroke-width:1.4;fill:none} /* línea de tierra */
+.t-ref{stroke:var(--pencil);stroke-width:1;fill:none} /* líneas de referencia y auxiliares */
+.t-vm{stroke:var(--blue);stroke-width:2.6;fill:none} /* verdadera magnitud */
+.t-vmt{font:600 11px var(--sans);fill:var(--blue);text-anchor:middle}
+.t-pto{fill:var(--card);stroke:currentColor;stroke-width:1.4}
+.t-tra{fill:var(--red);stroke:var(--red);stroke-width:1.4} /* trazas */
+.t-pla{fill:rgba(47,127,193,.07);stroke:var(--pencil);stroke-width:.8}
+.t-p{font:italic 500 14px var(--serif);fill:var(--ink)}
+.t-sua{fill:var(--soft)}
+#cuad .figs{margin:0 0 14px}
+#cuad input{padding:0;border:0;background:none;accent-color:var(--blue)}
+sub{font-size:.7em;line-height:0}
 .t-num{fill:var(--card);stroke:var(--ink);stroke-width:1}
 .t-n{font:500 11px var(--sans);fill:var(--ink);text-anchor:middle}
 
