@@ -1291,4 +1291,34 @@
       var a=Math.atan2(O[1]-m.y,m.x-O[0])*180/Math.PI; if(a<-90) a+=360; mueve(a,Math.hypot(m.x-O[0],m.y-O[1]));
     },function(dx,dy){mueve(g-3*dx,q-6*dy);});   /* flechas: izquierda y derecha giran D; arriba y abajo lo alejan o acercan */
   })();
+
+  /* ---------- Polígonos estrellados: número de puntos y paso ---------- */
+  (function(){
+    var svg=$('est'); if(!svg) return;
+    var O=[135,122], R=92, n=7, i=3, bs=$('est-b').querySelectorAll('button'), sigue;   /* centro, radio, puntos y punto elegido */
+    var G={3:'tri\u00e1ngulos',4:'cuadrados',5:'pent\u00e1gonos',6:'hex\u00e1gonos'};
+    function V(j,r){var a=2*Math.PI*j/n-Math.PI/2; return [O[0]+(r||R)*Math.cos(a),O[1]+(r||R)*Math.sin(a)];}
+    function mcd(a,b){return b?mcd(b,a%b):a;}
+    function vuelta(j,p){                   /* trazo cerrado que empieza en el punto j */
+      var d='M'+V(j).map(f).join(' '), k=(j+p)%n; while(k!==j){d+=' L'+V(k).map(f).join(' '); k=(k+p)%n;} return d+' Z';
+    }
+    $('est-c').setAttribute('d','M'+(O[0]-R)+' '+O[1]+' a'+R+' '+R+' 0 1 0 '+2*R+' 0 a'+R+' '+R+' 0 1 0 '+(-2*R)+' 0');
+    function dibuja(){
+      var p=Math.min(i,n-i), m=mcd(n,p), t='', g='', j, v, l;
+      for(j=1;j<m;j++) t+=vuelta(j,p);
+      for(j=0;j<n;j++){v=V(j); l=V(j,R+15); g+='<circle class="t-pto" r="2.4" cx="'+f(v[0])+'" cy="'+f(v[1])+'"/><text class="t-p t-halo" text-anchor="middle" x="'+f(l[0])+'" y="'+f(l[1]+5)+'">'+(j+1)+'</text>';}
+      $('est-s').setAttribute('d',vuelta(0,p)); $('est-n').setAttribute('d',t); $('est-g').innerHTML=g;
+      v=V(i); pos($('est-p'),v[0],v[1]);
+      $('est-t').textContent=n+' puntos, paso '+p+'. '+(p===1?'Pol\u00edgono convexo de '+n+' lados':m===1?'Estrella de '+n+' puntas':n/m===5&&p/m===2?'Dos estrellas de 5 puntas superpuestas':'Salen '+m+' '+G[n/m]+', no una estrella');
+    }
+    function elige(j){j=lim(j,1,n-1); if(2*j===n) j+=j>i?1:-1; i=j; dibuja();}   /* el diámetro no vale como paso */
+    [].forEach.call(bs,function(b){b.addEventListener('click',function(){
+      n=+b.textContent; i=n===6||n===5?2:3; [].forEach.call(bs,function(c){c.setAttribute('aria-pressed',c===b?'true':'false');}); dibuja(); sigue();
+    });});
+    dibuja();
+    sigue=arrastrable(svg,$('est-p'),'rojo',function(m){
+      var a=(Math.atan2(m.y-O[1],m.x-O[0])+Math.PI/2)*n/(2*Math.PI); elige(Math.round((a+n)%n));
+    },function(dx,dy){elige(i+(dx||dy));});
+    aviso(svg,'elige los puntos y arrastra el rojo');
+  })();
 })();
