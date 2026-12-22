@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.2 Tangencias · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Tangencias por lugares geométricos y por potencia, con los casos de Apolonio, figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-05-tangencias-enlaces.html">Tema 5. Tangencias y enlaces</a></p>
+  <h1><span class="num-tema">Capítulo 5.2</span>Tangencias</h1>
+  <p class="lead">Casi todos los problemas se resuelven de dos maneras: buscando el centro si se conoce el radio, o buscando el punto de tangencia si no se conoce.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#radio">Radio conocido</a><a href="#potencia">Con potencia</a><a href="#circunferencia">Con una circunferencia</a><a href="#apolonio">Casos de Apolonio</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: radio conocido ===== -->
+<article class="sec art" id="radio">
+<h2>Si se conoce el radio</h2>
+<p>Hay que encontrar el centro. Cada condición lo sitúa en una línea, y donde se cortan dos de esas líneas está la solución. Para una circunferencia de radio r:</p>
+<ul class="rules">
+<li><b>Pasa por un punto</b><span>El centro está en una circunferencia de radio r con centro en ese punto.</span></li>
+<li><b>Tangente a una recta</b><span>El centro está en una paralela a la recta, a distancia r. Hay una a cada lado.</span></li>
+<li><b>Tangente a una circunferencia de radio R</b><span>El centro está en una concéntrica de radio R + r si son exteriores, o de radio R − r si la buscada queda dentro.</span></li>
+</ul>
+<p>Los puntos de tangencia se marcan siempre. Con una recta, es el pie de la perpendicular desde el centro. Con una circunferencia, está en la recta que une los dos centros.</p>
+<figure class="fig lam"><svg viewBox="0 0 436.4 188.4"  role="img" aria-label="Dos circunferencias de radio conocido tangentes a una recta y a otra circunferencia"><line class="t-out" x1="8.0" y1="172" x2="408.0" y2="172"/><circle class="t-out" cx="208.0" cy="68" r="60"/><line class="t-aux" x1="8.0" y1="128" x2="408.0" y2="128"/><path class="t-aux" d="M106.27 46.38 A104 104 0 1 0 309.73 46.38"/><circle class="t-sol" cx="123.05" cy="128" r="44"/><line class="t-ref" x1="123.05" y1="128" x2="208.0" y2="68"/><line class="t-ref" x1="123.05" y1="128" x2="123.05" y2="172"/><circle class="t-sol" cx="292.95" cy="128" r="44"/><line class="t-ref" x1="292.95" y1="128" x2="208.0" y2="68"/><line class="t-ref" x1="292.95" y1="128" x2="292.95" y2="172"/><circle class="t-pto" cx="158.99" cy="102.62" r="2.80"/><circle class="t-pto" cx="123.05" cy="172" r="2.80"/><circle class="t-tra" cx="123.05" cy="128" r="2.80"/><circle class="t-pto" cx="257.01" cy="102.62" r="2.80"/><circle class="t-pto" cx="292.95" cy="172" r="2.80"/><circle class="t-tra" cx="292.95" cy="128" r="2.80"/><circle class="t-pto" cx="208.0" cy="68" r="2.80"/><text class="t-p t-halo" x="414.8" y="176.4" style="text-anchor:start">s</text><text class="t-p t-halo" x="159.13" y="79.58" style="text-anchor:start">T</text><text class="t-p t-halo" x="100.7" y="149.09" style="text-anchor:start">C</text><text class="t-p t-halo" x="243.27" y="79.58" style="text-anchor:start">U</text><text class="t-p t-halo" x="301.7" y="149.09" style="text-anchor:start">E</text><text class="t-p t-halo" x="201.2" y="57.2" style="text-anchor:start">O</text></svg><figcaption>Circunferencias de radio r tangentes a s y, por fuera, a la de centro O. Los centros C y E están en la paralela a s y en la concéntrica de radio R + r.</figcaption></figure>
+</article>
+
+<!-- ===== 2. Teoría: potencia, con figura interactiva ===== -->
+<article class="sec art" id="potencia">
+<h2>Si no se conoce: potencia</h2>
+<p>El caso del que salen los demás es este: circunferencias que pasan por dos puntos, A y B, y son tangentes a una recta s. Se usa la <a href="5-1-potencia.html">potencia</a> del punto M en el que AB corta a s:</p>
+<p class="formula">MA · MB = MT²</p>
+<figure class="fig lam"><svg id="tan" viewBox="0 30 270 198" role="img" aria-label="Circunferencias que pasan por A y B y son tangentes a la recta s: al mover A y B cambian las dos soluciones">
+<path class="t-out" d="M6 205 H264"/><path id="tan-m" class="t-aux"/><circle id="tan-c1" class="t-sol"/><circle id="tan-c2" class="t-sol"/><path id="tan-r" class="t-ref"/><circle id="tan-pm" class="t-pto" r="2.4"/><circle id="tan-t1" class="t-pto" r="2.4"/><circle id="tan-t2" class="t-pto" r="2.4"/><circle id="tan-o1" class="t-tra" r="2.4"/><circle id="tan-o2" class="t-tra" r="2.4"/><circle id="tan-a" class="t-pto" r="4"/><circle id="tan-b" class="t-pto" r="4"/>
+<text class="t-p" x="254" y="199">s</text><text id="tan-pml" class="t-p t-halo">M</text><text id="tan-t1l" class="t-p t-halo">T</text><text id="tan-t2l" class="t-p t-halo">U</text><text id="tan-al" class="t-p t-halo">A</text><text id="tan-bl" class="t-p t-halo">B</text>
+</svg><p class="lectura" id="tan-t" aria-live="polite"></p><figcaption>Mueve A y B. La recta AB corta a s en M, y los dos puntos de tangencia están siempre a la misma distancia de M. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<ol class="steps">
+<li>Se une A con B hasta cortar a s en M.</li>
+<li>Se dibuja una circunferencia cualquiera que pase por A y B. La más cómoda es la de diámetro AB.</li>
+<li>Desde M se traza la tangente a esa circunferencia. MK es la distancia buscada, porque la potencia de M es la misma.</li>
+<li>Se lleva MK sobre s, a los dos lados de M. Salen los puntos de tangencia, T y U.</li>
+<li>El centro está en la perpendicular a s por el punto de tangencia y en la mediatriz de AB.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 526.752 337.979"  role="img" aria-label="Circunferencias que pasan por A y B y son tangentes a la recta s"><line class="t-out" x1="50.35" y1="306.38" x2="498.35" y2="306.38"/><line class="t-aux" x1="262.92" y1="306.38" x2="311.85" y2="135.15"/><circle class="t-ref" cx="294.35" cy="196.38" r="43.68"/><line class="t-ref" x1="262.92" y1="306.38" x2="328.59" y2="223.51"/><path class="t-aux" d="M368.66 306.38 A105.73436102819564 105.73436102819564 0 0 0 157.19 306.38"/><circle class="t-sol" cx="157.19" cy="157.19" r="149.19"/><line class="t-ref" x1="157.19" y1="157.19" x2="157.19" y2="306.38"/><circle class="t-sol" cx="368.66" cy="217.61" r="88.77"/><line class="t-ref" x1="368.66" y1="217.61" x2="368.66" y2="306.38"/><circle class="t-pto" cx="157.19" cy="306.38" r="2.80"/><circle class="t-tra" cx="157.19" cy="157.19" r="2.80"/><circle class="t-pto" cx="368.66" cy="306.38" r="2.80"/><circle class="t-tra" cx="368.66" cy="217.61" r="2.80"/><circle class="t-pto" cx="262.92" cy="306.38" r="2.80"/><circle class="t-pto" cx="328.59" cy="223.51" r="2.80"/><circle class="t-pto" cx="282.35" cy="238.38" r="2.80"/><circle class="t-pto" cx="306.35" cy="154.38" r="2.80"/><text class="t-p t-halo" x="505.15" y="310.78" style="text-anchor:start">s</text><text class="t-p t-halo" x="150.39" y="325.98" style="text-anchor:start">T</text><text class="t-p t-halo" x="163.99" y="161.59" style="text-anchor:start">C</text><text class="t-p t-halo" x="361.86" y="325.98" style="text-anchor:start">U</text><text class="t-p t-halo" x="375.46" y="222.01" style="text-anchor:start">E</text><text class="t-p t-halo" x="253.32" y="325.98" style="text-anchor:start">M</text><text class="t-p t-halo" x="343.04" y="221.8" style="text-anchor:start">K</text><text class="t-p t-halo" x="249.67" y="250.13" style="text-anchor:start">A</text><text class="t-p t-halo" x="284.0" y="142.09" style="text-anchor:start">B</text></svg><figcaption>La circunferencia auxiliar tiene el diámetro AB. MK, MT y MU miden lo mismo.</figcaption></figure>
+<p>Si AB es paralela a s no hay punto M, y la solución es única: el punto de tangencia está en la mediatriz de AB.</p>
+</article>
+
+<!-- ===== 3. Teoría: dos puntos y una circunferencia ===== -->
+<article class="sec art" id="circunferencia">
+<h2>Con una circunferencia en lugar de la recta</h2>
+<p>Si hay que pasar por A y B y ser tangente a una circunferencia de centro O, el punto M se busca con <a href="5-1-potencia.html">ejes radicales</a>:</p>
+<ol class="steps">
+<li>Se dibuja una auxiliar que pase por A y B y corte a la circunferencia dada.</li>
+<li>La recta que une esos dos cortes se encuentra con AB en M, que es el centro radical.</li>
+<li>Desde M se trazan las tangentes a la circunferencia dada. Los puntos de contacto, T y U, son los de tangencia.</li>
+<li>Cada centro está en la recta que une O con el punto de tangencia y en la mediatriz de AB.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 278.315"  role="img" aria-label="Circunferencias que pasan por A y B y son tangentes a otra circunferencia"><circle class="t-out" cx="172.56" cy="108.51" r="76"/><circle class="t-ref" cx="251.11" cy="167.39" r="69.77"/><line class="t-aux" x1="308.71" y1="16.4" x2="173.69" y2="196.56"/><line class="t-aux" x1="308.71" y1="16.4" x2="257.14" y2="252.14"/><line class="t-ref" x1="325.66" y1="183.69" x2="154.02" y2="146.15"/><circle class="t-sol" cx="177.46" cy="151.27" r="119.04"/><line class="t-ref" x1="308.71" y1="16.4" x2="163.9" y2="33.01"/><line class="t-ref" x1="172.56" y1="108.51" x2="163.9" y2="33.01"/><circle class="t-sol" cx="302.21" cy="178.56" r="71.37"/><line class="t-ref" x1="308.71" y1="16.4" x2="239.42" y2="144.64"/><line class="t-ref" x1="172.56" y1="108.51" x2="302.21" y2="178.56"/><circle class="t-pto" cx="163.9" cy="33.01" r="2.80"/><circle class="t-tra" cx="177.46" cy="151.27" r="2.80"/><circle class="t-pto" cx="239.42" cy="144.64" r="2.80"/><circle class="t-tra" cx="302.21" cy="178.56" r="2.80"/><circle class="t-pto" cx="247.78" cy="97.69" r="2.80"/><circle class="t-pto" cx="183.29" cy="183.75" r="2.80"/><circle class="t-pto" cx="308.71" cy="16.4" r="2.80"/><circle class="t-pto" cx="172.56" cy="108.51" r="2.80"/><circle class="t-pto" cx="260.56" cy="236.51" r="2.80"/><circle class="t-pto" cx="288.56" cy="108.51" r="2.80"/><text class="t-p t-halo" x="157.1" y="22.21" style="text-anchor:start">T</text><text class="t-p t-halo" x="166.21" y="137.51" style="text-anchor:start">C</text><text class="t-p t-halo" x="258.51" y="141.69" style="text-anchor:start">U</text><text class="t-p t-halo" x="302.21" y="169.8" style="text-anchor:start">E</text><text class="t-p t-halo" x="315.51" y="20.8" style="text-anchor:start">M</text><text class="t-p t-halo" x="152.16" y="112.91" style="text-anchor:start">O</text><text class="t-p t-halo" x="267.16" y="265.51" style="text-anchor:start">A</text><text class="t-p t-halo" x="300.71" y="92.83" style="text-anchor:start">B</text></svg><figcaption>M tiene la misma potencia respecto a todas las circunferencias del dibujo. Una solución es tangente por fuera y la otra encierra a la dada.</figcaption></figure>
+</article>
+
+<!-- ===== 4. Teoría: casos de Apolonio ===== -->
+<article class="sec art" id="apolonio">
+<h2>Los casos de Apolonio</h2>
+<p>Se llama así al problema de hallar las circunferencias que cumplen tres condiciones, cada una de ellas pasar por un punto o ser tangente a una recta o a una circunferencia. Hay diez combinaciones, y casi todas se reducen a las dos anteriores:</p>
+<ul class="defs">
+<li><b>Tres puntos</b>: el centro está en las mediatrices.</li>
+<li><b>Tres rectas</b>: el centro está en las bisectrices. Si las tres se cortan dos a dos, hay cuatro soluciones.</li>
+<li><b>Dos puntos y una recta, o dos puntos y una circunferencia</b>: con potencia, como se acaba de ver.</li>
+<li><b>Un punto y dos rectas</b>: el simétrico del punto respecto a la bisectriz da el segundo punto. Es el ejercicio de abajo.</li>
+<li><b>Dos rectas y una circunferencia, una recta y dos circunferencias, o tres circunferencias</b>: por dilatación. Se reduce una circunferencia a su centro y se suma o se resta su radio a los demás datos. Queda un caso con un punto.</li>
+<li><b>Un punto, una recta y una circunferencia, o un punto y dos circunferencias</b>: con una <a href="4-6-inversion.html">inversión</a> se halla un segundo punto de la solución, y se termina con potencia.</li>
+</ul>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Dibuja las circunferencias que pasan por P y son tangentes a las rectas r y s.</p>
+<figure class="fig lam"><svg viewBox="0 0 500.4 339.218"  role="img" aria-label="Datos: las rectas r y s y el punto P"><line class="t-out" x1="8.0" y1="322.82" x2="472.0" y2="322.82"/><line class="t-out" x1="8.0" y1="322.82" x2="265.12" y2="16.4"/><circle class="t-pto" cx="200.0" cy="266.82" r="2.80"/><text class="t-p t-halo" x="478.8" y="327.22" style="text-anchor:start">r</text><text class="t-p t-halo" x="271.92" y="20.8" style="text-anchor:start">s</text><text class="t-p t-halo" x="206.8" y="271.22" style="text-anchor:start">P</text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>Los puntos de tangencia</h3>
+<ol class="steps">
+<li>El centro está a la misma distancia de r y de s, así que está en la bisectriz b.</li>
+<li>La bisectriz es eje de simetría de la solución. Por eso, si pasa por P, pasa también por su simétrico, P′. El problema queda en dos puntos, P y P′, y una recta, r.</li>
+<li>PP′ corta a r en M. Se traza la circunferencia de diámetro PP′ y, desde M, su tangente MK.</li>
+<li>Con centro en M y radio MK se cortan en r los puntos T y U.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 500.4 354.418"  role="img" aria-label="El simétrico de P, el punto M y los puntos de tangencia"><line class="t-out" x1="8.0" y1="322.82" x2="472.0" y2="322.82"/><line class="t-out" x1="8.0" y1="322.82" x2="265.12" y2="16.4"/><line class="t-aux" x1="8.0" y1="322.82" x2="356.02" y2="160.53"/><line class="t-aux" x1="226.11" y1="322.82" x2="165.86" y2="193.61"/><circle class="t-ref" cx="187.16" cy="239.28" r="30.39"/><line class="t-ref" x1="226.11" y1="322.82" x2="217.39" y2="236.23"/><path class="t-aux" d="M313.14 322.82 A87.02517223359249 87.02517223359249 0 0 0 139.09 322.82"/><circle class="t-pto" cx="174.31" cy="211.73" r="2.80"/><circle class="t-pto" cx="226.11" cy="322.82" r="2.80"/><circle class="t-pto" cx="217.39" cy="236.23" r="2.80"/><circle class="t-pto" cx="139.09" cy="322.82" r="2.80"/><circle class="t-pto" cx="313.14" cy="322.82" r="2.80"/><circle class="t-pto" cx="200.0" cy="266.82" r="2.80"/><text class="t-p t-halo" x="478.8" y="327.22" style="text-anchor:start">r</text><text class="t-p t-halo" x="271.92" y="20.8" style="text-anchor:start">s</text><text class="t-p t-halo" x="176.71" y="195.7" style="text-anchor:start">P′</text><text class="t-p t-halo" x="216.51" y="342.42" style="text-anchor:start">M</text><text class="t-p t-halo" x="362.82" y="164.93" style="text-anchor:start">b</text><text class="t-p t-halo" x="226.15" y="257.32" style="text-anchor:start">K</text><text class="t-p t-halo" x="132.29" y="342.42" style="text-anchor:start">T</text><text class="t-p t-halo" x="306.34" y="342.42" style="text-anchor:start">U</text><text class="t-p t-halo" x="182.2" y="291.66" style="text-anchor:start">P</text></svg><figcaption>P′ es el simétrico de P. MK = MT = MU.</figcaption></figure>
+<h3>Los centros</h3>
+<ol class="steps">
+<li>Por T y U se trazan perpendiculares a r. Donde cortan a la bisectriz están los centros, C y E.</li>
+<li>Se dibujan las dos circunferencias con radios CT y EU.</li>
+<li>Desde C y E se trazan perpendiculares a s para marcar los otros dos puntos de tangencia.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 500.4 354.418"  role="img" aria-label="Las dos soluciones"><line class="t-out" x1="8.0" y1="322.82" x2="472.0" y2="322.82"/><line class="t-out" x1="8.0" y1="322.82" x2="265.12" y2="16.4"/><line class="t-aux" x1="8.0" y1="322.82" x2="356.02" y2="160.53"/><line class="t-aux" x1="226.11" y1="322.82" x2="165.86" y2="193.61"/><circle class="t-ref" cx="187.16" cy="239.28" r="30.39"/><line class="t-ref" x1="226.11" y1="322.82" x2="217.39" y2="236.23"/><path class="t-aux" d="M313.14 322.82 A87.02517223359249 87.02517223359249 0 0 0 139.09 322.82"/><circle class="t-sol" cx="139.09" cy="261.69" r="61.13"/><line class="t-ref" x1="139.09" y1="322.82" x2="139.09" y2="261.69"/><circle class="t-sol" cx="313.14" cy="180.53" r="142.29"/><line class="t-ref" x1="313.14" y1="322.82" x2="313.14" y2="180.53"/><circle class="t-pto" cx="174.31" cy="211.73" r="2.80"/><circle class="t-pto" cx="226.11" cy="322.82" r="2.80"/><circle class="t-pto" cx="217.39" cy="236.23" r="2.80"/><circle class="t-pto" cx="139.09" cy="322.82" r="2.80"/><circle class="t-pto" cx="313.14" cy="322.82" r="2.80"/><circle class="t-tra" cx="139.09" cy="261.69" r="2.80"/><circle class="t-pto" cx="92.26" cy="222.4" r="2.80"/><circle class="t-tra" cx="313.14" cy="180.53" r="2.80"/><circle class="t-pto" cx="204.14" cy="89.07" r="2.80"/><circle class="t-pto" cx="200.0" cy="266.82" r="2.80"/><text class="t-p t-halo" x="478.8" y="327.22" style="text-anchor:start">r</text><text class="t-p t-halo" x="271.92" y="20.8" style="text-anchor:start">s</text><text class="t-p t-halo" x="182.02" y="199.45" style="text-anchor:start">P′</text><text class="t-p t-halo" x="216.51" y="342.42" style="text-anchor:start">M</text><text class="t-p t-halo" x="362.82" y="164.93" style="text-anchor:start">b</text><text class="t-p t-halo" x="226.15" y="257.32" style="text-anchor:start">K</text><text class="t-p t-halo" x="132.29" y="342.42" style="text-anchor:start">T</text><text class="t-p t-halo" x="306.34" y="342.42" style="text-anchor:start">U</text><text class="t-p t-halo" x="132.29" y="247.29" style="text-anchor:start">C</text><text class="t-p t-halo" x="306.34" y="166.13" style="text-anchor:start">E</text><text class="t-p t-halo" x="169.99" y="285.42" style="text-anchor:start">P</text></svg><figcaption>Las dos soluciones, con sus puntos de tangencia.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: los radios miden 15,3 y 35,6 mm, y MK, 21,8 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<p class="nota">En el modelo de examen de Madrid para 2027, las dos opciones de la primera pregunta usan estas ideas: una excéntrica de radio conocido tangente a una recta, y una parábola que se resuelve con un centro radical. Está en el <a href="https://www.uam.es/uam/media/doc/1606850501754/2027-modelo-dibujo-tecnico-ii.pdf">modelo oficial, con su solución</a>.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: uno con el radio conocido, dos puntos y una recta, y dos puntos y una circunferencia. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Tangencias</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Tangencias.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>Dos circunferencias son tangentes. ¿Dónde está el punto de tangencia?</legend><label><input type="radio" name="p1" value="0"> <span>En la recta que une los centros</span></label><label><input type="radio" name="p1" value="1"> <span>En el eje radical, en cualquier punto</span></label><label><input type="radio" name="p1" value="2"> <span>En la mediatriz de los centros</span></label><p class="resp" hidden aria-live="polite"><b></b> Los dos centros y el punto de tangencia están siempre alineados.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Dónde están los centros de las circunferencias de radio 10 tangentes a una recta s?</legend><label><input type="radio" name="p2" value="0"> <span>En s</span></label><label><input type="radio" name="p2" value="1"> <span>En dos paralelas a s, a 10 mm</span></label><label><input type="radio" name="p2" value="2"> <span>En una perpendicular a s</span></label><p class="resp" hidden aria-live="polite"><b></b> El radio que va al punto de tangencia es perpendicular a s y mide 10 mm.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Una circunferencia de radio 8 es tangente interior a otra de radio 20. ¿A qué distancia están los centros?</legend><label><input type="radio" name="p3" value="0"> <span>28 mm</span></label><label><input type="radio" name="p3" value="1"> <span>20 mm</span></label><label><input type="radio" name="p3" value="2"> <span>12 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> En las tangentes interiores se restan los radios: 20 − 8. En las exteriores se suman.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Una circunferencia pasa por A y B y es tangente a s en T. AB corta a s en M. ¿Qué se cumple?</legend><label><input type="radio" name="p4" value="0"> <span>MT = MA + MB</span></label><label><input type="radio" name="p4" value="1"> <span>MT² = MA · MB</span></label><label><input type="radio" name="p4" value="2"> <span>MT = AB</span></label><p class="resp" hidden aria-live="polite"><b></b> Es la potencia de M respecto a la circunferencia.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cuántas circunferencias pasan por A y B, a distinta distancia de s y al mismo lado, y son tangentes a s?</legend><label><input type="radio" name="p5" value="0"> <span>Una</span></label><label><input type="radio" name="p5" value="1"> <span>Dos</span></label><label><input type="radio" name="p5" value="2"> <span>Infinitas</span></label><p class="resp" hidden aria-live="polite"><b></b> MT se puede llevar a los dos lados de M.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Buscas una circunferencia que pase por P y sea tangente a dos rectas que se cortan. ¿Qué otro punto de ella conoces sin calcular nada?</legend><label><input type="radio" name="p6" value="0"> <span>El simétrico de P respecto a la bisectriz</span></label><label><input type="radio" name="p6" value="1"> <span>El punto donde se cortan las rectas</span></label><label><input type="radio" name="p6" value="2"> <span>El pie de la perpendicular por P</span></label><p class="resp" hidden aria-live="polite"><b></b> El centro está en la bisectriz, que es eje de simetría de la solución.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="5-1-potencia.html"><small>Capítulo anterior</small>5.1. Potencia. Eje y centro radical</a>
+  <a class="sig" href="8-1-punto-recta.html"><small>Siguiente capítulo publicado</small>8.1 y 8.2. El punto y la recta</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
