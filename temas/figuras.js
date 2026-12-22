@@ -1345,4 +1345,38 @@
     arrastrable(svg,$('ovl-c'),'C',function(m){mueve(O[1]-m.y);},function(dx,dy){mueve(b-2*dy);});
     aviso(svg,'arrastra C para cambiar el eje menor');
   })();
+
+  /* ---------- Curvas cíclicas: la ruleta rueda sobre una recta o una circunferencia ---------- */
+  (function(){
+    var svg=$('cic'); if(!svg) return;
+    var V=2*Math.PI, modo=0, t=3.6, sigue, bs=$('cic-e').querySelectorAll('button');   /* curva elegida y ángulo girado */
+    var M=[{r:26,x:53.3,y:150,fin:V},{r:21,R:63,s:1,fin:3*V},{r:25,R:100,s:-1,fin:4*V}], O=[135,120];
+    function e(c,r,a){return [c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)];}
+    function C(u){var m=M[modo]; return modo?e(O,m.R+m.s*m.r,u*m.r/m.R-V/4):[m.x+m.r*u,m.y-m.r];}
+    function Q(u){var m=M[modo]; return modo?e(O,m.R,u*m.r/m.R-V/4):[m.x+m.r*u,m.y];}   /* punto de contacto */
+    function B(u,g){                        /* punto de la ruleta que está a un ángulo g del contacto */
+      var m=M[modo], a=modo?u*m.r/m.R-V/4+(m.s>0?V/2:0):V/4; return e(C(u),m.r,a+(m.s<0?-g:g));
+    }
+    function traza(h,a,b){var d='',n=Math.max(2,Math.ceil(Math.abs(b-a)/.08)),i; for(i=0;i<=n;i++) d+=(i?'L':'M')+h(a+(b-a)*i/n).map(f).join(' ')+' '; return d;}
+    function P(u){return B(u,u);}
+    function dibuja(){
+      var m=M[modo], g=t-V*Math.floor(Math.max(0,t-1e-6)/V), c=C(t), q=Q(t), p=P(t), k=function(x){return B(t,x);};
+      $('cic-b').setAttribute('d',modo?traza(Q,0,m.fin):linea(8,m.y,262,m.y));
+      $('cic-r').setAttribute('d',traza(k,0,V)); $('cic-s').setAttribute('d',traza(P,0,t)); $('cic-n').setAttribute('d',traza(P,t,m.fin));
+      $('cic-m').setAttribute('d',traza(Q,t-g,t)+traza(k,0,g));
+      pos($('cic-c'),c[0],c[1]); pos($('cic-q'),q[0],q[1]); pos($('cic-p'),p[0],p[1]);
+      var w=[(p[0]-c[0])/m.r,(p[1]-c[1])/m.r]; txt($('cic-pl'),p[0]+13*w[0]-5,p[1]+13*w[1]+5); txt($('cic-cl'),c[0]-13*w[0]-5,c[1]-13*w[1]+5);
+      $('cic-t').textContent='Los dos arcos gruesos miden '+dec(g*10)+' mm';
+    }
+    function mueve(u){t=lim(u,0,M[modo].fin); dibuja();}
+    [].forEach.call(bs,function(b,i){b.addEventListener('click',function(){
+      modo=i; t=[3.6,8.6,8.2][i]; [].forEach.call(bs,function(c){c.setAttribute('aria-pressed',c===b?'true':'false');}); dibuja(); sigue();
+    });});
+    dibuja();
+    sigue=arrastrable(svg,$('cic-c'),'C',function(q){
+      var m=M[modo]; if(!modo){mueve((q.x-m.x)/m.r);return;}
+      var a=Math.atan2(q.y-O[1],q.x-O[0])+V/4-t*m.r/m.R; a-=V*Math.round(a/V); mueve(t+a*m.R/m.r);   /* por el camino corto, sin saltos */
+    },function(dx,dy){mueve(t+.15*(dx||dy));});
+    aviso(svg,'elige la curva y arrastra el centro C');
+  })();
 })();
