@@ -163,6 +163,8 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 .t-ref{stroke:var(--pencil);stroke-width:1;fill:none} /* líneas de referencia y auxiliares */
 .t-vm{stroke:var(--blue);stroke-width:2.6;fill:none} /* verdadera magnitud */
 .t-vmt{font:600 11px var(--sans);fill:var(--blue);text-anchor:middle}
+.t-pln{stroke:var(--blue);stroke-width:2;fill:none} /* trazas de un plano */
+.t-pl2{fill:rgba(47,127,193,.16);stroke:none}
 .t-pto{fill:var(--card);stroke:currentColor;stroke-width:1.4}
 .t-tra{fill:var(--red);stroke:var(--red);stroke-width:1.4} /* trazas */
 .t-pla{fill:rgba(47,127,193,.07);stroke:var(--pencil);stroke-width:.8}
