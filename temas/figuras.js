@@ -670,4 +670,36 @@
     });
     aviso(svg,'arrastra los puntos A,\u00a0B\u00a0y\u00a0C');
   })();
+
+  /* ---------- Caballera: la misma circunferencia en tres caras de un cubo ---------- */
+  (function(){
+    var svg=$('cel'); if(!svg) return;
+    var OX=178, OY=144, E=3.2, D=.5*Math.SQRT1_2, A=40, C=A/2, g=130; /* origen, unidades por mm, avance del eje Y, arista, radio y giro de P */
+    function q(p){return [OX-E*p[0]+E*D*p[1],OY-E*p[2]+E*D*p[1]];}
+    function l(m,n){m=q(m);n=q(n);return linea(m[0],m[1],n[0],n[1]);}
+    /* las tres caras: pasan un punto (u, w) de la cara frontal a su sitio en el cubo */
+    var K=[['p',function(u,w){return [u,A,w];}],['q',function(u,w){return [u,A-w,A];}],['s',function(u,w){return [A,A-u,w];}]];
+    function en(t){return [C+C*Math.cos(t*Math.PI/180),C+C*Math.sin(t*Math.PI/180)];}
+    $('cel-v').setAttribute('d',K.map(function(c){var a=c[1](0,0),b=c[1](A,0),d=c[1](A,A),e=c[1](0,A);return l(a,b)+l(b,d)+l(d,e)+l(e,a);}).join(''));
+    $('cel-c').setAttribute('d',K.map(function(c){
+      var d='', t, s; for(t=0;t<360;t+=4){s=en(t);s=q(c[1](s[0],s[1]));d+=(t?'L':'M')+f(s[0])+' '+f(s[1]);} return d+'Z';
+    }).join(''));
+    function dibuja(){
+      var e=en(g), r=[], d='';
+      K.forEach(function(c){
+        var o=c[1](C,C), p=c[1](e[0],e[1]), a=q(o), b=q(p), n=Math.hypot(b[0]-a[0],b[1]-a[1]);
+        d+=l(o,p); r.push(n/E); pos($('cel-'+c[0]),b[0],b[1]);
+        /* P lleva el rótulo hacia fuera; P′, encima; P″, a la izquierda: así no se pisan */
+        if(c[0]==='p') txt($('cel-pl'),b[0]+13*(b[0]-a[0])/n,b[1]+5+13*(b[1]-a[1])/n);
+        else txt($('cel-'+c[0]+'l'),b[0]+(c[0]==='q'?2:-19),b[1]+(c[0]==='q'?-8:5));
+      });
+      $('cel-r').setAttribute('d',d);
+      $('cel-t').textContent='El radio mide '+dec(r[0])+' mm en la cara frontal, '+dec(r[1])+' en la superior y '+dec(r[2])+' en la lateral';
+    }
+    dibuja();
+    arrastrable(svg,$('cel-p'),'P',function(m){
+      var c=q([C,A,C]); g=Math.atan2(c[1]-m.y,c[0]-m.x)*180/Math.PI; dibuja();
+    },function(dx,dy){g+=(dx||dy)>0?3:-3;dibuja();});
+    aviso(svg,'arrastra el punto P');
+  })();
 })();

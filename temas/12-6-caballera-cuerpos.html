@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.6 Caballera: cuerpos, formas planas y distancias · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Circunferencia en perspectiva caballera, cilindros y prismas, sección plana de un prisma y distancia entre dos puntos, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-12-axonometrico.html">Tema 12. Sistemas axonométrico y caballera</a></p>
+  <h1><span class="num-tema">Capítulo 12.6</span>Caballera: cuerpos, formas planas y distancias</h1>
+  <p class="lead">Antes de dibujar, elige bien la cara que va de frente. Todo lo que quede paralelo a ella saldrá sin deformar.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#formas">Formas planas</a><a href="#circunferencia">Circunferencia</a><a href="#cuerpos">Cuerpos</a><a href="#secciones">Secciones</a><a href="#distancias">Distancias</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: formas planas ===== -->
+<article class="sec art" id="formas">
+<h2>Formas planas</h2>
+<p>En la cara XOZ, y en cualquier plano paralelo a ella, la figura se dibuja igual que en geometría plana.</p>
+<p>En XOY y en YOZ se sitúan los vértices por coordenadas. Las del eje Y se multiplican por el coeficiente. Las paralelas se conservan, y también los puntos medios.</p>
+</article>
+
+<!-- ===== 2. Teoría: circunferencia, con figura interactiva ===== -->
+<article class="sec art" id="circunferencia">
+<h2>La circunferencia</h2>
+<figure class="fig lam"><svg id="cel" viewBox="0 0 270 240" role="img" aria-label="Cubo en caballera con una circunferencia igual en cada cara vista: al mover el punto P se comparan los radios dibujados">
+<path id="cel-v" class="t-out"/><path id="cel-c" class="t-pln"/><path id="cel-r" class="t-sol"/><circle id="cel-q" class="t-tra" r="3.2"/><circle id="cel-s" class="t-tra" r="3.2"/><circle id="cel-p" class="t-pto" r="4"/>
+<text id="cel-pl" class="t-p t-halo">P</text><text id="cel-ql" class="t-p t-halo">P′</text><text id="cel-sl" class="t-p t-halo">P″</text>
+</svg><p class="lectura" id="cel-t" aria-live="polite"></p><figcaption>Mueve P. Las tres circunferencias son iguales y tienen 20 mm de radio. En la cara frontal el radio se ve siempre igual. En las otras dos, el mismo radio cambia de longitud según su dirección, y por eso salen elipses. Las medidas son las del cubo, no las de tu pantalla.</figcaption></figure>
+<p>La elipse de una circunferencia situada en XOY se puede trazar por ocho puntos:</p>
+<ol class="steps">
+<li>Se dibuja el cuadrado circunscrito, que aquí es un paralelogramo, con sus diagonales y sus ejes. Los puntos medios de los lados son cuatro puntos de la elipse.</li>
+<li>Sobre el lado delantero, que está en verdadera magnitud, se traza media circunferencia. Con radios a 45° se obtienen S y T.</li>
+<li>Desde S y T se sube en vertical hasta el lado, y desde ahí se trazan paralelas al eje Y. Cortan a las diagonales en los otros cuatro puntos.</li>
+<li>Se unen los ocho puntos a mano alzada o con plantilla. En los puntos medios la elipse es tangente a los lados.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 320 243.2"  role="img" aria-label="Elipse de una circunferencia situada en la cara XOY, trazada por ocho puntos"><line class="t-lt" x1="179.2" y1="76.8" x2="12.8" y2="76.8"/><line class="t-lt" x1="179.2" y1="76.8" x2="256.13" y2="153.73"/><line class="t-lt" x1="179.2" y1="76.8" x2="179.2" y2="38.4"/><line class="t-ref" x1="88.57" y1="133.37" x2="43.31" y2="88.11"/><line class="t-ref" x1="216.57" y1="133.37" x2="88.57" y2="133.37"/><line class="t-ref" x1="171.31" y1="88.11" x2="216.57" y2="133.37"/><line class="t-ref" x1="43.31" y1="88.11" x2="171.31" y2="88.11"/><line class="t-ref" x1="88.57" y1="133.37" x2="171.31" y2="88.11"/><line class="t-ref" x1="216.57" y1="133.37" x2="43.31" y2="88.11"/><line class="t-ref" x1="65.94" y1="110.74" x2="193.94" y2="110.74"/><line class="t-ref" x1="152.57" y1="133.37" x2="107.31" y2="88.11"/><path class="t-aux" d="M88.57 133.37 A64.0 64.0 0 0 0 216.57 133.37"/><line class="t-aux" x1="107.31" y1="178.62" x2="107.31" y2="133.37"/><line class="t-aux" x1="107.31" y1="133.37" x2="68.69" y2="94.74"/><line class="t-aux" x1="197.82" y1="178.62" x2="197.82" y2="133.37"/><line class="t-aux" x1="197.82" y1="133.37" x2="159.2" y2="94.74"/><path class="t-sol" d="M65.94 110.74 L67.68 112.32 L69.71 113.89 L72.04 115.45 L74.66 116.98 L77.54 118.48 L80.68 119.94 L84.06 121.36 L87.66 122.73 L91.46 124.04 L95.46 125.29 L99.62 126.46 L103.93 127.56 L108.37 128.57 L112.91 129.5 L117.54 130.34 L122.22 131.08 L126.95 131.72 L131.68 132.26 L136.41 132.7 L141.11 133.02 L145.75 133.24 L150.32 133.35 L154.79 133.35 L159.13 133.24 L163.34 133.02 L167.38 132.7 L171.24 132.26 L174.9 131.72 L178.33 131.08 L181.54 130.34 L184.49 129.5 L187.17 128.57 L189.58 127.56 L191.7 126.46 L193.51 125.29 L195.02 124.04 L196.21 122.73 L197.07 121.36 L197.61 119.94 L197.82 118.48 L197.7 116.98 L197.25 115.45 L196.47 113.89 L195.36 112.32 L193.94 110.74 L192.21 109.16 L190.17 107.59 L187.84 106.04 L185.22 104.5 L182.34 103.0 L179.2 101.54 L175.83 100.12 L172.23 98.75 L168.42 97.44 L164.42 96.2 L160.26 95.02 L155.95 93.93 L151.51 92.91 L146.97 91.98 L142.35 91.15 L137.66 90.4 L132.94 89.76 L128.2 89.22 L123.47 88.79 L118.77 88.46 L114.13 88.24 L109.56 88.13 L105.09 88.13 L100.75 88.24 L96.54 88.46 L92.5 88.79 L88.64 89.22 L84.99 89.76 L81.55 90.4 L78.35 91.15 L75.39 91.98 L72.71 92.91 L70.3 93.93 L68.19 95.02 L66.37 96.2 L64.86 97.44 L63.68 98.75 L62.81 100.12 L62.27 101.54 L62.06 103.0 L62.18 104.5 L62.64 106.04 L63.41 107.59 L64.52 109.16Z"/><circle class="t-pto" cx="107.31" cy="178.62" r="2.24"/><circle class="t-pto" cx="197.82" cy="178.62" r="2.24"/><circle class="t-pto" cx="65.94" cy="110.74" r="2.24"/><circle class="t-pto" cx="100.69" cy="126.74" r="2.24"/><circle class="t-pto" cx="152.57" cy="133.37" r="2.24"/><circle class="t-pto" cx="191.2" cy="126.74" r="2.24"/><circle class="t-pto" cx="193.94" cy="110.74" r="2.24"/><circle class="t-pto" cx="159.2" cy="94.74" r="2.24"/><circle class="t-pto" cx="107.31" cy="88.11" r="2.24"/><circle class="t-pto" cx="68.69" cy="94.74" r="2.24"/><circle class="t-pto" cx="129.94" cy="110.74" r="2.24"/><circle class="t-pto" cx="179.2" cy="76.8" r="2.24"/><text class="t-p t-halo" x="10.26" y="68.27" style="text-anchor:start">X</text><text class="t-p t-halo" x="261.89" y="157.25" style="text-anchor:start">Y</text><text class="t-p t-halo" x="184.96" y="41.92" style="text-anchor:start">Z</text><text class="t-p t-halo" x="114.9" y="173.98" style="text-anchor:start">S</text><text class="t-p t-halo" x="181.75" y="170.6" style="text-anchor:start">T</text><text class="t-p t-halo" x="126.65" y="123.53" style="text-anchor:start">C</text><text class="t-p t-halo" x="186.79" y="72.16" style="text-anchor:start">O</text></svg><figcaption>La media circunferencia auxiliar va a trazos. La elipse, en rojo.</figcaption></figure>
+</article>
+
+<!-- ===== 3. Teoría: cuerpos ===== -->
+<article class="sec art" id="cuerpos">
+<h2>Cuerpos</h2>
+<p>Los prismas y las pirámides se construyen como en <a href="12-3-axonometria-cuerpos.html#cuerpos">axonometría</a>: la base en su cara y las alturas paralelas al tercer eje. En los cuerpos con curvas cambia el orden:</p>
+<ul class="rules">
+<li><b>Base paralela a XOZ</b><span>las dos bases son circunferencias. Los centros están en una paralela al eje Y, separados la longitud del cilindro ya reducida.</span></li>
+<li><b>Contorno</b><span>son las dos tangentes comunes, paralelas al eje Y. Los puntos de tangencia están en el diámetro perpendicular a esa dirección.</span></li>
+</ul>
+<figure class="fig lam"><svg viewBox="0 0 276 258"  role="img" aria-label="Cilindro en caballera con las bases paralelas a la cara XOZ"><line class="t-lt" x1="156" y1="150" x2="24" y2="150"/><line class="t-lt" x1="156.0" y1="150.0" x2="236.61" y2="230.61"/><line class="t-lt" x1="156" y1="150" x2="156" y2="24"/><path class="t-out" d="M123.94 56.06 A48 48 0 0 0 56.06 123.94"/><path class="t-hid" d="M56.06 123.94 A48 48 0 0 0 123.94 56.06"/><circle class="t-out" cx="145.15" cy="145.15" r="48"/><line class="t-aux" x1="90.0" y1="90.0" x2="145.15" y2="145.15"/><line class="t-out" x1="123.94" y1="56.06" x2="179.1" y2="111.21"/><line class="t-out" x1="56.06" y1="123.94" x2="111.21" y2="179.1"/><circle class="t-pto" cx="90.0" cy="90.0" r="2.10"/><circle class="t-pto" cx="145.15" cy="145.15" r="2.10"/><circle class="t-pto" cx="156" cy="150" r="2.10"/><text class="t-p t-halo" x="21.62" y="142.0" style="text-anchor:start">X</text><text class="t-p t-halo" x="242.01" y="233.91" style="text-anchor:start">Y</text><text class="t-p t-halo" x="161.4" y="27.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="87.62" y="82.0" style="text-anchor:start">C</text><text class="t-p t-halo" x="126.7" y="165.6" style="text-anchor:start">C′</text><text class="t-p t-halo" x="163.11" y="145.65" style="text-anchor:start">O</text></svg><figcaption>Cilindro con las bases paralelas a XOZ. La parte oculta de la base de atrás va a trazos.</figcaption></figure>
+</article>
+
+<!-- ===== 4. Teoría: secciones ===== -->
+<article class="sec art" id="secciones">
+<h2>Sección de un prisma por un plano</h2>
+<p>Si las caras del prisma son paralelas a las del triedro, cada lado de la sección es paralelo a una traza del plano α:</p>
+<ul class="rules">
+<li><b>Caras paralelas a XOZ</b><span>el lado es paralelo a α<sub>2</sub>.</span></li>
+<li><b>Caras paralelas a YOZ</b><span>el lado es paralelo a α<sub>3</sub>.</span></li>
+<li><b>Caras paralelas a XOY</b><span>el lado es paralelo a α<sub>1</sub>.</span></li>
+</ul>
+<p>Con un solo punto de la sección se pueden trazar los demás. El ejercicio resuelto está hecho así.</p>
+</article>
+
+<!-- ===== 5. Teoría: distancias ===== -->
+<article class="sec art" id="distancias">
+<h2>Distancia entre dos puntos</h2>
+<p>Si los dos puntos tienen la misma coordenada y, la distancia se mide directamente en el dibujo. Si no, se construyen dos triángulos rectángulos con medidas reales:</p>
+<ol class="steps">
+<li>Se miden las diferencias entre A y B en cada eje. La del eje Y se divide entre el coeficiente.</li>
+<li>Con catetos x e y se obtiene d<sub>1</sub>, la longitud real de A<sub>1</sub>B<sub>1</sub>.</li>
+<li>Con catetos d<sub>1</sub> y z se obtiene d.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 387 240"  role="img" aria-label="Distancia entre dos puntos en caballera: dos triángulos rectángulos con las diferencias reales de coordenadas"><line class="t-lt" x1="165" y1="144" x2="18" y2="144"/><line class="t-lt" x1="165.0" y1="144.0" x2="232.88" y2="211.88"/><line class="t-lt" x1="165" y1="144" x2="165" y2="18"/><line class="t-ref" x1="69.73" y1="132.73" x2="69.73" y2="156.73"/><line class="t-ref" x1="171.43" y1="96.43" x2="171.43" y2="186.43"/><line class="t-out" x1="69.73" y1="132.73" x2="171.43" y2="96.43"/><line class="t-aux" x1="69.73" y1="156.73" x2="171.43" y2="186.43"/><line class="t-ref" x1="69.73" y1="156.73" x2="141.73" y2="156.73"/><line class="t-ref" x1="141.73" y1="156.73" x2="171.43" y2="186.43"/><line class="t-ref" x1="69.73" y1="132.73" x2="171.43" y2="162.43"/><line class="t-out" x1="297" y1="192" x2="369" y2="192"/><line class="t-out" x1="369" y1="192" x2="369" y2="108"/><line class="t-aux" x1="297" y1="192" x2="369" y2="108"/><line class="t-out" x1="369" y1="108" x2="318.89" y2="65.05"/><line class="t-sol" x1="297" y1="192" x2="318.89" y2="65.05"/><path class="t-ang" d="M363.0 192.0 L363.0 186.0 L369.0 186.0"/><path class="t-ang" d="M365.1 112.56 L360.54 108.65 L364.44 104.1"/><circle class="t-tra" cx="69.73" cy="132.73" r="2.10"/><circle class="t-pto" cx="69.73" cy="156.73" r="2.10"/><circle class="t-tra" cx="171.43" cy="96.43" r="2.10"/><circle class="t-pto" cx="171.43" cy="186.43" r="2.10"/><circle class="t-pto" cx="165" cy="144" r="2.10"/><text class="t-p t-halo" x="15.62" y="136.0" style="text-anchor:start">X</text><text class="t-p t-halo" x="238.28" y="215.18" style="text-anchor:start">Y</text><text class="t-p t-halo" x="170.4" y="21.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="330.62" y="184.0" style="text-anchor:start">x</text><text class="t-p t-halo" x="374.4" y="153.3" style="text-anchor:start">y</text><text class="t-p t-halo" x="351.06" y="82.17" style="text-anchor:start">z</text><text class="t-p t-halo" x="312.99" y="134.85" style="text-anchor:start">d</text><text class="t-p t-halo" x="342.24" y="156.47" style="text-anchor:start">d<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="54.49" y="133.0" style="text-anchor:start">A</text><text class="t-p t-halo" x="48.73" y="160.03" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="176.83" y="99.73" style="text-anchor:start">B</text><text class="t-p t-halo" x="176.83" y="189.73" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="149.93" y="136.48" style="text-anchor:start">O</text></svg><figcaption>A la derecha, los triángulos con las medidas reales. El cateto y mide el doble que en la perspectiva.</figcaption></figure>
+<p>En este dibujo, x&nbsp;=&nbsp;24, y&nbsp;=&nbsp;28, z&nbsp;=&nbsp;22 mm. Sale d<sub>1</sub>&nbsp;=&nbsp;36,9 mm y d&nbsp;=&nbsp;42,9 mm.</p>
+</article>
+
+<!-- ===== 6. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Un prisma recto se apoya en la cara XOY. En una caballera de coeficiente 1/2, dibuja la parte del prisma que queda entre su base y el plano α.</p>
+<figure class="fig lam"><svg viewBox="0 0 396 336"  role="img" aria-label="Datos: el plano alfa y la base del prisma"><line class="t-lt" x1="246" y1="186" x2="15" y2="186"/><line class="t-lt" x1="246.0" y1="186.0" x2="377.52" y2="317.52"/><line class="t-lt" x1="246" y1="186" x2="246" y2="15"/><line class="t-pln" x1="36.0" y1="186.0" x2="362.67" y2="302.67"/><line class="t-pln" x1="36.0" y1="186.0" x2="246.0" y2="36.0"/><line class="t-pln" x1="362.67" y1="302.67" x2="246.0" y2="36.0"/><line class="t-out" x1="190.67" y1="232.67" x2="256.67" y2="232.67"/><line class="t-out" x1="256.67" y1="232.67" x2="226.97" y2="202.97"/><line class="t-out" x1="226.97" y1="202.97" x2="160.97" y2="202.97"/><line class="t-out" x1="160.97" y1="202.97" x2="190.67" y2="232.67"/><circle class="t-pto" cx="246" cy="186" r="2.10"/><text class="t-p t-halo" x="12.62" y="178.0" style="text-anchor:start">X</text><text class="t-p t-halo" x="382.92" y="320.82" style="text-anchor:start">Y</text><text class="t-p t-halo" x="251.4" y="18.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="48.99" y="211.79" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="212.85" y="39.52" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="301.67" y="145.97" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="253.11" y="181.65" style="text-anchor:start">O</text></svg><figcaption>Datos: el plano α, por sus trazas, y la base del prisma.</figcaption></figure>
+<h3>El primer lado</h3>
+<ol class="steps">
+<li>Se prolonga el lado delantero de la base hasta cortar a α<sub>1</sub> en M. Ese punto está en α y en el plano de la cara delantera.</li>
+<li>La cara delantera es paralela a XOZ. Por M se traza una paralela a α<sub>2</sub>.</li>
+<li>Donde corta a las dos aristas verticales de delante están A y B.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 396 336"  role="img" aria-label="El lado AB de la sección, paralelo a la traza alfa dos"><line class="t-lt" x1="246" y1="186" x2="15" y2="186"/><line class="t-lt" x1="246.0" y1="186.0" x2="377.52" y2="317.52"/><line class="t-lt" x1="246" y1="186" x2="246" y2="15"/><line class="t-pln" x1="36.0" y1="186.0" x2="362.67" y2="302.67"/><line class="t-pln" x1="36.0" y1="186.0" x2="246.0" y2="36.0"/><line class="t-pln" x1="362.67" y1="302.67" x2="246.0" y2="36.0"/><line class="t-out" x1="190.67" y1="232.67" x2="256.67" y2="232.67"/><line class="t-out" x1="256.67" y1="232.67" x2="226.97" y2="202.97"/><line class="t-out" x1="226.97" y1="202.97" x2="160.97" y2="202.97"/><line class="t-out" x1="160.97" y1="202.97" x2="190.67" y2="232.67"/><line class="t-ref" x1="190.67" y1="232.67" x2="166.67" y2="232.67"/><line class="t-aux" x1="166.67" y1="232.67" x2="256.67" y2="168.38"/><line class="t-ref" x1="190.67" y1="232.67" x2="190.67" y2="215.53"/><line class="t-ref" x1="256.67" y1="232.67" x2="256.67" y2="168.38"/><circle class="t-pto" cx="166.67" cy="232.67" r="2.10"/><circle class="t-tra" cx="190.67" cy="215.53" r="2.10"/><circle class="t-tra" cx="256.67" cy="168.38" r="2.10"/><circle class="t-pto" cx="246" cy="186" r="2.10"/><text class="t-p t-halo" x="12.62" y="178.0" style="text-anchor:start">X</text><text class="t-p t-halo" x="382.92" y="320.82" style="text-anchor:start">Y</text><text class="t-p t-halo" x="251.4" y="18.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="48.99" y="211.79" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="212.85" y="39.52" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="301.67" y="145.97" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="148.01" y="246.79" style="text-anchor:start">M</text><text class="t-p t-halo" x="203.54" y="223.95" style="text-anchor:start">A</text><text class="t-p t-halo" x="262.07" y="171.68" style="text-anchor:start">B</text><text class="t-p t-halo" x="237.25" y="204.08" style="text-anchor:start">O</text></svg><figcaption>La recta MB es la intersección de α con el plano de la cara delantera.</figcaption></figure>
+<h3>El resto</h3>
+<ol class="steps">
+<li>Por A y por B se trazan paralelas a α<sub>3</sub>. En las aristas de atrás dan D y C.</li>
+<li>Se une C con D. Como comprobación, CD tiene que ser paralelo a AB.</li>
+<li>Se ven la sección, la cara delantera y la de la izquierda. Las tres aristas que salen del vértice de la base situado bajo C quedan ocultas.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 396 336"  role="img" aria-label="El prisma cortado por el plano alfa"><line class="t-lt" x1="246" y1="186" x2="15" y2="186"/><line class="t-lt" x1="246.0" y1="186.0" x2="377.52" y2="317.52"/><line class="t-lt" x1="246" y1="186" x2="246" y2="15"/><line class="t-pln" x1="36.0" y1="186.0" x2="362.67" y2="302.67"/><line class="t-pln" x1="36.0" y1="186.0" x2="246.0" y2="36.0"/><line class="t-pln" x1="362.67" y1="302.67" x2="246.0" y2="36.0"/><line class="t-out" x1="190.67" y1="232.67" x2="256.67" y2="232.67"/><line class="t-hid" x1="256.67" y1="232.67" x2="226.97" y2="202.97"/><line class="t-hid" x1="226.97" y1="202.97" x2="160.97" y2="202.97"/><line class="t-out" x1="160.97" y1="202.97" x2="190.67" y2="232.67"/><line class="t-ref" x1="190.67" y1="232.67" x2="166.67" y2="232.67"/><line class="t-aux" x1="166.67" y1="232.67" x2="190.67" y2="215.53"/><line class="t-out" x1="190.67" y1="232.67" x2="190.67" y2="215.53"/><line class="t-sol" x1="190.67" y1="215.53" x2="256.67" y2="168.38"/><line class="t-out" x1="256.67" y1="232.67" x2="256.67" y2="168.38"/><line class="t-sol" x1="256.67" y1="168.38" x2="226.97" y2="100.5"/><line class="t-hid" x1="226.97" y1="202.97" x2="226.97" y2="100.5"/><line class="t-sol" x1="226.97" y1="100.5" x2="160.97" y2="147.65"/><line class="t-out" x1="160.97" y1="202.97" x2="160.97" y2="147.65"/><line class="t-sol" x1="160.97" y1="147.65" x2="190.67" y2="215.53"/><circle class="t-pto" cx="166.67" cy="232.67" r="2.10"/><circle class="t-tra" cx="190.67" cy="215.53" r="2.10"/><circle class="t-tra" cx="256.67" cy="168.38" r="2.10"/><circle class="t-tra" cx="226.97" cy="100.5" r="2.10"/><circle class="t-tra" cx="160.97" cy="147.65" r="2.10"/><circle class="t-pto" cx="246" cy="186" r="2.10"/><text class="t-p t-halo" x="12.62" y="178.0" style="text-anchor:start">X</text><text class="t-p t-halo" x="382.92" y="320.82" style="text-anchor:start">Y</text><text class="t-p t-halo" x="251.4" y="18.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="48.99" y="211.79" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="212.85" y="39.52" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="301.67" y="145.97" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="148.01" y="246.79" style="text-anchor:start">M</text><text class="t-p t-halo" x="203.54" y="223.95" style="text-anchor:start">A</text><text class="t-p t-halo" x="262.07" y="171.68" style="text-anchor:start">B</text><text class="t-p t-halo" x="224.59" y="92.5" style="text-anchor:start">C</text><text class="t-p t-halo" x="145.73" y="147.92" style="text-anchor:start">D</text><text class="t-p t-halo" x="237.25" y="204.08" style="text-anchor:start">O</text></svg><figcaption>La sección es el paralelogramo ABCD.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: las alturas sobre la base son A&nbsp;=&nbsp;5,7, B&nbsp;=&nbsp;21,4, C&nbsp;=&nbsp;34,2 y D&nbsp;=&nbsp;18,4 mm.</p>
+<p class="nota">Por si quieres repetirlo, en milímetros reales: α corta a los ejes a 70 mm de O en X, a 110 mm en Y y a 50 mm en Z. La base va de x = 12 a x = 34 y de y = 16 a y = 44. Las medidas de Y hay que reducirlas a la mitad.</p>
+</article>
+
+<!-- ===== 7. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios en caballera: un prisma cortado por un plano, una circunferencia y la distancia entre dos puntos. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Cuerpos, formas planas y distancias en caballera</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Caballera-cuerpos.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 8. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>Una pieza tiene un taladro cilíndrico. ¿En qué cara conviene colocar su circunferencia?</legend><label><input type="radio" name="p1" value="0"> <span>Paralela a XOY</span></label><label><input type="radio" name="p1" value="1"> <span>Paralela a XOZ</span></label><label><input type="radio" name="p1" value="2"> <span>Paralela a YOZ</span></label><p class="resp" hidden aria-live="polite"><b></b> Así se ve como una circunferencia y se traza con compás.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Sirve el óvalo isométrico para una circunferencia de la cara XOY en caballera?</legend><label><input type="radio" name="p2" value="0"> <span>Sí, siempre</span></label><label><input type="radio" name="p2" value="1"> <span>No, porque el cuadrado circunscrito no se ve como un rombo de 60°</span></label><label><input type="radio" name="p2" value="2"> <span>Solo si el coeficiente es 1/2</span></label><p class="resp" hidden aria-live="polite"><b></b> El óvalo isométrico necesita un rombo con ángulos de 60° y 120°. Aquí hay que dibujar la elipse.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿En qué puntos toca la elipse a los lados del paralelogramo circunscrito?</legend><label><input type="radio" name="p3" value="0"> <span>En los vértices</span></label><label><input type="radio" name="p3" value="1"> <span>En los puntos medios de los lados</span></label><label><input type="radio" name="p3" value="2"> <span>Depende del coeficiente</span></label><p class="resp" hidden aria-live="polite"><b></b> La circunferencia toca al cuadrado en los puntos medios, y los puntos medios se conservan en la perspectiva.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Un plano α corta a un prisma. ¿A qué traza es paralelo el lado que queda en una cara frontal?</legend><label><input type="radio" name="p4" value="0"> <span>A α<sub>1</sub></span></label><label><input type="radio" name="p4" value="1"> <span>A α<sub>2</sub></span></label><label><input type="radio" name="p4" value="2"> <span>A α<sub>3</sub></span></label><p class="resp" hidden aria-live="polite"><b></b> La cara frontal es paralela a XOZ, y α corta a los planos paralelos según rectas paralelas.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Con coeficiente 1/2, dos puntos se separan 15 mm en el dibujo en la dirección del eje Y. ¿Cuál es la separación real?</legend><label><input type="radio" name="p5" value="0"> <span>7,5 mm</span></label><label><input type="radio" name="p5" value="1"> <span>15 mm</span></label><label><input type="radio" name="p5" value="2"> <span>30 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Se divide la medida del dibujo entre el coeficiente: 15 entre 1/2.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Qué distancia se puede medir directamente en el dibujo?</legend><label><input type="radio" name="p6" value="0"> <span>La de dos puntos con la misma x</span></label><label><input type="radio" name="p6" value="1"> <span>La de dos puntos con la misma y</span></label><label><input type="radio" name="p6" value="2"> <span>La de dos puntos con la misma z</span></label><p class="resp" hidden aria-live="polite"><b></b> Si tienen la misma y, están en un plano paralelo a XOZ, y ahí todo se ve en verdadera magnitud.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="12-5-caballera-intersecciones.html"><small>Capítulo anterior</small>12.5. Caballera: intersecciones y paralelismo</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
