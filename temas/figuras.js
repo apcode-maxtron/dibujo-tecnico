@@ -569,4 +569,40 @@
     });
     aviso(svg,'arrastra los puntos A,\u00a0B\u00a0y\u00a0C');
   })();
+
+  /* ---------- Axonometría: sección de un cubo por el plano que pasa por tres puntos ---------- */
+  (function(){
+    var svg=$('sco'); if(!svg) return;
+    var OX=135, OY=119, E=2.6, A=40, K=Math.sqrt(3)/2;             /* vértice O, unidades por milímetro y arista en mm */
+    var p=22, c=8, r=6;                                            /* P=(A,p,A), Q=(c,A,A), R=(A,r,0) */
+    function q(v){return [OX+E*K*(v[1]-v[0]),OY-E*(v[2]-(v[0]+v[1])/2)];}
+    function l(m,n){m=q(m);n=q(n);return linea(m[0],m[1],n[0],n[1]);}
+    function largo(m,n){return dec(Math.hypot(m[0]-n[0],m[1]-n[1],m[2]-n[2]));}
+    var O=[0,0,0], X=[A,0,0], Y=[0,A,0], Z=[0,0,A], XY=[A,A,0], YZ=[0,A,A], XZ=[A,0,A], V=[A,A,A];
+    $('sco-o').setAttribute('d',l(O,X)+l(O,Y)+l(O,Z));
+    $('sco-v').setAttribute('d',l(X,XY)+l(XY,Y)+l(Y,YZ)+l(YZ,Z)+l(Z,XZ)+l(XZ,X)+l(XY,V)+l(YZ,V)+l(XZ,V));
+    function pon(id,v,dx,dy){var s=q(v);pos($('sco-'+id),s[0],s[1]);if(dx!==undefined)txt($('sco-'+id+'l'),s[0]+dx,s[1]+dy);}
+    function dibuja(){
+      var P=[A,p,A], Q=[c,A,A], R=[A,r,0], S, T, U=null, vis='', oc='';
+      var y=r+A*(A-p)/(A-c);                                       /* donde la paralela a PQ por R corta al eje Y */
+      if(r>=A) S=[P,Q,R];
+      else if(y>=A){T=[A-(A-r)*(A-c)/(A-p),A,0]; S=[P,Q,T,R];}
+      else {T=[0,y,0]; U=[0,A,(A-y)*A/(p-r)]; S=[P,Q,U,T,R];}
+      S.forEach(function(m,i){
+        var n=S[(i+1)%S.length], ve=[0,1,2].some(function(k){return Math.abs(m[k]-A)<1e-6&&Math.abs(n[k]-A)<1e-6;});
+        if(ve) vis+=l(m,n); else oc+=l(m,n);
+      });
+      $('sco-s').setAttribute('d',vis); $('sco-h').setAttribute('d',oc);
+      $('sco-u').style.display=U?'':'none';
+      pon('m',T||R); if(U) pon('u',U);
+      pon('p',P,4,-10); pon('q',Q,-14,-10); pon('r',R,-16,14);
+      $('sco-t').textContent='Sección de '+S.length+' lados · PQ\u00a0=\u00a0'+largo(P,Q)+'\u00a0mm · PR\u00a0=\u00a0'+largo(P,R)+'\u00a0mm';
+    }
+    dibuja();
+    /* P y R se mueven en la dirección del eje Y; Q, en la del eje X */
+    arrastrable(svg,$('sco-p'),'P',function(m){var o=q([A,0,A]);p=lim(((m.x-o[0])*K+(m.y-o[1])*.5)/E,4,32);dibuja();},function(dx,dy){p=lim(p+(dx+dy>0?1:-1),4,32);dibuja();});
+    arrastrable(svg,$('sco-q'),'Q',function(m){var o=q([0,A,A]);c=lim(((o[0]-m.x)*K+(m.y-o[1])*.5)/E,4,32);dibuja();},function(dx,dy){c=lim(c+(dy-dx>0?1:-1),4,32);dibuja();});
+    arrastrable(svg,$('sco-r'),'R',function(m){var o=q([A,0,0]);r=lim(((m.x-o[0])*K+(m.y-o[1])*.5)/E,0,A);if(r>A-1)r=A;dibuja();},function(dx,dy){r=lim(r+(dx+dy>0?1:-1),0,A);dibuja();});
+    aviso(svg,'arrastra los puntos P,\u00a0Q\u00a0y\u00a0R');
+  })();
 })();
