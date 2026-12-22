@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.2 y 9.3 Paralelismo y perpendicularidad en diédrico · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Paralelismo y perpendicularidad en sistema diédrico: rectas y planos paralelos, recta perpendicular a un plano y plano perpendicular a una recta, con un ejercicio resuelto, una lámina con solución y autoevaluación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-09-diedrico-2.html">Tema 9. Sistema diédrico II</a></p>
+  <h1><span class="num-tema">Capítulos 9.2 y 9.3</span>Paralelismo y perpendicularidad</h1>
+  <p class="lead">Cómo se reconocen en las proyecciones y cómo se trazan por un punto. Son el paso previo para medir distancias.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#paralelismo">Paralelismo</a><a href="#perpendicularidad">Perpendicularidad</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: paralelismo ===== -->
+<article class="sec art" id="paralelismo">
+<h2>Paralelismo</h2>
+<p>El paralelismo se conserva al proyectar. Lo que es paralelo en el espacio, se ve paralelo en las dos vistas.</p>
+<div class="figs">
+<figure class="fig"><svg viewBox="0 0 232 248"  role="img" aria-label="Dos rectas paralelas"><line class="t-lt" x1="4" y1="128" x2="228" y2="128"/><line class="t-lt" x1="4" y1="134.4" x2="24" y2="134.4"/><line class="t-lt" x1="228" y1="134.4" x2="208" y2="134.4"/><line class="t-out" x1="28" y1="160" x2="116" y2="221.6"/><line class="t-out" x1="28" y1="96" x2="116" y2="43.2"/><text class="t-p" x="120" y="230.0" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="120" y="46.0" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="108" y1="144" x2="196" y2="205.6"/><line class="t-out" x1="108" y1="108" x2="196" y2="55.2"/><text class="t-p" x="200" y="214.0" style="text-anchor:start">s<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="200" y="58.0" style="text-anchor:start">s<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Rectas paralelas: r<sub>1</sub> es paralela a s<sub>1</sub>, y r<sub>2</sub> a s<sub>2</sub>.</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 232 248"  role="img" aria-label="Dos planos paralelos"><line class="t-lt" x1="4" y1="128" x2="228" y2="128"/><line class="t-lt" x1="4" y1="134.4" x2="24" y2="134.4"/><line class="t-lt" x1="228" y1="134.4" x2="208" y2="134.4"/><line class="t-pln" x1="24" y1="128" x2="148" y2="214.8"/><line class="t-pln" x1="24" y1="128" x2="136" y2="27.2"/><text class="t-p" x="154.0" y="222.0" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="142.0" y="28" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-pln" x1="84" y1="128" x2="200" y2="209.2"/><line class="t-pln" x1="84" y1="128" x2="192" y2="30.8"/><text class="t-p" x="206.0" y="214.0" style="text-anchor:start">β<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="198.0" y="32" style="text-anchor:start">β<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Planos paralelos: α<sub>1</sub> es paralela a β<sub>1</sub>, y α<sub>2</sub> a β<sub>2</sub>.</figcaption></figure>
+</div>
+<p>Una recta es paralela a un plano cuando es paralela a alguna recta contenida en él. No hace falta que lo sea a sus trazas.</p>
+<p><b>Dos excepciones.</b> Las rectas de perfil siempre tienen las proyecciones paralelas entre sí, y los planos paralelos a la línea de tierra, las trazas. En esos casos hay que comprobarlo en la vista de perfil.</p>
+</article>
+
+<!-- ===== 2. Teoría: perpendicularidad ===== -->
+<article class="sec art" id="perpendicularidad">
+<h2>Perpendicularidad</h2>
+<p>Un ángulo recto no suele verse recto en las proyecciones. Hay una regla que sí se cumple siempre, y es la que se usa:</p>
+<figure class="fig lam"><svg viewBox="0 0 266.8 294.4"  role="img" aria-label="Recta perpendicular a un plano"><line class="t-lt" x1="4.6" y1="156.4" x2="262.2" y2="156.4"/><line class="t-lt" x1="4.6" y1="163.76" x2="27.6" y2="163.76"/><line class="t-lt" x1="262.2" y1="163.76" x2="239.2" y2="163.76"/><line class="t-pln" x1="32.2" y1="156.4" x2="225.4" y2="272.32"/><line class="t-pln" x1="32.2" y1="156.4" x2="197.8" y2="23.92"/><text class="t-p" x="232.3" y="278.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="204.7" y="25.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="151.8" y1="228.16" x2="186.3" y2="170.66"/><line class="t-out" x1="128.8" y1="79.12" x2="184.0" y2="148.12"/><text class="t-p" x="190.9" y="181.7" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="189.52" y="142.6" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><path class="t-ang" d="M157.95 217.9 L147.7 211.75 L141.54 222.01"/><path class="t-ang" d="M136.27 88.46 L126.93 95.93 L119.46 86.59"/></svg><figcaption>Si r es perpendicular al plano α, r<sub>1</sub> es perpendicular a α<sub>1</sub>, y r<sub>2</sub> es perpendicular a α<sub>2</sub>.</figcaption></figure>
+<p>Al revés, la regla sirve para reconocer la perpendicularidad con cualquier plano que no sea paralelo a la línea de tierra. Con esos planos, r es de perfil y hace falta la tercera vista.</p>
+<h3>Plano perpendicular a una recta por un punto</h3>
+<ol class="steps">
+<li>Por P se traza una horizontal del plano: h<sub>1</sub> perpendicular a r<sub>1</sub>, y h<sub>2</sub> paralela a la línea de tierra.</li>
+<li>Se halla su traza vertical, V<sub>2</sub>.</li>
+<li>Por V<sub>2</sub> se traza α<sub>2</sub>, perpendicular a r<sub>2</sub>, hasta la línea de tierra.</li>
+<li>Desde ese punto se traza α<sub>1</sub>, perpendicular a r<sub>1</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 270 240"  role="img" aria-label="Plano que pasa por un punto y es perpendicular a una recta"><line class="t-lt" x1="6" y1="126" x2="264" y2="126"/><line class="t-lt" x1="6" y1="130.8" x2="21" y2="130.8"/><line class="t-lt" x1="264" y1="130.8" x2="249" y2="130.8"/><line class="t-out" x1="195" y1="228" x2="249" y2="150.86"/><line class="t-out" x1="195" y1="15" x2="249" y2="75.0"/><text class="t-p" x="249" y="147" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="253.5" y="78" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-aux" x1="99.0" y1="126" x2="180" y2="182.7"/><line class="t-aux" x1="99.0" y1="90" x2="180" y2="90"/><line class="t-ref" x1="99.0" y1="126" x2="99.0" y2="90"/><circle class="t-pto" cx="99.0" cy="126" r="2.10"/><circle class="t-tra" cx="99.0" cy="90" r="2.10"/><text class="t-p" x="177" y="192" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="183" y="87" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="76.5" y="87.6" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-sol" x1="59.0" y1="126" x2="171" y2="204.4"/><line class="t-sol" x1="59.0" y1="126" x2="171" y2="25.2"/><text class="t-p" x="174" y="213" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="175.5" y="24" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="159" y1="90" x2="159" y2="168"/><circle class="t-pto" cx="159" cy="168" r="2.10"/><text class="t-p" x="153" y="186" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="159" cy="90" r="2.10"/><text class="t-p" x="156" y="83.4" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>El plano α, en rojo, pasa por P y es perpendicular a r.</figcaption></figure>
+<h3>Los otros dos casos</h3>
+<ul class="rules">
+<li><b>Dos planos son perpendiculares</b><span>si uno de ellos contiene una recta perpendicular al otro.</span></li>
+<li><b>Dos rectas son perpendiculares</b><span>si una de ellas está contenida en un plano perpendicular a la otra. Pueden cortarse o cruzarse.</span></li>
+</ul>
+</article>
+
+<!-- ===== 3. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Se dan el plano α y el punto P. Se pide: a) el plano β que pasa por P y es paralelo a α; b) la recta r que pasa por P y es perpendicular a α, y el punto Q donde lo corta.</p>
+<figure class="fig lam"><svg viewBox="0 0 270 240"  role="img" aria-label="Datos: plano y punto"><line class="t-lt" x1="6" y1="126" x2="264" y2="126"/><line class="t-lt" x1="6" y1="130.8" x2="21" y2="130.8"/><line class="t-lt" x1="264" y1="130.8" x2="249" y2="130.8"/><line class="t-pln" x1="39" y1="126" x2="165" y2="226.8"/><line class="t-pln" x1="39" y1="126" x2="201" y2="12.6"/><text class="t-p" x="169.5" y="231" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="205.5" y="13.5" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="219" y1="90" x2="219" y2="156"/><circle class="t-pto" cx="219" cy="156" r="2.10"/><text class="t-p" x="223.8" y="162" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="219" cy="90" r="2.10"/><text class="t-p" x="224.4" y="91.5" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>a) El plano paralelo</h3>
+<ol class="steps">
+<li>Por P se traza una horizontal h: h<sub>1</sub> paralela a α<sub>1</sub>, y h<sub>2</sub> paralela a la línea de tierra.</li>
+<li>Donde h<sub>1</sub> corta a la línea de tierra se sube hasta h<sub>2</sub>. Es V<sub>2</sub>.</li>
+<li>Por V<sub>2</sub> se traza β<sub>2</sub>, paralela a α<sub>2</sub>.</li>
+<li>Donde β<sub>2</sub> corta a la línea de tierra empieza β<sub>1</sub>, paralela a α<sub>1</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 270 240"  role="img" aria-label="Solución: plano paralelo"><line class="t-lt" x1="6" y1="126" x2="264" y2="126"/><line class="t-lt" x1="6" y1="130.8" x2="21" y2="130.8"/><line class="t-lt" x1="264" y1="130.8" x2="249" y2="130.8"/><line class="t-pln" x1="39" y1="126" x2="165" y2="226.8"/><line class="t-pln" x1="39" y1="126" x2="201" y2="12.6"/><text class="t-p" x="147" y="231" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="205.5" y="13.5" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-aux" x1="181.5" y1="126" x2="240" y2="172.8"/><line class="t-aux" x1="181.5" y1="90" x2="240" y2="90"/><line class="t-ref" x1="181.5" y1="126" x2="181.5" y2="90"/><circle class="t-pto" cx="181.5" cy="126" r="2.10"/><circle class="t-tra" cx="181.5" cy="90" r="2.10"/><text class="t-p" x="243" y="176.4" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="243" y="93" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="162" y="84.6" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-sol" x1="130.07" y1="126" x2="249" y2="221.14"/><line class="t-sol" x1="130.07" y1="126" x2="255" y2="38.55"/><text class="t-p" x="252" y="216" style="text-anchor:start">β<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="255" y="51" style="text-anchor:start">β<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="219" y1="90" x2="219" y2="156"/><circle class="t-pto" cx="219" cy="156" r="2.10"/><text class="t-p" x="224.4" y="153.6" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="219" cy="90" r="2.10"/><text class="t-p" x="223.8" y="105" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>En rojo, el plano β. Sus trazas son paralelas a las de α.</figcaption></figure>
+<h3>b) La recta perpendicular</h3>
+<ol class="steps">
+<li>Por P<sub>1</sub> se traza r<sub>1</sub>, perpendicular a α<sub>1</sub>. Por P<sub>2</sub> se traza r<sub>2</sub>, perpendicular a α<sub>2</sub>.</li>
+<li>Para hallar Q se usa lo visto en <a href="9-1-intersecciones.html#recta">recta y plano</a>: un plano auxiliar proyectante horizontal, con su traza sobre r<sub>1</sub>.</li>
+<li>Se dibuja i<sub>2</sub>, la intersección del plano auxiliar con α. Donde corta a r<sub>2</sub> está Q<sub>2</sub>.</li>
+<li>Se baja Q<sub>2</sub> hasta r<sub>1</sub> y se obtiene Q<sub>1</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 270 270"  role="img" aria-label="Solución: recta perpendicular y su pie"><line class="t-lt" x1="6" y1="150" x2="264" y2="150"/><line class="t-lt" x1="6" y1="154.8" x2="21" y2="154.8"/><line class="t-lt" x1="264" y1="154.8" x2="249" y2="154.8"/><line class="t-pln" x1="39" y1="150" x2="174" y2="258.0"/><line class="t-pln" x1="39" y1="150" x2="249" y2="3.0"/><text class="t-p" x="178.5" y="261" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="187.5" y="31.5" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="163.39" y1="249.51" x2="243.0" y2="150.0"/><line class="t-out" x1="176.72" y1="53.6" x2="231" y2="131.14"/><text class="t-p" x="186" y="235.5" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="229.2" y="144.6" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><path class="t-ang" d="M168.26 243.42 L162.17 238.55 L157.3 244.64"/><path class="t-ang" d="M181.19 59.99 L174.8 64.46 L170.33 58.07"/><line class="t-ref" x1="243.0" y1="150" x2="243.0" y2="7.2"/><line class="t-ref" x1="163.39" y1="249.51" x2="163.39" y2="150"/><line class="t-aux" x1="163.39" y1="150" x2="243.0" y2="7.2"/><circle class="t-pto" cx="163.39" cy="150" r="2.10"/><circle class="t-pto" cx="243.0" cy="150" r="2.10"/><circle class="t-pto" cx="243.0" cy="7.2" r="2.10"/><circle class="t-pto" cx="163.39" cy="249.51" r="2.10"/><text class="t-p" x="229.5" y="51" style="text-anchor:start">i<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="199.22" y1="85.74" x2="199.22" y2="204.73"/><circle class="t-tra" cx="199.22" cy="204.73" r="2.10"/><text class="t-p" x="175.22" y="207.73" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="199.22" cy="85.74" r="2.10"/><text class="t-p" x="204.62" y="83.94" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="219" y1="114" x2="219" y2="180"/><circle class="t-pto" cx="219" cy="180" r="2.10"/><text class="t-p" x="224.4" y="189" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="219" cy="114" r="2.10"/><text class="t-p" x="224.4" y="115.5" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Q es el pie de la perpendicular. La recta i<sub>2</sub>, a trazos, sale del plano auxiliar.</figcaption></figure>
+<p>El segmento PQ es la distancia del punto al plano. Para medirla hay que ponerlo en verdadera magnitud, como en <a href="8-1-punto-recta.html">el punto y la recta</a>.</p>
+</article>
+
+<!-- ===== 4. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: recta perpendicular a un plano, plano paralelo a otro y plano perpendicular a una recta. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Paralelismo y perpendicularidad</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Diedrico-paralelismo-perpendicularidad.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 5. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>Dos planos oblicuos son paralelos. ¿Cómo están sus trazas?</legend><label><input type="radio" name="p1" value="0"> <span>Las del mismo nombre son paralelas</span></label><label><input type="radio" name="p1" value="1"> <span>Se cortan en la línea de tierra</span></label><label><input type="radio" name="p1" value="2"> <span>Coinciden</span></label><p class="resp" hidden aria-live="polite"><b></b> α<sub>1</sub> es paralela a β<sub>1</sub>, y α<sub>2</sub> a β<sub>2</sub>.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cuándo es una recta paralela a un plano?</legend><label><input type="radio" name="p2" value="0"> <span>Cuando r<sub>1</sub> es paralela a α<sub>1</sub> y r<sub>2</sub> a α<sub>2</sub></span></label><label><input type="radio" name="p2" value="1"> <span>Cuando es paralela a alguna recta del plano</span></label><label><input type="radio" name="p2" value="2"> <span>Cuando no corta a la línea de tierra</span></label><p class="resp" hidden aria-live="polite"><b></b> Basta con una. No tiene por qué ser paralela a las trazas.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Una recta es perpendicular a un plano oblicuo. ¿Qué se ve en el dibujo?</legend><label><input type="radio" name="p3" value="0"> <span>r<sub>1</sub> perpendicular a α<sub>1</sub>, y r<sub>2</sub> perpendicular a α<sub>2</sub></span></label><label><input type="radio" name="p3" value="1"> <span>r<sub>1</sub> perpendicular a r<sub>2</sub></span></label><label><input type="radio" name="p3" value="2"> <span>r<sub>1</sub> y r<sub>2</sub> perpendiculares a la línea de tierra</span></label><p class="resp" hidden aria-live="polite"><b></b> Es la regla que resuelve casi todos los ejercicios de perpendicularidad.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Dos rectas oblicuas tienen r<sub>1</sub> perpendicular a s<sub>1</sub>, y r<sub>2</sub> perpendicular a s<sub>2</sub>. ¿Son perpendiculares en el espacio?</legend><label><input type="radio" name="p4" value="0"> <span>Sí, siempre</span></label><label><input type="radio" name="p4" value="1"> <span>No</span></label><label><input type="radio" name="p4" value="2"> <span>Solo si se cortan</span></label><p class="resp" hidden aria-live="polite"><b></b> La regla vale para una recta y las trazas de un plano, no para dos rectas. Entre rectas, el ángulo recto se ve recto en una vista cuando una de ellas es paralela a ese plano de proyección.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Hay que trazar por P un plano paralelo a α. ¿Con qué recta conviene empezar?</legend><label><input type="radio" name="p5" value="0"> <span>Con una horizontal por P, con h<sub>1</sub> paralela a α<sub>1</sub></span></label><label><input type="radio" name="p5" value="1"> <span>Con una vertical por P</span></label><label><input type="radio" name="p5" value="2"> <span>Con la perpendicular a α por P</span></label><p class="resp" hidden aria-live="polite"><b></b> Esa horizontal está en el plano que se busca, y su traza vertical da un punto de β<sub>2</sub>.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cuándo son perpendiculares dos planos?</legend><label><input type="radio" name="p6" value="0"> <span>Cuando sus trazas del mismo nombre son perpendiculares</span></label><label><input type="radio" name="p6" value="1"> <span>Cuando uno contiene una recta perpendicular al otro</span></label><label><input type="radio" name="p6" value="2"> <span>Cuando se cortan en la línea de tierra</span></label><p class="resp" hidden aria-live="polite"><b></b> Se traza primero la recta perpendicular, y cualquier plano que la contenga sirve.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="9-1-intersecciones.html"><small>Capítulo anterior</small>9.1. Intersecciones</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
