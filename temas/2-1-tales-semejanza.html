@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.1 y 2.2 Tales y semejanza · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Teorema de Tales, división de segmentos, cuarta y media proporcional y figuras semejantes, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-02-semejanza-escalas-equivalencia.html">Tema 2. Proporcionalidad, semejanza y equivalencia</a></p>
+  <h1><span class="num-tema">Capítulos 2.1 y 2.2</span>Tales y semejanza</h1>
+  <p class="lead">Repartir un segmento, hallar una medida proporcional o cambiar el tamaño de una figura sin hacer cuentas, solo con paralelas y arcos.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#tales">Teorema de Tales</a><a href="#proporcionales">Segmentos proporcionales</a><a href="#media">Media proporcional</a><a href="#semejanza">Semejanza</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: Tales ===== -->
+<article class="sec art" id="tales">
+<h2>Teorema de Tales</h2>
+<p>Si varias rectas paralelas cortan a otras dos, r y s, los segmentos que determinan en r son proporcionales a los que determinan en s.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 189.252"  role="img" aria-label="Tres paralelas cortan a dos rectas que salen de O"><line class="t-out" x1="55.8" y1="161.56" x2="355.8" y2="161.56"/><line class="t-out" x1="60.05" y1="176.39" x2="316.1" y2="16.4"/><line class="t-sol" x1="159.27" y1="181.25" x2="145.18" y2="101.33"/><line class="t-sol" x1="215.27" y1="181.25" x2="195.62" y2="69.81"/><line class="t-sol" x1="311.27" y1="181.25" x2="282.1" y2="15.78"/><circle class="t-pto" cx="155.8" cy="161.56" r="2.80"/><circle class="t-pto" cx="148.65" cy="121.03" r="2.80"/><circle class="t-pto" cx="211.8" cy="161.56" r="2.80"/><circle class="t-pto" cx="199.1" cy="89.51" r="2.80"/><circle class="t-pto" cx="307.8" cy="161.56" r="2.80"/><circle class="t-pto" cx="285.57" cy="35.48" r="2.80"/><circle class="t-pto" cx="83.8" cy="161.56" r="2.80"/><text class="t-p t-halo" x="362.6" y="165.96" style="text-anchor:start">r</text><text class="t-p t-halo" x="322.9" y="20.8" style="text-anchor:start">s</text><text class="t-p t-halo" x="164.56" y="149.27" style="text-anchor:start">A</text><text class="t-p t-halo" x="116.08" y="113.63" style="text-anchor:start">A′</text><text class="t-p t-halo" x="220.56" y="149.27" style="text-anchor:start">B</text><text class="t-p t-halo" x="166.53" y="82.11" style="text-anchor:start">B′</text><text class="t-p t-halo" x="316.56" y="149.27" style="text-anchor:start">C</text><text class="t-p t-halo" x="253.0" y="28.08" style="text-anchor:start">C′</text><text class="t-p t-halo" x="72.55" y="147.8" style="text-anchor:start">O</text></svg><figcaption>OA es a OA′ como AB es a A′B′ y como BC es a B′C′.</figcaption></figure>
+<h3>Dividir un segmento en partes iguales</h3>
+<p>Para dividir AB en cinco partes iguales:</p>
+<ol class="steps">
+<li>Desde A se traza una semirrecta cualquiera y se llevan sobre ella cinco medidas iguales con el compás.</li>
+<li>Se une la división 5 con B.</li>
+<li>Por las demás divisiones se trazan paralelas a la recta 5B. Sus cortes con AB son los puntos buscados.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 160.959"  role="img" aria-label="División de un segmento en cinco partes iguales"><line class="t-out" x1="92.0" y1="144.56" x2="340.0" y2="144.56"/><line class="t-ref" x1="92.0" y1="144.56" x2="306.77" y2="20.56"/><line class="t-aux" x1="130.11" y1="122.56" x2="141.6" y2="144.56"/><line class="t-aux" x1="168.21" y1="100.56" x2="191.2" y2="144.56"/><line class="t-aux" x1="206.32" y1="78.56" x2="240.8" y2="144.56"/><line class="t-aux" x1="244.42" y1="56.56" x2="290.4" y2="144.56"/><line class="t-sol" x1="282.53" y1="34.56" x2="340.0" y2="144.56"/><circle class="t-pto" cx="130.11" cy="122.56" r="2.80"/><circle class="t-tra" cx="141.6" cy="144.56" r="2.80"/><circle class="t-pto" cx="168.21" cy="100.56" r="2.80"/><circle class="t-tra" cx="191.2" cy="144.56" r="2.80"/><circle class="t-pto" cx="206.32" cy="78.56" r="2.80"/><circle class="t-tra" cx="240.8" cy="144.56" r="2.80"/><circle class="t-pto" cx="244.42" cy="56.56" r="2.80"/><circle class="t-tra" cx="290.4" cy="144.56" r="2.80"/><circle class="t-pto" cx="282.53" cy="34.56" r="2.80"/><circle class="t-pto" cx="92.0" cy="144.56" r="2.80"/><circle class="t-pto" cx="340.0" cy="144.56" r="2.80"/><text class="t-p t-halo" x="118.85" y="108.8" style="text-anchor:start">1</text><text class="t-p t-halo" x="156.96" y="86.8" style="text-anchor:start">2</text><text class="t-p t-halo" x="195.06" y="64.8" style="text-anchor:start">3</text><text class="t-p t-halo" x="233.17" y="42.8" style="text-anchor:start">4</text><text class="t-p t-halo" x="271.27" y="20.8" style="text-anchor:start">5</text><text class="t-p t-halo" x="71.6" y="148.96" style="text-anchor:start">A</text><text class="t-p t-halo" x="346.8" y="148.96" style="text-anchor:start">B</text></svg><figcaption>La medida que se lleva sobre la semirrecta se elige libremente.</figcaption></figure>
+<p>Si las partes tienen que ser proporcionales a 2, 3 y 4, se llevan nueve medidas y solo se trazan paralelas por la 2, la 5 y la 9.</p>
+</article>
+
+<!-- ===== 2. Teoría: segmentos proporcionales ===== -->
+<article class="sec art" id="proporcionales">
+<h2>Cuarta y tercera proporcional</h2>
+<p>La <b>cuarta proporcional</b> de tres segmentos a, b y c es el segmento x que cumple a / b = c / x.</p>
+<ol class="steps">
+<li>Se dibuja un ángulo cualquiera de vértice O. En un lado se llevan OA = a y AB = b. En el otro, OC = c.</li>
+<li>Se une A con C.</li>
+<li>Por B se traza la paralela a AC, que corta al otro lado en D. El segmento CD es x.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 205.734"  role="img" aria-label="Cuarta proporcional"><line class="t-out" x1="106.2" y1="174.13" x2="346.2" y2="174.13"/><line class="t-out" x1="106.2" y1="174.13" x2="339.66" y2="16.67"/><line class="t-aux" x1="226.2" y1="174.13" x2="225.58" y2="93.61"/><line class="t-sol" x1="314.2" y1="174.13" x2="313.13" y2="34.56"/><circle class="t-pto" cx="106.2" cy="174.13" r="2.80"/><circle class="t-pto" cx="226.2" cy="174.13" r="2.80"/><circle class="t-pto" cx="314.2" cy="174.13" r="2.80"/><circle class="t-pto" cx="225.58" cy="93.61" r="2.80"/><circle class="t-tra" cx="313.13" cy="34.56" r="2.80"/><text class="t-p t-halo" x="85.8" y="178.53" style="text-anchor:start">O</text><text class="t-p t-halo" x="219.4" y="193.73" style="text-anchor:start">A</text><text class="t-p t-halo" x="307.4" y="193.73" style="text-anchor:start">B</text><text class="t-p t-halo" x="214.33" y="79.85" style="text-anchor:start">C</text><text class="t-p t-halo" x="301.88" y="20.8" style="text-anchor:start">D</text></svg><figcaption>OA = a, AB = b, OC = c y CD = x.</figcaption></figure>
+<p>La <b>tercera proporcional</b> de a y b cumple a / b = b / x. Se halla igual, llevando b dos veces: en AB y en OC.</p>
+</article>
+
+<!-- ===== 3. Teoría: media proporcional, con figura interactiva ===== -->
+<article class="sec art" id="media">
+<h2>Media proporcional</h2>
+<p>La media proporcional de a y b es el segmento x que cumple a / x = x / b. Es decir, x² = a · b.</p>
+<ol class="steps">
+<li>Se llevan a y b seguidos sobre una recta: AH = a y HB = b.</li>
+<li>Se traza la semicircunferencia de diámetro AB.</li>
+<li>La perpendicular a AB por H la corta en C. El segmento CH es la media proporcional.</li>
+</ol>
+<figure class="fig lam"><svg id="mep" viewBox="0 42 270 172" role="img" aria-label="Media proporcional: al mover H, la altura CH es siempre media proporcional de AH y HB">
+<path id="mep-arc" class="t-aux"/><path id="mep-l" class="t-ref"/><path id="mep-dia" class="t-out"/><path id="mep-s" class="t-sol"/><circle id="mep-a" class="t-pto" r="2.4"/><circle id="mep-b" class="t-pto" r="2.4"/><circle id="mep-c" class="t-pto" r="2.4"/><circle id="mep-h" class="t-pto" r="4"/>
+<text id="mep-al" class="t-p t-halo">A</text><text id="mep-bl" class="t-p t-halo">B</text><text id="mep-cl" class="t-p t-halo">C</text><text id="mep-hl" class="t-p t-halo">H</text>
+</svg><p class="lectura" id="mep-t" aria-live="polite"></p><figcaption>Mueve H. El ángulo en C es siempre recto, porque AB es un diámetro, y CH es la media proporcional de AH y HB.</figcaption></figure>
+<p>La figura contiene dos teoremas del triángulo rectángulo:</p>
+<ul class="rules">
+<li><b>De la altura</b><span>La altura CH es media proporcional de los dos segmentos en que divide a la hipotenusa, AH y HB.</span></li>
+<li><b>Del cateto</b><span>El cateto AC es media proporcional de la hipotenusa AB y su proyección AH. Con el otro cateto ocurre lo mismo: BC lo es de AB y HB.</span></li>
+</ul>
+</article>
+
+<!-- ===== 4. Teoría: semejanza ===== -->
+<article class="sec art" id="semejanza">
+<h2>Semejanza</h2>
+<p>Dos figuras son <b>semejantes</b> si tienen los ángulos iguales y los lados correspondientes proporcionales. El cociente entre cada lado de la segunda y su correspondiente de la primera es la <b>razón de semejanza</b> k.</p>
+<ul class="defs">
+<li>Las longitudes, también el perímetro, se multiplican por k.</li>
+<li>Las áreas se multiplican por k².</li>
+</ul>
+<h3>Cuándo son semejantes dos triángulos</h3>
+<p>Basta con que se cumpla una de estas condiciones:</p>
+<ul class="defs">
+<li>Tienen dos ángulos iguales.</li>
+<li>Tienen los tres lados proporcionales.</li>
+<li>Tienen un ángulo igual y proporcionales los dos lados que lo forman.</li>
+</ul>
+<h3>Dibujar un polígono semejante a otro</h3>
+<ol class="steps">
+<li>Desde un vértice A se trazan las diagonales y se prolongan, igual que los lados AB y AE.</li>
+<li>Se lleva AB′ = k · AB.</li>
+<li>Por B′ se traza la paralela a BC hasta la diagonal AC, y así sucesivamente con los demás lados.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 249.2"  role="img" aria-label="Polígono semejante a otro con razón 1,5"><line class="t-aux" x1="98.4" y1="187.6" x2="326.4" y2="127.6"/><line class="t-aux" x1="98.4" y1="187.6" x2="242.4" y2="31.6"/><line class="t-sol" x1="266.4" y1="217.6" x2="326.4" y2="127.6"/><line class="t-sol" x1="326.4" y1="127.6" x2="242.4" y2="31.6"/><line class="t-sol" x1="242.4" y1="31.6" x2="116.4" y2="67.6"/><line class="t-sol" x1="116.4" y1="67.6" x2="98.4" y2="187.6"/><line class="t-sol" x1="210.4" y1="207.6" x2="266.4" y2="217.6"/><line class="t-out" x1="98.4" y1="187.6" x2="210.4" y2="207.6"/><line class="t-out" x1="210.4" y1="207.6" x2="250.4" y2="147.6"/><line class="t-out" x1="250.4" y1="147.6" x2="194.4" y2="83.6"/><line class="t-out" x1="194.4" y1="83.6" x2="110.4" y2="107.6"/><line class="t-out" x1="110.4" y1="107.6" x2="98.4" y2="187.6"/><circle class="t-pto" cx="98.4" cy="187.6" r="2.80"/><circle class="t-pto" cx="210.4" cy="207.6" r="2.80"/><circle class="t-pto" cx="250.4" cy="147.6" r="2.80"/><circle class="t-pto" cx="194.4" cy="83.6" r="2.80"/><circle class="t-pto" cx="110.4" cy="107.6" r="2.80"/><circle class="t-pto" cx="266.4" cy="217.6" r="2.80"/><circle class="t-pto" cx="326.4" cy="127.6" r="2.80"/><circle class="t-pto" cx="242.4" cy="31.6" r="2.80"/><circle class="t-pto" cx="116.4" cy="67.6" r="2.80"/><text class="t-p t-halo" x="78.0" y="192.0" style="text-anchor:start">A</text><text class="t-p t-halo" x="200.08" y="226.68" style="text-anchor:start">B</text><text class="t-p t-halo" x="255.76" y="165.29" style="text-anchor:start">C</text><text class="t-p t-halo" x="179.0" y="71.72" style="text-anchor:start">D</text><text class="t-p t-halo" x="90.46" y="108.07" style="text-anchor:start">E</text><text class="t-p t-halo" x="256.0" y="237.2" style="text-anchor:start">B′</text><text class="t-p t-halo" x="333.2" y="132.0" style="text-anchor:start">C′</text><text class="t-p t-halo" x="232.0" y="20.8" style="text-anchor:start">D′</text><text class="t-p t-halo" x="106.0" y="53.2" style="text-anchor:start">E′</text></svg><figcaption>Razón 1,5. AB′ mide una vez y media AB.</figcaption></figure>
+<p>Es una <a href="4-1-isometrias-homotecia.html#homotecia">homotecia</a> con centro en A. La <a href="../normalizado.html#escalas">escala</a> de un plano también es una razón de semejanza: la que hay entre el dibujo y el objeto real.</p>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Dibuja un triángulo ABC semejante al triángulo A₀B₀C₀ y con perímetro igual al segmento AP.</p>
+<figure class="fig lam"><svg viewBox="0 0 459.2 196"  role="img" aria-label="Datos: un triángulo y el segmento AP"><line class="t-out" x1="14.8" y1="179.6" x2="430.8" y2="179.6"/><line class="t-out" x1="262.8" y1="115.6" x2="382.8" y2="115.6"/><line class="t-out" x1="382.8" y1="115.6" x2="302.8" y2="31.6"/><line class="t-out" x1="302.8" y1="31.6" x2="262.8" y2="115.6"/><circle class="t-pto" cx="14.8" cy="179.6" r="2.80"/><circle class="t-pto" cx="430.8" cy="179.6" r="2.80"/><circle class="t-pto" cx="262.8" cy="115.6" r="2.80"/><circle class="t-pto" cx="382.8" cy="115.6" r="2.80"/><circle class="t-pto" cx="302.8" cy="31.6" r="2.80"/><text class="t-p t-halo" x="8.0" y="168.8" style="text-anchor:start">A</text><text class="t-p t-halo" x="437.6" y="184.0" style="text-anchor:start">P</text><text class="t-p t-halo" x="235.2" y="120.0" style="text-anchor:start">A₀</text><text class="t-p t-halo" x="389.6" y="120.0" style="text-anchor:start">B₀</text><text class="t-p t-halo" x="292.4" y="20.8" style="text-anchor:start">C₀</text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<p>Los tres lados del triángulo buscado suman AP y son proporcionales a los del triángulo dado. El problema consiste en repartir AP en tres partes.</p>
+<h3>Repartir el perímetro</h3>
+<ol class="steps">
+<li>Desde A se traza una semirrecta y se llevan seguidos los tres lados: A1 = A₀B₀, 12 = B₀C₀ y 23 = C₀A₀.</li>
+<li>Se une 3 con P.</li>
+<li>Las paralelas a 3P por 1 y por 2 cortan a AP en B y en D.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 459.2 215.767"  role="img" aria-label="Reparto del perímetro en partes proporcionales a los lados"><line class="t-out" x1="14.8" y1="31.6" x2="430.8" y2="31.6"/><line class="t-ref" x1="14.8" y1="31.6" x2="326.51" y2="197.34"/><line class="t-aux" x1="120.75" y1="87.94" x2="166.52" y2="31.6"/><line class="t-aux" x1="223.18" y1="142.4" x2="313.17" y2="31.6"/><line class="t-sol" x1="305.32" y1="186.07" x2="430.8" y2="31.6"/><circle class="t-pto" cx="14.8" cy="31.6" r="2.80"/><circle class="t-pto" cx="430.8" cy="31.6" r="2.80"/><circle class="t-pto" cx="120.75" cy="87.94" r="2.80"/><circle class="t-pto" cx="223.18" cy="142.4" r="2.80"/><circle class="t-pto" cx="305.32" cy="186.07" r="2.80"/><circle class="t-pto" cx="166.52" cy="31.6" r="2.80"/><circle class="t-pto" cx="313.17" cy="31.6" r="2.80"/><text class="t-p t-halo" x="8.0" y="20.8" style="text-anchor:start">A</text><text class="t-p t-halo" x="437.6" y="36.0" style="text-anchor:start">P</text><text class="t-p t-halo" x="101.79" y="105.63" style="text-anchor:start">1</text><text class="t-p t-halo" x="204.21" y="160.09" style="text-anchor:start">2</text><text class="t-p t-halo" x="286.36" y="203.77" style="text-anchor:start">3</text><text class="t-p t-halo" x="159.72" y="20.8" style="text-anchor:start">B</text><text class="t-p t-halo" x="306.37" y="20.8" style="text-anchor:start">D</text></svg><figcaption>AB, BD y DP son los tres lados del triángulo buscado.</figcaption></figure>
+<h3>Construir el triángulo</h3>
+<ol class="steps">
+<li>AB es ya uno de los lados.</li>
+<li>Con centro en B y radio BD se traza un arco. Con centro en A y radio DP, otro. Se cortan en C.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 472.8 211.2"  role="img" aria-label="El triángulo semejante"><line class="t-out" x1="28.4" y1="179.6" x2="444.4" y2="179.6"/><line class="t-out" x1="276.4" y1="115.6" x2="396.4" y2="115.6"/><line class="t-out" x1="396.4" y1="115.6" x2="316.4" y2="31.6"/><line class="t-out" x1="316.4" y1="31.6" x2="276.4" y2="115.6"/><path class="t-aux" d="M107.67 52.09 A146.6579991770535 146.6579991770535 0 0 0 56.28 101.02"/><path class="t-aux" d="M103.16 88.79 A117.62682926047731 117.62682926047731 0 0 0 51.78 64.32"/><line class="t-sol" x1="28.4" y1="179.6" x2="180.12" y2="179.6"/><line class="t-sol" x1="180.12" y1="179.6" x2="78.97" y2="73.4"/><line class="t-sol" x1="78.97" y1="73.4" x2="28.4" y2="179.6"/><circle class="t-pto" cx="28.4" cy="179.6" r="2.80"/><circle class="t-pto" cx="444.4" cy="179.6" r="2.80"/><circle class="t-pto" cx="276.4" cy="115.6" r="2.80"/><circle class="t-pto" cx="396.4" cy="115.6" r="2.80"/><circle class="t-pto" cx="316.4" cy="31.6" r="2.80"/><circle class="t-pto" cx="180.12" cy="179.6" r="2.80"/><circle class="t-pto" cx="326.77" cy="179.6" r="2.80"/><circle class="t-tra" cx="78.97" cy="73.4" r="2.80"/><text class="t-p t-halo" x="8.0" y="184.0" style="text-anchor:start">A</text><text class="t-p t-halo" x="451.2" y="184.0" style="text-anchor:start">P</text><text class="t-p t-halo" x="248.8" y="120.0" style="text-anchor:start">A₀</text><text class="t-p t-halo" x="403.2" y="120.0" style="text-anchor:start">B₀</text><text class="t-p t-halo" x="306.0" y="20.8" style="text-anchor:start">C₀</text><text class="t-p t-halo" x="173.32" y="199.2" style="text-anchor:start">B</text><text class="t-p t-halo" x="319.97" y="168.8" style="text-anchor:start">D</text><text class="t-p t-halo" x="72.17" y="54.2" style="text-anchor:start">C</text></svg><figcaption>Los lados de los dos triángulos son paralelos porque A₀B₀ es paralelo a AP.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: AB mide 37,9 mm, BC mide 36,7 mm y CA mide 29,4 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: un segmento repartido en partes proporcionales, una media proporcional y un triángulo semejante a otro con el perímetro dado. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Tales y semejanza</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Tales-semejanza.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>Para dividir AB en 7 partes iguales llevas 7 medidas iguales sobre una semirrecta que sale de A. ¿Paralelas a qué recta trazas?</legend><label><input type="radio" name="p1" value="0"> <span>A la que une la división 7 con B</span></label><label><input type="radio" name="p1" value="1"> <span>A la que une la división 1 con B</span></label><label><input type="radio" name="p1" value="2"> <span>A la perpendicular a AB</span></label><p class="resp" hidden aria-live="polite"><b></b> Esa recta fija la dirección. Las demás se trazan paralelas a ella por cada división.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>¿Cuál es la cuarta proporcional de 20, 30 y 24 mm?</legend><label><input type="radio" name="p2" value="0"> <span>26 mm</span></label><label><input type="radio" name="p2" value="1"> <span>34 mm</span></label><label><input type="radio" name="p2" value="2"> <span>36 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> 20 es a 30 como 24 es a 36.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>En un triángulo rectángulo, la altura divide a la hipotenusa en dos segmentos de 18 y 32 mm. ¿Cuánto mide la altura?</legend><label><input type="radio" name="p3" value="0"> <span>24 mm</span></label><label><input type="radio" name="p3" value="1"> <span>25 mm</span></label><label><input type="radio" name="p3" value="2"> <span>50 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Es la media proporcional: 18 · 32 = 576, que es 24 al cuadrado.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Qué basta para saber que dos triángulos son semejantes?</legend><label><input type="radio" name="p4" value="0"> <span>Que tengan la misma área</span></label><label><input type="radio" name="p4" value="1"> <span>Que tengan dos ángulos iguales</span></label><label><input type="radio" name="p4" value="2"> <span>Que tengan un lado igual</span></label><p class="resp" hidden aria-live="polite"><b></b> Si dos ángulos son iguales, el tercero también lo es.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Un triángulo tiene 80 mm de perímetro. ¿Cuál es el perímetro de otro semejante con razón 1,5?</legend><label><input type="radio" name="p5" value="0"> <span>120 mm</span></label><label><input type="radio" name="p5" value="1"> <span>160 mm</span></label><label><input type="radio" name="p5" value="2"> <span>180 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> El perímetro es una longitud y se multiplica por la razón.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Una figura es semejante a otra con razón 2. ¿Cuántas veces mayor es su área?</legend><label><input type="radio" name="p6" value="0"> <span>Dos</span></label><label><input type="radio" name="p6" value="1"> <span>Cuatro</span></label><label><input type="radio" name="p6" value="2"> <span>Ocho</span></label><p class="resp" hidden aria-live="polite"><b></b> Las áreas se multiplican por el cuadrado de la razón.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="1-4-circunferencia.html"><small>Capítulo anterior</small>1.4. La circunferencia</a>
+  <a class="sig" href="4-1-isometrias-homotecia.html"><small>Siguiente capítulo publicado</small>4.1 y 4.2. Isometrías y homotecia</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>

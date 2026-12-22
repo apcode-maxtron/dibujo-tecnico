@@ -1173,4 +1173,22 @@
     function pv(x,y){o=[lim(x,118,148),lim(y,20,30)]; dibuja();}
     arrastrable(svg,$('prv-d'),'D',function(m){xd=lim(m.x,170,188); dibuja();},function(dx,dy){xd=lim(xd+2*(dx||-dy),170,188); dibuja();});
   })();
+
+  /* ---------- Media proporcional: teorema de la altura ---------- */
+  (function(){
+    var svg=$('mep'); if(!svg) return;
+    var E=2.4, a=33, b=237, y=178, R=(b-a)/2, h=112;   /* unidades por mm, extremos del diámetro, su altura, radio y punto H */
+    function dibuja(){
+      var m=(a+b)/2, c=y-Math.sqrt((h-a)*(b-h));
+      $('mep-arc').setAttribute('d','M'+a+' '+y+' A'+R+' '+R+' 0 0 1 '+b+' '+y);
+      $('mep-l').setAttribute('d',linea(a,y,h,c)+linea(h,c,b,y)); $('mep-dia').setAttribute('d',linea(a,y,b,y)); $('mep-s').setAttribute('d',linea(h,y,h,c));
+      pos($('mep-a'),a,y); pos($('mep-b'),b,y); pos($('mep-c'),h,c); pos($('mep-h'),h,y);
+      txt($('mep-al'),a-5,y+21); txt($('mep-bl'),b-4,y+21); txt($('mep-hl'),h-5,y+24); txt($('mep-cl'),h+(h-m)/R*14-5,c-9);
+      var p=(h-a)/E, q=(b-h)/E;
+      $('mep-t').textContent='AH = '+dec(p)+' mm. HB = '+dec(q)+' mm. CH = '+dec(Math.sqrt(p*q))+' mm. AH \u00b7 HB = CH\u00b2 = '+Math.round(p*q)+' mm\u00b2';
+    }
+    function mueve(x){h=lim(x,a+18,b-18); dibuja();}
+    dibuja();
+    arrastrable(svg,$('mep-h'),'H',function(m){mueve(m.x);},function(dx,dy){mueve(h+2*(dx||-dy));});
+  })();
 })();
