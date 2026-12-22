@@ -428,4 +428,36 @@
     var sigue2=arrastrable(svg,$('agl-b2'),'B₂',function(q){mueve(q.x,B.y,T-q.y,6);},function(dx,dy){mueve(B.x+dx*3,B.y,B.z-dy*3,2);});
     aviso(svg,'arrastra B₁ o B₂');
   })();
+
+  /* ---------- Secciones del cono: se inclina un plano proyectante vertical ---------- */
+  (function(){
+    var svg=$('sup'); if(!svg) return;
+    var X=135, Y=182, R=48, H=96, I={x:16,z:40}, L=74;            /* eje, centro de la planta, radio, altura, punto fijo del plano y largo de α₂ */
+    var GEN=Math.atan2(H,R), g=.45;                                 /* inclinación de las generatrices y del plano */
+    function dibuja(){
+      var t=Math.tan(g), k=H/R, P=[], i, n=90, fin, tipo;
+      /* cada generatriz corta al plano a una distancia r del eje; fin es la última que lo corta por encima de la base */
+      fin=t<1e-9?Math.PI:Math.acos(lim(((H-I.z+t*I.x)/R-k)/t,-1,1));
+      for(i=-n;i<=n;i++){var a=fin*i/n, r=(H-I.z+t*I.x)/(k+t*Math.cos(a)); P.push([r*Math.cos(a),r*Math.sin(a)]);}
+      function z(x){return I.z+t*(x-I.x);}
+      var x0=P[0][0], x1=P[n][0];
+      $('sup-s').setAttribute('d','M'+P.map(function(p){return f(X+p[0])+' '+f(Y+p[1]);}).join(' L')+' Z '+linea(X+x0,T-z(x0),X+x1,T-z(x1)));
+      /* α₂ llega hasta la línea de tierra o hasta el borde; α₁ solo se ve si su corte con la línea de tierra cabe */
+      var ex=X+I.x+L*Math.cos(g), ey=T-I.z-L*Math.sin(g), v=X+I.x-I.z/t, cabe=v>=14, bx=cabe?v:14, by=cabe?T:T-(I.z+t*(14-X-I.x));
+      $('sup-a').setAttribute('d',linea(ex,ey,bx,by)+(cabe?linea(v,T,v,246):''));
+      pos($('sup-g'),ex,ey); txt($('sup-a2'),ex+12,ey+5);
+      txt($('sup-a1'),v+6,248); $('sup-a1').style.display=cabe?'':'none';
+      tipo=g===0?'circunferencia':g===GEN?'parábola':g<GEN?'elipse'+(fin<Math.PI-1e-6?', cortada por la base':''):'hipérbola';
+      $('sup-t').textContent=('Plano a '+dec(g*180/Math.PI)+'° · Generatrices a '+dec(GEN*180/Math.PI)+'° · Sección: '+tipo).replace(/ a /g,' a\u00a0').replace(/: /g,':\u00a0');
+    }
+    /* encaja en el plano horizontal y en el paralelo a una generatriz */
+    function gira(a,iman){
+      g=lim(a,0,80*Math.PI/180);
+      [0,GEN].forEach(function(k){if(Math.abs(g-k)<iman)g=k;});
+      dibuja();
+    }
+    dibuja();
+    arrastrable(svg,$('sup-g'),'que inclina el plano α',function(q){gira(Math.atan2(T-I.z-q.y,Math.max(q.x-X-I.x,0)),.035);},function(dx,dy){gira(g-(dy-dx)*Math.PI/90*(dx?-1:1),.0174);});
+    aviso(svg,'arrastra el punto rojo para inclinar el plano');
+  })();
 })();

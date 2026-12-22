@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.1 Representación de superficies en diédrico · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Prisma, pirámide, cilindro, cono y esfera en sistema diédrico: partes ocultas, puntos en la superficie y secciones planas, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-11-diedrico-4.html">Tema 11. Sistema diédrico IV</a></p>
+  <h1><span class="num-tema">Capítulo 11.1</span>Representación de superficies</h1>
+  <p class="lead">Prisma, pirámide, cilindro, cono y esfera: cómo se dibujan, cómo se sitúa un punto en su superficie y qué sale al cortarlos con un plano.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#contorno">Contorno y partes ocultas</a><a href="#puntos">Puntos en la superficie</a><a href="#secciones">Secciones planas</a><a href="#cono">Secciones del cono</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: contorno y partes ocultas ===== -->
+<article class="sec art" id="contorno">
+<h2>Contorno y partes ocultas</h2>
+<p>De un cuerpo se dibujan su contorno y sus aristas. Las caras curvas no tienen aristas: de ellas solo se dibuja el contorno.</p>
+<figure class="fig lam"><svg viewBox="0 0 291.2 184.8"  role="img" aria-label="Prisma triangular, cilindro y esfera en sus dos proyecciones"><line class="t-lt" x1="5.6" y1="89.6" x2="285.6" y2="89.6"/><line class="t-lt" x1="5.6" y1="94.08" x2="19.6" y2="94.08"/><line class="t-lt" x1="285.6" y1="94.08" x2="271.6" y2="94.08"/><line class="t-out" x1="22.4" y1="151.2" x2="53.2" y2="112.0"/><line class="t-out" x1="95.2" y1="165.2" x2="22.4" y2="151.2"/><line class="t-out" x1="53.2" y1="112.0" x2="95.2" y2="165.2"/><line class="t-out" x1="22.4" y1="11.2" x2="95.2" y2="11.2"/><line class="t-out" x1="22.4" y1="89.6" x2="95.2" y2="89.6"/><line class="t-out" x1="22.4" y1="89.6" x2="22.4" y2="11.2"/><line class="t-out" x1="95.2" y1="89.6" x2="95.2" y2="11.2"/><line class="t-hid" x1="53.2" y1="89.6" x2="53.2" y2="11.2"/><circle class="t-out" cx="156.8" cy="140.0" r="30.8"/><path class="t-out" d="M126.0 89.6 L126.0 11.2 L187.6 11.2 L187.6 89.6Z"/><circle class="t-out" cx="243.6" cy="140.0" r="33.6"/><circle class="t-out" cx="243.6" cy="56.0" r="33.6"/></svg><figcaption>Prisma triangular, cilindro y esfera, apoyados en el plano horizontal.</figcaption></figure>
+<p>Las aristas que tapa el propio cuerpo se dibujan a trazos. Para saber cuáles son:</p>
+<ul class="rules">
+<li><b>En el alzado</b><span>se ve lo que tiene más alejamiento, lo que está delante.</span></li>
+<li><b>En la planta</b><span>se ve lo que tiene más cota, lo que está arriba.</span></li>
+</ul>
+<p>El contorno siempre se ve. La duda está solo en las aristas de dentro: en el prisma de la figura, la de atrás tiene menos alejamiento que la cara que tiene delante, y va a trazos.</p>
+</article>
+
+<!-- ===== 2. Teoría: puntos en la superficie ===== -->
+<article class="sec art" id="puntos">
+<h2>Puntos en la superficie</h2>
+<p>Para situar un punto se usa una línea de la superficie que pase por él y sea fácil de dibujar.</p>
+<h3>En un cono o una pirámide</h3>
+<p>Se conoce P<sub>2</sub> y se busca P<sub>1</sub>. Sirve la recta que une el vértice con P:</p>
+<ol class="steps">
+<li>Se une V<sub>2</sub> con P<sub>2</sub> y se prolonga hasta la base, en G<sub>2</sub>.</li>
+<li>Se baja G<sub>2</sub> hasta la circunferencia de la base y se obtiene G<sub>1</sub>.</li>
+<li>Se une V<sub>1</sub> con G<sub>1</sub>. Sobre esa recta, en la vertical de P<sub>2</sub>, está P<sub>1</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 258 288"  role="img" aria-label="Punto en la superficie de un cono, hallado con una generatriz"><line class="t-lt" x1="27" y1="144" x2="228" y2="144"/><line class="t-lt" x1="27" y1="148.8" x2="42" y2="148.8"/><line class="t-lt" x1="228" y1="148.8" x2="213" y2="148.8"/><circle class="t-out" cx="126" cy="213" r="51"/><path class="t-out" d="M75 144 L126 24 L177 144Z"/><line class="t-aux" x1="126" y1="24" x2="151.0" y2="144"/><line class="t-ref" x1="151.0" y1="144" x2="151.0" y2="257.45"/><line class="t-aux" x1="126" y1="213" x2="151.0" y2="257.45"/><line class="t-ref" x1="141" y1="96" x2="141" y2="239.67"/><circle class="t-tra" cx="141" cy="239.67" r="2.10"/><circle class="t-pto" cx="151.0" cy="257.45" r="2.10"/><circle class="t-pto" cx="151.0" cy="144" r="2.10"/><circle class="t-pto" cx="126" cy="213" r="2.10"/><circle class="t-pto" cx="126" cy="24" r="2.10"/><circle class="t-pto" cx="141" cy="96" r="2.10"/><text class="t-p" x="116.97" y="246.93" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="143.2" y="276.05" style="text-anchor:start">G<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="155.08" y="158.12" style="text-anchor:start">G<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="118.2" y="204.6" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="121.62" y="16.0" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="120.45" y="102.33" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Hay otra solución en la parte de atrás del cono, con el mismo alzado.</figcaption></figure>
+<h3>En una esfera</h3>
+<p>En la esfera no hay rectas. Se usa una circunferencia paralela a uno de los planos de proyección. Si se conoce P<sub>1</sub>:</p>
+<ol class="steps">
+<li>Por P<sub>1</sub> se traza una paralela a la línea de tierra. Es un plano frontal que corta a la esfera en una circunferencia.</li>
+<li>El extremo de esa cuerda, llevado a la altura de O<sub>2</sub>, da el radio de la circunferencia. Se dibuja en el alzado con centro en O<sub>2</sub>.</li>
+<li>En la vertical de P<sub>1</sub>, sobre esa circunferencia, está P<sub>2</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 258 270"  role="img" aria-label="Punto en la superficie de una esfera, hallado con una circunferencia frontal"><line class="t-lt" x1="27" y1="132" x2="228" y2="132"/><line class="t-lt" x1="27" y1="136.8" x2="42" y2="136.8"/><line class="t-lt" x1="228" y1="136.8" x2="213" y2="136.8"/><circle class="t-out" cx="126" cy="198" r="48"/><circle class="t-out" cx="126" cy="78" r="48"/><line class="t-aux" x1="82.84" y1="219" x2="169.16" y2="219"/><line class="t-ref" x1="169.16" y1="219" x2="169.16" y2="78"/><circle class="t-aux" cx="126" cy="78" r="43.16"/><line class="t-ref" x1="105" y1="219" x2="105" y2="40.29"/><circle class="t-pto" cx="169.16" cy="219" r="2.10"/><circle class="t-pto" cx="169.16" cy="78" r="2.10"/><circle class="t-tra" cx="105" cy="40.29" r="2.10"/><circle class="t-pto" cx="126" cy="198" r="2.10"/><circle class="t-pto" cx="126" cy="78" r="2.10"/><circle class="t-pto" cx="105" cy="219" r="2.10"/><text class="t-p" x="109.08" y="54.41" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="128.7" y="201.3" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="128.7" y="81.3" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="103.8" y="232.43" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>La circunferencia a trazos corta a la vertical en dos puntos. El de abajo es la otra solución.</figcaption></figure>
+</article>
+
+<!-- ===== 3. Teoría: secciones planas ===== -->
+<article class="sec art" id="secciones">
+<h2>Secciones planas</h2>
+<p>Los vértices de la sección de un prisma o de una pirámide son los puntos donde el plano corta a las aristas.</p>
+<ul class="rules">
+<li><b>Si el plano es proyectante</b><span>la sección se ve de canto. Los puntos se leen sobre la traza y se llevan a la otra vista.</span></li>
+<li><b>Si el plano es oblicuo</b><span>primero se hace proyectante con un <a href="10-2-cambios-de-plano.html#plano">cambio de plano</a>, y se sigue igual. También se puede hallar la <a href="9-1-intersecciones.html">intersección</a> de cada arista con el plano.</span></li>
+</ul>
+<p>La forma real de la sección se obtiene con un <a href="10-1-abatimientos.html#proyectante">abatimiento</a>.</p>
+</article>
+
+<!-- ===== 4. Teoría: secciones del cono ===== -->
+<article class="sec art" id="cono">
+<h2>Secciones del cono</h2>
+<p>Un plano que no pasa por el vértice puede dar cuatro curvas distintas. Muévelo y compruébalo:</p>
+<figure class="fig lam"><svg id="sup" viewBox="0 -8 270 262" role="img" aria-label="Sección de un cono por un plano proyectante: al inclinar el plano, la sección pasa de circunferencia a elipse, parábola e hipérbola">
+<path class="t-lt" d="M6 120 H264 M6 124.8 H21 M249 124.8 H264"/>
+<path class="t-out" d="M87 120 L135 24 L183 120 Z"/><circle class="t-out" cx="135" cy="182" r="48"/><circle class="t-pto" cx="135" cy="182" r="2"/><path id="sup-a" class="t-pln"/><path id="sup-s" class="t-sol"/><circle id="sup-g" class="t-pto" r="4"/>
+<text id="sup-a2" class="t-p">α<tspan dy="2.5" font-size=".72em">2</tspan></text><text id="sup-a1" class="t-p">α<tspan dy="2.5" font-size=".72em">1</tspan></text>
+</svg><p class="lectura" id="sup-t" aria-live="polite"></p><figcaption>Inclina el plano α, que es proyectante vertical. En el alzado la sección es un segmento, y en la planta se ve la curva. Lo que decide el tipo de curva es comparar dos ángulos: el del plano y el de las generatrices con el plano horizontal.</figcaption></figure>
+<ul class="rules">
+<li><b>Circunferencia</b><span>si el plano es paralelo a la base.</span></li>
+<li><b>Elipse</b><span>si está menos inclinado que las generatrices.</span></li>
+<li><b>Parábola</b><span>si está igual de inclinado: es paralelo a una generatriz.</span></li>
+<li><b>Hipérbola</b><span>si está más inclinado.</span></li>
+</ul>
+<p>En un cilindro, un plano inclinado da una elipse. En una esfera, cualquier plano da una circunferencia.</p>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Una pirámide recta de base cuadrada está apoyada en el plano horizontal. Halla la sección que le produce el plano α y su verdadera magnitud.</p>
+<figure class="fig lam"><svg viewBox="0 0 288 330"  role="img" aria-label="Datos: pirámide y plano proyectante vertical"><line class="t-lt" x1="30" y1="162" x2="240" y2="162"/><line class="t-lt" x1="30" y1="166.8" x2="45" y2="166.8"/><line class="t-lt" x1="240" y1="166.8" x2="225" y2="166.8"/><line class="t-pln" x1="72" y1="162" x2="72" y2="306"/><line class="t-pln" x1="72" y1="162" x2="226.29" y2="54"/><line class="t-out" x1="90.8" y1="162" x2="209.2" y2="162"/><line class="t-out" x1="209.2" y1="221.45" x2="171.55" y2="302.2"/><line class="t-out" x1="209.2" y1="221.45" x2="150" y2="243"/><line class="t-out" x1="209.2" y1="162" x2="150" y2="24"/><line class="t-out" x1="128.45" y1="183.8" x2="209.2" y2="221.45"/><line class="t-out" x1="128.45" y1="183.8" x2="150" y2="243"/><line class="t-hid" x1="128.45" y1="162" x2="150" y2="24"/><line class="t-out" x1="90.8" y1="264.55" x2="128.45" y2="183.8"/><line class="t-out" x1="90.8" y1="264.55" x2="150" y2="243"/><line class="t-out" x1="90.8" y1="162" x2="150" y2="24"/><line class="t-out" x1="171.55" y1="302.2" x2="90.8" y2="264.55"/><line class="t-out" x1="171.55" y1="302.2" x2="150" y2="243"/><line class="t-out" x1="171.55" y1="162" x2="150" y2="24"/><circle class="t-pto" cx="209.2" cy="221.45" r="2.10"/><circle class="t-pto" cx="128.45" cy="183.8" r="2.10"/><circle class="t-pto" cx="90.8" cy="264.55" r="2.10"/><circle class="t-pto" cx="171.55" cy="302.2" r="2.10"/><circle class="t-pto" cx="150" cy="243" r="2.10"/><circle class="t-pto" cx="150" cy="24" r="2.10"/><text class="t-p" x="77.4" y="309.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="231.69" y="57.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="214.6" y="224.75" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="124.07" y="175.8" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="78.65" y="282.63" style="text-anchor:start">C<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="160.33" y="316.8" style="text-anchor:start">D<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="123.75" y="236.4" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="145.62" y="16.0" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Datos. El plano α es proyectante vertical.</figcaption></figure>
+<h3>La sección en las dos proyecciones</h3>
+<ol class="steps">
+<li>Se marcan los puntos donde α<sub>2</sub> corta a las aristas laterales: P<sub>2</sub>, Q<sub>2</sub>, R<sub>2</sub> y S<sub>2</sub>.</li>
+<li>Se baja cada uno a la planta de su arista. P está en la arista VA, Q en VB, R en VC y S en VD.</li>
+<li>Se unen en orden. Dos puntos se unen solo si están en la misma cara.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 288 330"  role="img" aria-label="La sección en las dos proyecciones"><line class="t-lt" x1="30" y1="162" x2="240" y2="162"/><line class="t-lt" x1="30" y1="166.8" x2="45" y2="166.8"/><line class="t-lt" x1="240" y1="166.8" x2="225" y2="166.8"/><line class="t-pln" x1="72" y1="162" x2="72" y2="306"/><line class="t-pln" x1="72" y1="162" x2="226.29" y2="54"/><line class="t-out" x1="90.8" y1="162" x2="209.2" y2="162"/><line class="t-out" x1="209.2" y1="221.45" x2="171.55" y2="302.2"/><line class="t-out" x1="209.2" y1="221.45" x2="150" y2="243"/><line class="t-out" x1="209.2" y1="162" x2="150" y2="24"/><line class="t-out" x1="128.45" y1="183.8" x2="209.2" y2="221.45"/><line class="t-out" x1="128.45" y1="183.8" x2="150" y2="243"/><line class="t-hid" x1="128.45" y1="162" x2="150" y2="24"/><line class="t-out" x1="90.8" y1="264.55" x2="128.45" y2="183.8"/><line class="t-out" x1="90.8" y1="264.55" x2="150" y2="243"/><line class="t-out" x1="90.8" y1="162" x2="150" y2="24"/><line class="t-out" x1="171.55" y1="302.2" x2="90.8" y2="264.55"/><line class="t-out" x1="171.55" y1="302.2" x2="150" y2="243"/><line class="t-out" x1="171.55" y1="162" x2="150" y2="24"/><line class="t-sol" x1="177.52" y1="232.99" x2="161.74" y2="275.25"/><line class="t-sol" x1="135.38" y1="202.83" x2="177.52" y2="232.99"/><line class="t-sol" x1="98.87" y1="261.61" x2="135.38" y2="202.83"/><line class="t-sol" x1="161.74" y1="275.25" x2="98.87" y2="261.61"/><line class="t-sol" x1="98.87" y1="143.19" x2="177.52" y2="88.14"/><line class="t-ref" x1="177.52" y1="88.14" x2="177.52" y2="232.99"/><line class="t-ref" x1="135.38" y1="117.63" x2="135.38" y2="202.83"/><line class="t-ref" x1="98.87" y1="143.19" x2="98.87" y2="261.61"/><line class="t-ref" x1="161.74" y1="99.18" x2="161.74" y2="275.25"/><circle class="t-pto" cx="209.2" cy="221.45" r="2.10"/><circle class="t-pto" cx="177.52" cy="232.99" r="2.10"/><circle class="t-pto" cx="177.52" cy="88.14" r="2.10"/><circle class="t-pto" cx="128.45" cy="183.8" r="2.10"/><circle class="t-pto" cx="135.38" cy="202.83" r="2.10"/><circle class="t-pto" cx="135.38" cy="117.63" r="2.10"/><circle class="t-pto" cx="90.8" cy="264.55" r="2.10"/><circle class="t-pto" cx="98.87" cy="261.61" r="2.10"/><circle class="t-pto" cx="98.87" cy="143.19" r="2.10"/><circle class="t-pto" cx="171.55" cy="302.2" r="2.10"/><circle class="t-pto" cx="161.74" cy="275.25" r="2.10"/><circle class="t-pto" cx="161.74" cy="99.18" r="2.10"/><circle class="t-pto" cx="150" cy="243" r="2.10"/><circle class="t-pto" cx="150" cy="24" r="2.10"/><text class="t-p t-halo" x="77.4" y="309.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="231.69" y="57.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="214.6" y="224.75" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="179.05" y="244.56" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="190.29" y="96.56" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="114.05" y="176.97" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="137.72" y="203.8" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="139.46" y="131.75" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="78.65" y="282.63" style="text-anchor:start">C<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="76.01" y="250.91" style="text-anchor:start">R<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="79.19" y="135.67" style="text-anchor:start">R<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="160.33" y="316.8" style="text-anchor:start">D<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="153.94" y="287.55" style="text-anchor:start">S<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="142.51" y="96.63" style="text-anchor:start">S<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="121.63" y="241.18" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="145.62" y="16.0" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>La sección, en rojo. En el alzado es un segmento y en la planta un cuadrilátero.</figcaption></figure>
+<h3>La verdadera magnitud</h3>
+<ol class="steps">
+<li>Se abate α sobre el plano horizontal, con α<sub>1</sub> como charnela. Con centro en el vértice del plano se llevan los puntos de α<sub>2</sub> a la línea de tierra.</li>
+<li>Desde ahí se bajan perpendiculares a la línea de tierra.</li>
+<li>Por P<sub>1</sub>, Q<sub>1</sub>, R<sub>1</sub> y S<sub>1</sub> se trazan paralelas a la línea de tierra. Donde se cruzan están los puntos abatidos.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 337.083 327"  role="img" aria-label="La sección en verdadera magnitud"><line class="t-lt" x1="15.0" y1="159" x2="323.8" y2="159"/><line class="t-lt" x1="15.0" y1="163.8" x2="30.0" y2="163.8"/><line class="t-lt" x1="323.8" y1="163.8" x2="308.8" y2="163.8"/><line class="t-pln" x1="155.8" y1="159" x2="155.8" y2="303"/><line class="t-pln" x1="155.8" y1="159" x2="310.08" y2="51"/><line class="t-out" x1="174.6" y1="159" x2="293.0" y2="159"/><line class="t-out" x1="293.0" y1="218.45" x2="255.34" y2="299.2"/><line class="t-out" x1="293.0" y1="218.45" x2="233.8" y2="240"/><line class="t-out" x1="293.0" y1="159" x2="233.8" y2="21"/><line class="t-out" x1="212.25" y1="180.8" x2="293.0" y2="218.45"/><line class="t-out" x1="212.25" y1="180.8" x2="233.8" y2="240"/><line class="t-hid" x1="212.25" y1="159" x2="233.8" y2="21"/><line class="t-out" x1="174.6" y1="261.55" x2="212.25" y2="180.8"/><line class="t-out" x1="174.6" y1="261.55" x2="233.8" y2="240"/><line class="t-out" x1="174.6" y1="159" x2="233.8" y2="21"/><line class="t-out" x1="255.34" y1="299.2" x2="174.6" y2="261.55"/><line class="t-out" x1="255.34" y1="299.2" x2="233.8" y2="240"/><line class="t-out" x1="255.34" y1="159" x2="233.8" y2="21"/><line class="t-sol" x1="261.31" y1="229.99" x2="245.54" y2="272.25"/><line class="t-sol" x1="219.18" y1="199.83" x2="261.31" y2="229.99"/><line class="t-sol" x1="182.67" y1="258.61" x2="219.18" y2="199.83"/><line class="t-sol" x1="245.54" y1="272.25" x2="182.67" y2="258.61"/><line class="t-sol" x1="182.67" y1="140.19" x2="261.31" y2="85.14"/><path class="t-ref" d="M261.31 85.14 A128.79766977631604 128.79766977631604 0 0 0 27.0 159.0"/><line class="t-ref" x1="27.0" y1="159" x2="27.0" y2="229.99"/><line class="t-ref" x1="261.31" y1="229.99" x2="27.0" y2="229.99"/><path class="t-ref" d="M219.18 114.63 A77.3651794008244 77.3651794008244 0 0 0 78.43 159.0"/><line class="t-ref" x1="78.43" y1="159" x2="78.43" y2="199.83"/><line class="t-ref" x1="219.18" y1="199.83" x2="78.43" y2="199.83"/><path class="t-ref" d="M182.67 140.19 A32.79594433267452 32.79594433267452 0 0 0 123.0 159.0"/><line class="t-ref" x1="123.0" y1="159" x2="123.0" y2="258.61"/><line class="t-ref" x1="182.67" y1="258.61" x2="123.0" y2="258.61"/><path class="t-ref" d="M245.54 96.18 A109.54040834973748 109.54040834973748 0 0 0 46.26 159.0"/><line class="t-ref" x1="46.26" y1="159" x2="46.26" y2="272.25"/><line class="t-ref" x1="245.54" y1="272.25" x2="46.26" y2="272.25"/><line class="t-sol" x1="27.0" y1="229.99" x2="46.26" y2="272.25"/><line class="t-sol" x1="78.43" y1="199.83" x2="27.0" y2="229.99"/><line class="t-sol" x1="123.0" y1="258.61" x2="78.43" y2="199.83"/><line class="t-sol" x1="46.26" y1="272.25" x2="123.0" y2="258.61"/><circle class="t-pto" cx="293.0" cy="218.45" r="2.10"/><circle class="t-pto" cx="261.31" cy="229.99" r="2.10"/><circle class="t-pto" cx="261.31" cy="85.14" r="2.10"/><circle class="t-tra" cx="27.0" cy="229.99" r="2.10"/><circle class="t-pto" cx="212.25" cy="180.8" r="2.10"/><circle class="t-pto" cx="219.18" cy="199.83" r="2.10"/><circle class="t-pto" cx="219.18" cy="114.63" r="2.10"/><circle class="t-tra" cx="78.43" cy="199.83" r="2.10"/><circle class="t-pto" cx="174.6" cy="261.55" r="2.10"/><circle class="t-pto" cx="182.67" cy="258.61" r="2.10"/><circle class="t-pto" cx="182.67" cy="140.19" r="2.10"/><circle class="t-tra" cx="123.0" cy="258.61" r="2.10"/><circle class="t-pto" cx="255.34" cy="299.2" r="2.10"/><circle class="t-pto" cx="245.54" cy="272.25" r="2.10"/><circle class="t-pto" cx="245.54" cy="96.18" r="2.10"/><circle class="t-tra" cx="46.26" cy="272.25" r="2.10"/><circle class="t-pto" cx="233.8" cy="240" r="2.10"/><circle class="t-pto" cx="233.8" cy="21" r="2.10"/><text class="t-p" x="161.2" y="306.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="315.48" y="54.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="2.32" y="230.26" style="text-anchor:start">(P)</text><text class="t-p" x="52.16" y="195.48" style="text-anchor:start">(Q)</text><text class="t-p" x="129.65" y="247.91" style="text-anchor:start">(R)</text><text class="t-p" x="32.4" y="286.85" style="text-anchor:start">(S)</text><text class="t-p" x="229.41" y="13.0" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>El cuadrilátero de la izquierda es la sección en verdadera magnitud.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: PQ = 19,9 mm, QR = 24,6 mm, RS = 26,0 mm y SP = 15,5 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<div class="tbl"><table style="min-width:0">
+<thead><tr><th>Punto</th><th>Posición</th><th>Alejamiento</th><th>Cota</th></tr></thead>
+<tbody>
+<tr><td>A</td><td class="num">55,7</td><td class="num">19,8</td><td class="num">0</td></tr>
+<tr><td>C</td><td class="num">16,3</td><td class="num">34,2</td><td class="num">0</td></tr>
+<tr><td>V</td><td class="num">36</td><td class="num">27</td><td class="num">46</td></tr>
+</tbody></table></div>
+<p class="nota">Coordenadas en milímetros, por si quieres repetirlo. AC es una diagonal de la base. La posición se mide sobre la línea de tierra: el vértice de α está en la posición 10, y α<sub>2</sub> forma 35,0° con ella.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: sección de una pirámide pentagonal y su verdadera magnitud, un punto en un cono y un punto en una esfera. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Superficies</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Diedrico-superficies.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>¿Qué forma tiene el alzado de un cilindro recto apoyado en el plano horizontal?</legend><label><input type="radio" name="p1" value="0"> <span>Una circunferencia</span></label><label><input type="radio" name="p1" value="1"> <span>Un rectángulo</span></label><label><input type="radio" name="p1" value="2"> <span>Un triángulo</span></label><p class="resp" hidden aria-live="polite"><b></b> Los lados del rectángulo son las generatrices que limitan el contorno, y no son aristas.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>En el alzado, ¿qué aristas de un prisma se dibujan a trazos?</legend><label><input type="radio" name="p2" value="0"> <span>Las que quedan detrás del cuerpo</span></label><label><input type="radio" name="p2" value="1"> <span>Las que están más cerca del plano horizontal</span></label><label><input type="radio" name="p2" value="2"> <span>Las de la base</span></label><p class="resp" hidden aria-live="polite"><b></b> En el alzado se ve lo que tiene mayor alejamiento. Lo que tapa el cuerpo va a trazos.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Se conoce P<sub>2</sub> de un punto de un cono, y no está en el contorno. ¿Cuántas soluciones tiene P<sub>1</sub>?</legend><label><input type="radio" name="p3" value="0"> <span>Una</span></label><label><input type="radio" name="p3" value="1"> <span>Dos</span></label><label><input type="radio" name="p3" value="2"> <span>Infinitas</span></label><p class="resp" hidden aria-live="polite"><b></b> Hay un punto en la parte de delante y otro en la de atrás, con el mismo alzado.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Un plano proyectante vertical corta a una pirámide. ¿Dónde se ve la sección en el alzado?</legend><label><input type="radio" name="p4" value="0"> <span>Sobre α<sub>2</sub>, como un segmento</span></label><label><input type="radio" name="p4" value="1"> <span>Como un polígono</span></label><label><input type="radio" name="p4" value="2"> <span>Sobre la línea de tierra</span></label><p class="resp" hidden aria-live="polite"><b></b> El plano se ve de canto, y todo lo que contiene cae en α<sub>2</sub>.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Las generatrices de un cono forman 60° con el plano horizontal, y el plano que lo corta, 40°. ¿Qué curva sale?</legend><label><input type="radio" name="p5" value="0"> <span>Elipse</span></label><label><input type="radio" name="p5" value="1"> <span>Parábola</span></label><label><input type="radio" name="p5" value="2"> <span>Hipérbola</span></label><p class="resp" hidden aria-live="polite"><b></b> El plano está menos inclinado que las generatrices. Con 60° sería parábola, y con más, hipérbola.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Qué sección produce un plano en una esfera?</legend><label><input type="radio" name="p6" value="0"> <span>Siempre una circunferencia</span></label><label><input type="radio" name="p6" value="1"> <span>Una elipse si el plano es oblicuo</span></label><label><input type="radio" name="p6" value="2"> <span>Depende de la inclinación</span></label><p class="resp" hidden aria-live="polite"><b></b> La sección real es siempre una circunferencia. Lo que puede verse como elipse es su proyección.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="10-4-angulos.html"><small>Capítulo anterior</small>10.4. Ángulos</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
