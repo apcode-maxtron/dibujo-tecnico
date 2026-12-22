@@ -1379,4 +1379,41 @@
     },function(dx,dy){mueve(t+.15*(dx||dy));});
     aviso(svg,'elige la curva y arrastra el centro C');
   })();
+
+  /* ---------- Vistas: un hueco en una esquina, y sus aristas vistas u ocultas ---------- */
+  (function(){
+    var svg=$('vis'); if(!svg) return;
+    var W=60, D=40, H=40, z=20, K=1.75, X=14, Y=92, G=16, a=25, b=18, izq=true, del=true, sigue;   /* medidas en mm; z: altura del suelo del hueco */
+    var bs=$('vis-b').querySelectorAll('button');
+    function al(x,h){return [X+K*x,Y-K*h];}
+    function pl(x,y){return [X+K*x,Y+G+K*y];}
+    function pe(y,h){return [X+K*W+G+K*y,Y-K*h];}
+    function is(x,y,h){return [146+1.2*.866*(x+y),190-1.2*((x-y)/2+h)];}
+    function une(P,cerrada){return 'M'+P.map(function(p){return p.map(f).join(' ');}).join(' L')+(cerrada?' Z':'')+' ';}
+    function dibuja(){
+      var x=izq?a:W-a, y=del?D-b:b, x0=izq?0:W, y0=del?D:0, v='', o='', g='', q;
+      v+=une([al(0,0),al(W,0),al(W,H),al(0,H)],1)+une([pl(0,0),pl(W,0),pl(W,D),pl(0,D)],1)+une([pe(0,0),pe(D,0),pe(D,H),pe(0,H)],1);
+      v+=une([pl(x,y0),pl(x,y),pl(x0,y)]);
+      q=une([al(x,H),al(x,z),al(x0,z)]); if(del) v+=q; else o+=q;
+      q=une([pe(y,H),pe(y,z),pe(y0,z)]); if(izq) v+=q; else o+=q;
+      /* perspectiva: primero las caras del hueco y encima las de fuera, que las tapan si están delante */
+      function cara(P){g+='<path class="t-out" style="fill:var(--card,#fffef9)" d="'+une(P,1)+'"/>';}
+      cara([is(x0,y0,z),is(x,y0,z),is(x,y,z),is(x0,y,z)]);
+      if(del) cara([is(x0,y,z),is(x,y,z),is(x,y,H),is(x0,y,H)]);
+      if(izq) cara([is(x,y0,z),is(x,y,z),is(x,y,H),is(x,y0,H)]);
+      cara(!del?[is(0,D,0),is(W,D,0),is(W,D,H),is(0,D,H)]:izq?[is(0,D,0),is(W,D,0),is(W,D,H),is(x,D,H),is(x,D,z),is(0,D,z)]:[is(0,D,0),is(W,D,0),is(W,D,z),is(x,D,z),is(x,D,H),is(0,D,H)]);
+      cara(!izq?[is(0,0,0),is(0,D,0),is(0,D,H),is(0,0,H)]:del?[is(0,0,0),is(0,D,0),is(0,D,z),is(0,y,z),is(0,y,H),is(0,0,H)]:[is(0,0,0),is(0,D,0),is(0,D,H),is(0,y,H),is(0,y,z),is(0,0,z)]);
+      cara([is(W-x0,y0,H),is(x,y0,H),is(x,y,H),is(x0,y,H),is(x0,D-y0,H),is(W-x0,D-y0,H)]);
+      $('vis-v').setAttribute('d',v); $('vis-o').setAttribute('d',o); $('vis-i').innerHTML=g;
+      [[al(x,z),'1'],[pe(y,z),'2'],[is(x,y,H),'3'],[pl(x,y),'p']].forEach(function(w){pos($('vis-'+w[1]),w[0][0],w[0][1]);});
+      $('vis-t').textContent='Aristas del hueco. Alzado: '+(del?'vistas':'ocultas')+'. Perfil: '+(izq?'vistas':'ocultas');
+    }
+    function mueve(x,y){a=lim(izq?x:W-x,10,50); b=lim(del?D-y:y,10,30); dibuja();}
+    [].forEach.call(bs,function(w,i){w.addEventListener('click',function(){
+      izq=i%2===0; del=i<2; [].forEach.call(bs,function(c){c.setAttribute('aria-pressed',c===w?'true':'false');}); dibuja(); sigue();
+    });});
+    dibuja();
+    sigue=arrastrable(svg,$('vis-p'),'rojo',function(m){mueve((m.x-X)/K,(m.y-Y-G)/K);},function(dx,dy){mueve((izq?a:W-a)+2*dx,(del?D-b:b)+2*dy);});
+    aviso(svg,'elige la esquina y arrastra el punto rojo');
+  })();
 })();

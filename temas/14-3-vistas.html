@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14.3 Vistas · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Las vistas de una pieza en el sistema europeo, las aristas ocultas y cómo obtenerlas a partir de una perspectiva, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-14-normalizacion.html">Tema 14. Normalización y acotación</a></p>
+  <h1><span class="num-tema">Capítulo 14.3</span>Vistas</h1>
+  <p class="lead">Las vistas de una pieza son sus proyecciones diédricas, colocadas en un orden fijo y sin línea de tierra. Con ellas se define su forma sin necesidad de una perspectiva.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#seis">Las seis vistas</a><a href="#ocultas">Aristas ocultas</a><a href="#elegir">Qué vistas elegir</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: las seis vistas ===== -->
+<article class="sec art" id="seis">
+<h2>Las seis vistas</h2>
+<p>Una pieza se puede mirar desde seis direcciones, perpendiculares entre sí. En España se usa el <b>sistema europeo</b>, o del primer diedro: cada vista se dibuja en el lado contrario a aquel desde el que se mira.</p>
+<figure class="fig lam"><svg viewBox="0 0 448 316"  role="img" aria-label="Las seis vistas de una pieza en el sistema europeo"><line class="t-out" x1="112.0" y1="184" x2="112.0" y2="112"/><line class="t-out" x1="112.0" y1="184" x2="208.0" y2="184"/><line class="t-out" x1="112.0" y1="160" x2="208.0" y2="160"/><line class="t-out" x1="112.0" y1="112" x2="136.0" y2="112"/><line class="t-out" x1="136.0" y1="160" x2="136.0" y2="112"/><line class="t-out" x1="136.0" y1="136" x2="208.0" y2="136"/><line class="t-out" x1="208.0" y1="184" x2="208.0" y2="136"/><text class="t-p t-halo" x="160.0" y="200" style="text-anchor:middle">Alzado</text><line class="t-out" x1="112.0" y1="288" x2="112.0" y2="216"/><line class="t-out" x1="112.0" y1="288" x2="208.0" y2="288"/><line class="t-out" x1="112.0" y1="264" x2="136.0" y2="264"/><line class="t-out" x1="112.0" y1="216" x2="208.0" y2="216"/><line class="t-out" x1="136.0" y1="264" x2="136.0" y2="216"/><line class="t-out" x1="136.0" y1="240" x2="208.0" y2="240"/><line class="t-out" x1="208.0" y1="288" x2="208.0" y2="216"/><text class="t-p t-halo" x="160.0" y="304" style="text-anchor:middle">Planta</text><line class="t-hid" x1="112.0" y1="32" x2="136.0" y2="32"/><line class="t-hid" x1="136.0" y1="80" x2="136.0" y2="32"/><line class="t-hid" x1="136.0" y1="56" x2="208.0" y2="56"/><line class="t-out" x1="112.0" y1="80" x2="112.0" y2="8"/><line class="t-out" x1="112.0" y1="80" x2="208.0" y2="80"/><line class="t-out" x1="112.0" y1="8" x2="208.0" y2="8"/><line class="t-out" x1="208.0" y1="80" x2="208.0" y2="8"/><text class="t-p t-halo" x="160.0" y="96" style="text-anchor:middle">Planta inferior</text><line class="t-hid" x1="240.0" y1="136" x2="264.0" y2="136"/><line class="t-hid" x1="264.0" y1="160" x2="264.0" y2="136"/><line class="t-hid" x1="264.0" y1="160" x2="288.0" y2="160"/><line class="t-out" x1="240.0" y1="184" x2="240.0" y2="112"/><line class="t-out" x1="240.0" y1="184" x2="312.0" y2="184"/><line class="t-out" x1="240.0" y1="112" x2="288.0" y2="112"/><line class="t-out" x1="288.0" y1="160" x2="288.0" y2="112"/><line class="t-out" x1="288.0" y1="160" x2="312.0" y2="160"/><line class="t-out" x1="312.0" y1="184" x2="312.0" y2="160"/><text class="t-p t-halo" x="276.0" y="200" style="text-anchor:middle">Perfil izquierdo</text><line class="t-out" x1="8.0" y1="184" x2="8.0" y2="160"/><line class="t-out" x1="8.0" y1="184" x2="80.0" y2="184"/><line class="t-out" x1="8.0" y1="160" x2="56.0" y2="160"/><line class="t-out" x1="32.0" y1="160" x2="32.0" y2="112"/><line class="t-out" x1="32.0" y1="112" x2="80.0" y2="112"/><line class="t-out" x1="56.0" y1="160" x2="56.0" y2="136"/><line class="t-out" x1="56.0" y1="136" x2="80.0" y2="136"/><line class="t-out" x1="80.0" y1="184" x2="80.0" y2="112"/><text class="t-p t-halo" x="44.0" y="200" style="text-anchor:middle">Perfil derecho</text><line class="t-hid" x1="344.0" y1="160" x2="440.0" y2="160"/><line class="t-hid" x1="416.0" y1="160" x2="416.0" y2="136"/><line class="t-out" x1="344.0" y1="184" x2="344.0" y2="136"/><line class="t-out" x1="344.0" y1="184" x2="440.0" y2="184"/><line class="t-out" x1="344.0" y1="136" x2="416.0" y2="136"/><line class="t-out" x1="416.0" y1="136" x2="416.0" y2="112"/><line class="t-out" x1="416.0" y1="112" x2="440.0" y2="112"/><line class="t-out" x1="440.0" y1="184" x2="440.0" y2="112"/><text class="t-p t-halo" x="392.0" y="200" style="text-anchor:middle">Alzado posterior</text></svg><figcaption>El perfil izquierdo queda a la derecha del alzado, y la planta, debajo.</figcaption></figure>
+<p>La posición ya dice de qué vista se trata, así que no hace falta escribir su nombre en el plano. Las medidas se corresponden:</p>
+<ul class="rules">
+<li><b>Alzado y planta</b><span>Tienen el mismo ancho y están alineados en vertical.</span></li>
+<li><b>Alzado y perfil</b><span>Tienen la misma altura y están alineados en horizontal.</span></li>
+<li><b>Planta y perfil</b><span>Tienen la misma profundidad. En los dos, la parte de atrás de la pieza es la más cercana al alzado.</span></li>
+</ul>
+<p>En el <b>sistema americano</b>, o del tercer diedro, es al revés: la planta va encima del alzado y el perfil izquierdo, a la izquierda. El plano indica cuál se ha usado con un símbolo, que son dos vistas de un tronco de cono.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 104"  role="img" aria-label="Símbolos de los sistemas europeo y americano"><circle class="t-out" cx="148.0" cy="40" r="24"/><circle class="t-out" cx="148.0" cy="40" r="12"/><line class="t-ref" x1="116.0" y1="40" x2="180.0" y2="40"/><line class="t-ref" x1="148.0" y1="72" x2="148.0" y2="8"/><line class="t-out" x1="52.0" y1="52" x2="52.0" y2="28"/><line class="t-out" x1="52.0" y1="28" x2="100.0" y2="16"/><line class="t-out" x1="100.0" y1="16" x2="100.0" y2="64"/><line class="t-out" x1="100.0" y1="64" x2="52.0" y2="52"/><line class="t-ref" x1="44.0" y1="40" x2="108.0" y2="40"/><text class="t-p t-halo" x="112.0" y="92" style="text-anchor:middle">Sistema europeo</text><circle class="t-out" cx="284.0" cy="40" r="24"/><circle class="t-out" cx="284.0" cy="40" r="12"/><line class="t-ref" x1="252.0" y1="40" x2="316.0" y2="40"/><line class="t-ref" x1="284.0" y1="72" x2="284.0" y2="8"/><line class="t-out" x1="332.0" y1="52" x2="332.0" y2="28"/><line class="t-out" x1="332.0" y1="28" x2="380.0" y2="16"/><line class="t-out" x1="380.0" y1="16" x2="380.0" y2="64"/><line class="t-out" x1="380.0" y1="64" x2="332.0" y2="52"/><line class="t-ref" x1="324.0" y1="40" x2="388.0" y2="40"/><text class="t-p t-halo" x="320.0" y="92" style="text-anchor:middle">Sistema americano</text></svg><figcaption>En los dos casos el círculo es la vista del cono desde la izquierda.</figcaption></figure>
+</article>
+
+<!-- ===== 2. Teoría: aristas ocultas, con figura interactiva ===== -->
+<article class="sec art" id="ocultas">
+<h2>Aristas vistas y ocultas</h2>
+<p>Las aristas que se ven desde donde se mira se dibujan con línea continua gruesa. Las que quedan detrás del material, con línea discontinua. La misma arista puede ser vista en una proyección y oculta en otra.</p>
+<figure class="fig lam"><p class="seg" id="vis-b" aria-label="Elige la esquina del hueco"><button type="button" aria-pressed="true">Delante, izq.</button><button type="button" aria-pressed="false">Delante, der.</button><button type="button" aria-pressed="false">Detrás, izq.</button><button type="button" aria-pressed="false">Detrás, der.</button></p><svg id="vis" viewBox="0 0 270 240" role="img" aria-label="Pieza con un hueco en una esquina, en alzado, planta, perfil izquierdo y perspectiva: al cambiar de esquina las aristas del hueco pasan de vistas a ocultas">
+<g id="vis-i"></g><path id="vis-o" class="t-hid"/><path id="vis-v" class="t-out"/><text class="t-p t-halo" x="14" y="15">Alzado</text><text class="t-p t-halo" x="135" y="15">Perfil izquierdo</text><text class="t-p t-halo" x="14" y="196">Planta</text><circle id="vis-1" class="t-pto" r="2.4"/><circle id="vis-2" class="t-pto" r="2.4"/><circle id="vis-3" class="t-pto" r="2.4"/><circle id="vis-p" class="t-pto" r="4"/>
+</svg><p class="lectura" id="vis-t" aria-live="polite"></p><figcaption>Elige la esquina y arrastra el punto rojo de la planta para cambiar el tamaño del hueco. La perspectiva está vista desde delante y desde la izquierda.</figcaption></figure>
+<p>Cuando dos líneas coinciden se dibuja solo la más importante. El orden es arista vista, arista oculta y eje.</p>
+</article>
+
+<!-- ===== 3. Teoría: qué vistas elegir ===== -->
+<article class="sec art" id="elegir">
+<h2>Qué vistas elegir</h2>
+<ul class="rules">
+<li><b>El alzado</b><span>La vista que da más información sobre la forma, con la pieza en su posición de uso y con pocas aristas ocultas.</span></li>
+<li><b>Las necesarias y ninguna más</b><span>Muchas piezas se definen con dos vistas. Si dos perfiles dan la misma información, se elige el que tiene menos ocultas.</span></li>
+<li><b>Piezas de revolución</b><span>Suele bastar una vista, porque el símbolo Ø indica que la sección es circular.</span></li>
+<li><b>Caras inclinadas</b><span>No se ven en verdadera magnitud en ninguna vista principal. Se añade una vista auxiliar, que es un <a href="10-2-cambios-de-plano.html">cambio de plano</a>.</span></li>
+</ul>
+<p>Si la pieza tiene huecos interiores, a menudo es mejor sustituir una vista por un <a href="14-4-cortes-acotacion.html">corte</a>.</p>
+</article>
+
+<!-- ===== 4. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Dibuja el alzado, la planta y el perfil izquierdo de la pieza. La flecha indica la dirección del alzado. La ranura de atrás llega hasta la base. La perspectiva es isométrica, sin coeficiente de reducción.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 296"  role="img" aria-label="La pieza en perspectiva isométrica"><line class="t-out" x1="57.58" y1="228.0" x2="57.58" y2="148.0"/><line class="t-out" x1="57.58" y1="228.0" x2="161.5" y2="288.0"/><line class="t-out" x1="57.58" y1="148.0" x2="92.22" y2="128.0"/><line class="t-out" x1="57.58" y1="148.0" x2="126.86" y2="188.0"/><line class="t-out" x1="92.22" y1="128.0" x2="126.86" y2="148.0"/><line class="t-out" x1="126.86" y1="228.0" x2="126.86" y2="188.0"/><line class="t-out" x1="126.86" y1="228.0" x2="161.5" y2="248.0"/><line class="t-out" x1="126.86" y1="228.0" x2="300.07" y2="128.0"/><line class="t-out" x1="126.86" y1="188.0" x2="230.78" y2="128.0"/><line class="t-out" x1="126.86" y1="148.0" x2="196.14" y2="108.0"/><line class="t-out" x1="161.5" y1="288.0" x2="161.5" y2="248.0"/><line class="t-out" x1="161.5" y1="288.0" x2="196.14" y2="268.0"/><line class="t-out" x1="161.5" y1="248.0" x2="196.14" y2="228.0"/><line class="t-out" x1="161.5" y1="128.0" x2="161.5" y2="48.0"/><line class="t-out" x1="161.5" y1="48.0" x2="230.78" y2="88.0"/><line class="t-out" x1="161.5" y1="48.0" x2="230.78" y2="8.0"/><line class="t-out" x1="196.14" y1="268.0" x2="196.14" y2="228.0"/><line class="t-out" x1="196.14" y1="268.0" x2="230.78" y2="288.0"/><line class="t-out" x1="196.14" y1="228.0" x2="230.78" y2="248.0"/><line class="t-out" x1="196.14" y1="108.0" x2="230.78" y2="128.0"/><line class="t-out" x1="230.78" y1="288.0" x2="230.78" y2="248.0"/><line class="t-out" x1="230.78" y1="288.0" x2="369.35" y2="208.0"/><line class="t-out" x1="230.78" y1="248.0" x2="369.35" y2="168.0"/><line class="t-out" x1="230.78" y1="128.0" x2="230.78" y2="88.0"/><line class="t-out" x1="230.78" y1="88.0" x2="300.07" y2="48.0"/><line class="t-out" x1="230.78" y1="8.0" x2="300.07" y2="48.0"/><line class="t-out" x1="300.07" y1="128.0" x2="300.07" y2="48.0"/><line class="t-out" x1="300.07" y1="128.0" x2="369.35" y2="168.0"/><line class="t-out" x1="369.35" y1="208.0" x2="369.35" y2="168.0"/><line class="t-ref" x1="362.42" y1="268.0" x2="319.12" y2="243.0"/><line class="t-out" x1="319.12" y1="243.0" x2="327.15" y2="251.92"/><line class="t-out" x1="319.12" y1="243.0" x2="330.86" y2="245.49"/><text class="t-p t-halo" x="374.42" y="284.0" style="text-anchor:middle">Alzado</text></svg><figcaption>La pieza mide 50 × 40 × 30 mm.</figcaption></figure>
+<h3>Alzado y planta</h3>
+<ol class="steps">
+<li>Se dibujan los rectángulos que envuelven las vistas, de 50 × 30 para el alzado y 50 × 40 para la planta, alineados y con una separación entre ellos.</li>
+<li>En la planta se dibujan las caras horizontales. Hay tres alturas, y cada cambio de altura da una línea.</li>
+<li>En el alzado se dibujan las caras que miran hacia delante. La ranura está detrás, así que sus dos aristas son ocultas.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 336"  role="img" aria-label="Alzado y planta"><line class="t-ref" x1="116.0" y1="128" x2="116.0" y2="168"/><line class="t-ref" x1="156.0" y1="128" x2="156.0" y2="168"/><line class="t-ref" x1="236.0" y1="128" x2="236.0" y2="168"/><line class="t-ref" x1="316.0" y1="128" x2="316.0" y2="168"/><line class="t-hid" x1="156.0" y1="88" x2="156.0" y2="48"/><line class="t-hid" x1="236.0" y1="128" x2="236.0" y2="48"/><line class="t-out" x1="116.0" y1="128" x2="116.0" y2="48"/><line class="t-out" x1="116.0" y1="128" x2="316.0" y2="128"/><line class="t-out" x1="116.0" y1="88" x2="316.0" y2="88"/><line class="t-out" x1="116.0" y1="48" x2="236.0" y2="48"/><line class="t-out" x1="156.0" y1="128" x2="156.0" y2="88"/><line class="t-out" x1="236.0" y1="48" x2="236.0" y2="8"/><line class="t-out" x1="236.0" y1="8" x2="316.0" y2="8"/><line class="t-out" x1="316.0" y1="128" x2="316.0" y2="8"/><line class="t-out" x1="116.0" y1="288" x2="116.0" y2="168"/><line class="t-out" x1="116.0" y1="288" x2="156.0" y2="288"/><line class="t-out" x1="116.0" y1="248" x2="316.0" y2="248"/><line class="t-out" x1="116.0" y1="168" x2="156.0" y2="168"/><line class="t-out" x1="156.0" y1="328" x2="156.0" y2="288"/><line class="t-out" x1="156.0" y1="328" x2="316.0" y2="328"/><line class="t-out" x1="156.0" y1="208" x2="156.0" y2="168"/><line class="t-out" x1="156.0" y1="208" x2="236.0" y2="208"/><line class="t-out" x1="236.0" y1="248" x2="236.0" y2="168"/><line class="t-out" x1="236.0" y1="168" x2="316.0" y2="168"/><line class="t-out" x1="316.0" y1="328" x2="316.0" y2="168"/></svg><figcaption>El hueco de la esquina de delante se ve en las dos vistas.</figcaption></figure>
+<h3>Perfil izquierdo</h3>
+<ol class="steps">
+<li>Las alturas se llevan en horizontal desde el alzado.</li>
+<li>Las profundidades se llevan desde la planta con una recta a 45°.</li>
+<li>El fondo de la ranura no se ve desde la izquierda. Se dibuja con línea discontinua.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 336"  role="img" aria-label="Alzado, planta y perfil izquierdo"><line class="t-ref" x1="216.0" y1="128" x2="416.0" y2="328"/><line class="t-ref" x1="216.0" y1="168" x2="256.0" y2="168"/><line class="t-ref" x1="256.0" y1="168" x2="256.0" y2="128"/><line class="t-ref" x1="216.0" y1="208" x2="296.0" y2="208"/><line class="t-ref" x1="296.0" y1="208" x2="296.0" y2="128"/><line class="t-ref" x1="216.0" y1="248" x2="336.0" y2="248"/><line class="t-ref" x1="336.0" y1="248" x2="336.0" y2="128"/><line class="t-ref" x1="216.0" y1="288" x2="376.0" y2="288"/><line class="t-ref" x1="376.0" y1="288" x2="376.0" y2="128"/><line class="t-ref" x1="216.0" y1="328" x2="416.0" y2="328"/><line class="t-ref" x1="416.0" y1="328" x2="416.0" y2="128"/><line class="t-hid" x1="56.0" y1="88" x2="56.0" y2="48"/><line class="t-hid" x1="136.0" y1="128" x2="136.0" y2="48"/><line class="t-out" x1="16.0" y1="128" x2="16.0" y2="48"/><line class="t-out" x1="16.0" y1="128" x2="216.0" y2="128"/><line class="t-out" x1="16.0" y1="88" x2="216.0" y2="88"/><line class="t-out" x1="16.0" y1="48" x2="136.0" y2="48"/><line class="t-out" x1="56.0" y1="128" x2="56.0" y2="88"/><line class="t-out" x1="136.0" y1="48" x2="136.0" y2="8"/><line class="t-out" x1="136.0" y1="8" x2="216.0" y2="8"/><line class="t-out" x1="216.0" y1="128" x2="216.0" y2="8"/><line class="t-out" x1="16.0" y1="288" x2="16.0" y2="168"/><line class="t-out" x1="16.0" y1="288" x2="56.0" y2="288"/><line class="t-out" x1="16.0" y1="248" x2="216.0" y2="248"/><line class="t-out" x1="16.0" y1="168" x2="56.0" y2="168"/><line class="t-out" x1="56.0" y1="328" x2="56.0" y2="288"/><line class="t-out" x1="56.0" y1="328" x2="216.0" y2="328"/><line class="t-out" x1="56.0" y1="208" x2="56.0" y2="168"/><line class="t-out" x1="56.0" y1="208" x2="136.0" y2="208"/><line class="t-out" x1="136.0" y1="248" x2="136.0" y2="168"/><line class="t-out" x1="136.0" y1="168" x2="216.0" y2="168"/><line class="t-out" x1="216.0" y1="328" x2="216.0" y2="168"/><line class="t-hid" x1="296.0" y1="128" x2="296.0" y2="48"/><line class="t-out" x1="256.0" y1="128" x2="256.0" y2="8"/><line class="t-out" x1="256.0" y1="128" x2="416.0" y2="128"/><line class="t-out" x1="256.0" y1="48" x2="336.0" y2="48"/><line class="t-out" x1="256.0" y1="8" x2="336.0" y2="8"/><line class="t-out" x1="336.0" y1="88" x2="336.0" y2="8"/><line class="t-out" x1="336.0" y1="88" x2="416.0" y2="88"/><line class="t-out" x1="376.0" y1="128" x2="376.0" y2="88"/><line class="t-out" x1="416.0" y1="128" x2="416.0" y2="88"/></svg><figcaption>La recta a 45° parte de la esquina inferior derecha del alzado.</figcaption></figure>
+<p>Para comprobarlo se elige un vértice y se busca en las tres vistas. Tiene que estar en la misma vertical en alzado y planta, y en la misma horizontal en alzado y perfil.</p>
+</article>
+
+<!-- ===== 5. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Dos piezas dadas en perspectiva, para dibujar sus vistas, y otra dada por su alzado y su planta, para dibujar el perfil y la perspectiva. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Vistas de una pieza</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Vistas.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 6. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>En el sistema europeo, ¿dónde se dibuja la planta?</legend><label><input type="radio" name="p1" value="0"> <span>Encima del alzado</span></label><label><input type="radio" name="p1" value="1"> <span>Debajo del alzado</span></label><label><input type="radio" name="p1" value="2"> <span>A la derecha del alzado</span></label><p class="resp" hidden aria-live="polite"><b></b> La pieza está entre el observador y el plano de proyección. Lo que se ve desde arriba queda debajo.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Dónde se dibuja el perfil izquierdo?</legend><label><input type="radio" name="p2" value="0"> <span>A la derecha del alzado</span></label><label><input type="radio" name="p2" value="1"> <span>A la izquierda del alzado</span></label><label><input type="radio" name="p2" value="2"> <span>Debajo de la planta</span></label><p class="resp" hidden aria-live="polite"><b></b> Lo que se ve desde la izquierda se proyecta en un plano situado a la derecha.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Una arista queda detrás de una cara y no se ve en el alzado. ¿Cómo se dibuja?</legend><label><input type="radio" name="p3" value="0"> <span>No se dibuja</span></label><label><input type="radio" name="p3" value="1"> <span>Con línea continua fina</span></label><label><input type="radio" name="p3" value="2"> <span>Con línea discontinua</span></label><p class="resp" hidden aria-live="polite"><b></b> Si coincide con una arista vista, se dibuja solo la vista.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Qué medida de la pieza no se puede tomar en la planta?</legend><label><input type="radio" name="p4" value="0"> <span>El ancho</span></label><label><input type="radio" name="p4" value="1"> <span>La altura</span></label><label><input type="radio" name="p4" value="2"> <span>La profundidad</span></label><p class="resp" hidden aria-live="polite"><b></b> La altura está en el alzado y en los perfiles.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>En el perfil izquierdo, ¿qué lado queda más cerca del alzado?</legend><label><input type="radio" name="p5" value="0"> <span>La parte de atrás de la pieza</span></label><label><input type="radio" name="p5" value="1"> <span>La parte de delante de la pieza</span></label><label><input type="radio" name="p5" value="2"> <span>La parte de arriba de la pieza</span></label><p class="resp" hidden aria-live="polite"><b></b> También en la planta la parte de atrás es la que está más cerca del alzado.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Un cilindro macizo se acota con su diámetro y su altura. ¿Cuántas vistas necesita?</legend><label><input type="radio" name="p6" value="0"> <span>Una</span></label><label><input type="radio" name="p6" value="1"> <span>Dos</span></label><label><input type="radio" name="p6" value="2"> <span>Tres</span></label><p class="resp" hidden aria-live="polite"><b></b> El símbolo Ø ya indica que la base es circular, así que la planta sobra.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="../normalizado.html"><small>Antes de este capítulo</small>Introducción al dibujo normalizado</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
