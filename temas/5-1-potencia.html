@@ -33,7 +33,7 @@
 <!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
 <article class="sec art">
 <h2>Potencia de un punto respecto a una circunferencia</h2>
-<p>Si fijamos un punto P y desde él trazamos rectas secantes a una circunferencia, cada secante la corta en dos puntos: A y A′, B y B′, C y C′… El producto de las distancias de P a cada pareja de puntos es constante, e igual al cuadrado de la distancia de P al punto de tangencia T:</p>
+<p>Si fijamos un punto P y desde él trazamos rectas secantes a una circunferencia, cada secante la corta en dos puntos: A y A′, B y B′… El producto de las distancias de P a cada pareja de puntos es constante, e igual al cuadrado de la distancia de P al punto de tangencia T:</p>
 <p class="formula">PA · PA′ = PB · PB′ = PT²</p>
 <p>Ese valor constante es la <b>potencia</b> del punto P respecto a la circunferencia.</p>
 <figure class="fig lam"><svg id="pot" viewBox="20 40 340 200" role="img" aria-label="Potencia del punto P: PA por PA prima es igual a PB por PB prima y al cuadrado de PT">
@@ -44,8 +44,8 @@
 <circle class="h-pt" cx="40" cy="150" r="3.2"/><circle class="h-pt" cx="230" cy="150" r="2.6"/>
 <g class="h-doble"><circle cx="150" cy="150" r="3.5"/><circle cx="310" cy="150" r="3.5"/></g><circle id="pot-b" class="h-doble" cx="153.8" cy="125.8" r="3.5"/><circle id="pot-b2" class="h-doble" cx="289.7" cy="96.9" r="5" style="fill:var(--card)"/>
 <circle class="h-pt" cx="196.3" cy="77.4" r="3.2"/>
-<text class="h-lb" x="22" y="156">P</text><text class="h-lb" x="138" y="170">A</text><text class="h-lb" x="314" y="170">A′</text><text id="pot-bl" class="h-lb" x="146" y="117">B</text><text id="pot-b2l" class="h-lb" x="292" y="88">B′</text><text class="h-lb b" x="190" y="66">T</text><text class="h-lb" x="236" y="168">C</text>
-</svg><p class="lectura" id="pot-d" aria-live="polite"></p><figcaption>Mueve el punto B′ para girar la secante. Desde P, cualquier secante corta a la circunferencia en dos puntos cuyo producto de distancias a P es el mismo: PA · PA′ = PB · PB′ = PT².</figcaption></figure>
+<text class="h-lb" x="22" y="156">P</text><text class="h-lb" x="138" y="170">A</text><text class="h-lb" x="314" y="170">A′</text><text id="pot-bl" class="h-lb" x="146" y="117">B</text><text id="pot-b2l" class="h-lb" x="292" y="88">B′</text><text class="h-lb b" x="190" y="66">T</text><text class="h-lb" x="236" y="168">O</text>
+</svg><p class="lectura" id="pot-d" aria-live="polite"></p><figcaption>Mueve el punto B′ para girar la secante. Desde P, cualquier secante corta a la circunferencia en dos puntos cuyo producto de distancias a P es el mismo: PA · PA′ = PB · PB′ = PT². Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
 <p><b>Por qué se cumple.</b> Si desde P trazamos dos secantes, PAA′ y PBB′, los triángulos PAB′ y PBA′ son semejantes, porque los ángulos en A′ y en B′ son inscritos y abarcan el mismo arco. De esa semejanza sale que PA / PB = PB′ / PA′, es decir, PA · PA′ = PB · PB′.</p>
 <p><b>Potencia negativa.</b> Si P está dentro de la circunferencia, el producto de las distancias a los extremos de cualquier cuerda que pase por P también es constante, pero se considera negativo. Si P está sobre la circunferencia, su potencia es cero.</p>
 <p><b>Relación con la media proporcional.</b> Si P está dentro y trazamos por P el diámetro AA′ y la cuerda BB′ perpendicular a él, PB = PB′. Entonces PB² = PA · PA′: la semicuerda PB es la media proporcional de los dos segmentos del diámetro.</p>
@@ -54,18 +54,20 @@
 <p>El <b>eje radical</b> es el lugar geométrico de los puntos del plano que tienen la misma potencia respecto a dos circunferencias. Tiene dos características:</p>
 <ul class="defs">
 <li>Es una recta perpendicular a la que une los centros de las dos circunferencias.</li>
-<li>Pasa por el punto medio del segmento comprendido entre los puntos de tangencia de cualquier tangente común.</li>
+<li>Si las circunferencias tienen tangentes comunes, pasa por el punto medio del segmento comprendido entre los puntos de tangencia de cada una.</li>
 </ul>
 <p>Según la posición de las circunferencias:</p>
 <ul class="defs">
 <li><b>Secantes</b>: el eje radical es la recta que pasa por los dos puntos de corte.</li>
 <li><b>Tangentes</b>: es la tangente común en el punto de tangencia.</li>
-<li><b>Exteriores o interiores</b>: se traza una circunferencia auxiliar que corte a las dos. Los ejes radicales de la auxiliar con cada una (las rectas por sus puntos de corte) se cortan en un punto del eje buscado. Por ese punto se traza la perpendicular a la línea de centros. Para comprobarlo, se puede repetir con una segunda auxiliar y obtener otro punto. Otra opción es trazar una tangente común y la perpendicular a la línea de centros por el punto medio de sus puntos de tangencia.</li>
+<li><b>Exteriores, o una interior a la otra</b>: se traza una circunferencia auxiliar que corte a las dos. Los ejes radicales de la auxiliar con cada una (las rectas por sus puntos de corte) se cortan en un punto del eje buscado. Por ese punto se traza la perpendicular a la línea de centros. Para comprobarlo, se puede repetir con una segunda auxiliar y obtener otro punto.</li>
+<li><b>Solo si son exteriores</b>, hay otra opción: trazar una tangente común y, por el punto medio de sus puntos de tangencia, la perpendicular a la línea de centros. Si una es interior a la otra no hay tangentes comunes.</li>
+<li><b>Concéntricas</b>: no tienen eje radical.</li>
 </ul>
 <p>Hay que ser especialmente cuidadoso al trazar los ejes radicales auxiliares: un pequeño error se arrastra hasta la solución.</p>
 
 <h2>Centro radical</h2>
-<p>El <b>centro radical</b> de tres circunferencias es el punto que tiene la misma potencia respecto a las tres. Está en la intersección de los tres ejes radicales que forman las circunferencias tomadas de dos en dos. Basta con trazar dos de ellos.</p>
+<p>El <b>centro radical</b> de tres circunferencias es el punto que tiene la misma potencia respecto a las tres. Está en la intersección de los tres ejes radicales que forman las circunferencias tomadas de dos en dos. Basta con trazar dos de ellos. Si los tres centros están alineados, los ejes radicales son paralelos entre sí y no hay centro radical, salvo que coincidan.</p>
 
 <h2>Haces de circunferencias</h2>
 <p>Un <b>haz coaxial</b> es un conjunto de circunferencias que comparten el mismo eje radical. Sus centros están alineados en una recta perpendicular al eje.</p>

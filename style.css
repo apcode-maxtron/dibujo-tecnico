@@ -154,8 +154,8 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 
 /* Pasos numerados y reglas */
 .steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:10px;max-width:40em}
-.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
-.steps li::before{content:counter(s);font:italic 500 20px/1 var(--serif);color:var(--red);width:30px;height:30px;display:grid;place-items:center}
+.steps li{counter-increment:s;position:relative;padding-left:44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;font:italic 500 20px/1 var(--serif);color:var(--red);width:30px;height:30px;display:grid;place-items:center}
 .rules{display:grid;gap:4px;padding:0;margin:20px 0;list-style:none;max-width:40em}
 .rules li{padding:12px 0 12px 16px;border-left:2px solid var(--red)}
 .rules b{font-size:21px;font-weight:500;display:block}
