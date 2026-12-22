@@ -12,13 +12,23 @@
   function num(n){return Math.round(n).toLocaleString('es-ES');}
   function dec(n){return n.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});}
 
+  /* Pone encima del dibujo el aviso de que se puede mover y qué punto hay que arrastrar. */
+  function avisa(svg,nombre){
+    var fig=svg.closest('figure'), p=fig.querySelector('.mueve');
+    if(p){p.textContent=p.textContent.replace('el punto','los puntos')+' y '+nombre; return;}
+    p=document.createElement('p'); p.className='mueve'; p.textContent='Figura interactiva: arrastra el punto '+nombre;
+    fig.insertBefore(p,fig.firstChild);
+  }
+
   /* Hace arrastrable el punto «el» de la figura «svg».
      mover(q) recibe la posición del puntero en coordenadas del dibujo.
      tecla(dx,dy) recibe el movimiento de las flechas del teclado. */
   function arrastrable(svg,el,nombre,mover,tecla){
     var ns='http://www.w3.org/2000/svg';
     var asa=document.createElementNS(ns,'circle');
-    asa.setAttribute('r','15'); asa.setAttribute('fill','transparent');
+    asa.setAttribute('r','10'); asa.setAttribute('class','asa');
+    el.style.fill='var(--red)';
+    avisa(svg,nombre);
     asa.setAttribute('tabindex','0'); asa.setAttribute('role','slider');
     asa.setAttribute('aria-label','Mover el punto '+nombre);
     asa.style.cursor='grab'; asa.style.touchAction='none';
