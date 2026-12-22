@@ -391,4 +391,41 @@
     arrastrable(svg,$('gir-b1'),'B₁',function(q){gira(Math.atan2(q.y-Y,q.x-X),.06);},function(dx,dy){gira(g+(dx+dy)*Math.PI/90,.017);});
     aviso(svg,'arrastra el punto B₁');
   })();
+
+  /* ---------- Ángulos de un segmento AB con los dos planos de proyección ---------- */
+  (function(){
+    var svg=$('agl'); if(!svg) return;
+    var A={x:60,y:14,z:14}, B={x:175,y:44,z:60};                  /* posición, alejamiento y cota */
+    /* triángulo rectángulo sobre el segmento ab: h es el otro cateto y v indica hacia dónde se abre (1 abajo, -1 arriba) */
+    function triangulo(a,b,h,v){
+      var dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy), u=L<.01?[1,0]:[dx/L,dy/L], n=[-u[1],u[0]], r=26;
+      if(n[1]*v<0||(Math.abs(n[1])<.01&&n[0]>0)) n=[-n[0],-n[1]];
+      var s=[b[0]+h*n[0],b[1]+h*n[1]], H=Math.hypot(L,h), giro=u[0]*n[1]-u[1]*n[0]>0?1:0;
+      return {s:s,g:Math.atan2(h,L)*180/Math.PI,L:L,
+        arco:L<r+4||h<1?'':'M'+f(a[0]+r*u[0])+' '+f(a[1]+r*u[1])+' A'+r+' '+r+' 0 0 '+giro+' '+f(a[0]+r*(s[0]-a[0])/H)+' '+f(a[1]+r*(s[1]-a[1])/H)};
+    }
+    function dibuja(){
+      var a1=[A.x,T+A.y], a2=[A.x,T-A.z], b1=[B.x,T+B.y], b2=[B.x,T-B.z];
+      var p=triangulo(a1,b1,Math.abs(B.z-A.z),1), q=triangulo(a2,b2,Math.abs(B.y-A.y),-1);
+      $('agl-r').setAttribute('d',linea(b1[0],b1[1],b2[0],b2[1]));
+      $('agl-h').setAttribute('d',linea(a1[0],a1[1],b1[0],b1[1],a2[0],a2[1],b2[0],b2[1]));
+      $('agl-x').setAttribute('d',linea(b1[0],b1[1],p.s[0],p.s[1],b2[0],b2[1],q.s[0],q.s[1]));
+      $('agl-s').setAttribute('d',linea(a1[0],a1[1],p.s[0],p.s[1],a2[0],a2[1],q.s[0],q.s[1]));
+      $('agl-m').setAttribute('d',p.arco+q.arco);
+      pos($('agl-b1'),b1[0],b1[1]); pos($('agl-b2'),b2[0],b2[1]);
+      txt($('agl-b1l'),b1[0]+12,b1[1]+3); txt($('agl-b2l'),b2[0]+12,b2[1]+7);
+      $('agl-t').textContent=('Con el horizontal, '+dec(p.g)+'° · Con el vertical, '+dec(q.g)+'° · Suma, '+dec(p.g+q.g)+'°'+(B.x===A.x?' (recta de perfil)':'')).replace(/, /g,',\u00a0');
+    }
+    /* B no se acerca tanto a A que el dibujo deje de leerse; cerca del perfil, encaja en él */
+    function mueve(x,y,z,iman){
+      x=lim(x,A.x,222); if(x-A.x<iman) x=A.x;
+      y=lim(y,14,66); z=lim(z,14,66);
+      if(Math.hypot(x-A.x,y-A.y,z-A.z)<30) return;
+      B={x:x,y:y,z:z}; dibuja(); sigue1(); sigue2();
+    }
+    dibuja();
+    var sigue1=arrastrable(svg,$('agl-b1'),'B₁',function(q){mueve(q.x,q.y-T,B.z,6);},function(dx,dy){mueve(B.x+dx*3,B.y+dy*3,B.z,2);});
+    var sigue2=arrastrable(svg,$('agl-b2'),'B₂',function(q){mueve(q.x,B.y,T-q.y,6);},function(dx,dy){mueve(B.x+dx*3,B.y,B.z-dy*3,2);});
+    aviso(svg,'arrastra B₁ o B₂');
+  })();
 })();
