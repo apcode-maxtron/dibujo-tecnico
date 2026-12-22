@@ -142,9 +142,9 @@
     var A={x:110,y:150}, B={x:178.6,y:70};
     function inv(X){var dx=X.x-O.x, dy=X.y-O.y, d2=dx*dx+dy*dy; return {x:O.x+k*dx/d2, y:O.y+k*dy/d2};}
     function limita(X){
-      X.x=lim(X.x,O.x+8,280); X.y=lim(X.y,28,240);
+      X.x=lim(X.x,O.x+40,280); X.y=lim(X.y,28,175);
       var dx=X.x-O.x, dy=X.y-O.y, d=Math.hypot(dx,dy);
-      if(d<45){X.x=O.x+45*dx/d; X.y=O.y+45*dy/d;}
+      if(d<68){X.x=O.x+68*dx/d; X.y=O.y+68*dy/d;}
       return X;
     }
     function dibuja(){
@@ -154,6 +154,14 @@
       $('inv-r').setAttribute('d',rayo(A,A2)+' '+rayo(B,B2));
       $('inv-ab').setAttribute('d','M'+f(A.x)+' '+f(A.y)+' L'+f(B.x)+' '+f(B.y));
       $('inv-ab2').setAttribute('d','M'+f(A2.x)+' '+f(A2.y)+' L'+f(B2.x)+' '+f(B2.y));
+      /* circunferencia que pasa por A, B y sus inversos */
+      var T=[[A,A2,B],[A,B,B2]].map(function(t){return {t:t,s:(t[1].x-t[0].x)*(t[2].y-t[0].y)-(t[1].y-t[0].y)*(t[2].x-t[0].x)};})
+                               .sort(function(p,q){return Math.abs(q.s)-Math.abs(p.s);})[0];
+      var p=T.t[0], q=T.t[1], r=T.t[2], c=$('inv-c');
+      var q2=(q.x-p.x)*(q.x-p.x)+(q.y-p.y)*(q.y-p.y), r2=(r.x-p.x)*(r.x-p.x)+(r.y-p.y)*(r.y-p.y);
+      var ux=((r.y-p.y)*q2-(q.y-p.y)*r2)/(2*T.s), uy=((q.x-p.x)*r2-(r.x-p.x)*q2)/(2*T.s), rad=Math.hypot(ux,uy);
+      if(Math.abs(T.s)>200&&rad<600){pos(c,p.x+ux,p.y+uy); c.setAttribute('r',f(rad)); c.style.display='';}
+      else c.style.display='none';
       function eti(el,X,dx,dy){txt(el,X.x+dx,X.y+dy);}
       eti($('inv-al'),A,-6,20); eti($('inv-a2l'),A2,4,20); eti($('inv-bl'),B,6,-6); eti($('inv-b2l'),B2,-18,-8);
       function d(X){return Math.hypot(X.x-O.x,X.y-O.y)/4;}

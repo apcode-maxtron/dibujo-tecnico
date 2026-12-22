@@ -32,15 +32,27 @@
 
 <!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
 <article class="sec art">
-<p>El <b>arco capaz</b> de un segmento AB bajo un ángulo α es el lugar geométrico de los puntos del plano desde los que se ve el segmento AB con ese ángulo α.</p>
+<p>El <b>arco capaz</b> de un segmento AB bajo un ángulo α es el lugar geométrico de los puntos del plano desde los que se ve el segmento AB con ese ángulo α. Son <b>dos arcos iguales, uno a cada lado de AB</b>. Normalmente se traza solo el del lado que interesa, pero en un problema hay que mirar los dos: el otro puede dar más soluciones.</p>
 
 <h2>Cómo se traza</h2>
 <ol class="steps">
 <li>Se traza la mediatriz del segmento AB.</li>
 <li>Con vértice en A, se copia el ángulo α a partir del segmento AB, hacia abajo.</li>
 <li>Por A se traza la perpendicular al lado del ángulo que acabamos de copiar. Equivale a trazar, hacia arriba, el ángulo complementario 90° − α.</li>
-<li>El centro O del arco capaz es el punto donde esa perpendicular corta a la mediatriz. Con centro en O y radio OA se traza el arco de A a B.</li>
+<li>El centro O del arco capaz es el punto donde esa perpendicular corta a la mediatriz. Con centro en O y radio OA se traza el arco de A a B, por el lado contrario al ángulo copiado.</li>
 </ol>
+<figure class="fig lam"><svg viewBox="60 -45 290 290" role="img" aria-label="Construcción del arco capaz de 60 grados: mediatriz de AB, ángulo copiado hacia abajo en A, perpendicular a su lado por A y centro O">
+<path class="h-f2" style="fill:none" d="M100 150 A115.5 115.5 0 1 1 300 150"/>
+<line class="h-f1" x1="100" y1="150" x2="300" y2="150"/>
+<line class="h-eje" x1="200" y1="-38" x2="200" y2="215"/>
+<path class="h-aux" style="stroke-width:1.3" d="M100 150 L150 236.6 M100 150 L234.8 72.2"/>
+<path class="h-doble" d="M130 150 A30 30 0 0 1 115 176"/>
+<path class="h-aux" d="M106 160.4 L116.4 154.4 L110.4 144"/>
+<circle class="h-pt" cx="100" cy="150" r="3.2"/><circle class="h-pt" cx="300" cy="150" r="3.2"/><circle class="h-doble" cx="200" cy="92.3" r="4"/>
+<text class="h-lb" x="80" y="156">A</text><text class="h-lb" x="306" y="156">B</text><text class="h-lb" x="207" y="106">O</text><text class="h-lb" x="131" y="174">α</text>
+<g style="fill:var(--red)"><text class="h-lb" style="fill:inherit" x="207" y="208">1</text><text class="h-lb" style="fill:inherit" x="154" y="230">2</text><text class="h-lb" style="fill:inherit" x="238" y="72">3</text><text class="h-lb" style="fill:inherit" x="318" y="50">4</text></g>
+</svg><figcaption>Construcción para α = 60°. Los números rojos son los de los pasos: mediatriz, ángulo copiado, perpendicular y arco.</figcaption></figure>
+<p><b>Según el valor de α.</b> Si α es agudo, el centro O queda en el mismo lado de AB que el arco. Si es de 90°, O es el punto medio de AB y el arco es media circunferencia. Si es obtuso, los pasos son los mismos, pero O queda al otro lado de AB y el arco es menor que media circunferencia.</p>
 <figure class="fig lam"><svg id="ac" viewBox="60 38 290 234" role="img" aria-label="Arco capaz del segmento AB bajo 60 grados. Arrastra el punto P por el arco: el ángulo con el que ve el segmento AB sigue siendo 60 grados">
 <path class="h-f2" style="fill:none" d="M100 250 A115.5 115.5 0 1 1 300 250"/>
 <line class="h-f1" x1="100" y1="250" x2="300" y2="250"/>
@@ -53,7 +65,7 @@
 <text class="h-lb" x="82" y="266">A</text><text class="h-lb" x="306" y="266">B</text><text class="h-lb" x="207" y="190">O</text>
 <text id="ac-pl" class="h-lb" x="124" y="86">P</text><text id="ac-ang" class="h-lb" x="146" y="136">60°</text>
 </svg><figcaption><b>Prueba a mover el punto P</b> arrastrándolo por el arco azul (o con las flechas del teclado). Esté donde esté, el segmento AB se ve siempre con 60°. El ángulo central AOB mide el doble, 120°.</figcaption></figure>
-<p>El porqué de la construcción está en el <a href="1-2-angulos.html">capítulo 1.2</a>: el ángulo inscrito siempre es la mitad del ángulo central que abarca el mismo arco. Por eso todos los puntos del arco ven AB con el mismo ángulo.</p>
+<p>El porqué de la construcción está en el <a href="1-2-angulos.html">capítulo 1.2</a>: el ángulo inscrito siempre es la mitad del ángulo central que abarca el mismo arco. Por eso todos los puntos del arco ven AB con el mismo ángulo. Y el lado copiado en el paso 2 es la tangente al arco en A: forma con AB un ángulo semiinscrito, que también vale α.</p>
 
 <h2>Para qué sirve</h2>
 <ul class="defs">
