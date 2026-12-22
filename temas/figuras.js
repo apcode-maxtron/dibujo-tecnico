@@ -631,4 +631,43 @@
       pon(g,Math.hypot(x,y)/L);
     },function(dx,dy){pon(a+dx,c+dy*.05);});
   })();
+
+  /* ---------- Caballera: intersección de dos planos ---------- */
+  (function(){
+    var svg=$('cin'); if(!svg) return;
+    var OX=158, OY=110, E=2.5, D=.5*Math.SQRT1_2;                  /* origen, unidades por mm y lo que avanza el eje Y por mm */
+    var F=[28,54,26], P=[44,36,16], MIN=[12,22,9], MAX=[48,82,36]; /* cortes con los ejes, en mm: α fijo, β móvil y sus límites */
+    function q(p){return [OX-E*p[0]+E*D*p[1],OY-E*p[2]+E*D*p[1]];}
+    function l(m,n){m=q(m);n=q(n);return linea(m[0],m[1],n[0],n[1]);}
+    function tri(p){var a=[p[0],0,0],b=[0,p[1],0],c=[0,0,p[2]];return l(a,b)+l(b,c)+l(c,a);}
+    /* punto en que se cortan las trazas de α y β en la cara de los ejes i, j; null si no está dentro del triedro */
+    function cruce(i,j){
+      var d=1/(F[i]*P[j])-1/(F[j]*P[i]); if(Math.abs(d)<1e-7) return null;
+      var x=(1/P[j]-1/F[j])/d, y=(1/F[i]-1/P[i])/d, r=[0,0,0];
+      if(!(x>=0&&y>=0)) return null;
+      r[i]=x; r[j]=y; return r;
+    }
+    function pon(id,p,dx,dy){var s=q(p);pos($('cin-'+id),s[0],s[1]);txt($('cin-'+id+'l'),s[0]+dx,s[1]+dy);}
+    $('cin-e').setAttribute('d',l([0,0,0],[53,0,0])+l([0,0,0],[0,92,0])+l([0,0,0],[0,0,40]));
+    $('cin-p').setAttribute('d',tri(F));
+    function dibuja(){
+      $('cin-pb').setAttribute('d',tri(P));
+      pon('a',[P[0],0,0],-6,-10); pon('b',[0,P[1],0],11,0); pon('c',[0,0,P[2]],10,1);
+      var N=[], Q=[];
+      [['h',0,1,'H (cara XOY)',-4,18],['v',0,2,'V (cara XOZ)',-14,-6],['w',1,2,'W (cara YOZ)',9,-4]].forEach(function(e){
+        var p=cruce(e[1],e[2]), v=p?'':'none';
+        $('cin-'+e[0]).style.display=v; $('cin-'+e[0]+'l').style.display=v;
+        if(p){pon(e[0],p,e[4],e[5]); N.push(e[3]); Q.push(p);}
+      });
+      $('cin-i').setAttribute('d',Q.length>1?l(Q[0],Q[1]):'');
+      $('cin-t').textContent=Q.length>1?'Las trazas se cortan en '+N.join(' y en '):'Los planos no se cortan dentro del triedro';
+    }
+    dibuja();
+    /* cada punto se mueve por su eje: u es la dirección del eje en el dibujo y k, lo que avanza por mm */
+    [['a','A',0,-1,0,1],['b','B',1,Math.SQRT1_2,Math.SQRT1_2,.5],['c','C',2,0,-1,1]].forEach(function(e){
+      function pone(v){P[e[2]]=lim(v,MIN[e[2]],MAX[e[2]]);dibuja();}
+      arrastrable(svg,$('cin-'+e[0]),e[1],function(m){pone(((m.x-OX)*e[3]+(m.y-OY)*e[4])/E/e[5]);},function(dx,dy){pone(P[e[2]]+(dx*e[3]+dy*e[4]>0?1:-1));});
+    });
+    aviso(svg,'arrastra los puntos A,\u00a0B\u00a0y\u00a0C');
+  })();
 })();
