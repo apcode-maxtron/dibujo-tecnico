@@ -15,7 +15,7 @@
   /* Pone encima del dibujo el aviso de que se puede mover y qué punto hay que arrastrar. */
   function avisa(svg,nombre){
     var fig=svg.closest('figure'), p=fig.querySelector('.mueve');
-    if(p){p.textContent=p.textContent.replace('el punto','los puntos')+' y '+nombre; return;}
+    if(p){p.textContent=p.textContent.replace('el punto','los puntos')+' y\u00a0'+nombre; return;}
     p=document.createElement('p'); p.className='mueve'; p.textContent='Figura interactiva: arrastra el punto '+nombre;
     fig.insertBefore(p,fig.firstChild);
   }
@@ -199,5 +199,32 @@
     dibuja();
     arrastrable(svg,$('afi-a2'),'A′',function(q){A2={x:lim(q.x,90,330),y:lim(q.y,75,245)};dibuja();},
       function(dx,dy){A2={x:lim(A2.x+dx*4,90,330),y:lim(A2.y+dy*4,75,245)};dibuja();});
+  })();
+
+  /* ---------- Distancia entre dos puntos: B se mueve en la planta y en el alzado ---------- */
+  (function(){
+    var svg=$('dis'); if(!svg) return;
+    var T=126, e=3;                                   /* altura de la línea de tierra y unidades por milímetro */
+    var A={x:54,y:36,z:30}, B={x:195,y:78,z:90};      /* posición, alejamiento y cota */
+    function dibuja(){
+      var a1=T+A.y, b1=T+B.y, dz=Math.abs(B.z-A.z), L=Math.hypot(B.x-A.x,B.y-A.y);
+      var ux=(A.x-B.x)/L, uy=(a1-b1)/L, wx=-uy, wy=ux;   /* w es perpendicular a la proyección AB */
+      var sx=B.x+wx*dz, sy=b1+wy*dz, m=Math.min(7,dz);
+      pos($('dis-b1'),B.x,b1); pos($('dis-b2'),B.x,T-B.z);
+      $('dis-r').setAttribute('d','M54 96 V162 M'+f(B.x)+' '+f(T-B.z)+' V'+f(b1));
+      $('dis-p').setAttribute('d','M54 162 L'+f(B.x)+' '+f(b1)+' M54 96 L'+f(B.x)+' '+f(T-B.z));
+      $('dis-c').setAttribute('d','M'+f(B.x)+' '+f(b1)+' L'+f(sx)+' '+f(sy));
+      $('dis-m').setAttribute('d','M'+f(B.x+ux*m)+' '+f(b1+uy*m)+' L'+f(B.x+(ux+wx)*m)+' '+f(b1+(uy+wy)*m)+' L'+f(B.x+wx*m)+' '+f(b1+wy*m));
+      $('dis-d').setAttribute('d','M54 162 L'+f(sx)+' '+f(sy));
+      txt($('dis-b1l'),B.x+11,b1+11); txt($('dis-b2l'),B.x+11,T-B.z-2);
+      txt($('dis-dl'),A.x+(sx-A.x)*.45,a1+(sy-a1)*.45-7);
+      txt($('dis-zl'),(B.x+sx)/2+8,(b1+sy)/2+5); $('dis-zl').style.display=dz<18?'none':'';
+      $('dis-t').textContent=('Proyección horizontal = '+dec(L/e)+' mm · Δz = '+dec(dz/e)+' mm · d = '+dec(Math.hypot(L,dz)/e)+' mm').replace(/ (=|mm)/g,'\u00a0$1').replace(/= /g,'=\u00a0');   /* espacios que no se parten */
+    }
+    function planta(x,y){B.x=lim(x,110,235);B.y=lim(y,12,100);dibuja();}
+    function alzado(x,z){B.x=lim(x,110,235);B.z=lim(z,6,112);dibuja();}
+    dibuja();
+    var s1=arrastrable(svg,$('dis-b1'),'B₁',function(q){planta(q.x,q.y-T);s2();},function(dx,dy){planta(B.x+dx*3,B.y+dy*3);s2();});
+    var s2=arrastrable(svg,$('dis-b2'),'B₂',function(q){alzado(q.x,T-q.y);s1();},function(dx,dy){alzado(B.x+dx*3,B.z-dy*3);s1();});
   })();
 })();
