@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.1 Abatimientos en diédrico · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Abatimientos en sistema diédrico: charnela, abatimiento de un punto y de una traza, planos proyectantes y verdadera magnitud de una figura, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-10-diedrico-3.html">Tema 10. Sistema diédrico III</a></p>
+  <h1><span class="num-tema">Capítulo 10.1</span>Abatimientos</h1>
+  <p class="lead">Cómo tumbar un plano sobre otro para ver en verdadera magnitud lo que contiene. Sirve para medir una figura o una sección, y también para dibujarla.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#idea">La idea</a><a href="#punto">Un punto</a><a href="#traza">La otra traza</a><a href="#afinidad">Afinidad</a><a href="#proyectante">Planos proyectantes</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: idea ===== -->
+<article class="sec art" id="idea">
+<h2>La idea</h2>
+<p>Abatir un plano es girarlo alrededor de una de sus trazas, como la tapa de una caja, hasta apoyarlo en un plano de proyección. La recta del giro se llama <b>charnela</b>. Si se abate sobre el plano horizontal, la charnela es α<sub>1</sub>; si se abate sobre el vertical, α<sub>2</sub>.</p>
+<p>Lo abatido se escribe entre paréntesis: (P) es el punto P abatido.</p>
+</article>
+
+<!-- ===== 2. Teoría: un punto ===== -->
+<article class="sec art" id="punto">
+<h2>Abatir un punto</h2>
+<ol class="steps">
+<li>Por P<sub>1</sub> se traza una perpendicular a la charnela, que la corta en C.</li>
+<li>Por P<sub>1</sub> se traza una paralela a la charnela, y sobre ella se lleva la cota z de P.</li>
+<li>Con centro en C y radio hasta ese extremo se traza un arco. Donde corta a la perpendicular está (P).</li>
+</ol>
+<figure class="fig lam"><svg id="aba" viewBox="0 0 270 312" role="img" aria-label="Abatimiento de un punto P del plano alfa sobre el plano horizontal, con la traza horizontal como charnela">
+<path class="t-lt" d="M6 120 H264 M6 124.8 H21 M249 124.8 H264"/>
+<path class="t-pln" d="M24 120 L204 246 M24 120 L190 20.4"/>
+<path id="aba-r" class="t-ref"/><path id="aba-x" class="t-aux"/><path id="aba-m" class="t-ang"/><path id="aba-s" class="t-sol"/>
+<circle id="aba-p2" class="t-pto" r="2.4"/><circle id="aba-f" class="t-pto" r="2.4"/><circle id="aba-s1" class="t-pto" r="2.4"/><circle id="aba-o" class="t-tra" r="2.4"/><circle id="aba-p1" class="t-pto" r="4"/>
+<text class="t-p" x="209" y="254">α<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p" x="196" y="22">α<tspan dy="2.5" font-size=".72em">2</tspan></text><text id="aba-p1l" class="t-p">P<tspan dy="2.5" font-size=".72em">1</tspan></text><text id="aba-p2l" class="t-p">P<tspan dy="2.5" font-size=".72em">2</tspan></text><text id="aba-ol" class="t-p">(P)</text><text id="aba-fl" class="t-p">C</text><text id="aba-zl" class="t-p">z</text>
+</svg><p class="lectura" id="aba-t" aria-live="polite"></p><figcaption>Mueve P<sub>1</sub> y observa el triángulo rectángulo. El radio del giro, en rojo, es la distancia real de P a la charnela, y siempre es mayor que la que se ve en la planta. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<p>El arco corta a la perpendicular en dos puntos, uno a cada lado de la charnela. Valen los dos: se elige el lado que deje el dibujo más limpio, y se mantiene para todos los puntos.</p>
+</article>
+
+<!-- ===== 3. Teoría: la otra traza ===== -->
+<article class="sec art" id="traza">
+<h2>Abatir la otra traza</h2>
+<p>Es útil cuando hay que abatir varios puntos. El vértice del plano está en la charnela y no se mueve, así que basta con un punto V de α<sub>2</sub>:</p>
+<ol class="steps">
+<li>Desde V<sub>1</sub> se traza la perpendicular a α<sub>1</sub>.</li>
+<li>Con centro en el vértice del plano y radio hasta V<sub>2</sub> se traza un arco. Donde corta a la perpendicular está (V).</li>
+<li>Se une el vértice con (V). Es la traza vertical abatida, (α<sub>2</sub>).</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 270 294"  role="img" aria-label="Abatimiento de la traza vertical de un plano"><line class="t-lt" x1="6" y1="126" x2="264" y2="126"/><line class="t-lt" x1="6" y1="130.8" x2="21" y2="130.8"/><line class="t-lt" x1="264" y1="130.8" x2="249" y2="130.8"/><line class="t-pln" x1="33" y1="126" x2="195" y2="239.4"/><line class="t-pln" x1="33" y1="126" x2="213" y2="18.0"/><text class="t-p" x="201" y="246" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="217.5" y="18" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="159" y1="126" x2="159" y2="50.4"/><line class="t-ref" x1="159" y1="126" x2="57.59" y2="270.87"/><path class="t-ref" d="M159.0 50.4 A146.93998775010158 146.93998775010158 0 0 1 57.59 270.87"/><line class="t-sol" x1="33" y1="126" x2="61.11" y2="291.57"/><path class="t-ang" d="M122.04 178.8 L128.43 183.28 L123.95 189.67"/><circle class="t-pto" cx="159" cy="126" r="2.10"/><circle class="t-pto" cx="159" cy="50.4" r="2.10"/><circle class="t-tra" cx="57.59" cy="270.87" r="2.10"/><text class="t-p" x="148.5" y="42" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="163.5" y="142.8" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="69" y="283.5" style="text-anchor:start">(V)</text><text class="t-p" x="21" y="282" style="text-anchor:start">(α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan>)</text></svg><figcaption>La distancia del vértice a V<sub>2</sub> se ve en verdadera magnitud en el alzado. Por eso sirve de radio.</figcaption></figure>
+</article>
+
+<!-- ===== 4. Teoría: afinidad ===== -->
+<article class="sec art" id="afinidad">
+<h2>La planta y el abatimiento son afines</h2>
+<p>Entre la proyección horizontal de una figura y su abatimiento hay una <a href="4-5-afinidad.html">afinidad</a>. El eje es la charnela, y la dirección, perpendicular a ella. Con un solo punto abatido salen los demás:</p>
+<ul class="rules">
+<li><b>Cada punto y su abatido</b><span>están en una perpendicular a la charnela.</span></li>
+<li><b>Cada lado y su abatido</b><span>se cortan en la charnela, o son los dos paralelos a ella.</span></li>
+</ul>
+<p>El camino contrario se llama <b>desabatir</b>. Se usa cuando se conoce la figura en verdadera magnitud, por ejemplo un cuadrado, y hay que obtener sus proyecciones.</p>
+</article>
+
+<!-- ===== 5. Teoría: proyectantes ===== -->
+<article class="sec art" id="proyectante">
+<h2>Si el plano es proyectante</h2>
+<p>No hace falta el triángulo. En un proyectante vertical, las distancias a la charnela se ven directamente sobre α<sub>2</sub>:</p>
+<figure class="fig lam"><svg viewBox="0 0 270 264"  role="img" aria-label="Abatimiento de un plano proyectante vertical"><line class="t-lt" x1="6" y1="126" x2="264" y2="126"/><line class="t-lt" x1="6" y1="130.8" x2="21" y2="130.8"/><line class="t-lt" x1="264" y1="130.8" x2="249" y2="130.8"/><line class="t-pln" x1="147" y1="126" x2="147" y2="246"/><line class="t-pln" x1="147" y1="126" x2="255.75" y2="41.04"/><text class="t-p" x="258" y="48" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="151.5" y="255" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="175.37" y1="103.84" x2="175.37" y2="156"/><line class="t-ref" x1="236.83" y1="55.81" x2="236.83" y2="174"/><line class="t-ref" x1="208.46" y1="77.98" x2="208.46" y2="234"/><path class="t-ref" d="M175.37 103.84 A36 36 0 0 0 111.0 126.0"/><line class="t-ref" x1="111" y1="126" x2="111" y2="156"/><line class="t-ref" x1="175.37" y1="156" x2="111" y2="156"/><path class="t-ref" d="M236.83 55.81 A114 114 0 0 0 33.0 126.0"/><line class="t-ref" x1="33" y1="126" x2="33" y2="174"/><line class="t-ref" x1="236.83" y1="174" x2="33" y2="174"/><path class="t-ref" d="M208.46 77.98 A78 78 0 0 0 69.0 126.0"/><line class="t-ref" x1="69" y1="126" x2="69" y2="234"/><line class="t-ref" x1="208.46" y1="234" x2="69" y2="234"/><line class="t-sol" x1="111" y1="156" x2="33" y2="174"/><line class="t-sol" x1="33" y1="174" x2="69" y2="234"/><line class="t-sol" x1="69" y1="234" x2="111" y2="156"/><line class="t-out" x1="175.37" y1="156" x2="236.83" y2="174"/><line class="t-out" x1="236.83" y1="174" x2="208.46" y2="234"/><line class="t-out" x1="208.46" y1="234" x2="175.37" y2="156"/><circle class="t-pto" cx="175.37" cy="156" r="2.10"/><text class="t-p" x="179.57" y="152.4" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="175.37" cy="103.84" r="2.10"/><text class="t-p" x="180.77" y="114.04" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="111" cy="156" r="2.10"/><text class="t-p" x="106.5" y="150.6" style="text-anchor:start">(A)</text><circle class="t-pto" cx="236.83" cy="174" r="2.10"/><text class="t-p" x="241.63" y="172.2" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="236.83" cy="55.81" r="2.10"/><text class="t-p" x="242.23" y="64.81" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="33" cy="174" r="2.10"/><text class="t-p" x="10.5" y="174" style="text-anchor:start">(B)</text><circle class="t-pto" cx="208.46" cy="234" r="2.10"/><text class="t-p" x="213.26" y="241.5" style="text-anchor:start">C<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="208.46" cy="77.98" r="2.10"/><text class="t-p" x="213.86" y="86.98" style="text-anchor:start">C<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="69" cy="234" r="2.10"/><text class="t-p" x="60" y="250.5" style="text-anchor:start">(C)</text></svg><figcaption>Con centro en el vértice se llevan A<sub>2</sub>, B<sub>2</sub> y C<sub>2</sub> a la línea de tierra. Se baja desde ahí, y se cruza con las perpendiculares a α<sub>1</sub> trazadas desde la planta.</figcaption></figure>
+</article>
+
+<!-- ===== 6. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> El triángulo ABC está en el plano α. Se conoce su proyección horizontal. Dibuja la proyección vertical y halla la verdadera magnitud del triángulo.</p>
+<figure class="fig lam"><svg viewBox="0 0 268.8 257.6"  role="img" aria-label="Datos: plano alfa y proyección horizontal del triángulo"><line class="t-lt" x1="5.6" y1="123.2" x2="263.2" y2="123.2"/><line class="t-lt" x1="5.6" y1="127.68" x2="19.6" y2="127.68"/><line class="t-lt" x1="263.2" y1="127.68" x2="249.2" y2="127.68"/><line class="t-pln" x1="30.8" y1="123.2" x2="210.0" y2="248.64"/><line class="t-pln" x1="30.8" y1="123.2" x2="210.0" y2="15.68"/><text class="t-p" x="214.2" y="252.0" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="214.2" y="16.8" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="103.6" y1="151.2" x2="193.2" y2="162.4"/><line class="t-out" x1="193.2" y1="162.4" x2="154.0" y2="184.8"/><line class="t-out" x1="154.0" y1="184.8" x2="103.6" y2="151.2"/><circle class="t-pto" cx="103.6" cy="151.2" r="1.96"/><text class="t-p" x="100.8" y="146.16" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="193.2" cy="162.4" r="1.96"/><text class="t-p" x="197.68" y="160.16" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="154.0" cy="184.8" r="1.96"/><text class="t-p" x="158.48" y="198.24" style="text-anchor:start">C<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>Primero, la proyección vertical</h3>
+<ol class="steps">
+<li>Por B<sub>1</sub> se traza la horizontal h del plano: h<sub>1</sub> paralela a α<sub>1</sub>. Donde corta a la línea de tierra se sube hasta α<sub>2</sub>.</li>
+<li>Desde ahí se traza h<sub>2</sub>, paralela a la línea de tierra. Sobre ella está B<sub>2</sub>.</li>
+<li>Se repite con A y con C. Es lo visto en <a href="8-3-plano.html#contiene">rectas y puntos del plano</a>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 268.8 257.6"  role="img" aria-label="Proyección vertical del triángulo"><line class="t-lt" x1="5.6" y1="123.2" x2="263.2" y2="123.2"/><line class="t-lt" x1="5.6" y1="127.68" x2="19.6" y2="127.68"/><line class="t-lt" x1="263.2" y1="127.68" x2="249.2" y2="127.68"/><line class="t-pln" x1="30.8" y1="123.2" x2="210.0" y2="248.64"/><line class="t-pln" x1="30.8" y1="123.2" x2="210.0" y2="15.68"/><text class="t-p" x="214.2" y="252.0" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="214.2" y="16.8" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="103.6" y1="151.2" x2="103.6" y2="103.52"/><line class="t-ref" x1="193.2" y1="162.4" x2="193.2" y2="59.36"/><line class="t-ref" x1="154.0" y1="184.8" x2="154.0" y2="102.08"/><line class="t-out" x1="103.6" y1="103.52" x2="193.2" y2="59.36"/><line class="t-out" x1="193.2" y1="59.36" x2="154.0" y2="102.08"/><line class="t-out" x1="154.0" y1="102.08" x2="103.6" y2="103.52"/><line class="t-aux" x1="137.2" y1="59.36" x2="193.2" y2="59.36"/><line class="t-aux" x1="137.2" y1="123.2" x2="193.2" y2="162.4"/><line class="t-ref" x1="137.2" y1="59.36" x2="137.2" y2="123.2"/><circle class="t-pto" cx="137.2" cy="59.36" r="1.96"/><circle class="t-pto" cx="137.2" cy="123.2" r="1.96"/><text class="t-p" x="168.0" y="55.16" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="138.04" y="139.44" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="103.6" y1="151.2" x2="193.2" y2="162.4"/><line class="t-out" x1="193.2" y1="162.4" x2="154.0" y2="184.8"/><line class="t-out" x1="154.0" y1="184.8" x2="103.6" y2="151.2"/><circle class="t-pto" cx="103.6" cy="151.2" r="1.96"/><text class="t-p" x="100.8" y="146.16" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="103.6" cy="103.52" r="1.96"/><text class="t-p" x="85.68" y="103.52" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="193.2" cy="162.4" r="1.96"/><text class="t-p" x="197.68" y="160.16" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="193.2" cy="59.36" r="1.96"/><text class="t-p" x="197.68" y="57.12" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="154.0" cy="184.8" r="1.96"/><text class="t-p" x="158.48" y="198.24" style="text-anchor:start">C<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="154.0" cy="102.08" r="1.96"/><text class="t-p" x="159.04" y="111.88" style="text-anchor:start">C<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Solo se ha dibujado la horizontal que pasa por B.</figcaption></figure>
+<h3>Después, el abatimiento</h3>
+<ol class="steps">
+<li>Se abate B: perpendicular a α<sub>1</sub> por B<sub>1</sub>, paralela con la cota z de B y arco. Se obtiene (B).</li>
+<li>Se prolonga A<sub>1</sub>B<sub>1</sub> hasta la charnela. Ese punto no se mueve: se une con (B).</li>
+<li>Por A<sub>1</sub> se traza la perpendicular a la charnela. Donde corta a la recta anterior está (A).</li>
+<li>Con C se hace lo mismo, usando el lado B<sub>1</sub>C<sub>1</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 268.8 313.6"  role="img" aria-label="Triángulo abatido, en verdadera magnitud"><line class="t-lt" x1="5.6" y1="123.2" x2="263.2" y2="123.2"/><line class="t-lt" x1="5.6" y1="127.68" x2="19.6" y2="127.68"/><line class="t-lt" x1="263.2" y1="127.68" x2="249.2" y2="127.68"/><line class="t-pln" x1="30.8" y1="123.2" x2="210.0" y2="248.64"/><line class="t-pln" x1="30.8" y1="123.2" x2="210.0" y2="15.68"/><text class="t-p" x="214.2" y="252.0" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="214.2" y="16.8" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="193.2" y1="162.4" x2="107.57" y2="284.73"/><line class="t-aux" x1="193.2" y1="162.4" x2="245.5" y2="199.01"/><line class="t-aux" x1="158.21" y1="212.39" x2="245.5" y2="199.01"/><path class="t-ref" d="M245.5 199.01 A88.30937588079973 88.30937588079973 0 0 1 107.57 284.73"/><circle class="t-pto" cx="158.21" cy="212.39" r="1.96"/><path class="t-ang" d="M197.79 165.61 L194.58 170.2 L189.99 166.99"/><line class="t-ref" x1="103.6" y1="151.2" x2="77.2" y2="188.91"/><line class="t-ref" x1="154.0" y1="184.8" x2="125.67" y2="225.27"/><line class="t-aux" x1="63.67" y1="146.21" x2="103.6" y2="151.2"/><line class="t-aux" x1="63.67" y1="146.21" x2="77.2" y2="188.91"/><circle class="t-pto" cx="63.67" cy="146.21" r="1.96"/><line class="t-aux" x1="134.62" y1="195.87" x2="154.0" y2="184.8"/><line class="t-aux" x1="134.62" y1="195.87" x2="125.67" y2="225.27"/><circle class="t-pto" cx="134.62" cy="195.87" r="1.96"/><line class="t-sol" x1="77.2" y1="188.91" x2="107.57" y2="284.73"/><line class="t-sol" x1="107.57" y1="284.73" x2="125.67" y2="225.27"/><line class="t-sol" x1="125.67" y1="225.27" x2="77.2" y2="188.91"/><text class="t-p" x="224.0" y="173.6" style="text-anchor:start">z</text><line class="t-out" x1="103.6" y1="151.2" x2="193.2" y2="162.4"/><line class="t-out" x1="193.2" y1="162.4" x2="154.0" y2="184.8"/><line class="t-out" x1="154.0" y1="184.8" x2="103.6" y2="151.2"/><circle class="t-pto" cx="103.6" cy="151.2" r="1.96"/><text class="t-p" x="100.8" y="146.16" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="77.2" cy="188.91" r="1.96"/><text class="t-p" x="57.6" y="195.91" style="text-anchor:start">(A)</text><circle class="t-pto" cx="193.2" cy="162.4" r="1.96"/><text class="t-p" x="197.68" y="160.16" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="107.57" cy="284.73" r="1.96"/><text class="t-p" x="85.17" y="293.13" style="text-anchor:start">(B)</text><circle class="t-pto" cx="154.0" cy="184.8" r="1.96"/><text class="t-p" x="158.48" y="198.24" style="text-anchor:start">C<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="125.67" cy="225.27" r="1.96"/><text class="t-p" x="130.71" y="233.67" style="text-anchor:start">(C)</text></svg><figcaption>El triángulo rojo está en verdadera magnitud. Los puntos blancos de la charnela son los que no se mueven y el centro del arco.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: AB = 35,9 mm, BC = 22,2 mm y CA = 21,6 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+</article>
+
+<!-- ===== 7. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: verdadera magnitud de un triángulo en un plano oblicuo, abatimiento de un punto y triángulo en un plano proyectante. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Abatimientos</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Diedrico-abatimientos.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 8. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>¿Para qué se abate un plano?</legend><label><input type="radio" name="p1" value="0"> <span>Para ver en verdadera magnitud lo que contiene</span></label><label><input type="radio" name="p1" value="1"> <span>Para hallar sus trazas</span></label><label><input type="radio" name="p1" value="2"> <span>Para hacerlo proyectante</span></label><p class="resp" hidden aria-live="polite"><b></b> Al quedar apoyado en un plano de proyección, sus figuras se ven con su forma y sus medidas reales.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Se abate α sobre el plano horizontal. ¿Cuál es la charnela?</legend><label><input type="radio" name="p2" value="0"> <span>α<sub>1</sub></span></label><label><input type="radio" name="p2" value="1"> <span>α<sub>2</sub></span></label><label><input type="radio" name="p2" value="2"> <span>La línea de tierra</span></label><p class="resp" hidden aria-live="polite"><b></b> Es la recta común a los dos planos. Sobre el vertical, la charnela sería α<sub>2</sub>.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Sobre qué recta se mueve un punto al abatirlo, visto en la planta?</legend><label><input type="radio" name="p3" value="0"> <span>Una paralela a la charnela</span></label><label><input type="radio" name="p3" value="1"> <span>Una perpendicular a la charnela</span></label><label><input type="radio" name="p3" value="2"> <span>Una perpendicular a la línea de tierra</span></label><p class="resp" hidden aria-live="polite"><b></b> El punto gira alrededor de la charnela, y ese giro se ve de canto desde arriba.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>¿Cuál es el radio de giro de un punto P?</legend><label><input type="radio" name="p4" value="0"> <span>La distancia de P<sub>1</sub> a la charnela</span></label><label><input type="radio" name="p4" value="1"> <span>La cota de P</span></label><label><input type="radio" name="p4" value="2"> <span>La hipotenusa del triángulo que forman esas dos medidas</span></label><p class="resp" hidden aria-live="polite"><b></b> Un cateto es la distancia de P<sub>1</sub> a la charnela, y el otro, la cota de P.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Qué puntos no se mueven al abatir?</legend><label><input type="radio" name="p5" value="0"> <span>Los que están en la charnela</span></label><label><input type="radio" name="p5" value="1"> <span>Los que están en la línea de tierra</span></label><label><input type="radio" name="p5" value="2"> <span>Ninguno</span></label><p class="resp" hidden aria-live="polite"><b></b> Son los puntos dobles de la afinidad entre la planta y el abatimiento.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Ya está abatido un vértice. ¿Cómo se obtienen los demás más deprisa?</legend><label><input type="radio" name="p6" value="0"> <span>Midiendo la planta</span></label><label><input type="radio" name="p6" value="1"> <span>Por afinidad, con la charnela como eje</span></label><label><input type="radio" name="p6" value="2"> <span>Trazando paralelas a α<sub>2</sub></span></label><p class="resp" hidden aria-live="polite"><b></b> Cada lado y su abatido se cortan en la charnela. La dirección de afinidad es perpendicular a ella.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="9-4-distancias.html"><small>Capítulo anterior</small>9.4. Distancias</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>

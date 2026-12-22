@@ -311,4 +311,37 @@
     arrastrable(svg,$('per-g2'),'que gira α₂',function(q){g2=ang(Math.atan2(T-q.y,q.x-N));dibuja();},function(dx,dy){g2=ang(g2+(-dy-dx)*Math.PI/180);dibuja();});
     aviso(svg,'arrastra los puntos rojos para girar las trazas');
   })();
+
+  /* ---------- Abatimiento de un punto: se mueve P1 ---------- */
+  (function(){
+    var svg=$('aba'); if(!svg) return;
+    var N=24, m=.7, n=.6, c=Math.hypot(1,m), P={x:150,y:30};      /* vértice y pendientes de las trazas de α */
+    var u=[1/c,m/c], w=[-m/c,1/c];                                 /* dirección de la charnela y su perpendicular */
+    function calcula(x,y){
+      var z=n*(x-N-y/m), k=(m*(x-N)-y)/c, h=Math.hypot(k,z), C=[x+k*w[0],T+y+k*w[1]];
+      return {x:x,y:y,z:z,k:k,h:h,C:C,S:[x+z*u[0],T+y+z*u[1]],O:[C[0]+h*w[0],C[1]+h*w[1]]};
+    }
+    function cabe(q){return q.y>=8&&q.z>=12&&q.z<=95&&q.S[0]<=255&&q.O[0]>=22&&q.O[1]<=300&&q.C[1]+q.h<=310&&q.C[0]<=200;}
+    function dibuja(){
+      var q=calcula(P.x,P.y), y1=T+q.y;
+      $('aba-r').setAttribute('d',linea(q.x,T-q.z,q.x,y1,q.x,y1,q.O[0],q.O[1])+'M'+f(q.S[0])+' '+f(q.S[1])+' A'+f(q.h)+' '+f(q.h)+' 0 0 1 '+f(q.O[0])+' '+f(q.O[1]));
+      $('aba-x').setAttribute('d',linea(q.x,y1,q.S[0],q.S[1],q.C[0],q.C[1],q.S[0],q.S[1]));
+      $('aba-s').setAttribute('d',linea(q.C[0],q.C[1],q.O[0],q.O[1]));
+      $('aba-m').setAttribute('d','M'+f(q.x+6*u[0])+' '+f(y1+6*u[1])+' L'+f(q.x+6*(u[0]+w[0]))+' '+f(y1+6*(u[1]+w[1]))+' L'+f(q.x+6*w[0])+' '+f(y1+6*w[1]));
+      pos($('aba-p1'),q.x,y1); pos($('aba-p2'),q.x,T-q.z); pos($('aba-f'),q.C[0],q.C[1]); pos($('aba-s1'),q.S[0],q.S[1]); pos($('aba-o'),q.O[0],q.O[1]);
+      txt($('aba-p1l'),q.x+9,y1-7); txt($('aba-p2l'),q.x+7,T-q.z+5); txt($('aba-ol'),q.O[0]-26,q.O[1]+4); txt($('aba-fl'),q.C[0]-16,q.C[1]+2);
+      txt($('aba-zl'),(q.x+q.S[0])/2+5,(y1+q.S[1])/2-4); $('aba-zl').style.display=q.z<26?'none':'';
+      $('aba-t').textContent=('En la planta, a '+dec(q.k/3)+' mm de la charnela · Cota = '+dec(q.z/3)+' mm · Distancia real = '+dec(q.h/3)+' mm').replace(/ (=|mm)/g,'\u00a0$1').replace(/= /g,'=\u00a0');
+    }
+    /* si el punto pedido se sale del dibujo, avanza hasta donde cabe y luego resbala por el borde */
+    function mueve(x,y){avanza(x,y);avanza(x,P.y);avanza(P.x,y);dibuja();}
+    function avanza(x,y){
+      var a=0,b=1,i,t;
+      if(cabe(calcula(x,y))) a=1;
+      else for(i=0;i<14;i++){t=(a+b)/2; if(cabe(calcula(P.x+t*(x-P.x),P.y+t*(y-P.y)))) a=t; else b=t;}
+      P={x:P.x+a*(x-P.x),y:P.y+a*(y-P.y)};
+    }
+    dibuja();
+    arrastrable(svg,$('aba-p1'),'P₁',function(q){mueve(q.x,q.y-T);},function(dx,dy){mueve(P.x+dx*3,P.y+dy*3);});
+  })();
 })();
