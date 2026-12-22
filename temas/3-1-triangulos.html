@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 Triángulos · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Puntos notables y construcción de triángulos con el arco capaz, la mediana o la suma de dos lados, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-03-poligonos.html">Tema 3. Polígonos regulares e irregulares</a></p>
+  <h1><span class="num-tema">Capítulo 3.1</span>Triángulos</h1>
+  <p class="lead">Cómo dibujar un triángulo cuando los datos no son tres lados o dos lados y un ángulo, sino una altura, una mediana o una suma.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#notables">Puntos notables</a><a href="#metodo">Cómo empezar</a><a href="#arco-capaz">Con el arco capaz</a><a href="#mediana">Con una mediana</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: puntos notables, con figura interactiva ===== -->
+<article class="sec art" id="notables">
+<h2>Puntos notables</h2>
+<ul class="rules">
+<li><b>Circuncentro, O</b><span>Corte de las mediatrices. Está a la misma distancia de los tres vértices y es el centro de la circunferencia circunscrita.</span></li>
+<li><b>Incentro, I</b><span>Corte de las bisectrices. Está a la misma distancia de los tres lados y es el centro de la circunferencia inscrita.</span></li>
+<li><b>Baricentro, G</b><span>Corte de las medianas, que unen cada vértice con el punto medio del lado opuesto. Está a dos tercios de cada mediana desde el vértice.</span></li>
+<li><b>Ortocentro, H</b><span>Corte de las alturas, que son perpendiculares a cada lado desde el vértice opuesto.</span></li>
+</ul>
+<p>El circuncentro, el baricentro y el ortocentro están alineados. La recta que los une se llama <b>recta de Euler</b>. En el triángulo equilátero los cuatro puntos coinciden.</p>
+<figure class="fig lam"><svg id="pno" viewBox="0 22 270 206" role="img" aria-label="Puntos notables: al mover C, el circuncentro, el baricentro y el ortocentro siguen alineados">
+<path id="pno-x" class="t-ref"/><path id="pno-n" class="t-out"/><path id="pno-e" class="t-sol"/><circle id="pno-a" class="t-pto" r="2.4"/><circle id="pno-b" class="t-pto" r="2.4"/><circle id="pno-o" class="t-pto" r="2.4"/><circle id="pno-g" class="t-pto" r="2.4"/><circle id="pno-h" class="t-pto" r="2.4"/><circle id="pno-c" class="t-pto" r="4"/>
+<text id="pno-al" class="t-p t-halo">A</text><text id="pno-bl" class="t-p t-halo">B</text><text id="pno-cl" class="t-p t-halo">C</text><text id="pno-ol" class="t-p t-halo">O</text><text id="pno-gl" class="t-p t-halo">G</text><text id="pno-hl" class="t-p t-halo">H</text>
+</svg><p class="lectura" id="pno-t" aria-live="polite"></p><figcaption>Mueve C. En línea fina, la mediatriz de AB, la mediana y la altura desde C. O, G y H están siempre en la recta roja, y GH mide el doble que OG.</figcaption></figure>
+<p>Si el triángulo es obtusángulo, O y H quedan fuera. Si es rectángulo, H es el vértice del ángulo recto y O, el punto medio de la hipotenusa.</p>
+</article>
+
+<!-- ===== 2. Teoría: cómo empezar ===== -->
+<article class="sec art" id="metodo">
+<h2>Cómo empezar</h2>
+<p>En este capítulo, a, b y c son los lados opuestos a los vértices A, B y C. Para resolver un triángulo a partir de otros datos:</p>
+<ol class="steps">
+<li>Se dibuja un croquis del triángulo terminado y se marcan los datos en él.</li>
+<li>Se busca un lado o un triángulo auxiliar que se pueda dibujar ya con los datos.</li>
+<li>Cada dato que queda da un <a href="1-1-lugares-geometricos.html">lugar geométrico</a> para el vértice que falta. El vértice está donde se cortan.</li>
+</ol>
+</article>
+
+<!-- ===== 3. Teoría: con el arco capaz ===== -->
+<article class="sec art" id="arco-capaz">
+<h2>Con el arco capaz</h2>
+<p>Datos: el lado a, el ángulo A y la altura sobre a.</p>
+<ol class="steps">
+<li>Se dibuja BC = a.</li>
+<li>El ángulo dado sitúa A en el <a href="1-3-arco-capaz.html">arco capaz</a> de ese ángulo sobre BC.</li>
+<li>La altura sitúa A en una paralela a BC a esa distancia.</li>
+<li>La paralela corta al arco en A.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 214.159"  role="img" aria-label="Triángulo dados un lado, el ángulo opuesto y la altura"><line class="t-out" x1="128.0" y1="182.56" x2="304.0" y2="182.56"/><line class="t-ref" x1="128.0" y1="182.56" x2="216.0" y2="120.94"/><line class="t-aux" x1="216.0" y1="202.56" x2="216.0" y2="96.94"/><path class="t-aux" d="M304.0 182.56 A107.42816381100813 107.42816381100813 0 1 0 128.0 182.56"/><line class="t-aux" x1="104.13" y1="34.56" x2="327.87" y2="34.56"/><line class="t-sol" x1="128.0" y1="182.56" x2="152.13" y2="34.56"/><line class="t-sol" x1="304.0" y1="182.56" x2="152.13" y2="34.56"/><circle class="t-pto" cx="216.0" cy="120.94" r="2.80"/><circle class="t-tra" cx="152.13" cy="34.56" r="2.80"/><circle class="t-pto" cx="279.87" cy="34.56" r="2.80"/><circle class="t-pto" cx="128.0" cy="182.56" r="2.80"/><circle class="t-pto" cx="304.0" cy="182.56" r="2.80"/><text class="t-p t-halo" x="194.3" y="115.94" style="text-anchor:start">O</text><text class="t-p t-halo" x="140.88" y="20.8" style="text-anchor:start">A</text><text class="t-p t-halo" x="279.87" y="22.68" style="text-anchor:start">A′</text><text class="t-p t-halo" x="121.2" y="202.16" style="text-anchor:start">B</text><text class="t-p t-halo" x="297.2" y="202.16" style="text-anchor:start">C</text></svg><figcaption>a = 44 mm, A = 55° y altura de 37 mm. El punto A′ da un triángulo igual, simétrico del primero.</figcaption></figure>
+<p>Si la paralela no llega a cortar al arco, no hay solución.</p>
+</article>
+
+<!-- ===== 4. Teoría: con una mediana ===== -->
+<article class="sec art" id="mediana">
+<h2>Con una mediana</h2>
+<p>Datos: los lados b y c y la mediana AM del lado a. Al prolongar la mediana otro tanto se forma un paralelogramo, y su mitad sí se puede dibujar.</p>
+<ol class="steps">
+<li>Se dibuja AA′, el doble de la mediana. M es su punto medio.</li>
+<li>Con centro en A y radio c se traza un arco. Con centro en A′ y radio b, otro. Se cortan en B.</li>
+<li>Se une B con M y se prolonga la misma distancia. El extremo es C.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 216.006"  role="img" aria-label="Triángulo dados dos lados y la mediana del tercero"><line class="t-out" x1="92.4" y1="115.37" x2="212.4" y2="115.37"/><line class="t-aux" x1="212.4" y1="115.37" x2="332.4" y2="115.37"/><line class="t-aux" x1="177.87" y1="31.14" x2="332.4" y2="115.37"/><path class="t-ref" d="M193.51 50.75 A120 120 0 0 0 158.49 15.21"/><path class="t-ref" d="M192.95 8.0 A176 176 0 0 0 166.59 56.35"/><line class="t-sol" x1="92.4" y1="115.37" x2="177.87" y2="31.14"/><line class="t-sol" x1="177.87" y1="31.14" x2="246.93" y2="199.61"/><line class="t-sol" x1="246.93" y1="199.61" x2="92.4" y2="115.37"/><circle class="t-tra" cx="177.87" cy="31.14" r="2.80"/><circle class="t-tra" cx="246.93" cy="199.61" r="2.80"/><circle class="t-pto" cx="332.4" cy="115.37" r="2.80"/><circle class="t-pto" cx="92.4" cy="115.37" r="2.80"/><circle class="t-pto" cx="212.4" cy="115.37" r="2.80"/><text class="t-p t-halo" x="196.95" y="28.19" style="text-anchor:start">B</text><text class="t-p t-halo" x="253.73" y="204.01" style="text-anchor:start">C</text><text class="t-p t-halo" x="339.2" y="119.77" style="text-anchor:start">A′</text><text class="t-p t-halo" x="72.0" y="119.77" style="text-anchor:start">A</text><text class="t-p t-halo" x="220.34" y="103.08" style="text-anchor:start">M</text></svg><figcaption>b = 44 mm, c = 30 mm y AM = 30 mm. ABA′C es un paralelogramo.</figcaption></figure>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Dibuja un triángulo ABC con a = 46 mm, A = 70° y b + c = 70 mm.</p>
+<h3>El croquis</h3>
+<p>Para que la suma aparezca en el dibujo se prolonga BA hasta D, con AD = AC. Así, BD = c + b = 70 mm. El triángulo ACD es isósceles, y el ángulo en D mide la mitad de A, 35°.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 169.819"  role="img" aria-label="Croquis: el lado BA prolongado hasta D"><line class="t-out" x1="89.94" y1="138.22" x2="273.94" y2="138.22"/><line class="t-aux" x1="265.35" y1="53.46" x2="342.06" y2="16.4"/><line class="t-aux" x1="342.06" y1="16.4" x2="273.94" y2="138.22"/><line class="t-out" x1="89.94" y1="138.22" x2="265.35" y2="53.46"/><line class="t-out" x1="265.35" y1="53.46" x2="273.94" y2="138.22"/><circle class="t-pto" cx="265.35" cy="53.46" r="2.80"/><circle class="t-pto" cx="342.06" cy="16.4" r="2.80"/><circle class="t-pto" cx="89.94" cy="138.22" r="2.80"/><circle class="t-pto" cx="273.94" cy="138.22" r="2.80"/><text class="t-p t-halo" x="258.55" y="39.06" style="text-anchor:start">A</text><text class="t-p t-halo" x="348.86" y="20.8" style="text-anchor:start">D</text><text class="t-p t-halo" x="69.54" y="142.62" style="text-anchor:start">B</text><text class="t-p t-halo" x="267.14" y="157.82" style="text-anchor:start">C</text></svg><figcaption>El triángulo que se busca y, a trazos, el triángulo isósceles ACD.</figcaption></figure>
+<h3>El punto D</h3>
+<ol class="steps">
+<li>Se dibuja BC = 46 mm.</li>
+<li>Desde D se ve BC con un ángulo de 35°, así que D está en el arco capaz de 35° sobre BC, de centro O. O está en la mediatriz de BC, y OB forma con BC un ángulo de 55°, que es 90° − 35°.</li>
+<li>D está a 70 mm de B. Un arco de centro B y radio 70 corta al arco capaz en D.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 195.758"  role="img" aria-label="El punto D"><line class="t-out" x1="88.44" y1="167.76" x2="272.44" y2="167.76"/><line class="t-ref" x1="88.44" y1="167.76" x2="180.44" y2="36.37"/><line class="t-aux" x1="180.44" y1="187.76" x2="180.44" y2="12.37"/><path class="t-aux" d="M258.2 176.66 A160.39710519714103 160.39710519714103 0 0 0 339.04 12.44"/><path class="t-aux" d="M356.5 86.88 A280 280 0 0 0 318.39 8.0"/><line class="t-ref" x1="88.44" y1="167.76" x2="340.55" y2="45.94"/><circle class="t-pto" cx="180.44" cy="36.37" r="2.80"/><circle class="t-tra" cx="340.55" cy="45.94" r="2.80"/><circle class="t-pto" cx="88.44" cy="167.76" r="2.80"/><circle class="t-pto" cx="272.44" cy="167.76" r="2.80"/><text class="t-p t-halo" x="187.24" y="40.77" style="text-anchor:start">O</text><text class="t-p t-halo" x="350.36" y="45.47" style="text-anchor:start">D</text><text class="t-p t-halo" x="68.04" y="172.16" style="text-anchor:start">B</text><text class="t-p t-halo" x="261.19" y="154.0" style="text-anchor:start">C</text></svg><figcaption>D es el corte de los dos arcos.</figcaption></figure>
+<h3>El vértice A</h3>
+<ol class="steps">
+<li>A está en BD y a la misma distancia de C que de D. La mediatriz de CD corta a BD en A.</li>
+<li>Se une A con C.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 202.318"  role="img" aria-label="El vértice A"><line class="t-out" x1="88.44" y1="167.76" x2="272.44" y2="167.76"/><line class="t-ref" x1="88.44" y1="167.76" x2="180.44" y2="36.37"/><line class="t-aux" x1="180.44" y1="187.76" x2="180.44" y2="12.37"/><path class="t-aux" d="M258.2 176.66 A160.39710519714103 160.39710519714103 0 0 0 339.04 12.44"/><path class="t-aux" d="M356.5 86.88 A280 280 0 0 0 318.39 8.0"/><line class="t-ref" x1="88.44" y1="167.76" x2="340.55" y2="45.94"/><line class="t-ref" x1="272.44" y1="167.76" x2="340.55" y2="45.94"/><line class="t-aux" x1="327.44" y1="118.56" x2="239.4" y2="69.34"/><line class="t-sol" x1="88.44" y1="167.76" x2="263.84" y2="83.0"/><line class="t-sol" x1="263.84" y1="83.0" x2="272.44" y2="167.76"/><circle class="t-pto" cx="180.44" cy="36.37" r="2.80"/><circle class="t-pto" cx="340.55" cy="45.94" r="2.80"/><circle class="t-tra" cx="263.84" cy="83.0" r="2.80"/><circle class="t-pto" cx="88.44" cy="167.76" r="2.80"/><circle class="t-pto" cx="272.44" cy="167.76" r="2.80"/><text class="t-p t-halo" x="187.24" y="40.77" style="text-anchor:start">O</text><text class="t-p t-halo" x="350.36" y="45.47" style="text-anchor:start">D</text><text class="t-p t-halo" x="257.04" y="68.6" style="text-anchor:start">A</text><text class="t-p t-halo" x="68.04" y="172.16" style="text-anchor:start">B</text><text class="t-p t-halo" x="270.09" y="190.32" style="text-anchor:start">C</text></svg><figcaption>La mediatriz de CD da el vértice A.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: c = AB mide 48,7 mm y b = AC mide 21,3 mm. El arco de radio 70 corta al arco capaz en otro punto, que da un triángulo igual con b y c intercambiados.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres triángulos: con el arco capaz y la altura, con una mediana y con la suma de dos lados. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Triángulos</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Triangulos.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>¿Qué punto está a la misma distancia de los tres lados?</legend><label><input type="radio" name="p1" value="0"> <span>El circuncentro</span></label><label><input type="radio" name="p1" value="1"> <span>El incentro</span></label><label><input type="radio" name="p1" value="2"> <span>El baricentro</span></label><p class="resp" hidden aria-live="polite"><b></b> Está en las tres bisectrices y es el centro de la circunferencia inscrita.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Dónde está el circuncentro de un triángulo rectángulo?</legend><label><input type="radio" name="p2" value="0"> <span>En el vértice del ángulo recto</span></label><label><input type="radio" name="p2" value="1"> <span>En el punto medio de la hipotenusa</span></label><label><input type="radio" name="p2" value="2"> <span>Fuera del triángulo</span></label><p class="resp" hidden aria-live="polite"><b></b> La hipotenusa es un diámetro de la circunferencia circunscrita.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Una mediana mide 45 mm. ¿A qué distancia del vértice está el baricentro?</legend><label><input type="radio" name="p3" value="0"> <span>15 mm</span></label><label><input type="radio" name="p3" value="1"> <span>22,5 mm</span></label><label><input type="radio" name="p3" value="2"> <span>30 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> A dos tercios de la mediana desde el vértice.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Conoces el lado a y el ángulo opuesto A. ¿Dónde puede estar el vértice A?</legend><label><input type="radio" name="p4" value="0"> <span>En la mediatriz de a</span></label><label><input type="radio" name="p4" value="1"> <span>En el arco capaz de A sobre a</span></label><label><input type="radio" name="p4" value="2"> <span>En una paralela a a</span></label><p class="resp" hidden aria-live="polite"><b></b> Desde todos los puntos del arco capaz se ve el lado a con el mismo ángulo.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Te dan b, c y la mediana del lado a. ¿Qué triángulo auxiliar dibujas primero?</legend><label><input type="radio" name="p5" value="0"> <span>Uno de lados b, c y el doble de la mediana</span></label><label><input type="radio" name="p5" value="1"> <span>Uno de lados b, c y la mediana</span></label><label><input type="radio" name="p5" value="2"> <span>Uno isósceles de lados b</span></label><p class="resp" hidden aria-live="polite"><b></b> Al prolongar la mediana otro tanto sale un paralelogramo de lados b y c.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Si prolongas BA hasta D con AD = AC, ¿cuánto mide el ángulo BDC?</legend><label><input type="radio" name="p6" value="0"> <span>El doble de A</span></label><label><input type="radio" name="p6" value="1"> <span>Lo mismo que A</span></label><label><input type="radio" name="p6" value="2"> <span>La mitad de A</span></label><p class="resp" hidden aria-live="polite"><b></b> El triángulo ACD es isósceles, y el ángulo A es exterior a él: suma de dos ángulos iguales.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="2-4-equivalencias.html"><small>Capítulo anterior</small>2.4. Equivalencias</a>
+  <a class="sig" href="4-1-isometrias-homotecia.html"><small>Siguiente capítulo publicado</small>4.1 y 4.2. Isometrías y homotecia</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
