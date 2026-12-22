@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.1 y 8.2 El punto y la recta en diédrico · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Sistema diédrico desde el principio: cota y alejamiento, tipos de recta, trazas y verdadera magnitud, con un ejercicio resuelto, una lámina con solución y autoevaluación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-08-diedrico-1.html">Tema 8. Sistema diédrico I</a></p>
+  <h1><span class="num-tema">Capítulos 8.1 y 8.2</span>El punto y la recta</h1>
+  <p class="lead">El diédrico empieza aquí: dos proyecciones para situar un punto, y dos puntos para situar una recta. Es la base de los ejercicios de sistemas de representación de la <a href="../examen.html">PAU de Madrid</a>.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#punto">El punto</a><a href="#recta">La recta</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: el punto ===== -->
+<article class="sec art" id="punto">
+<h2>Dos planos y una línea</h2>
+<p>El sistema diédrico usa dos planos perpendiculares: el <b>horizontal</b> (PH) y el <b>vertical</b> (PV). Se cortan en la <b>línea de tierra</b> (LT). Un punto P se proyecta perpendicularmente sobre los dos:</p>
+<ul class="defs">
+<li><b>P<sub>1</sub></b>, la proyección horizontal, es lo que se ve desde arriba.</li>
+<li><b>P<sub>2</sub></b>, la proyección vertical, es lo que se ve de frente.</li>
+</ul>
+<p>Para dibujarlo en el papel, el plano horizontal se gira hasta que queda en prolongación del vertical. P<sub>1</sub> y P<sub>2</sub> quedan entonces en una misma perpendicular a la línea de tierra.</p>
+<ul class="rules">
+<li><b>Cota</b><span>Altura del punto sobre el plano horizontal. En el papel es la distancia de P<sub>2</sub> a la línea de tierra: positiva hacia arriba.</span></li>
+<li><b>Alejamiento</b><span>Distancia del punto al plano vertical. En el papel es la distancia de P<sub>1</sub> a la línea de tierra: positiva hacia abajo.</span></li>
+</ul>
+<h2>Los cuatro cuadrantes</h2>
+<p>Los dos planos dividen el espacio en cuatro partes. Mueve los controles y fíjate en cómo cambia el papel cuando el punto pasa de un cuadrante a otro.</p>
+<figure class="fig" id="cuad">
+<div class="figs"><svg id="esp" viewBox="0 0 320 270" role="img" aria-label="Vista en el espacio de los planos horizontal y vertical con el punto P y sus proyecciones"></svg><svg id="dep" viewBox="0 0 320 270" role="img" aria-label="El mismo punto P dibujado en el papel, con sus dos proyecciones"></svg></div>
+<div class="calc"><label for="al"><span>Alejamiento: <span id="alv">20</span> mm</span><input type="range" id="al" min="-30" max="30" step="5" value="20"></label><label for="co"><span>Cota: <span id="cov">25</span> mm</span><input type="range" id="co" min="-30" max="30" step="5" value="25"></label></div>
+<p class="lectura" id="cual" aria-live="polite">Primer cuadrante</p>
+<figcaption>La primera figura es el punto en el espacio; la segunda, lo que se dibuja en el papel.</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>Cuadrante</th><th>Cota</th><th>Alejamiento</th><th>En el papel</th></tr></thead>
+<tbody>
+<tr><td>Primero</td><td>Positiva</td><td>Positivo</td><td>P<sub>2</sub> encima de LT y P<sub>1</sub> debajo</td></tr>
+<tr><td>Segundo</td><td>Positiva</td><td>Negativo</td><td>Las dos encima</td></tr>
+<tr><td>Tercero</td><td>Negativa</td><td>Negativo</td><td>P<sub>1</sub> encima y P<sub>2</sub> debajo</td></tr>
+<tr><td>Cuarto</td><td>Negativa</td><td>Positivo</td><td>Las dos debajo</td></tr>
+</tbody></table></div>
+</article>
+
+<!-- ===== 2. Teoría: la recta ===== -->
+<article class="sec art" id="recta">
+<h2>Una recta, dos proyecciones</h2>
+<p>Una recta r queda definida por dos de sus puntos. Uniendo sus proyecciones horizontales sale r<sub>1</sub>, y uniendo las verticales, r<sub>2</sub>. Un punto está en la recta si P<sub>1</sub> está en r<sub>1</sub> y P<sub>2</sub> está en r<sub>2</sub>.</p>
+<h2>Posiciones de la recta</h2>
+<p>Reconocerlas ahorra trabajo, porque dicen en qué proyección se puede medir. En las figuras, en azul, la proyección que está en <b>verdadera magnitud</b>.</p>
+<div class="figs tres">
+<figure class="fig"><svg viewBox="0 0 138 144"  role="img" aria-label="Recta horizontal en proyección horizontal y vertical"><line class="t-lt" x1="6" y1="72" x2="132" y2="72"/><line class="t-lt" x1="6" y1="76.8" x2="21" y2="76.8"/><line class="t-lt" x1="132" y1="76.8" x2="117" y2="76.8"/><line class="t-out" x1="21" y1="30" x2="120" y2="30"/><text class="t-p" x="63" y="22.8" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-vm" x1="21" y1="90" x2="120" y2="132"/><text class="t-p" x="63" y="99.0" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption><b>Horizontal.</b> Cota constante. Se mide en r<sub>1</sub>.</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 138 144"  role="img" aria-label="Recta frontal en proyección horizontal y vertical"><line class="t-lt" x1="6" y1="72" x2="132" y2="72"/><line class="t-lt" x1="6" y1="76.8" x2="21" y2="76.8"/><line class="t-lt" x1="132" y1="76.8" x2="117" y2="76.8"/><line class="t-vm" x1="21" y1="57" x2="120" y2="12"/><text class="t-p" x="63" y="22.5" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="21" y1="108" x2="120" y2="108"/><text class="t-p" x="63" y="100.8" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption><b>Frontal.</b> Alejamiento constante. Se mide en r<sub>2</sub>.</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 138 144"  role="img" aria-label="Recta paralela a la línea de tierra en proyección horizontal y vertical"><line class="t-lt" x1="6" y1="72" x2="132" y2="72"/><line class="t-lt" x1="6" y1="76.8" x2="21" y2="76.8"/><line class="t-lt" x1="132" y1="76.8" x2="117" y2="76.8"/><line class="t-vm" x1="21" y1="30" x2="120" y2="30"/><text class="t-p" x="63" y="22.8" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-vm" x1="21" y1="108" x2="120" y2="108"/><text class="t-p" x="63" y="100.8" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption><b>Paralela a LT.</b> Se mide en las dos.</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 138 144"  role="img" aria-label="Recta vertical en proyección horizontal y vertical"><line class="t-lt" x1="6" y1="72" x2="132" y2="72"/><line class="t-lt" x1="6" y1="76.8" x2="21" y2="76.8"/><line class="t-lt" x1="132" y1="76.8" x2="117" y2="76.8"/><line class="t-vm" x1="66" y1="60" x2="66" y2="9"/><text class="t-p" x="75" y="18" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="66" cy="108" r="2.10"/><text class="t-p" x="75" y="117" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption><b>Vertical.</b> r<sub>1</sub> es un punto. Se mide en r<sub>2</sub>.</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 138 144"  role="img" aria-label="Recta de punta en proyección horizontal y vertical"><line class="t-lt" x1="6" y1="72" x2="132" y2="72"/><line class="t-lt" x1="6" y1="76.8" x2="21" y2="76.8"/><line class="t-lt" x1="132" y1="76.8" x2="117" y2="76.8"/><circle class="t-pto" cx="66" cy="33" r="2.10"/><text class="t-p" x="75" y="42" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-vm" x1="66" y1="84" x2="66" y2="135"/><text class="t-p" x="75" y="93" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption><b>De punta.</b> r<sub>2</sub> es un punto. Se mide en r<sub>1</sub>.</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 138 144"  role="img" aria-label="Recta de perfil en proyección horizontal y vertical"><line class="t-lt" x1="6" y1="72" x2="132" y2="72"/><line class="t-lt" x1="6" y1="76.8" x2="21" y2="76.8"/><line class="t-lt" x1="132" y1="76.8" x2="117" y2="76.8"/><line class="t-out" x1="66" y1="57" x2="66" y2="9"/><text class="t-p" x="75" y="18" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="66" y1="84" x2="66" y2="123"/><text class="t-p" x="75" y="93" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption><b>De perfil.</b> No se mide en ninguna: hace falta la vista de perfil.</figcaption></figure>
+</div>
+<p>Si no es ninguna de estas, es una recta <b>oblicua</b>: las dos proyecciones salen más cortas que la medida real y hay que calcularla.</p>
+<h2>Trazas y partes vistas</h2>
+<p>Las <b>trazas</b> son los puntos donde la recta atraviesa los planos de proyección: H en el horizontal, con cota cero, y V en el vertical, con alejamiento cero. Son también los puntos donde la recta cambia de cuadrante. Solo se ve lo que está en el primero; el resto se dibuja con línea discontinua.</p>
+</article>
+
+<!-- ===== 3. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Se da el segmento AB por sus proyecciones. Halla las trazas de la recta r que lo contiene, indica sus partes vistas y ocultas, y determina la verdadera magnitud de AB.</p>
+<figure class="fig lam"><svg viewBox="0 0 276 264"  role="img" aria-label="Datos: segmento AB por sus proyecciones horizontal y vertical"><line class="t-lt" x1="18" y1="144" x2="258" y2="144"/><line class="t-lt" x1="18" y1="148.8" x2="33" y2="148.8"/><line class="t-lt" x1="258" y1="148.8" x2="243" y2="148.8"/><line class="t-out" x1="93" y1="24" x2="183" y2="84"/><line class="t-out" x1="93" y1="174" x2="183" y2="234"/><line class="t-ref" x1="93" y1="24" x2="93" y2="174"/><circle class="t-pto" cx="93" cy="174" r="2.10"/><text class="t-p" x="97.2" y="169.8" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="93" cy="24" r="2.10"/><text class="t-p" x="97.2" y="19.8" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="183" y1="84" x2="183" y2="234"/><circle class="t-pto" cx="183" cy="234" r="2.10"/><text class="t-p" x="187.2" y="229.8" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="183" cy="84" r="2.10"/><text class="t-p" x="187.2" y="79.8" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Datos. A tiene 10 mm de alejamiento y 40 de cota; B, 30 de alejamiento y 20 de cota. Entre sus líneas de referencia hay 30 mm.</figcaption></figure>
+<h3>Primero, las trazas</h3>
+<ol class="steps">
+<li>Se prolonga r<sub>2</sub> hasta la línea de tierra. Ese punto es H<sub>2</sub>, porque ahí la cota es cero.</li>
+<li>Desde H<sub>2</sub> se baja una perpendicular hasta r<sub>1</sub>. Donde la corta está H<sub>1</sub>, la traza horizontal.</li>
+<li>Se prolonga r<sub>1</sub> hasta la línea de tierra. Ese punto es V<sub>1</sub>, porque ahí el alejamiento es cero.</li>
+<li>Desde V<sub>1</sub> se sube una perpendicular hasta r<sub>2</sub>. Donde la corta está V<sub>2</sub>, la traza vertical.</li>
+<li>Entre H y V la recta está en el primer cuadrante y va continua. Más allá de V pasa al segundo, y más allá de H, al cuarto: las dos partes van discontinuas.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 333 372"  role="img" aria-label="Recta r con sus trazas H y V. Entre las trazas va continua, y fuera de ellas, discontinua"><line class="t-lt" x1="12" y1="186" x2="321" y2="186"/><line class="t-lt" x1="12" y1="190.8" x2="27" y2="190.8"/><line class="t-lt" x1="321" y1="190.8" x2="306" y2="190.8"/><line class="t-out" x1="54.0" y1="186.0" x2="279" y2="336"/><line class="t-hid" x1="54.0" y1="186.0" x2="18.0" y2="162.0"/><line class="t-hid" x1="279" y1="336" x2="315.0" y2="360.0"/><line class="t-out" x1="54.0" y1="36.0" x2="279" y2="186"/><line class="t-hid" x1="54.0" y1="36.0" x2="18.0" y2="12.0"/><line class="t-hid" x1="279" y1="186" x2="315.0" y2="210.0"/><line class="t-ref" x1="54.0" y1="186" x2="54.0" y2="36.0"/><line class="t-ref" x1="279" y1="186" x2="279" y2="336"/><circle class="t-tra" cx="54.0" cy="36.0" r="2.10"/><text class="t-p" x="58.2" y="31.8" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="54.0" cy="186" r="2.10"/><text class="t-p" x="34.5" y="199.8" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="279" cy="336" r="2.10"/><text class="t-p" x="283.2" y="331.8" style="text-anchor:start">H<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="279" cy="186" r="2.10"/><text class="t-p" x="283.5" y="182.4" style="text-anchor:start">H<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="99" y1="66" x2="99" y2="216"/><circle class="t-pto" cx="99" cy="216" r="2.10"/><text class="t-p" x="103.2" y="211.8" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="99" cy="66" r="2.10"/><text class="t-p" x="103.2" y="61.8" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="189" y1="126" x2="189" y2="276"/><circle class="t-pto" cx="189" cy="276" r="2.10"/><text class="t-p" x="193.2" y="271.8" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="189" cy="126" r="2.10"/><text class="t-p" x="193.2" y="121.8" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="141" y="87" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="141" y="237" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Trazas y partes vistas. En rojo, las trazas: H<sub>1</sub> y V<sub>2</sub>.</figcaption></figure>
+<h3>Después, la verdadera magnitud</h3>
+<ol class="steps">
+<li>Se mide la diferencia de cotas entre A y B en la proyección vertical: 40 − 20 = 20 mm.</li>
+<li>Por A<sub>1</sub> se traza una perpendicular a A<sub>1</sub>B<sub>1</sub> y se lleva sobre ella esa diferencia.</li>
+<li>Se une el extremo con B<sub>1</sub>. Esa hipotenusa es la medida real de AB: 41,2 mm.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 276 264"  role="img" aria-label="Verdadera magnitud de AB: triángulo rectángulo con la proyección horizontal y la diferencia de cotas como catetos"><line class="t-lt" x1="18" y1="144" x2="258" y2="144"/><line class="t-lt" x1="18" y1="148.8" x2="33" y2="148.8"/><line class="t-lt" x1="258" y1="148.8" x2="243" y2="148.8"/><line class="t-out" x1="93" y1="24" x2="183" y2="84"/><line class="t-out" x1="93" y1="174" x2="183" y2="234"/><line class="t-ref" x1="93" y1="84" x2="183" y2="84"/><line class="t-ref" x1="93" y1="24" x2="93" y2="174"/><circle class="t-pto" cx="93" cy="174" r="2.10"/><text class="t-p" x="97.2" y="169.8" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="93" cy="24" r="2.10"/><text class="t-p" x="97.2" y="19.8" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="183" y1="84" x2="183" y2="234"/><circle class="t-pto" cx="183" cy="234" r="2.10"/><text class="t-p" x="187.2" y="229.8" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="183" cy="84" r="2.10"/><text class="t-p" x="187.2" y="79.8" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-dim" x1="90.6" y1="84" x2="66" y2="84"/><line class="t-dim" x1="72" y1="84" x2="72" y2="24"/><path class="t-arr" d="M72 84 L73.35 76.8 L70.65 76.8Z"/><path class="t-arr" d="M72 24 L70.65 31.2 L73.35 31.2Z"/><text class="t-txt" x="69.3" y="54.0" transform="rotate(-90 69.3 54.0)">20</text><line class="t-ref" x1="93" y1="174" x2="59.72" y2="223.92"/><path class="t-ref" d="M98.99 177.99 L95.0 183.98 L89.01 179.99"/><line class="t-vm" x1="59.72" y1="223.92" x2="183" y2="234"/><text class="t-txt" x="62.86" y="195.96">20</text><text class="t-vmt" x="121.36" y="243.96">VM = 41,2</text></svg><figcaption>El triángulo es el que forman en el espacio el segmento, su proyección horizontal y la diferencia de cotas, tumbado sobre el papel.</figcaption></figure>
+<p>También se puede hacer sobre la proyección vertical. Entonces los catetos son A<sub>2</sub>B<sub>2</sub> y la diferencia de alejamientos, y sale lo mismo. Sirve para comprobar el resultado.</p>
+</article>
+
+<!-- ===== 4. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Dos ejercicios: una recta completa, con trazas, medida y un punto a una distancia dada, y cuatro rectas para reconocer. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>El punto y la recta</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Diedrico-punto-recta.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 5. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>Las dos proyecciones de un punto, P<sub>1</sub> y P<sub>2</sub>, están siempre…</legend><label><input type="radio" name="p1" value="0"> <span>A la misma distancia de la línea de tierra</span></label><label><input type="radio" name="p1" value="1"> <span>En la misma perpendicular a la línea de tierra</span></label><label><input type="radio" name="p1" value="2"> <span>Una encima y otra debajo de la línea de tierra</span></label><p class="resp" hidden aria-live="polite"><b></b> Las dos comparten la misma línea de referencia. Las distancias a la línea de tierra son la cota y el alejamiento, que pueden ser distintas.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Un punto tiene las dos proyecciones por encima de la línea de tierra. ¿En qué cuadrante está?</legend><label><input type="radio" name="p2" value="0"> <span>Primero</span></label><label><input type="radio" name="p2" value="1"> <span>Segundo</span></label><label><input type="radio" name="p2" value="2"> <span>Cuarto</span></label><p class="resp" hidden aria-live="polite"><b></b> P<sub>2</sub> encima indica cota positiva; P<sub>1</sub> encima, alejamiento negativo. Eso es el segundo cuadrante.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>La proyección r<sub>2</sub> es paralela a la línea de tierra y r<sub>1</sub> es oblicua. ¿Qué recta es?</legend><label><input type="radio" name="p3" value="0"> <span>Horizontal</span></label><label><input type="radio" name="p3" value="1"> <span>Frontal</span></label><label><input type="radio" name="p3" value="2"> <span>De perfil</span></label><p class="resp" hidden aria-live="polite"><b></b> Todos sus puntos tienen la misma cota. Su verdadera magnitud se mide en r<sub>1</sub>.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Para hallar la traza horizontal H, ¿por dónde se empieza?</legend><label><input type="radio" name="p4" value="0"> <span>Por el punto donde r<sub>1</sub> corta a la línea de tierra</span></label><label><input type="radio" name="p4" value="1"> <span>Por el punto donde r<sub>2</sub> corta a la línea de tierra</span></label><label><input type="radio" name="p4" value="2"> <span>Por el punto donde se cortan r<sub>1</sub> y r<sub>2</sub></span></label><p class="resp" hidden aria-live="polite"><b></b> H tiene cota cero, así que H<sub>2</sub> está en la línea de tierra. Desde ahí se baja a r<sub>1</sub> y se obtiene H<sub>1</sub>.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Qué parte de una recta se dibuja con línea continua?</legend><label><input type="radio" name="p5" value="0"> <span>La que está en el primer cuadrante</span></label><label><input type="radio" name="p5" value="1"> <span>La que está por encima de la línea de tierra</span></label><label><input type="radio" name="p5" value="2"> <span>Toda</span></label><p class="resp" hidden aria-live="polite"><b></b> Se supone que los planos de proyección son opacos: solo se ve lo que hay en el primer cuadrante.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Un segmento mide 40 mm en proyección horizontal y sus extremos tienen 30 mm de diferencia de cota. ¿Cuánto mide de verdad?</legend><label><input type="radio" name="p6" value="0"> <span>40 mm</span></label><label><input type="radio" name="p6" value="1"> <span>50 mm</span></label><label><input type="radio" name="p6" value="2"> <span>70 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Son los catetos de un triángulo rectángulo: la hipotenusa de 40 y 30 mide 50.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="cuadrantes.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="tema-08-diedrico-1.html"><small>Volver al tema</small>Tema 8. Sistema diédrico I</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
