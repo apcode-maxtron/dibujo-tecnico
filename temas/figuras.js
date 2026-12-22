@@ -344,4 +344,29 @@
     dibuja();
     arrastrable(svg,$('aba-p1'),'P₁',function(q){mueve(q.x,q.y-T);},function(dx,dy){mueve(P.x+dx*3,P.y+dy*3);});
   })();
+
+  /* ---------- Cambio de plano: se gira la nueva línea de tierra L′T′ ---------- */
+  (function(){
+    var svg=$('cam'); if(!svg) return;
+    var A={x:66,y:150,z:20}, B={x:180,y:186,z:70};     /* planta de A y B en el dibujo, y sus cotas */
+    var O=[132,226], R=104, g=-.12;                    /* centro, medio largo y giro de L′T′ */
+    var par=Math.atan2(B.y-A.y,B.x-A.x), real=Math.hypot(B.x-A.x,B.y-A.y,B.z-A.z);
+    function dibuja(){
+      var e=[Math.cos(g),Math.sin(g)], n=[-e[1],e[0]];
+      function punto(s,d){return [O[0]+s*e[0]+d*n[0],O[1]+s*e[1]+d*n[1]];}
+      function nueva(P){return punto((P.x-O[0])*e[0]+(P.y-O[1])*e[1],P.z);}
+      var a=nueva(A), b=nueva(B), i=punto(-R,0), d=punto(R,0), i1=punto(-R,-4.8), i2=punto(-R+15,-4.8), d1=punto(R,-4.8), d2=punto(R-15,-4.8), v=Math.hypot(a[0]-b[0],a[1]-b[1]), q=punto(R-12,-14);
+      $('cam-l').setAttribute('d',linea(i[0],i[1],d[0],d[1],i1[0],i1[1],i2[0],i2[1],d1[0],d1[1],d2[0],d2[1]));
+      $('cam-r').setAttribute('d',linea(A.x,A.y,a[0],a[1],B.x,B.y,b[0],b[1]));
+      $('cam-v').setAttribute('d',linea(a[0],a[1],b[0],b[1]));
+      pos($('cam-a'),a[0],a[1]); pos($('cam-b'),b[0],b[1]); pos($('cam-g'),d[0],d[1]);
+      txt($('cam-al'),a[0]-24,a[1]+9); txt($('cam-bl'),b[0]+8,b[1]+7); txt($('cam-ll'),q[0],q[1]);
+      $('cam-t').textContent=(g===par?'L′T′ paralela a A₁B₁: A′₂B′₂ = '+dec(v/3)+' mm, verdadera magnitud':'A′₂B′₂ = '+dec(v/3)+' mm · Distancia real AB = '+dec(real/3)+' mm').replace(/ (=|mm)/g,'\u00a0$1').replace(/= /g,'=\u00a0');
+    }
+    /* cerca de la paralela, encaja en ella */
+    function gira(a,iman){g=lim(a,-.36,.56);if(Math.abs(g-par)<iman)g=par;dibuja();}
+    dibuja();
+    arrastrable(svg,$('cam-g'),'que gira L′T′',function(q){gira(Math.atan2(q.y-O[1],Math.max(q.x-O[0],1)),.03);},function(dx,dy){gira(g+(dx+dy)*Math.PI/180,.008);});
+    aviso(svg,'arrastra el punto rojo para girar L′T′');
+  })();
 })();
