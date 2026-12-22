@@ -804,4 +804,34 @@
     sh=arrastrable(svg,$('cpa-h'),'A',function(m){a=lim((OY-m.y)/E,12,76);dibuja();},function(dx,dy){a=lim(a+((dx||-dy)>0?1:-1),12,76);dibuja();});
     aviso(svg,'arrastra los puntos F,\u00a0T\u00a0y\u00a0A');
   })();
+
+  /* ---------- Cónica: un cuadrado abatido y su perspectiva ---------- */
+  (function(){
+    var svg=$('cfp'); if(!svg) return;
+    var OX=135, OY=150, E=1.9, H=30, DV=42, RC=15;   /* origen en LT, unidades por mm, altura de LH, distancia al cuadro y radio del cuadrado */
+    var x=-26, y=22, g=115;                          /* centro del cuadrado (y, detrás del cuadro) y giro de A, en grados */
+    function c(u,v){return [OX+E*u,OY-E*v];}
+    function per(p){var s=DV/(DV+p[1]); return c(p[0]*s,H-H*s);}
+    function l(m,n){return linea(m[0],m[1],n[0],n[1]);}
+    var V=c(0,H+DV);
+    $('cfp-e').setAttribute('d',linea(6,OY,264,OY)+linea(6,OY-E*H,264,OY-E*H));
+    pos($('cfp-v'),V[0],V[1]); txt($('cfp-vl'),V[0]+8,V[1]+5);
+    function dibuja(){
+      var q=[0,1,2,3].map(function(k){var a=(g+90*k)*Math.PI/180; return [x+RC*Math.cos(a),y+RC*Math.sin(a)];});
+      var b=q.map(function(p){return c(p[0],-p[1]);}), z=q.map(per), C=c(x,-y), r='', u='', w='', k, j;
+      for(k=0;k<4;k++){j=(k+1)%4; r+=l(b[k],V); u+=l(b[k],b[j]); w+=l(z[k],z[j]);}
+      $('cfp-r').setAttribute('d',r); $('cfp-b').setAttribute('d',u); $('cfp-s').setAttribute('d',w);
+      pos($('cfp-c'),C[0],C[1]); txt($('cfp-cl'),C[0]+7,C[1]+4);
+      pos($('cfp-a'),b[0][0],b[0][1]); txt($('cfp-al'),b[0][0]+11*(b[0][0]>=C[0]?1:-1)-(b[0][0]>=C[0]?0:20),b[0][1]+6);
+      pos($('cfp-z'),z[0][0],z[0][1]); txt($('cfp-zl'),z[0][0]-4,z[0][1]-9);
+      var a=((g+45)%90+90)%90; a=Math.min(a,90-a);   /* giro de los lados respecto a LT */
+      $('cfp-t').textContent=a<.5?'Dos lados son paralelos a LT y los otros dos fugan en P':'Los lados forman '+num(a)+'° y '+num(90-Math.round(a))+'° con LT';
+    }
+    function pon(u,v){x=lim(u,-36,36); y=lim(v,16,25); dibuja();}
+    dibuja();
+    var s=function(){};
+    arrastrable(svg,$('cfp-c'),'C',function(m){pon((m.x-OX)/E,(m.y-OY)/E);s();},function(dx,dy){pon(x+dx,y+dy);s();});
+    s=arrastrable(svg,$('cfp-a'),'(A)',function(m){g=Math.atan2((m.y-OY)/E-y,(m.x-OX)/E-x)*180/Math.PI; g=Math.round(g); dibuja();},function(dx,dy){g+=(dx||dy)>0?3:-3; dibuja();});
+    aviso(svg,'arrastra los puntos C\u00a0y\u00a0(A)');
+  })();
 })();
