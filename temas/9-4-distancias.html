@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.4 Distancias en diédrico · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Distancias en sistema diédrico: entre dos puntos, de un punto a un plano y de un punto a una recta, con un ejercicio resuelto paso a paso, una lámina con solución y autoevaluación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-09-diedrico-2.html">Tema 9. Sistema diédrico II</a></p>
+  <h1><span class="num-tema">Capítulo 9.4</span>Distancias</h1>
+  <p class="lead">De un punto a otro, a un plano y a una recta. Se apoya en las intersecciones, la perpendicularidad y la verdadera magnitud.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#puntos">Dos puntos</a><a href="#plano">Punto y plano</a><a href="#recta">Punto y recta</a><a href="#otros">Otros casos</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: dos puntos ===== -->
+<article class="sec art" id="puntos">
+<h2>Entre dos puntos</h2>
+<p>La distancia es la verdadera magnitud del segmento que los une. Se obtiene con un triángulo rectángulo: un cateto es la proyección horizontal del segmento, y el otro, la diferencia de cotas. La hipotenusa es la distancia.</p>
+<figure class="fig lam"><svg id="dis" viewBox="0 0 270 240" role="img" aria-label="Distancia entre los puntos A y B: triángulo rectángulo sobre la proyección horizontal, con la diferencia de cotas como otro cateto">
+<path class="t-lt" d="M6 126 H258 M6 130.8 H21 M243 130.8 H258"/>
+<path id="dis-r" class="t-ref" d="M54 96 V162 M195 36 V204"/>
+<path id="dis-p" class="t-out" d="M54 162 L195 204 M54 96 L195 36"/>
+<path id="dis-c" class="t-ref" d=""/><path id="dis-m" class="t-ang" d=""/><path id="dis-d" class="t-sol" d=""/>
+<circle class="t-pto" cx="54" cy="162" r="2.1"/><circle class="t-pto" cx="54" cy="96" r="2.1"/>
+<circle id="dis-b1" class="t-pto" cx="195" cy="204" r="4"/><circle id="dis-b2" class="t-pto" cx="195" cy="36" r="4"/>
+<text class="t-p" x="34" y="165">A<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p" x="34" y="96">A<tspan dy="2.5" font-size=".72em">2</tspan></text>
+<text id="dis-b1l" class="t-p" x="206" y="215">B<tspan dy="2.5" font-size=".72em">1</tspan></text><text id="dis-b2l" class="t-p" x="206" y="34">B<tspan dy="2.5" font-size=".72em">2</tspan></text>
+<text id="dis-dl" class="t-p" x="120" y="150">d</text><text id="dis-zl" class="t-p" x="212" y="170">Δz</text>
+</svg><p class="lectura" id="dis-t" aria-live="polite"></p><figcaption>Mueve B en la planta y en el alzado. Δz es la diferencia de cotas entre A y B, y la distancia d, en rojo, se mide sobre la hipotenusa. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<p>También se puede construir sobre la proyección vertical. En ese caso el otro cateto es la diferencia de alejamientos.</p>
+</article>
+
+<!-- ===== 2. Teoría: punto y plano ===== -->
+<article class="sec art" id="plano">
+<h2>De un punto a un plano</h2>
+<p>Se mide sobre la perpendicular al plano que pasa por el punto:</p>
+<ol class="steps">
+<li>Por P se traza la recta perpendicular al plano α.</li>
+<li>Se halla el punto Q donde esa recta corta a α.</li>
+<li>Se mide PQ en verdadera magnitud.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 270 240"  role="img" aria-label="Distancia de un punto a un plano"><line class="t-lt" x1="6" y1="126" x2="264" y2="126"/><line class="t-lt" x1="6" y1="130.8" x2="21" y2="130.8"/><line class="t-lt" x1="264" y1="130.8" x2="249" y2="130.8"/><line class="t-pln" x1="39" y1="126" x2="165" y2="226.8"/><line class="t-pln" x1="39" y1="126" x2="201" y2="12.6"/><text class="t-p" x="169.5" y="231" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="205.5" y="13.5" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="219" y1="90" x2="199.22" y2="61.74"/><line class="t-ref" x1="199.22" y1="180.73" x2="221.29" y2="198.39"/><line class="t-aux" x1="199.22" y1="180.73" x2="219" y2="156"/><path class="t-ang" d="M202.96 176.04 L207.65 179.79 L203.9 184.48"/><line class="t-sol" x1="221.29" y1="198.39" x2="219" y2="156"/><text class="t-p" x="225.6" y="181.5" style="text-anchor:start">d</text><text class="t-p" x="199.5" y="205.5" style="text-anchor:start">Δz</text><line class="t-ref" x1="219" y1="90" x2="219" y2="156"/><circle class="t-pto" cx="219" cy="156" r="2.10"/><text class="t-p" x="223.8" y="156" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="219" cy="90" r="2.10"/><text class="t-p" x="224.4" y="91.5" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="199.22" y1="61.74" x2="199.22" y2="180.73"/><circle class="t-tra" cx="199.22" cy="180.73" r="2.10"/><text class="t-p" x="178.22" y="183.73" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="199.22" cy="61.74" r="2.10"/><text class="t-p" x="178.22" y="66.24" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Los dos primeros pasos son los del ejercicio del capítulo anterior. Aquí se añade el triángulo que da la distancia.</figcaption></figure>
+<p>La construcción completa de Q está en <a href="9-2-paralelismo-perpendicularidad.html#resuelto">paralelismo y perpendicularidad</a>.</p>
+</article>
+
+<!-- ===== 3. Teoría: punto y recta ===== -->
+<article class="sec art" id="recta">
+<h2>De un punto a una recta</h2>
+<ol class="steps">
+<li>Por P se traza el plano perpendicular a la recta r.</li>
+<li>Se halla el punto Q donde r corta a ese plano.</li>
+<li>Se mide PQ en verdadera magnitud.</li>
+</ol>
+<h3>Si la recta es horizontal o frontal</h3>
+<p>Se puede ir más rápido. El ángulo recto se conserva en la vista a la que r es paralela: en la planta si es horizontal, y en el alzado si es frontal. Basta con trazar ahí la perpendicular.</p>
+<figure class="fig lam"><svg viewBox="0 0 270 240"  role="img" aria-label="Distancia de un punto a una recta horizontal"><line class="t-lt" x1="6" y1="126" x2="264" y2="126"/><line class="t-lt" x1="6" y1="130.8" x2="21" y2="130.8"/><line class="t-lt" x1="264" y1="130.8" x2="249" y2="130.8"/><line class="t-out" x1="33" y1="150.0" x2="231" y2="229.2"/><line class="t-out" x1="33" y1="60" x2="231" y2="60"/><text class="t-p" x="235.5" y="234" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="235.5" y="63" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-aux" x1="177" y1="108" x2="159.21" y2="60"/><line class="t-ref" x1="177" y1="156" x2="221.57" y2="173.83"/><line class="t-aux" x1="177" y1="156" x2="159.21" y2="200.48"/><path class="t-ang" d="M174.77 161.57 L180.34 163.8 L182.57 158.23"/><line class="t-sol" x1="221.57" y1="173.83" x2="159.21" y2="200.48"/><text class="t-p" x="199.5" y="193.5" style="text-anchor:start">d</text><text class="t-p" x="201" y="159" style="text-anchor:start">Δz</text><path class="t-ang" d="M162.1 193.24 L154.86 190.34 L151.96 197.59"/><line class="t-ref" x1="159.21" y1="60" x2="159.21" y2="200.48"/><circle class="t-tra" cx="159.21" cy="200.48" r="2.10"/><text class="t-p" x="145.71" y="218.48" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="159.21" cy="60" r="2.10"/><text class="t-p" x="153.21" y="54" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="177" y1="108" x2="177" y2="156"/><circle class="t-pto" cx="177" cy="156" r="2.10"/><text class="t-p" x="182.4" y="154.2" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="177" cy="108" r="2.10"/><text class="t-p" x="182.4" y="111" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>La recta r es horizontal: se traza P<sub>1</sub>Q<sub>1</sub> perpendicular a r<sub>1</sub>, se sube Q<sub>2</sub> a r<sub>2</sub> y se mide.</figcaption></figure>
+</article>
+
+<!-- ===== 4. Teoría: otros casos ===== -->
+<article class="sec art" id="otros">
+<h2>Otros casos</h2>
+<p>Se reducen a los anteriores eligiendo un punto cualquiera:</p>
+<ul class="rules">
+<li><b>Dos planos paralelos</b><span>Distancia de un punto de uno al otro plano.</span></li>
+<li><b>Una recta y un plano paralelos</b><span>Distancia de un punto de la recta al plano.</span></li>
+<li><b>Dos rectas paralelas</b><span>Distancia de un punto de una a la otra recta.</span></li>
+</ul>
+<p>La mínima distancia entre dos rectas que se cruzan necesita otra construcción, y no se trata en este capítulo.</p>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Halla la distancia del punto P a la recta r.</p>
+<figure class="fig lam"><svg viewBox="0 0 270 240"  role="img" aria-label="Datos: recta y punto"><line class="t-lt" x1="6" y1="126" x2="264" y2="126"/><line class="t-lt" x1="6" y1="130.8" x2="21" y2="130.8"/><line class="t-lt" x1="264" y1="130.8" x2="249" y2="130.8"/><line class="t-out" x1="168" y1="219.75" x2="237" y2="133.5"/><line class="t-out" x1="180" y1="34.29" x2="237" y2="115.71"/><text class="t-p" x="240" y="142.5" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="240" y="116.4" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="129" y1="94.5" x2="129" y2="162"/><circle class="t-pto" cx="129" cy="162" r="2.10"/><text class="t-p" x="109.5" y="168" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="129" cy="94.5" r="2.10"/><text class="t-p" x="109.5" y="94.5" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Datos. La recta r es oblicua, así que no vale el camino corto.</figcaption></figure>
+<h3>Primero, el punto Q</h3>
+<ol class="steps">
+<li>Por P se traza una horizontal h, con h<sub>1</sub> perpendicular a r<sub>1</sub> y h<sub>2</sub> paralela a la línea de tierra. Se halla su traza vertical, V<sub>2</sub>.</li>
+<li>Por V<sub>2</sub> se traza α<sub>2</sub>, perpendicular a r<sub>2</sub>. Desde su corte con la línea de tierra se traza α<sub>1</sub>, perpendicular a r<sub>1</sub>.</li>
+<li>Se halla la intersección de r con α. Con un plano auxiliar proyectante horizontal que contiene a r se obtiene i<sub>2</sub>.</li>
+<li>Donde i<sub>2</sub> corta a r<sub>2</sub> está Q<sub>2</sub>. Se baja a r<sub>1</sub> y se obtiene Q<sub>1</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 270 270"  role="img" aria-label="Plano perpendicular a la recta y punto Q"><line class="t-lt" x1="6" y1="150" x2="264" y2="150"/><line class="t-lt" x1="6" y1="154.8" x2="21" y2="154.8"/><line class="t-lt" x1="264" y1="154.8" x2="249" y2="154.8"/><line class="t-pln" x1="39" y1="150" x2="174" y2="258.0"/><line class="t-pln" x1="39" y1="150" x2="249" y2="3.0"/><text class="t-p" x="178.5" y="261" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="187.5" y="31.5" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-aux" x1="84.0" y1="150" x2="150" y2="202.8"/><line class="t-aux" x1="84.0" y1="118.5" x2="150" y2="118.5"/><line class="t-ref" x1="84.0" y1="150" x2="84.0" y2="118.5"/><circle class="t-pto" cx="84.0" cy="150" r="2.10"/><circle class="t-tra" cx="84.0" cy="118.5" r="2.10"/><text class="t-p" x="142.8" y="215.4" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="154.8" y="121.5" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="61.5" y="115.5" style="text-anchor:start">V<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="243.0" y1="150.0" x2="163.39" y2="249.51"/><line class="t-ref" x1="243.0" y1="150" x2="243.0" y2="7.2"/><line class="t-ref" x1="163.39" y1="249.51" x2="163.39" y2="150"/><line class="t-aux" x1="163.39" y1="150" x2="243.0" y2="7.2"/><circle class="t-pto" cx="163.39" cy="150" r="2.10"/><circle class="t-pto" cx="243.0" cy="150" r="2.10"/><circle class="t-pto" cx="243.0" cy="7.2" r="2.10"/><circle class="t-pto" cx="163.39" cy="249.51" r="2.10"/><text class="t-p" x="229.5" y="51" style="text-anchor:start">i<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="168" y1="243.75" x2="237" y2="157.5"/><line class="t-out" x1="180" y1="58.29" x2="237" y2="139.71"/><text class="t-p" x="240" y="166.5" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="240" y="140.4" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="129" y1="118.5" x2="129" y2="186"/><circle class="t-pto" cx="129" cy="186" r="2.10"/><text class="t-p" x="120" y="205.5" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="129" cy="118.5" r="2.10"/><text class="t-p" x="126" y="113.1" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="199.22" y1="85.74" x2="199.22" y2="204.73"/><circle class="t-tra" cx="199.22" cy="204.73" r="2.10"/><text class="t-p" x="204.62" y="212.23" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="199.22" cy="85.74" r="2.10"/><text class="t-p" x="204.62" y="83.94" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>El plano α, en azul, pasa por P y es perpendicular a r. Q es el punto donde se cortan.</figcaption></figure>
+<h3>Después, la medida</h3>
+<ol class="steps">
+<li>Se une P<sub>1</sub> con Q<sub>1</sub>, y P<sub>2</sub> con Q<sub>2</sub>.</li>
+<li>Por P<sub>1</sub> se traza una perpendicular a P<sub>1</sub>Q<sub>1</sub>, y sobre ella se lleva Δz, la diferencia de cotas entre P y Q.</li>
+<li>Se une el extremo con Q<sub>1</sub>. Esa hipotenusa es la distancia.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 270 240"  role="img" aria-label="Medida del segmento PQ"><line class="t-lt" x1="6" y1="126" x2="264" y2="126"/><line class="t-lt" x1="6" y1="130.8" x2="21" y2="130.8"/><line class="t-lt" x1="264" y1="130.8" x2="249" y2="130.8"/><line class="t-out" x1="168" y1="219.75" x2="237" y2="133.5"/><line class="t-out" x1="180" y1="34.29" x2="237" y2="115.71"/><text class="t-p" x="240" y="142.5" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="240" y="116.4" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-aux" x1="129" y1="94.5" x2="199.22" y2="61.74"/><line class="t-ref" x1="129" y1="162" x2="137.44" y2="130.34"/><line class="t-aux" x1="129" y1="162" x2="199.22" y2="180.73"/><path class="t-ang" d="M134.8 163.55 L136.34 157.75 L130.55 156.2"/><line class="t-sol" x1="137.44" y1="130.34" x2="199.22" y2="180.73"/><text class="t-p" x="165" y="148.5" style="text-anchor:start">d</text><text class="t-p" x="111" y="145.5" style="text-anchor:start">Δz</text><line class="t-ref" x1="129" y1="94.5" x2="129" y2="162"/><circle class="t-pto" cx="129" cy="162" r="2.10"/><text class="t-p" x="109.5" y="168" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="129" cy="94.5" r="2.10"/><text class="t-p" x="109.5" y="94.5" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="199.22" y1="61.74" x2="199.22" y2="180.73"/><circle class="t-tra" cx="199.22" cy="180.73" r="2.10"/><text class="t-p" x="205.82" y="188.23" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-tra" cx="199.22" cy="61.74" r="2.10"/><text class="t-p" x="204.62" y="59.94" style="text-anchor:start">Q<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>La distancia d está en verdadera magnitud. Las construcciones anteriores se han quitado para verlo mejor.</figcaption></figure>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: distancia de un punto a una recta oblicua, entre dos puntos y de un punto a una recta frontal. La segunda hoja es la solución, con la medida de cada una; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Distancias</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Diedrico-distancias.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>¿Cómo se mide la distancia entre dos puntos?</legend><label><input type="radio" name="p1" value="0"> <span>Midiendo la proyección vertical</span></label><label><input type="radio" name="p1" value="1"> <span>Hallando la verdadera magnitud del segmento que los une</span></label><label><input type="radio" name="p1" value="2"> <span>Midiendo la proyección más larga</span></label><p class="resp" hidden aria-live="polite"><b></b> Las proyecciones solo dan la medida real si el segmento es paralelo a ese plano de proyección.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Se construye el triángulo sobre la proyección horizontal AB. ¿Cuánto mide el otro cateto?</legend><label><input type="radio" name="p2" value="0"> <span>La diferencia de cotas</span></label><label><input type="radio" name="p2" value="1"> <span>La diferencia de alejamientos</span></label><label><input type="radio" name="p2" value="2"> <span>La cota del punto más alto</span></label><p class="resp" hidden aria-live="polite"><b></b> Sobre la planta se lleva la diferencia de cotas. Sobre el alzado, la de alejamientos.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Distancia de un punto P a un plano α. ¿Qué se traza primero?</legend><label><input type="radio" name="p3" value="0"> <span>Una recta por P perpendicular a α</span></label><label><input type="radio" name="p3" value="1"> <span>Una paralela a α<sub>1</sub> por P<sub>1</sub></span></label><label><input type="radio" name="p3" value="2"> <span>Una recta de P al vértice del plano</span></label><p class="resp" hidden aria-live="polite"><b></b> Después se halla el punto Q donde la recta corta al plano, y se mide PQ.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Distancia de un punto P a una recta oblicua r. ¿Qué se traza primero?</legend><label><input type="radio" name="p4" value="0"> <span>Por P<sub>1</sub>, la perpendicular a r<sub>1</sub></span></label><label><input type="radio" name="p4" value="1"> <span>Un plano por P perpendicular a r</span></label><label><input type="radio" name="p4" value="2"> <span>Un plano proyectante por P</span></label><p class="resp" hidden aria-live="polite"><b></b> La perpendicular a r<sub>1</sub> en la planta solo vale si r es horizontal.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>La recta r es frontal. ¿En qué vista se ve recto el ángulo entre r y su perpendicular desde P?</legend><label><input type="radio" name="p5" value="0"> <span>En la planta</span></label><label><input type="radio" name="p5" value="1"> <span>En el alzado</span></label><label><input type="radio" name="p5" value="2"> <span>En ninguna</span></label><p class="resp" hidden aria-live="polite"><b></b> Una recta frontal es paralela al plano vertical, y por eso el ángulo recto se conserva en el alzado.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cómo se halla la distancia entre dos planos paralelos?</legend><label><input type="radio" name="p6" value="0"> <span>Midiendo la separación entre α<sub>1</sub> y β<sub>1</sub></span></label><label><input type="radio" name="p6" value="1"> <span>Con la distancia de un punto de uno de ellos al otro</span></label><label><input type="radio" name="p6" value="2"> <span>Midiendo la separación entre sus vértices</span></label><p class="resp" hidden aria-live="polite"><b></b> Todos los puntos de un plano están a la misma distancia del otro. Se elige uno cómodo.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="9-2-paralelismo-perpendicularidad.html"><small>Capítulo anterior</small>9.2 y 9.3. Paralelismo y perpendicularidad</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
