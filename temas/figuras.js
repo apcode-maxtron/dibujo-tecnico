@@ -1015,4 +1015,32 @@
     function pf(v){c=lim(v,8,36); dibuja(); sp();}
     arrastrable(svg,$('eli-f'),'F',function(m){pf((m.x-OX)/E);},function(dx,dy){pf(c+(dx||-dy));});
   })();
+
+  /* ---------- Hipérbola: la diferencia de distancias a los focos ---------- */
+  (function(){
+    var svg=$('hip'); if(!svg) return;
+    var OX=135, OY=120, E=2.2, A=20, H=48, L=57;   /* centro, unidades por mm, semieje real y límites del dibujo en mm */
+    var c=30, y=26, k=1;                    /* semidistancia focal, altura de P y rama en la que está (1 o -1) */
+    function dibuja(){
+      var b=Math.sqrt(c*c-A*A), t=Math.min(H,b*Math.sqrt(L*L/A/A-1)), d='', i, s, v;
+      y=lim(y,-t,t);
+      function X(v){return A*Math.sqrt(1+v*v/b/b);}
+      for(s=-1;s<2;s+=2) for(i=0;i<=40;i++){v=-t+t*i/20; d+=(i?'L':'M')+f(OX+E*s*X(v))+' '+f(OY-E*v);}
+      $('hip-c').setAttribute('d',d);
+      var q=Math.min(H,L*b/A), w=q*A/b;
+      $('hip-a').setAttribute('d',linea(OX-E*w,OY-E*q,OX+E*w,OY+E*q)+linea(OX-E*w,OY+E*q,OX+E*w,OY-E*q));
+      $('hip-x').setAttribute('d',linea(OX-E*L,OY,OX+E*L,OY));
+      var x=k*X(y), PX=OX+E*x, PY=OY-E*y;
+      $('hip-r').setAttribute('d',linea(OX-E*c,OY,PX,PY)+linea(PX,PY,OX+E*c,OY));
+      pos($('hip-f'),OX+E*c,OY); pos($('hip-g'),OX-E*c,OY); pos($('hip-p'),PX,PY);
+      s=y>0?18:-9; txt($('hip-fl'),OX+E*c-4,OY+s); txt($('hip-gl'),OX-E*c-6,OY+s);
+      if(Math.abs(x)>49) txt($('hip-pl'),PX-5-k*14,PY+(y>0?-3:13)); else txt($('hip-pl'),PX-5+k*15,PY+(Math.abs(y)<7?(y>0?-8:18):5));
+      var p=Math.round(10*Math.hypot(x-k*c,y))/10;
+      $('hip-t').textContent=(k>0?'PF\u2032 \u2212 PF':'PF \u2212 PF\u2032')+' = '+dec(p+2*A)+' \u2212 '+dec(p)+' = '+dec(2*A)+' mm';
+    }
+    dibuja();
+    var sp=arrastrable(svg,$('hip-p'),'P',function(m){k=m.x<OX?-1:1; y=(OY-m.y)/E; dibuja();},function(dx,dy){if(dx) k=dx; y-=dy; dibuja();});
+    function pf(v){c=lim(v,25,42); dibuja(); sp();}
+    arrastrable(svg,$('hip-f'),'F',function(m){pf((m.x-OX)/E);},function(dx,dy){pf(c+(dx||-dy));});
+  })();
 })();
