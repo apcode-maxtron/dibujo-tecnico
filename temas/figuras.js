@@ -369,4 +369,26 @@
     arrastrable(svg,$('cam-g'),'que gira L′T′',function(q){gira(Math.atan2(q.y-O[1],Math.max(q.x-O[0],1)),.03);},function(dx,dy){gira(g+(dx+dy)*Math.PI/180,.008);});
     aviso(svg,'arrastra el punto rojo para girar L′T′');
   })();
+
+  /* ---------- Giro de un segmento AB alrededor de un eje vertical que pasa por A ---------- */
+  (function(){
+    var svg=$('gir'); if(!svg) return;
+    var X=130, Y=192, R=58, A2=95, B2=40, g=.75;                  /* planta de A, radio, alturas de A₂ y B₂, y ángulo de giro */
+    var real=Math.hypot(R,A2-B2);
+    function dibuja(){
+      var c=Math.cos(g), s=Math.sin(g), x=X+R*c, y=Y+R*s, frontal=Math.abs(s)<1e-9;
+      $('gir-r').setAttribute('d',linea(x,y,x,B2,X,Y,X,T));
+      $('gir-h').setAttribute('d',linea(X,Y,x,y));
+      $('gir-v').setAttribute('d',linea(X,A2,x,B2));
+      pos($('gir-b1'),x,y); pos($('gir-b2'),x,B2);
+      txt($('gir-b1l'),c<0?x-25:x+10,y+(s<0?-6:14)); txt($('gir-b2l'),c<0?x-20:x+4,B2-8);
+      txt($('gir-al'),c<0?X+8:X-23,Y+(s<0?14:-5)); txt($('gir-cl'),c<0?X+7:X-23,A2+7);
+      $('gir-t').textContent=(frontal?'A₁B₁ paralela a la línea de tierra: A₂B₂ = '+dec(real/3)+' mm, verdadera magnitud':'A₂B₂ = '+dec(Math.hypot(x-X,A2-B2)/3)+' mm · Distancia real AB = '+dec(real/3)+' mm').replace(/ (=|mm)/g,'\u00a0$1').replace(/= /g,'=\u00a0');
+    }
+    /* cerca de la posición frontal, encaja en ella */
+    function gira(a,iman){var k=Math.round(a/Math.PI)*Math.PI;g=Math.abs(a-k)<iman?k:a;dibuja();}
+    dibuja();
+    arrastrable(svg,$('gir-b1'),'B₁',function(q){gira(Math.atan2(q.y-Y,q.x-X),.06);},function(dx,dy){gira(g+(dx+dy)*Math.PI/90,.017);});
+    aviso(svg,'arrastra el punto B₁');
+  })();
 })();

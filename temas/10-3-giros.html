@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.3 Giros en diédrico · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Giros en sistema diédrico: giro de un punto, verdadera magnitud de un segmento y giro de un plano hasta que es proyectante, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-10-diedrico-3.html">Tema 10. Sistema diédrico III</a></p>
+  <h1><span class="num-tema">Capítulo 10.3</span>Giros</h1>
+  <p class="lead">En un cambio de plano se mueve el plano y la figura se queda quieta. En un giro es al revés: la figura da vueltas alrededor de un eje hasta que queda en una posición cómoda.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#punto">Un punto</a><a href="#recta">Una recta</a><a href="#plano">Un plano</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: un punto ===== -->
+<article class="sec art" id="punto">
+<h2>Girar un punto</h2>
+<p>El eje e se elige perpendicular a uno de los planos de proyección. Si es vertical, el punto recorre una circunferencia horizontal, que en la planta se ve sin deformar.</p>
+<ol class="steps">
+<li>Con centro en e<sub>1</sub> y radio hasta P<sub>1</sub> se traza un arco del ángulo que se pida. Su extremo es P′<sub>1</sub>.</li>
+<li>Por P<sub>2</sub> se traza una paralela a la línea de tierra, porque la cota no cambia.</li>
+<li>Por P′<sub>1</sub> se traza la perpendicular a la línea de tierra. Donde corta a esa paralela está P′<sub>2</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 313.6 259.2"  role="img" aria-label="Giro de un punto alrededor de un eje vertical"><line class="t-lt" x1="57.6" y1="124.8" x2="256.0" y2="124.8"/><line class="t-lt" x1="57.6" y1="129.92" x2="73.6" y2="129.92"/><line class="t-lt" x1="256.0" y1="129.92" x2="240.0" y2="129.92"/><line class="t-aux" x1="153.6" y1="124.8" x2="153.6" y2="22.4"/><line class="t-ref" x1="153.6" y1="124.8" x2="153.6" y2="179.2"/><line class="t-ref" x1="208.0" y1="156.8" x2="208.0" y2="60.8"/><line class="t-ref" x1="112.0" y1="220.8" x2="112.0" y2="60.8"/><line class="t-ref" x1="153.6" y1="179.2" x2="208.0" y2="156.8"/><line class="t-ref" x1="153.6" y1="179.2" x2="112.0" y2="220.8"/><path class="t-sol" d="M112.0 220.8 A58.83128419472075 58.83128419472075 0 0 0 208.0 156.8"/><line class="t-sol" x1="208.0" y1="60.8" x2="112.0" y2="60.8"/><circle class="t-pto" cx="153.6" cy="179.2" r="2.24"/><circle class="t-pto" cx="208.0" cy="156.8" r="2.24"/><circle class="t-pto" cx="208.0" cy="60.8" r="2.24"/><circle class="t-tra" cx="112.0" cy="220.8" r="2.24"/><circle class="t-tra" cx="112.0" cy="60.8" r="2.24"/><text class="t-p" x="129.76" y="174.56" style="text-anchor:start">e<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="159.36" y="25.92" style="text-anchor:start">e<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="217.6" y="160.32" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="213.76" y="64.32" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="85.68" y="221.09" style="text-anchor:start">P′<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="105.66" y="52.27" style="text-anchor:start">P′<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Giro alrededor de un eje vertical. En rojo, el camino de P en cada proyección.</figcaption></figure>
+<ul class="rules">
+<li><b>Eje vertical</b><span>P<sub>1</sub> recorre una circunferencia y se conserva la cota.</span></li>
+<li><b>Eje de punta</b><span>P<sub>2</sub> recorre una circunferencia y se conserva el alejamiento.</span></li>
+</ul>
+</article>
+
+<!-- ===== 2. Teoría: una recta ===== -->
+<article class="sec art" id="recta">
+<h2>Una recta en verdadera magnitud</h2>
+<p>Se gira el segmento AB hasta que es paralelo al plano vertical. Si el eje pasa por A, ese punto no se mueve y solo hay que girar B.</p>
+<figure class="fig lam"><svg id="gir" viewBox="0 0 270 275" role="img" aria-label="Giro de un segmento AB alrededor de un eje vertical que pasa por A: la proyección vertical cambia de longitud y está en verdadera magnitud cuando la horizontal es paralela a la línea de tierra">
+<path class="t-lt" d="M6 120 H264 M6 124.8 H21 M249 124.8 H264"/>
+<circle class="t-ref" cx="130" cy="192" r="58"/><path class="t-ref" d="M72 40 H188"/><path class="t-aux" d="M130 24 V120"/>
+<path id="gir-r" class="t-ref"/><path id="gir-h" class="t-out"/><path id="gir-v" class="t-sol"/>
+<circle class="t-pto" cx="130" cy="192" r="2.4"/><circle class="t-pto" cx="130" cy="95" r="2.4"/><circle id="gir-b2" class="t-tra" r="2.4"/><circle id="gir-b1" class="t-pto" r="4"/>
+<text id="gir-al" class="t-p">A<tspan dy="2.5" font-size=".72em">1</tspan></text><text id="gir-cl" class="t-p">A<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p" x="125" y="17">e<tspan dy="2.5" font-size=".72em">2</tspan></text><text id="gir-b1l" class="t-p">B<tspan dy="2.5" font-size=".72em">1</tspan></text><text id="gir-b2l" class="t-p">B<tspan dy="2.5" font-size=".72em">2</tspan></text>
+</svg><p class="lectura" id="gir-t" aria-live="polite"></p><figcaption>Gira B alrededor del eje e, que es vertical y pasa por A. B<sub>1</sub> recorre una circunferencia y B<sub>2</sub> se mueve en horizontal, porque la cota no cambia. A<sub>2</sub>B<sub>2</sub>, en rojo, da la distancia real cuando A<sub>1</sub>B<sub>1</sub> es paralela a la línea de tierra. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<p>En esa posición, el ángulo de A<sub>2</sub>B<sub>2</sub> con la línea de tierra es el que forma la recta con el plano horizontal. Con un eje de punta se halla igual el que forma con el vertical.</p>
+</article>
+
+<!-- ===== 3. Teoría: un plano ===== -->
+<article class="sec art" id="plano">
+<h2>Un plano oblicuo que pasa a proyectante</h2>
+<p>Se gira α alrededor de un eje vertical hasta que α<sub>1</sub> es perpendicular a la línea de tierra.</p>
+<ol class="steps">
+<li>Desde e<sub>1</sub> se traza la perpendicular a α<sub>1</sub>. El pie es M<sub>1</sub>.</li>
+<li>Con centro en e<sub>1</sub> se gira M<sub>1</sub> hasta que e<sub>1</sub>M′<sub>1</sub> es paralela a la línea de tierra. Por M′<sub>1</sub> pasa α′<sub>1</sub>, perpendicular a la línea de tierra.</li>
+<li>Se busca el punto I donde el eje corta al plano, con la horizontal h que pasa por e<sub>1</sub>. Como está en el eje, I no se mueve.</li>
+<li>La nueva traza α′<sub>2</sub> sale de donde α′<sub>1</sub> corta a la línea de tierra y pasa por I<sub>2</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 258 258"  role="img" aria-label="Giro de un plano oblicuo hasta que es proyectante vertical"><line class="t-lt" x1="9" y1="120" x2="237" y2="120"/><line class="t-lt" x1="9" y1="124.8" x2="24" y2="124.8"/><line class="t-lt" x1="237" y1="124.8" x2="222" y2="124.8"/><line class="t-pln" x1="24" y1="120" x2="210" y2="231.6"/><line class="t-pln" x1="24" y1="120" x2="210" y2="27.0"/><line class="t-aux" x1="168" y1="120" x2="168" y2="27"/><line class="t-ref" x1="168" y1="120" x2="168" y2="162"/><line class="t-aux" x1="168" y1="162" x2="98.0" y2="120"/><line class="t-ref" x1="98.0" y1="120" x2="98.0" y2="83.0"/><line class="t-aux" x1="98.0" y1="83.0" x2="168" y2="83.0"/><line class="t-ref" x1="168" y1="162" x2="148.41" y2="194.65"/><line class="t-ref" x1="168" y1="162" x2="129.93" y2="162"/><path class="t-ref" d="M129.93 162.0 A38.07268590163695 38.07268590163695 0 0 0 148.41 194.65"/><path class="t-ang" d="M151.5 189.5 L156.64 192.59 L153.56 197.73"/><line class="t-sol" x1="129.93" y1="120" x2="129.93" y2="225.6"/><line class="t-sol" x1="129.93" y1="120" x2="210.19" y2="42.0"/><circle class="t-pto" cx="168" cy="162" r="2.10"/><circle class="t-pto" cx="98.0" cy="120" r="2.10"/><circle class="t-pto" cx="98.0" cy="83.0" r="2.10"/><circle class="t-pto" cx="168" cy="83.0" r="2.10"/><circle class="t-pto" cx="148.41" cy="194.65" r="2.10"/><circle class="t-tra" cx="129.93" cy="162" r="2.10"/><text class="t-p" x="215.4" y="234.9" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="215.4" y="30.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="173.4" y="165.3" style="text-anchor:start">e<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="172.95" y="27.27" style="text-anchor:start">e<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="92.32" y="142.52" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="104.78" y="97.6" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="135.33" y="228.9" style="text-anchor:start">α′<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="215.07" y="48.33" style="text-anchor:start">α′<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="174.75" y="93.95" style="text-anchor:start">I<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="161.11" y="192.82" style="text-anchor:start">M<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="102.86" y="159.45" style="text-anchor:start">M′<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>En rojo, el plano girado. El ángulo de α′<sub>2</sub> con la línea de tierra es el que forma el plano con el horizontal.</figcaption></figure>
+<p>Es el mismo ángulo que se obtiene con un <a href="10-2-cambios-de-plano.html#plano">cambio de plano</a>. Suele compensar el giro cuando hay que mover pocos puntos, y el cambio de plano cuando la figura tiene muchos.</p>
+</article>
+
+<!-- ===== 4. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Gira el punto P alrededor del eje vertical e hasta que quede en el plano α. Dibuja todas las soluciones.</p>
+<figure class="fig lam"><svg viewBox="0 0 294 294"  role="img" aria-label="Datos: plano α, eje e y punto P"><line class="t-lt" x1="9" y1="138" x2="267" y2="138"/><line class="t-lt" x1="9" y1="142.8" x2="24" y2="142.8"/><line class="t-lt" x1="267" y1="142.8" x2="252" y2="142.8"/><line class="t-pln" x1="24" y1="138" x2="186" y2="267.6"/><line class="t-pln" x1="24" y1="138" x2="240" y2="30.0"/><line class="t-aux" x1="204" y1="138" x2="204" y2="12"/><line class="t-ref" x1="204" y1="138" x2="204" y2="198"/><line class="t-ref" x1="180" y1="246" x2="180" y2="96"/><circle class="t-pto" cx="204" cy="198" r="2.10"/><circle class="t-pto" cx="180" cy="246" r="2.10"/><circle class="t-pto" cx="180" cy="96" r="2.10"/><text class="t-p" x="191.4" y="270.9" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="245.4" y="33.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="209.4" y="201.3" style="text-anchor:start">e<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="209.4" y="15.3" style="text-anchor:start">e<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="185.4" y="249.3" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="175.62" y="88.0" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>Dónde puede estar P</h3>
+<p>Al girar, P no cambia de cota. Si llega al plano, tiene que ser a un punto de la horizontal de α que está a su misma cota.</p>
+<ol class="steps">
+<li>Por P<sub>2</sub> se traza una paralela a la línea de tierra. Donde corta a α<sub>2</sub> empieza la horizontal h: h<sub>2</sub> está sobre esa paralela.</li>
+<li>Se baja ese punto a la línea de tierra, y desde ahí se traza h<sub>1</sub>, paralela a α<sub>1</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 294 294"  role="img" aria-label="La horizontal del plano a la cota de P"><line class="t-lt" x1="9" y1="138" x2="267" y2="138"/><line class="t-lt" x1="9" y1="142.8" x2="24" y2="142.8"/><line class="t-lt" x1="267" y1="142.8" x2="252" y2="142.8"/><line class="t-pln" x1="24" y1="138" x2="186" y2="267.6"/><line class="t-pln" x1="24" y1="138" x2="240" y2="30.0"/><line class="t-aux" x1="204" y1="138" x2="204" y2="12"/><line class="t-ref" x1="204" y1="138" x2="204" y2="198"/><line class="t-ref" x1="180" y1="246" x2="180" y2="96"/><line class="t-aux" x1="108.0" y1="138" x2="257.44" y2="257.55"/><line class="t-ref" x1="108.0" y1="138" x2="108.0" y2="96"/><line class="t-aux" x1="108.0" y1="96" x2="257.44" y2="96"/><circle class="t-pto" cx="204" cy="198" r="2.10"/><circle class="t-pto" cx="108.0" cy="138" r="2.10"/><circle class="t-pto" cx="108.0" cy="96" r="2.10"/><circle class="t-pto" cx="180" cy="246" r="2.10"/><circle class="t-pto" cx="180" cy="96" r="2.10"/><text class="t-p" x="191.4" y="270.9" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="245.4" y="33.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="209.4" y="201.3" style="text-anchor:start">e<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="209.4" y="15.3" style="text-anchor:start">e<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="262.84" y="260.85" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="262.84" y="99.3" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="185.4" y="249.3" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="175.62" y="88.0" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>La horizontal h reúne los puntos de α que tienen la cota de P.</figcaption></figure>
+<h3>El giro</h3>
+<ol class="steps">
+<li>Con centro en e<sub>1</sub> se traza la circunferencia que pasa por P<sub>1</sub>.</li>
+<li>Corta a h<sub>1</sub> en dos puntos, P′<sub>1</sub> y P″<sub>1</sub>. Son las dos soluciones.</li>
+<li>Se suben a h<sub>2</sub> y se obtienen P′<sub>2</sub> y P″<sub>2</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 294 294"  role="img" aria-label="Los dos puntos del plano a los que llega P"><line class="t-lt" x1="9" y1="138" x2="267" y2="138"/><line class="t-lt" x1="9" y1="142.8" x2="24" y2="142.8"/><line class="t-lt" x1="267" y1="142.8" x2="252" y2="142.8"/><line class="t-pln" x1="24" y1="138" x2="186" y2="267.6"/><line class="t-pln" x1="24" y1="138" x2="240" y2="30.0"/><line class="t-aux" x1="204" y1="138" x2="204" y2="12"/><line class="t-ref" x1="204" y1="138" x2="204" y2="198"/><line class="t-ref" x1="180" y1="246" x2="180" y2="96"/><line class="t-aux" x1="108.0" y1="138" x2="257.44" y2="257.55"/><line class="t-ref" x1="108.0" y1="138" x2="108.0" y2="96"/><line class="t-aux" x1="108.0" y1="96" x2="257.44" y2="96"/><path class="t-ref" d="M257.67 198.0 A53.665631459994955 53.665631459994955 0 0 0 150.33 198.0"/><path class="t-ref" d="M150.33 198.0 A53.665631459994955 53.665631459994955 0 0 0 257.67 198.0"/><line class="t-ref" x1="236.44" y1="240.75" x2="236.44" y2="96"/><line class="t-ref" x1="155.17" y1="175.74" x2="155.17" y2="96"/><circle class="t-pto" cx="204" cy="198" r="2.10"/><circle class="t-pto" cx="108.0" cy="138" r="2.10"/><circle class="t-pto" cx="108.0" cy="96" r="2.10"/><circle class="t-tra" cx="236.44" cy="240.75" r="2.10"/><circle class="t-tra" cx="236.44" cy="96" r="2.10"/><circle class="t-tra" cx="155.17" cy="175.74" r="2.10"/><circle class="t-tra" cx="155.17" cy="96" r="2.10"/><circle class="t-pto" cx="180" cy="246" r="2.10"/><circle class="t-pto" cx="180" cy="96" r="2.10"/><text class="t-p" x="191.4" y="270.9" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="245.4" y="33.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="209.4" y="201.3" style="text-anchor:start">e<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="209.4" y="15.3" style="text-anchor:start">e<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="262.84" y="260.85" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="262.84" y="99.3" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="226.54" y="263.85" style="text-anchor:start">P′<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="230.5" y="88.0" style="text-anchor:start">P′<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="122.67" y="184.16" style="text-anchor:start">P″<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="152.92" y="89.17" style="text-anchor:start">P″<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="184.08" y="238.48" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="180.6" y="86.05" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Dos soluciones, en rojo. Si la circunferencia fuera tangente a h<sub>1</sub> habría una, y si no llegara a tocarla, ninguna.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: P′ queda a 34,3 mm de alejamiento y P″ a 12,6 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<div class="tbl"><table style="min-width:0">
+<thead><tr><th>Dato</th><th>Posición</th><th>Alejamiento</th><th>Cota</th></tr></thead>
+<tbody>
+<tr><td>P</td><td class="num">56</td><td class="num">36</td><td class="num">14</td></tr>
+<tr><td>Eje e</td><td class="num">64</td><td class="num">20</td><td class="num">–</td></tr>
+<tr><td>Punto de α<sub>1</sub></td><td class="num">54</td><td class="num">40</td><td class="num">0</td></tr>
+<tr><td>Punto de α<sub>2</sub></td><td class="num">54</td><td class="num">0</td><td class="num">25</td></tr>
+</tbody></table></div>
+<p class="nota">Coordenadas en milímetros, por si quieres repetirlo. La posición se mide sobre la línea de tierra, y el vértice de α está en la posición 4.</p>
+</article>
+
+<!-- ===== 5. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: llevar un punto a un plano con un giro, verdadera magnitud de un segmento con un eje de punta y un plano oblicuo que pasa a proyectante. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Giros</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Diedrico-giros.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 6. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>En un giro, ¿qué se mueve?</legend><label><input type="radio" name="p1" value="0"> <span>Los planos de proyección</span></label><label><input type="radio" name="p1" value="1"> <span>La figura</span></label><label><input type="radio" name="p1" value="2"> <span>Las dos cosas</span></label><p class="resp" hidden aria-live="polite"><b></b> Los planos de proyección no cambian. Es lo contrario que en un cambio de plano.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Un punto gira alrededor de un eje vertical. ¿Cómo se mueve P<sub>2</sub>?</legend><label><input type="radio" name="p2" value="0"> <span>En una circunferencia</span></label><label><input type="radio" name="p2" value="1"> <span>En una paralela a la línea de tierra</span></label><label><input type="radio" name="p2" value="2"> <span>En una perpendicular a la línea de tierra</span></label><p class="resp" hidden aria-live="polite"><b></b> La cota no cambia, así que P<sub>2</sub> se queda siempre a la misma altura.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Y si el eje es de punta, perpendicular al plano vertical?</legend><label><input type="radio" name="p3" value="0"> <span>P<sub>2</sub> recorre una circunferencia y se conserva el alejamiento</span></label><label><input type="radio" name="p3" value="1"> <span>P<sub>1</sub> recorre una circunferencia y se conserva la cota</span></label><label><input type="radio" name="p3" value="2"> <span>No se mueve ninguna proyección</span></label><p class="resp" hidden aria-live="polite"><b></b> Se cambian los papeles: la circunferencia se ve en el alzado.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Se gira AB con un eje vertical. ¿Cuándo está A<sub>2</sub>B<sub>2</sub> en verdadera magnitud?</legend><label><input type="radio" name="p4" value="0"> <span>Cuando A<sub>1</sub>B<sub>1</sub> es perpendicular a la línea de tierra</span></label><label><input type="radio" name="p4" value="1"> <span>Cuando A<sub>1</sub>B<sub>1</sub> es paralela a la línea de tierra</span></label><label><input type="radio" name="p4" value="2"> <span>Siempre</span></label><p class="resp" hidden aria-live="polite"><b></b> En esa posición el segmento es frontal.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Por qué conviene que el eje pase por un extremo del segmento?</legend><label><input type="radio" name="p5" value="0"> <span>Porque ese extremo no se mueve y solo hay que girar el otro</span></label><label><input type="radio" name="p5" value="1"> <span>Porque si no, la medida sale mal</span></label><label><input type="radio" name="p5" value="2"> <span>Porque el eje tiene que cortar siempre a la figura</span></label><p class="resp" hidden aria-live="polite"><b></b> La medida es la misma con cualquier eje vertical, pero así se gira un solo punto.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Se gira α alrededor de un eje vertical hasta que es proyectante vertical. ¿Qué punto de α no se mueve?</legend><label><input type="radio" name="p6" value="0"> <span>El vértice de α</span></label><label><input type="radio" name="p6" value="1"> <span>El punto donde el eje corta a α</span></label><label><input type="radio" name="p6" value="2"> <span>Ninguno</span></label><p class="resp" hidden aria-live="polite"><b></b> Los puntos del eje no giran. Por eso ese punto sirve para trazar α′<sub>2</sub>.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="10-2-cambios-de-plano.html"><small>Capítulo anterior</small>10.2. Cambios de plano</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
