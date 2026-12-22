@@ -967,4 +967,30 @@
     arrastrable(svg,$('tan-b'),'B',function(m){pon(b,a,m.x,m.y);},function(dx,dy){pon(b,a,b[0]+3*dx,b[1]+3*dy);});
     aviso(svg,'arrastra los puntos A\u00a0y\u00a0B');
   })();
+
+  /* ---------- Enlace de una recta con una circunferencia ---------- */
+  (function(){
+    var svg=$('enl'); if(!svg) return;
+    var OX=6, OY=184, E=2.4, R=14;          /* origen en la recta, unidades por mm y radio de la circunferencia */
+    var t=30, o=[78,40];                    /* T, en mm desde la izquierda, y centro O */
+    function X(u){return OX+E*u;} function Y(v){return OY-E*v;}
+    function dibuja(){
+      var dx=o[0]-t, r=(dx*dx+o[1]*o[1]-R*R)/(2*(o[1]+R)), g=Math.atan2(o[1]-r,dx), v=[t+r*Math.cos(g),r+r*Math.sin(g)];
+      $('enl-r').setAttribute('d',linea(6,OY,X(t),OY)); $('enl-x').setAttribute('d',linea(X(t),OY,264,OY));
+      var c=$('enl-o'); c.setAttribute('cx',f(X(o[0]))); c.setAttribute('cy',f(Y(o[1]))); c.setAttribute('r',f(E*R));
+      $('enl-l').setAttribute('d',linea(X(t),OY,X(t),Y(r))+linea(X(t),Y(r),X(o[0]),Y(o[1])));
+      $('enl-s').setAttribute('d','M'+f(X(t))+' '+f(OY)+' A'+f(E*r)+' '+f(E*r)+' 0 0 0 '+f(X(v[0]))+' '+f(Y(v[1])));
+      pos($('enl-v'),X(v[0]),Y(v[1])); txt($('enl-vl'),X(v[0])-5+17*Math.cos(g+2.36),Y(v[1])+5-17*Math.sin(g+2.36));
+      pos($('enl-c'),X(t),Y(r)); txt($('enl-cl'),X(t)-18,Y(r)+4);
+      pos($('enl-pt'),X(t),OY); txt($('enl-ptl'),X(t)-5,OY+20);
+      pos($('enl-po'),X(o[0]),Y(o[1])); txt($('enl-pol'),X(o[0])+9,Y(o[1])-7);
+      $('enl-t').textContent='Radio del arco: '+dec(r)+' mm. CO = '+dec(r)+' + '+R+' = '+dec(r+R)+' mm';
+    }
+    dibuja();
+    var s=arrastrable(svg,$('enl-pt'),'T',function(m){pt((m.x-OX)/E);},function(dx,dy){pt(t+(dx||-dy));});
+    function pt(u){t=lim(u,Math.max(9,o[0]-68),o[0]-10); dibuja();}
+    function po(u,v){o=[lim(u,Math.max(18,t+10),Math.min(92,t+68)),lim(v,30,58)]; dibuja();}
+    arrastrable(svg,$('enl-po'),'O',function(m){po((m.x-OX)/E,(OY-m.y)/E);s();},function(dx,dy){po(o[0]+dx,o[1]-dy);s();});
+    aviso(svg,'arrastra los puntos T\u00a0y\u00a0O');
+  })();
 })();
