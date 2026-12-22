@@ -102,6 +102,10 @@ a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
 .indice .e{font:500 14px/1 var(--sans);color:var(--soft);white-space:nowrap}
 .indice .e.on{color:var(--blue)}
 .indice .e.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:7px;vertical-align:1px}
+.ya{grid-column:2/-1;margin:2px 0 4px;padding-left:22px;font-size:18px}
+.ya.suelta{list-style:none;padding-left:0}
+.ya li{padding:5px 0}
+.ya li::marker{color:var(--pencil)}
 details.caps{grid-column:2/-1}
 details.caps summary{cursor:pointer;font:500 14px/1.4 var(--sans);color:var(--soft)}
 details.caps ol{margin:8px 0 4px;padding-left:22px;font-size:16px;color:var(--soft)}
@@ -191,16 +195,12 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 .caplist[style] li::before{content:var(--t) "." counter(cap);font-size:16px}
 .caplist[style] li{grid-template-columns:44px 1fr auto}
 .pend{font:500 14px/1.4 var(--sans);color:var(--soft);margin:8px 0 0}
-.partes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.partes h3{font-size:24px;margin-bottom:6px}
-.partes p{margin:0;font-size:17px;color:var(--soft)}
 .ejer .card p{margin:0;font-size:17px;color:var(--soft)}
 .pasa{display:flex;justify-content:space-between;gap:20px;padding:36px 0 60px;border-top:1px solid var(--rule)}
 .pasa a{text-decoration:none;font-size:19px;max-width:45%}
 .pasa a small{display:block;font:500 13px/1.4 var(--sans);color:var(--soft)}
 .pasa .sig{text-align:right}
 @media (max-width:820px){
-  .partes{grid-template-columns:1fr;gap:24px}
   .pasa{flex-direction:column}
   .pasa a{max-width:none}
   .pasa .sig{text-align:left}
