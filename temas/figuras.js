@@ -866,4 +866,27 @@
     s=arrastrable(svg,$('acf-b'),'B',function(m){pon(b,(m.x-OX)/E,(OY-m.y)/E);},function(dx,dy){pon(b,b[0]+(dx>0?.5:dx<0?-.5:0),b[1]-(dy>0?1:dy<0?-1:0));});
     aviso(svg,'arrastra los puntos A\u00a0y\u00a0B');
   })();
+
+  /* ---------- Cubierta de planta en L ---------- */
+  (function(){
+    var svg=$('cub'); if(!svg) return;
+    var OX=15, OY=195, E=15, W=16, H=12;   /* esquina inferior izquierda, unidades por metro y medidas de la planta */
+    var b=6, a=7;                          /* ancho del cuerpo vertical y del horizontal, en metros */
+    function l(p,q){return linea(OX+E*p[0],OY-E*p[1],OX+E*q[0],OY-E*q[1]);}
+    function dibuja(){
+      var m=Math.min(a,b)/2, h=Math.max(a,b)/2;
+      var P=[a/2,a/2], Q=[W-a/2,a/2], S=[b/2,H-b/2], D=[h,h], C=[b-m,a-m];   /* extremos de las cumbreras y nudos del encuentro */
+      var c=a>=b?l(D,Q)+l(C,S):l(D,S)+l(C,Q);
+      $('cub-o').setAttribute('d',l([0,0],[W,0])+l([W,0],[W,a])+l([W,a],[b,a])+l([b,a],[b,H])+l([b,H],[0,H])+l([0,H],[0,0]));
+      $('cub-m').setAttribute('d',l([0,0],D)+l(D,C)+l([W,0],Q)+l([W,a],Q)+l([0,H],S)+l([b,H],S));
+      $('cub-h').setAttribute('d',l([b,a],C)); $('cub-c').setAttribute('d',c);
+      pos($('cub-e'),OX+E*b,OY-E*a); txt($('cub-el'),OX+E*b+9,OY-E*a-9);
+      $('cub-t').textContent=a===b?'Las dos cumbreras están a '+dos(a/4)+' m sobre los aleros':'Cuerpo horizontal: cumbrera a '+dos(a/4)+' m. Cuerpo vertical: a '+dos(b/4)+' m';
+    }
+    function dos(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});}
+    function pon(u,v){b=Math.round(lim(u,3,9)*2)/2; a=Math.round(lim(v,3,9)*2)/2; dibuja();}
+    dibuja();
+    arrastrable(svg,$('cub-e'),'E',function(m){pon((m.x-OX)/E,(OY-m.y)/E);},function(dx,dy){pon(b+(dx>0?.5:dx<0?-.5:0),a-(dy>0?.5:dy<0?-.5:0));});
+    aviso(svg,'arrastra el punto E');
+  })();
 })();
