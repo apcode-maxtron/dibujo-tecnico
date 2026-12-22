@@ -834,4 +834,36 @@
     s=arrastrable(svg,$('cfp-a'),'(A)',function(m){g=Math.atan2((m.y-OY)/E-y,(m.x-OX)/E-x)*180/Math.PI; g=Math.round(g); dibuja();},function(dx,dy){g+=(dx||dy)>0?3:-3; dibuja();});
     aviso(svg,'arrastra los puntos C\u00a0y\u00a0(A)');
   })();
+
+  /* ---------- Planos acotados: pendiente e intervalo de una recta ---------- */
+  (function(){
+    var svg=$('acf'); if(!svg) return;
+    var OX=30, OY=124, E=18, PY=164;       /* origen del perfil, unidades por metro y altura de la planta */
+    var a=[1,1], b=[9,5];                  /* distancia horizontal y cota de A y de B, en metros */
+    function X(u){return OX+E*u;} function Y(z){return OY-E*z;}
+    var r='', k; for(k=1;k<6;k++) r+=linea(22,Y(k),262,Y(k)); $('acf-e').setAttribute('d',r);
+    function dibuja(){
+      var L=b[0]-a[0], H=b[1]-a[1], v='', g='', c, u;
+      for(c=0;c<6;c++){
+        var t=$('acf-k'+c), q=H?(c-a[1])/H:-1;
+        if(q>1e-6&&q<1-1e-6){u=X(a[0]+L*q); v+=linea(u,Y(c),u,PY); g+=linea(u,PY-4,u,PY+4); t.textContent=E*L/Math.abs(H)<11?'':c; txt(t,u-3,PY+17);} else t.textContent='';
+      }
+      v+=linea(X(a[0]),Y(a[1]),X(a[0]),PY)+linea(X(b[0]),Y(b[1]),X(b[0]),PY);
+      $('acf-v').setAttribute('d',v); $('acf-g').setAttribute('d',g);
+      $('acf-s').setAttribute('d',linea(X(a[0]),Y(a[1]),X(b[0]),Y(b[1])));
+      $('acf-r').setAttribute('d',linea(X(a[0]),PY,X(b[0]),PY));
+      [['a',a,-1],['b',b,1]].forEach(function(w){
+        var n=w[0], p=w[1], s=w[2], G=n.toUpperCase();
+        pos($('acf-'+n),X(p[0]),Y(p[1])); txt($('acf-'+n+'l'),X(p[0])+(s<0?-18:9),Y(p[1])-7);
+        pos($('acf-p'+n),X(p[0]),PY); $('acf-p'+n+'l').textContent=G+'('+p[1]+')'; txt($('acf-p'+n+'l'),X(p[0])+(s<0?-26:3),PY-8);
+      });
+      $('acf-t').textContent=H?'Pendiente '+num(100*Math.abs(H)/L)+' % · intervalo '+dec(L/Math.abs(H))+' m':'Recta horizontal: todos sus puntos tienen la misma cota';
+    }
+    function pon(p,u,z){p[0]=p===a?lim(u,1,b[0]-2):lim(u,a[0]+2,11); p[1]=Math.round(lim(z,0,5)); p[0]=Math.round(p[0]*2)/2; dibuja();}
+    dibuja();
+    var s=function(){};
+    arrastrable(svg,$('acf-a'),'A',function(m){pon(a,(m.x-OX)/E,(OY-m.y)/E);s();},function(dx,dy){pon(a,a[0]+(dx>0?.5:dx<0?-.5:0),a[1]-(dy>0?1:dy<0?-1:0));s();});
+    s=arrastrable(svg,$('acf-b'),'B',function(m){pon(b,(m.x-OX)/E,(OY-m.y)/E);},function(dx,dy){pon(b,b[0]+(dx>0?.5:dx<0?-.5:0),b[1]-(dy>0?1:dy<0?-1:0));});
+    aviso(svg,'arrastra los puntos A\u00a0y\u00a0B');
+  })();
 })();
