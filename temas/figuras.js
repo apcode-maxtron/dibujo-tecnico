@@ -1213,4 +1213,23 @@
       V.forEach(function(v,j){if(Math.abs(v[0]-k)<Math.abs(V[i][0]-k)) i=j;}); dibuja();
     },function(dx,dy){i=lim(i+(dx||dy),0,V.length-1); dibuja();});
   })();
+
+  /* ---------- Triángulos equivalentes: misma base y misma altura ---------- */
+  (function(){
+    var svg=$('eqt'); if(!svg) return;
+    var E=2.4, A=[87,186], B=[183,186], C=[112,66], x=198;   /* unidades por mm, triángulo dado y posición de C prima */
+    $('eqt-x').setAttribute('d',linea(18,C[1],252,C[1])); $('eqt-n').setAttribute('d','M'+A.join(' ')+' L'+B.join(' ')+' L'+C.join(' ')+' Z');
+    pos($('eqt-a'),A[0],A[1]); pos($('eqt-b'),B[0],B[1]); pos($('eqt-c'),C[0],C[1]);
+    txt($('eqt-al'),A[0]-6,A[1]+21); txt($('eqt-bl'),B[0]-4,B[1]+21); txt($('eqt-cl'),C[0]-5,C[1]-10);
+    function dibuja(){
+      $('eqt-s').setAttribute('d','M'+A.join(' ')+' L'+x+' '+C[1]+' L'+B.join(' '));
+      $('eqt-h').setAttribute('d',linea(x,C[1],x,A[1])+(x>B[0]?linea(B[0],B[1],x+6,A[1]):x<A[0]?linea(A[0],A[1],x-6,A[1]):''));
+      pos($('eqt-d'),x,C[1]); var cerca=Math.abs(x-C[0])<26; txt($('eqt-dl'),x-5,cerca?C[1]+26:C[1]-13);
+      var b=B[0]-A[0], h=A[1]-C[1], p=b+Math.hypot(x-A[0],h)+Math.hypot(x-B[0],h);
+      $('eqt-t').textContent='Área = '+dec(b/E)+' \u00b7 '+dec(h/E)+' / 2 = '+Math.round(b*h/2/E/E)+' mm\u00b2. Perímetro = '+dec(p/E)+' mm';
+    }
+    function mueve(v){x=lim(v,28,242); dibuja();}
+    dibuja();
+    arrastrable(svg,$('eqt-d'),'C\u2032',function(m){mueve(m.x);},function(dx,dy){mueve(x+2*(dx||-dy));});
+  })();
 })();

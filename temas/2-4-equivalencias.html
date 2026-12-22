@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.4 Equivalencias · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Figuras de igual área: triángulos equivalentes, polígonos con un lado menos y cuadrado equivalente, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-02-semejanza-escalas-equivalencia.html">Tema 2. Proporcionalidad, semejanza y equivalencia</a></p>
+  <h1><span class="num-tema">Capítulo 2.4</span>Equivalencias</h1>
+  <p class="lead">Cambiar la forma de una figura sin cambiar su área. Con dos construcciones, cualquier polígono acaba convertido en un cuadrado.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#triangulos">Triángulos equivalentes</a><a href="#lado">Un lado menos</a><a href="#cuadrado">Cuadrado equivalente</a><a href="#suma">Suma de cuadrados</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: triángulos equivalentes, con figura interactiva ===== -->
+<article class="sec art" id="triangulos">
+<h2>Triángulos equivalentes</h2>
+<p>Dos figuras son <b>equivalentes</b> si tienen la misma área, aunque su forma sea distinta.</p>
+<p>El área de un triángulo depende solo de la base y la altura. Si el vértice C se desplaza por una paralela a la base AB, la altura no cambia y el área tampoco.</p>
+<figure class="fig lam"><svg id="eqt" viewBox="0 32 270 186" role="img" aria-label="Triángulos equivalentes: al mover C′ por la paralela a la base, el área no cambia">
+<path id="eqt-x" class="t-aux"/><path id="eqt-h" class="t-ref"/><path id="eqt-n" class="t-out"/><path id="eqt-s" class="t-sol"/><circle id="eqt-a" class="t-pto" r="2.4"/><circle id="eqt-b" class="t-pto" r="2.4"/><circle id="eqt-c" class="t-pto" r="2.4"/><circle id="eqt-d" class="t-pto" r="4"/>
+<text id="eqt-al" class="t-p t-halo">A</text><text id="eqt-bl" class="t-p t-halo">B</text><text id="eqt-cl" class="t-p t-halo">C</text><text id="eqt-dl" class="t-p t-halo">C′</text>
+</svg><p class="lectura" id="eqt-t" aria-live="polite"></p><figcaption>Mueve C′ por la paralela a AB. La base y la altura son las mismas, así que el área no cambia. El perímetro, sí.</figcaption></figure>
+<p>Casi todas las construcciones de este capítulo se basan en esta propiedad.</p>
+</article>
+
+<!-- ===== 2. Teoría: un lado menos ===== -->
+<article class="sec art" id="lado">
+<h2>Un polígono con un lado menos</h2>
+<p>Para transformar el cuadrilátero ABCD en un triángulo se elimina el vértice C:</p>
+<ol class="steps">
+<li>Se traza la diagonal BD, que une los dos vértices vecinos de C.</li>
+<li>Por C se traza la paralela a BD, que corta a la prolongación de AB en M.</li>
+<li>Se une M con D. El triángulo AMD es equivalente al cuadrilátero.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 183.2"  role="img" aria-label="Cuadrilátero transformado en un triángulo de igual área"><line class="t-sol" x1="227.07" y1="151.6" x2="343.33" y2="151.6"/><line class="t-sol" x1="343.33" y1="151.6" x2="123.07" y2="31.6"/><line class="t-aux" x1="227.07" y1="151.6" x2="123.07" y2="31.6"/><line class="t-aux" x1="267.07" y1="63.6" x2="343.33" y2="151.6"/><line class="t-out" x1="83.07" y1="151.6" x2="227.07" y2="151.6"/><line class="t-out" x1="227.07" y1="151.6" x2="267.07" y2="63.6"/><line class="t-out" x1="267.07" y1="63.6" x2="123.07" y2="31.6"/><line class="t-out" x1="123.07" y1="31.6" x2="83.07" y2="151.6"/><circle class="t-pto" cx="83.07" cy="151.6" r="2.80"/><circle class="t-pto" cx="227.07" cy="151.6" r="2.80"/><circle class="t-pto" cx="267.07" cy="63.6" r="2.80"/><circle class="t-pto" cx="123.07" cy="31.6" r="2.80"/><circle class="t-tra" cx="343.33" cy="151.6" r="2.80"/><text class="t-p t-halo" x="62.67" y="156.0" style="text-anchor:start">A</text><text class="t-p t-halo" x="220.27" y="171.2" style="text-anchor:start">B</text><text class="t-p t-halo" x="275.16" y="58.6" style="text-anchor:start">C</text><text class="t-p t-halo" x="116.27" y="20.8" style="text-anchor:start">D</text><text class="t-p t-halo" x="350.13" y="156.0" style="text-anchor:start">M</text></svg><figcaption>Los triángulos BCD y BMD tienen la misma base, BD, y la misma altura.</figcaption></figure>
+<p>Cada vez que se repite la operación, el polígono pierde un lado. Así, cualquier polígono se puede reducir a un triángulo.</p>
+</article>
+
+<!-- ===== 3. Teoría: cuadrado equivalente ===== -->
+<article class="sec art" id="cuadrado">
+<h2>Cuadrado equivalente</h2>
+<p>El lado x del cuadrado equivalente a un rectángulo de base b y altura h cumple x² = b · h. Es la <a href="2-1-tales-semejanza.html#media">media proporcional</a> de b y h.</p>
+<ol class="steps">
+<li>En la prolongación de la base AB se lleva BK = BC.</li>
+<li>Se traza la semicircunferencia de diámetro AK.</li>
+<li>La prolongación de BC la corta en L. El segmento BL es el lado del cuadrado.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 160.281"  role="img" aria-label="Rectángulo transformado en un cuadrado de igual área"><line class="t-out" x1="106.2" y1="128.68" x2="250.2" y2="128.68"/><line class="t-out" x1="250.2" y1="128.68" x2="250.2" y2="64.68"/><line class="t-out" x1="250.2" y1="64.68" x2="106.2" y2="64.68"/><line class="t-out" x1="106.2" y1="64.68" x2="106.2" y2="128.68"/><line class="t-ref" x1="250.2" y1="128.68" x2="346.2" y2="128.68"/><path class="t-aux" d="M314.2 128.68 A104.0 104.0 0 0 0 106.2 128.68"/><line class="t-sol" x1="250.2" y1="128.68" x2="346.2" y2="128.68"/><line class="t-sol" x1="346.2" y1="128.68" x2="346.2" y2="32.68"/><line class="t-sol" x1="346.2" y1="32.68" x2="250.2" y2="32.68"/><line class="t-sol" x1="250.2" y1="32.68" x2="250.2" y2="128.68"/><circle class="t-pto" cx="106.2" cy="128.68" r="2.80"/><circle class="t-pto" cx="250.2" cy="128.68" r="2.80"/><circle class="t-pto" cx="250.2" cy="64.68" r="2.80"/><circle class="t-pto" cx="106.2" cy="64.68" r="2.80"/><circle class="t-pto" cx="314.2" cy="128.68" r="2.80"/><circle class="t-tra" cx="250.2" cy="32.68" r="2.80"/><text class="t-p t-halo" x="85.8" y="133.08" style="text-anchor:start">A</text><text class="t-p t-halo" x="243.4" y="148.28" style="text-anchor:start">B</text><text class="t-p t-halo" x="257.0" y="69.08" style="text-anchor:start">C</text><text class="t-p t-halo" x="99.4" y="53.88" style="text-anchor:start">D</text><text class="t-p t-halo" x="307.4" y="148.28" style="text-anchor:start">K</text><text class="t-p t-halo" x="252.0" y="20.8" style="text-anchor:start">L</text></svg><figcaption>El cuadrado de lado BL y el rectángulo ABCD tienen la misma área.</figcaption></figure>
+<p>En un triángulo el área es la base por la mitad de la altura. Se hace igual, llevando la mitad de la altura en lugar de h.</p>
+<p>Con un círculo no se puede hacer de forma exacta con regla y compás. Solo hay construcciones aproximadas.</p>
+</article>
+
+<!-- ===== 4. Teoría: suma de cuadrados ===== -->
+<article class="sec art" id="suma">
+<h2>Suma y diferencia de cuadrados</h2>
+<p>El teorema de Pitágoras también habla de áreas: el cuadrado construido sobre la hipotenusa equivale a la suma de los construidos sobre los catetos.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 252"  role="img" aria-label="El cuadrado de la hipotenusa equivale a la suma de los cuadrados de los catetos"><line class="t-out" x1="172.0" y1="156" x2="260.0" y2="156"/><line class="t-out" x1="260.0" y1="156" x2="260.0" y2="244"/><line class="t-out" x1="260.0" y1="244" x2="172.0" y2="244"/><line class="t-out" x1="172.0" y1="244" x2="172.0" y2="156"/><line class="t-out" x1="172.0" y1="156" x2="172.0" y2="96"/><line class="t-out" x1="172.0" y1="96" x2="112.0" y2="96"/><line class="t-out" x1="112.0" y1="96" x2="112.0" y2="156"/><line class="t-out" x1="112.0" y1="156" x2="172.0" y2="156"/><line class="t-sol" x1="260.0" y1="156" x2="172.0" y2="96"/><line class="t-sol" x1="172.0" y1="96" x2="232.0" y2="8"/><line class="t-sol" x1="232.0" y1="8" x2="320.0" y2="68"/><line class="t-sol" x1="320.0" y1="68" x2="260.0" y2="156"/><text class="t-p t-halo" x="222.8" y="204.4" style="text-anchor:start">b</text><text class="t-p t-halo" x="148.8" y="130.4" style="text-anchor:start">a</text><text class="t-p t-halo" x="252.8" y="86.4" style="text-anchor:start">c</text></svg><figcaption>El área del cuadrado c es la suma de las áreas de a y b.</figcaption></figure>
+<ul class="defs">
+<li>Para <b>sumar</b> dos cuadrados se llevan sus lados como catetos. La hipotenusa es el lado del cuadrado suma.</li>
+<li>Para <b>restarlos</b>, el lado mayor es la hipotenusa y el menor, un cateto. El otro cateto es el lado del cuadrado diferencia.</li>
+</ul>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Dibuja un cuadrado equivalente al pentágono ABCDE.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 215.2"  role="img" aria-label="Datos: un pentágono irregular"><line class="t-out" x1="148.0" y1="183.6" x2="284.0" y2="183.6"/><line class="t-out" x1="284.0" y1="183.6" x2="316.0" y2="103.6"/><line class="t-out" x1="316.0" y1="103.6" x2="220.0" y2="31.6"/><line class="t-out" x1="220.0" y1="31.6" x2="116.0" y2="103.6"/><line class="t-out" x1="116.0" y1="103.6" x2="148.0" y2="183.6"/><circle class="t-pto" cx="148.0" cy="183.6" r="2.80"/><circle class="t-pto" cx="284.0" cy="183.6" r="2.80"/><circle class="t-pto" cx="316.0" cy="103.6" r="2.80"/><circle class="t-pto" cx="220.0" cy="31.6" r="2.80"/><circle class="t-pto" cx="116.0" cy="103.6" r="2.80"/><text class="t-p t-halo" x="141.2" y="203.2" style="text-anchor:start">A</text><text class="t-p t-halo" x="277.2" y="203.2" style="text-anchor:start">B</text><text class="t-p t-halo" x="322.8" y="108.0" style="text-anchor:start">C</text><text class="t-p t-halo" x="213.2" y="20.8" style="text-anchor:start">D</text><text class="t-p t-halo" x="95.6" y="108.0" style="text-anchor:start">E</text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>Del pentágono al triángulo</h3>
+<ol class="steps">
+<li>Se elimina C: por C se traza la paralela a BD, que corta a la recta AB en M.</li>
+<li>Se elimina E: por E se traza la paralela a AD, que corta a la recta AB en N.</li>
+<li>El triángulo NMD es equivalente al pentágono.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 215.2"  role="img" aria-label="El triángulo equivalente"><line class="t-out" x1="147.31" y1="183.6" x2="283.31" y2="183.6"/><line class="t-out" x1="283.31" y1="183.6" x2="315.31" y2="103.6"/><line class="t-out" x1="315.31" y1="103.6" x2="219.31" y2="31.6"/><line class="t-out" x1="219.31" y1="31.6" x2="115.31" y2="103.6"/><line class="t-out" x1="115.31" y1="103.6" x2="147.31" y2="183.6"/><line class="t-aux" x1="219.31" y1="31.6" x2="283.31" y2="183.6"/><line class="t-aux" x1="315.31" y1="103.6" x2="348.99" y2="183.6"/><line class="t-aux" x1="219.31" y1="31.6" x2="147.31" y2="183.6"/><line class="t-aux" x1="115.31" y1="103.6" x2="77.41" y2="183.6"/><line class="t-sol" x1="77.41" y1="183.6" x2="348.99" y2="183.6"/><line class="t-sol" x1="348.99" y1="183.6" x2="219.31" y2="31.6"/><line class="t-sol" x1="219.31" y1="31.6" x2="77.41" y2="183.6"/><circle class="t-pto" cx="147.31" cy="183.6" r="2.80"/><circle class="t-pto" cx="283.31" cy="183.6" r="2.80"/><circle class="t-pto" cx="315.31" cy="103.6" r="2.80"/><circle class="t-pto" cx="219.31" cy="31.6" r="2.80"/><circle class="t-pto" cx="115.31" cy="103.6" r="2.80"/><circle class="t-tra" cx="348.99" cy="183.6" r="2.80"/><circle class="t-tra" cx="77.41" cy="183.6" r="2.80"/><text class="t-p t-halo" x="140.51" y="203.2" style="text-anchor:start">A</text><text class="t-p t-halo" x="276.51" y="203.2" style="text-anchor:start">B</text><text class="t-p t-halo" x="325.12" y="103.13" style="text-anchor:start">C</text><text class="t-p t-halo" x="212.51" y="20.8" style="text-anchor:start">D</text><text class="t-p t-halo" x="104.05" y="89.84" style="text-anchor:start">E</text><text class="t-p t-halo" x="355.79" y="188.0" style="text-anchor:start">M</text><text class="t-p t-halo" x="57.01" y="188.0" style="text-anchor:start">N</text></svg><figcaption>Las dos diagonales y sus paralelas, a trazos.</figcaption></figure>
+<h3>Del triángulo al cuadrado</h3>
+<ol class="steps">
+<li>Se traza la altura DH y se lleva la mitad sobre la recta AB, a partir de M: MK = DH / 2.</li>
+<li>Se traza la semicircunferencia de diámetro NK.</li>
+<li>La perpendicular a NK por M la corta en L. ML es el lado del cuadrado.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 451.645 213.389"  role="img" aria-label="El cuadrado equivalente"><line class="t-out" x1="28.4" y1="181.79" x2="299.98" y2="181.79"/><line class="t-out" x1="299.98" y1="181.79" x2="170.29" y2="29.79"/><line class="t-out" x1="170.29" y1="29.79" x2="28.4" y2="181.79"/><line class="t-ref" x1="170.29" y1="29.79" x2="170.29" y2="181.79"/><line class="t-ref" x1="299.98" y1="181.79" x2="443.65" y2="181.79"/><path class="t-aux" d="M375.98 181.79 A173.78947368421052 173.78947368421052 0 0 0 28.4 181.79"/><line class="t-sol" x1="299.98" y1="181.79" x2="443.65" y2="181.79"/><line class="t-sol" x1="443.65" y1="181.79" x2="443.65" y2="38.12"/><line class="t-sol" x1="443.65" y1="38.12" x2="299.98" y2="38.12"/><line class="t-sol" x1="299.98" y1="38.12" x2="299.98" y2="181.79"/><circle class="t-pto" cx="299.98" cy="181.79" r="2.80"/><circle class="t-pto" cx="28.4" cy="181.79" r="2.80"/><circle class="t-pto" cx="170.29" cy="29.79" r="2.80"/><circle class="t-pto" cx="170.29" cy="181.79" r="2.80"/><circle class="t-pto" cx="375.98" cy="181.79" r="2.80"/><circle class="t-tra" cx="299.98" cy="38.12" r="2.80"/><text class="t-p t-halo" x="290.38" y="201.39" style="text-anchor:start">M</text><text class="t-p t-halo" x="8.0" y="186.19" style="text-anchor:start">N</text><text class="t-p t-halo" x="180.11" y="29.32" style="text-anchor:start">D</text><text class="t-p t-halo" x="163.49" y="201.39" style="text-anchor:start">H</text><text class="t-p t-halo" x="369.18" y="201.39" style="text-anchor:start">K</text><text class="t-p t-halo" x="301.78" y="26.24" style="text-anchor:start">L</text></svg><figcaption>ML es la media proporcional de NM y MK.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: NM mide 67,9 mm y el lado del cuadrado, 35,9 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: un triángulo isósceles equivalente a otro, un cuadrado equivalente a un rectángulo y otro equivalente a un pentágono. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Equivalencias</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Equivalencias.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>¿Cuándo son equivalentes dos figuras?</legend><label><input type="radio" name="p1" value="0"> <span>Cuando tienen la misma forma</span></label><label><input type="radio" name="p1" value="1"> <span>Cuando tienen la misma área</span></label><label><input type="radio" name="p1" value="2"> <span>Cuando tienen el mismo perímetro</span></label><p class="resp" hidden aria-live="polite"><b></b> La forma puede ser muy distinta. Si es la misma y cambia el tamaño, son semejantes.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>El vértice C de un triángulo se desplaza por una paralela a la base AB. ¿Qué cambia?</legend><label><input type="radio" name="p2" value="0"> <span>El área</span></label><label><input type="radio" name="p2" value="1"> <span>La altura</span></label><label><input type="radio" name="p2" value="2"> <span>El perímetro</span></label><p class="resp" hidden aria-live="polite"><b></b> La base y la altura siguen siendo las mismas, y con ellas el área.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Cuánto mide el lado del cuadrado equivalente a un rectángulo de 45 × 20 mm?</legend><label><input type="radio" name="p3" value="0"> <span>30 mm</span></label><label><input type="radio" name="p3" value="1"> <span>32,5 mm</span></label><label><input type="radio" name="p3" value="2"> <span>65 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Es la media proporcional: 45 · 20 = 900, que es 30 al cuadrado.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Un triángulo tiene 32 mm de base y 36 mm de altura. ¿Cuánto mide el lado del cuadrado equivalente?</legend><label><input type="radio" name="p4" value="0"> <span>24 mm</span></label><label><input type="radio" name="p4" value="1"> <span>34 mm</span></label><label><input type="radio" name="p4" value="2"> <span>48 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Media proporcional de la base y la mitad de la altura: 32 · 18 = 576, que es 24 al cuadrado.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cuánto mide el lado del cuadrado equivalente a la suma de dos cuadrados de 30 y 40 mm de lado?</legend><label><input type="radio" name="p5" value="0"> <span>35 mm</span></label><label><input type="radio" name="p5" value="1"> <span>50 mm</span></label><label><input type="radio" name="p5" value="2"> <span>70 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Es la hipotenusa del triángulo rectángulo de catetos 30 y 40.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Quieres eliminar el vértice C del polígono ABCD sin cambiar el área. ¿A qué recta trazas la paralela por C?</legend><label><input type="radio" name="p6" value="0"> <span>A la diagonal AC</span></label><label><input type="radio" name="p6" value="1"> <span>A la diagonal BD</span></label><label><input type="radio" name="p6" value="2"> <span>Al lado AD</span></label><p class="resp" hidden aria-live="polite"><b></b> BD une los dos vértices vecinos de C y es la base común de los triángulos equivalentes.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="2-3-escalas.html"><small>Capítulo anterior</small>2.3. Escalas</a>
+  <a class="sig" href="4-1-isometrias-homotecia.html"><small>Siguiente capítulo publicado</small>4.1 y 4.2. Isometrías y homotecia</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
