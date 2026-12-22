@@ -776,4 +776,32 @@
     },function(dx,dy){g=lim(g+((dx||dy)>0?-2:2),75,130);dibuja();s();});
     aviso(svg,'arrastra los puntos M,\u00a0N\u00a0y\u00a0Q');
   })();
+
+  /* ---------- Cónica: una fila de postes iguales ---------- */
+  (function(){
+    var svg=$('cpa'); if(!svg) return;
+    var OX=135, OY=206, E=2.4, H=44, DV=60, S=16, N=6;  /* origen bajo P, unidades por mm, altura de LH, distancia al cuadro, separación y número de postes */
+    var t=-42, a=24, x=26;                              /* sitio del primer poste en LT, altura de los postes y posición de F en LH, en mm */
+    function c(u,v){return [OX+E*u,OY-E*v];}
+    function l(m,n){return linea(m[0],m[1],n[0],n[1]);}
+    $('cpa-e').setAttribute('d',linea(6,OY,264,OY)+linea(6,OY-E*H,264,OY-E*H));
+    var P=c(0,H); pos($('cpa-pp'),P[0],P[1]); txt($('cpa-ppl'),P[0]-16,P[1]-8);
+    function dibuja(){
+      var F=c(x,H), T=c(t,0), A=c(t,a), g=Math.atan2(DV,Math.abs(x)), d='', k, s;
+      for(k=0;k<N;k++){
+        s=DV/(DV+k*S*Math.sin(g));                      /* reducción del poste según lo lejos que está del cuadro */
+        d+=l(c(x+(t-x)*s,H-H*s),c(x+(t-x)*s,H+(a-H)*s));
+      }
+      $('cpa-v').setAttribute('d',d); $('cpa-s').setAttribute('d',l(T,F)+l(A,F));
+      pos($('cpa-f'),F[0],F[1]); pos($('cpa-g'),T[0],T[1]); pos($('cpa-h'),A[0],A[1]);
+      txt($('cpa-fl'),F[0]-4,F[1]-11); txt($('cpa-gl'),T[0]-4,T[1]+20); txt($('cpa-hl'),A[0]-4,A[1]-11);
+      $('cpa-t').textContent='La fila forma '+num(g*180/Math.PI)+'° con el cuadro. Los postes miden '+num(a)+' mm';
+    }
+    dibuja();
+    var sh=function(){};
+    arrastrable(svg,$('cpa-f'),'F',function(m){x=lim((m.x-OX)/E,-50,50);dibuja();},function(dx){x=lim(x+(dx>0?1:-1),-50,50);dibuja();});
+    arrastrable(svg,$('cpa-g'),'T',function(m){t=lim((m.x-OX)/E,-50,50);dibuja();sh();},function(dx){t=lim(t+(dx>0?1:-1),-50,50);dibuja();sh();});
+    sh=arrastrable(svg,$('cpa-h'),'A',function(m){a=lim((OY-m.y)/E,12,76);dibuja();},function(dx,dy){a=lim(a+((dx||-dy)>0?1:-1),12,76);dibuja();});
+    aviso(svg,'arrastra los puntos F,\u00a0T\u00a0y\u00a0A');
+  })();
 })();

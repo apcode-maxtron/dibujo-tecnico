@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.3 Sistema cónico: paralelismo · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Rectas paralelas, planos paralelos y recta paralela a un plano en el sistema cónico, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-13-conico.html">Tema 13. Sistema cónico</a></p>
+  <h1><span class="num-tema">Capítulo 13.3</span>Sistema cónico: paralelismo</h1>
+  <p class="lead">Las paralelas no se ven paralelas: se ven juntarse en el mismo punto. Eso es justo lo que permite dibujarlas.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#rectas">Rectas paralelas</a><a href="#alturas">Llevar una altura</a><a href="#planos">Planos paralelos</a><a href="#recta-plano">Recta y plano</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: rectas, con figura interactiva ===== -->
+<article class="sec art" id="rectas">
+<h2>Rectas paralelas</h2>
+<p>Dos rectas paralelas tienen el mismo punto de fuga. Solo hay una excepción: si son paralelas al cuadro no fugan, y se ven paralelas también en el dibujo.</p>
+<figure class="fig lam"><svg id="cpa" viewBox="0 0 270 240" role="img" aria-label="Fila de postes iguales en sistema cónico: las bases y los extremos fugan en el mismo punto">
+<path id="cpa-e" class="t-lt"/><path id="cpa-r" class="t-ref"/><path id="cpa-v" class="t-out"/><path id="cpa-s" class="t-sol"/><circle id="cpa-pp" class="t-pto" r="2.6"/><circle id="cpa-f" class="t-pto" r="4"/><circle id="cpa-g" class="t-pto" r="4"/><circle id="cpa-h" class="t-pto" r="4"/>
+<text class="t-p t-halo" x="8" y="201">LT</text><text class="t-p t-halo" x="8" y="96">LH</text><text id="cpa-ppl" class="t-p t-halo">P</text><text id="cpa-fl" class="t-p t-halo">F</text><text id="cpa-gl" class="t-p t-halo">T</text><text id="cpa-hl" class="t-p t-halo">A</text>
+</svg><p class="lectura" id="cpa-t" aria-live="polite"></p><figcaption>Los postes son iguales y están a la misma distancia unos de otros. Mueve F para cambiar la dirección de la fila, T para desplazarla y A para cambiar la altura. Las dos líneas rojas son paralelas en el espacio y siempre acaban en F.</figcaption></figure>
+<p>Para trazar por un punto A la paralela a r basta unir A con F. Si hace falta su traza, se usa la proyección A<sub>1</sub>:</p>
+<ol class="steps">
+<li>F se proyecta en vertical sobre LH y da F<sub>1</sub>, la fuga de la proyección.</li>
+<li>A<sub>1</sub>F<sub>1</sub> es la proyección de la recta. Corta a LT en T<sub>1</sub>.</li>
+<li>La vertical de T<sub>1</sub> corta a AF en la traza, T′.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 366 210"  role="img" aria-label="Por el punto A, recta s paralela a r, con su traza"><line class="t-lt" x1="18" y1="180" x2="336" y2="180"/><line class="t-lt" x1="18" y1="78" x2="336" y2="78"/><line class="t-out" x1="60" y1="108" x2="276" y2="24"/><line class="t-ref" x1="204.0" y1="88.8" x2="204.0" y2="139.2"/><line class="t-ref" x1="276" y1="24" x2="276" y2="78"/><line class="t-aux" x1="276" y1="78" x2="156" y2="180"/><line class="t-ref" x1="156" y1="180" x2="156" y2="132"/><line class="t-sol" x1="156" y1="132" x2="276" y2="24"/><circle class="t-pto" cx="60" cy="108" r="2.10"/><circle class="t-pto" cx="276" cy="78" r="2.10"/><circle class="t-pto" cx="156" cy="180" r="2.10"/><circle class="t-tra" cx="156" cy="132" r="2.10"/><circle class="t-pto" cx="276" cy="24" r="2.10"/><circle class="t-tra" cx="204.0" cy="88.8" r="2.10"/><circle class="t-pto" cx="204.0" cy="139.2" r="2.10"/><text class="t-p t-halo" x="341.4" y="183.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="341.4" y="81.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="44.76" y="108.27" style="text-anchor:start">T</text><text class="t-p t-halo" x="141.3" y="62.4" style="text-anchor:start">r</text><text class="t-p t-halo" x="276.6" y="94.55" style="text-anchor:start">F<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="144.78" y="194.6" style="text-anchor:start">T<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="135.45" y="132.27" style="text-anchor:start">T′</text><text class="t-p t-halo" x="242.52" y="69.06" style="text-anchor:start">s</text><text class="t-p t-halo" x="281.4" y="27.3" style="text-anchor:start">F</text><text class="t-p t-halo" x="208.87" y="102.92" style="text-anchor:start">A</text><text class="t-p t-halo" x="181.65" y="134.85" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>La recta s pasa por A y es paralela a r. A trazos, su proyección sobre el geometral.</figcaption></figure>
+</article>
+
+<!-- ===== 2. Teoría: llevar una altura ===== -->
+<article class="sec art" id="alturas">
+<h2>Llevar una altura a otro sitio</h2>
+<p>Es la aplicación más útil. Se tiene un poste AA<sub>1</sub> y se quiere otro igual en B<sub>1</sub>:</p>
+<ol class="steps">
+<li>Se une A<sub>1</sub> con B<sub>1</sub> y se prolonga hasta LH. Ahí está F.</li>
+<li>Se une A con F. Es la paralela a la anterior por el extremo del poste.</li>
+<li>La vertical por B<sub>1</sub> corta a AF en B.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 366 162"  role="img" aria-label="Dos postes de la misma altura: las bases y los extremos fugan en el mismo punto"><line class="t-lt" x1="18" y1="132" x2="336" y2="132"/><line class="t-lt" x1="18" y1="30" x2="336" y2="30"/><line class="t-out" x1="66" y1="117" x2="66" y2="63"/><line class="t-aux" x1="66" y1="117" x2="266.77" y2="30.0"/><line class="t-aux" x1="66" y1="63" x2="266.77" y2="30.0"/><line class="t-sol" x1="156" y1="78" x2="156.0" y2="48.21"/><circle class="t-pto" cx="266.77" cy="30.0" r="2.10"/><circle class="t-tra" cx="156.0" cy="48.21" r="2.10"/><circle class="t-pto" cx="66" cy="63" r="2.10"/><circle class="t-pto" cx="66" cy="117" r="2.10"/><circle class="t-pto" cx="156" cy="78" r="2.10"/><text class="t-p t-halo" x="341.4" y="135.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="341.4" y="33.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="264.39" y="22.0" style="text-anchor:start">F</text><text class="t-p t-halo" x="160.87" y="62.33" style="text-anchor:start">B</text><text class="t-p t-halo" x="50.76" y="63.27" style="text-anchor:start">A</text><text class="t-p t-halo" x="45.45" y="117.27" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="148.2" y="96.6" style="text-anchor:start">B<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Los dos postes miden lo mismo. El segundo se ve más pequeño porque está más lejos.</figcaption></figure>
+</article>
+
+<!-- ===== 3. Teoría: planos ===== -->
+<article class="sec art" id="planos">
+<h2>Planos paralelos</h2>
+<p>Dos planos paralelos α y β tienen la misma recta límite, y sus trazas son paralelas.</p>
+<figure class="fig lam"><svg viewBox="0 0 366 258"  role="img" aria-label="Dos planos paralelos: comparten la recta límite y tienen trazas paralelas"><line class="t-lt" x1="18" y1="210" x2="336" y2="210"/><line class="t-lt" x1="18" y1="108" x2="336" y2="108"/><line class="t-pln" x1="96" y1="242.4" x2="288" y2="127.2"/><line class="t-pln" x1="54" y1="158.4" x2="276" y2="25.2"/><line class="t-sol" x1="186" y1="238.8" x2="324" y2="156.0"/><text class="t-p t-halo" x="341.4" y="213.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="341.4" y="111.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="293.4" y="130.5" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="281.4" y="28.5" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="329.4" y="159.3" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">β</tspan></text></svg><figcaption>La recta límite de α lo es también de β.</figcaption></figure>
+</article>
+
+<!-- ===== 4. Teoría: recta y plano ===== -->
+<article class="sec art" id="recta-plano">
+<h2>Recta paralela a un plano</h2>
+<p>Una recta es paralela a α si su fuga F está en l<sub>α</sub>. Hay infinitas por un punto: cada punto de l<sub>α</sub> da una.</p>
+<p>La más cómoda es la horizontal. Su fuga es N, donde l<sub>α</sub> corta a LH, y es la que se usa en el ejercicio.</p>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Por el punto A, dado con su proyección A<sub>1</sub> sobre el geometral, traza el plano β paralelo al plano α.</p>
+<figure class="fig lam"><svg viewBox="0 0 378 264"  role="img" aria-label="Datos: el plano alfa y el punto A con su proyección"><line class="t-lt" x1="18" y1="222" x2="348" y2="222"/><line class="t-lt" x1="18" y1="114" x2="348" y2="114"/><line class="t-pln" x1="84" y1="254.4" x2="300" y2="124.8"/><line class="t-pln" x1="48" y1="168.0" x2="282" y2="27.6"/><line class="t-ref" x1="238.8" y1="150.0" x2="238.8" y2="178.8"/><circle class="t-tra" cx="238.8" cy="150.0" r="2.10"/><circle class="t-pto" cx="238.8" cy="178.8" r="2.10"/><text class="t-p t-halo" x="353.4" y="225.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="353.4" y="117.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="304.95" y="131.13" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="287.4" y="30.9" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="236.42" y="142.0" style="text-anchor:start">A</text><text class="t-p t-halo" x="244.2" y="182.1" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Datos: el plano α, por su traza y su recta límite, y el punto A.</figcaption></figure>
+<h3>Una recta de β</h3>
+<ol class="steps">
+<li>l<sub>α</sub> corta a LH en N. La recta h = AN es horizontal y paralela a α, así que está en β.</li>
+<li>Su proyección es h<sub>1</sub> = A<sub>1</sub>N, que corta a LT en T<sub>1</sub>.</li>
+<li>La vertical de T<sub>1</sub> corta a h en T, su traza.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 378 264"  role="img" aria-label="La horizontal por A, su proyección y su traza T"><line class="t-lt" x1="18" y1="222" x2="348" y2="222"/><line class="t-lt" x1="18" y1="114" x2="348" y2="114"/><line class="t-pln" x1="84" y1="254.4" x2="300" y2="124.8"/><line class="t-pln" x1="48" y1="168.0" x2="282" y2="27.6"/><line class="t-ref" x1="238.8" y1="150.0" x2="238.8" y2="178.8"/><line class="t-aux" x1="138" y1="114" x2="306" y2="222"/><line class="t-out" x1="138" y1="114" x2="306" y2="174"/><line class="t-ref" x1="306" y1="222" x2="306" y2="174"/><circle class="t-pto" cx="138" cy="114" r="2.10"/><circle class="t-pto" cx="306" cy="222" r="2.10"/><circle class="t-tra" cx="306" cy="174" r="2.10"/><circle class="t-tra" cx="238.8" cy="150.0" r="2.10"/><circle class="t-pto" cx="238.8" cy="178.8" r="2.10"/><text class="t-p t-halo" x="353.4" y="225.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="353.4" y="117.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="304.95" y="131.13" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="287.4" y="30.9" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="132.9" y="102.0" style="text-anchor:start">N</text><text class="t-p t-halo" x="294.78" y="236.6" style="text-anchor:start">T<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="311.4" y="177.3" style="text-anchor:start">T</text><text class="t-p t-halo" x="195.51" y="127.65" style="text-anchor:start">h</text><text class="t-p t-halo" x="168.72" y="160.52" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="236.42" y="142.0" style="text-anchor:start">A</text><text class="t-p t-halo" x="219.12" y="192.92" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>La traza T está a la misma altura real que A, porque h es horizontal.</figcaption></figure>
+<h3>El plano</h3>
+<ol class="steps">
+<li>T es un punto de la traza de β. Por T se traza t<sub>β</sub>, paralela a t<sub>α</sub>.</li>
+<li>La recta límite no hay que dibujarla: l<sub>β</sub> es la misma que l<sub>α</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 378 264"  role="img" aria-label="El plano beta, con la misma recta límite que alfa"><line class="t-lt" x1="18" y1="222" x2="348" y2="222"/><line class="t-lt" x1="18" y1="114" x2="348" y2="114"/><line class="t-pln" x1="84" y1="254.4" x2="300" y2="124.8"/><line class="t-pln" x1="48" y1="168.0" x2="282" y2="27.6"/><line class="t-ref" x1="238.8" y1="150.0" x2="238.8" y2="178.8"/><line class="t-aux" x1="138" y1="114" x2="306" y2="222"/><line class="t-ref" x1="138" y1="114" x2="306" y2="174"/><line class="t-ref" x1="306" y1="222" x2="306" y2="174"/><line class="t-sol" x1="222" y1="224.4" x2="342" y2="152.4"/><circle class="t-pto" cx="138" cy="114" r="2.10"/><circle class="t-pto" cx="306" cy="222" r="2.10"/><circle class="t-tra" cx="306" cy="174" r="2.10"/><circle class="t-tra" cx="238.8" cy="150.0" r="2.10"/><circle class="t-pto" cx="238.8" cy="178.8" r="2.10"/><text class="t-p t-halo" x="353.4" y="225.3" style="text-anchor:start">LT</text><text class="t-p t-halo" x="353.4" y="117.3" style="text-anchor:start">LH</text><text class="t-p t-halo" x="304.95" y="131.13" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="287.4" y="30.9" style="text-anchor:start">l<tspan dy="2.5" font-size=".72em">α</tspan></text><text class="t-p t-halo" x="132.9" y="102.0" style="text-anchor:start">N</text><text class="t-p t-halo" x="294.78" y="236.6" style="text-anchor:start">T<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="300.9" y="162.0" style="text-anchor:start">T</text><text class="t-p t-halo" x="195.51" y="127.65" style="text-anchor:start">h</text><text class="t-p t-halo" x="168.72" y="160.52" style="text-anchor:start">h<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="347.4" y="155.7" style="text-anchor:start">t<tspan dy="2.5" font-size=".72em">β</tspan></text><text class="t-p t-halo" x="236.42" y="142.0" style="text-anchor:start">A</text><text class="t-p t-halo" x="219.12" y="192.92" style="text-anchor:start">A<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>El plano β, por su traza y la recta límite común.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: T está 16,0 mm por encima de LT, y esa es la altura real de A. t<sub>β</sub> corta a LT a 26,7 mm a la izquierda de T<sub>1</sub>. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: un plano paralelo a otro, una recta paralela a otra y un poste de la misma altura. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Paralelismo en el sistema cónico</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Conica-paralelismo.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>¿Qué comparten dos rectas paralelas que no son paralelas al cuadro?</legend><label><input type="radio" name="p1" value="0"> <span>La traza</span></label><label><input type="radio" name="p1" value="1"> <span>El punto de fuga</span></label><label><input type="radio" name="p1" value="2"> <span>Las dos cosas</span></label><p class="resp" hidden aria-live="polite"><b></b> La paralela trazada por V es la misma para las dos, así que corta al cuadro en un solo punto.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Qué comparten dos planos paralelos?</legend><label><input type="radio" name="p2" value="0"> <span>La traza</span></label><label><input type="radio" name="p2" value="1"> <span>La recta límite</span></label><label><input type="radio" name="p2" value="2"> <span>Nada</span></label><p class="resp" hidden aria-live="polite"><b></b> Además, sus trazas son paralelas.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cómo se sabe si una recta es paralela a un plano?</legend><label><input type="radio" name="p3" value="0"> <span>Su traza está en la traza del plano</span></label><label><input type="radio" name="p3" value="1"> <span>Su fuga está en la recta límite del plano</span></label><label><input type="radio" name="p3" value="2"> <span>Se ve paralela a la traza del plano</span></label><p class="resp" hidden aria-live="polite"><b></b> En la recta límite están las fugas de todas las rectas que tienen direcciones del plano.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Dos rectas del dibujo se ven paralelas entre sí. ¿Qué indica eso si también lo son en el espacio?</legend><label><input type="radio" name="p4" value="0"> <span>Que son paralelas al cuadro</span></label><label><input type="radio" name="p4" value="1"> <span>Que son horizontales</span></label><label><input type="radio" name="p4" value="2"> <span>Que son perpendiculares al cuadro</span></label><p class="resp" hidden aria-live="polite"><b></b> Son las únicas que no fugan. Las verticales, por ejemplo, con el cuadro vertical.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Dos postes iguales están en el geometral. ¿Dónde se cortan la recta que une las bases y la que une los extremos?</legend><label><input type="radio" name="p5" value="0"> <span>En LT</span></label><label><input type="radio" name="p5" value="1"> <span>En LH</span></label><label><input type="radio" name="p5" value="2"> <span>No se cortan nunca en el dibujo</span></label><p class="resp" hidden aria-live="polite"><b></b> Las dos son horizontales y paralelas, así que fugan en el mismo punto de LH. Si la fila es paralela al cuadro, se ven paralelas.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Unos postes miden lo mismo que la altura del punto de vista. ¿Dónde quedan sus extremos?</legend><label><input type="radio" name="p6" value="0"> <span>Todos en LH</span></label><label><input type="radio" name="p6" value="1"> <span>Cada vez más altos</span></label><label><input type="radio" name="p6" value="2"> <span>Todos en LT</span></label><p class="resp" hidden aria-live="polite"><b></b> Los extremos están en el plano horizontal que pasa por V, que se ve como la línea de horizonte.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="13-2-conica-intersecciones.html"><small>Capítulo anterior</small>13.2. Sistema cónico: intersecciones</a>
+  <a class="sig" href="14-4-cortes-acotacion.html"><small>Siguiente capítulo publicado</small>14.4 y 14.5. Cortes y acotación</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
