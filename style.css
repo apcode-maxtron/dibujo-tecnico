@@ -166,6 +166,7 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 .t-pln{stroke:var(--blue);stroke-width:2;fill:none} /* trazas de un plano */
 .t-pl2{fill:rgba(47,127,193,.16);stroke:none}
 .t-sol{stroke:var(--red);stroke-width:2.2;fill:none} /* recta de intersección */
+.t-soh{stroke:var(--red);stroke-width:1.6;stroke-dasharray:5 3;fill:none} /* la misma línea, donde queda oculta */
 .t-rec{stroke:var(--blue);stroke-width:2.2;fill:none} /* placa proyectante */
 .t-hd2{stroke:none}
 .t-ang{stroke:var(--red);stroke-width:1.3;fill:none} /* marca de ángulo recto */
