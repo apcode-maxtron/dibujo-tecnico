@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.3 Parábola · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="La parábola: foco y directriz, trazado, tangentes y corte con una recta, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-07-curvas-conicas.html">Tema 7. Curvas cónicas</a></p>
+  <h1><span class="num-tema">Capítulo 7.3</span>Parábola</h1>
+  <p class="lead">Tiene una sola rama y un solo foco. El lugar del segundo foco lo ocupa una recta, la directriz.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#elementos">Elementos</a><a href="#trazado">Trazado</a><a href="#tangentes">Tangentes</a><a href="#recta">Corte con una recta</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: definición y elementos, con figura interactiva ===== -->
+<article class="sec art" id="elementos">
+<h2>Definición y elementos</h2>
+<p>La parábola es el lugar geométrico de los puntos que están a la misma distancia de un punto fijo, el foco F, y de una recta fija, la directriz d.</p>
+<figure class="fig lam"><svg id="par" viewBox="0 0 270 240" role="img" aria-label="Parábola de directriz fija: al mover P o el foco F, las distancias de P al foco y a la directriz siguen siendo iguales">
+<path id="par-x" class="t-ref"/><path id="par-c" class="t-out"/><path id="par-r" class="t-sol"/><circle id="par-v" class="t-pto" r="2.4"/><circle id="par-d" class="t-pto" r="2.4"/><circle id="par-f" class="t-pto" r="4"/><circle id="par-p" class="t-pto" r="4"/>
+<path class="t-out" d="M40 8 V232"/><text class="t-p t-halo" x="26" y="18">d</text><text id="par-vl" class="t-p t-halo">V</text><text id="par-dl" class="t-p t-halo">D</text><text id="par-fl" class="t-p t-halo">F</text><text id="par-pl" class="t-p t-halo">P</text>
+</svg><p class="lectura" id="par-t" aria-live="polite"></p><figcaption>Mueve P por la curva: PF y PD son siempre iguales. Mueve F: cuanto más se aleja de la directriz d, más se abre la parábola. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<ul class="defs">
+<li><b>Eje</b>. Es la perpendicular a la directriz por el foco. La curva es simétrica respecto a él.</li>
+<li><b>Vértice</b>, V. Es el punto medio entre el foco y la directriz, medido sobre el eje.</li>
+<li><b>Parámetro</b>, p. Es la distancia del foco a la directriz.</li>
+<li><b>Tangente en el vértice</b>. Es paralela a la directriz.</li>
+</ul>
+</article>
+
+<!-- ===== 2. Teoría: trazado ===== -->
+<article class="sec art" id="trazado">
+<h2>Trazado</h2>
+<h3>Con el foco y la directriz</h3>
+<ol class="steps">
+<li>Se elige un punto M en el eje, a partir de V, y se traza por él una perpendicular al eje.</li>
+<li>Se toma la distancia AM, de la directriz a esa perpendicular.</li>
+<li>Con centro en F y ese radio se corta a la perpendicular. Salen P y su simétrico.</li>
+<li>Se repite con otras posiciones de M.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 312.4"  role="img" aria-label="Trazado de la parábola por puntos"><path class="t-sol" d="M304.2 304.4 L294.76 299.6 L285.64 294.8 L276.84 290.0 L268.36 285.2 L260.2 280.4 L252.36 275.6 L244.84 270.8 L237.64 266.0 L230.76 261.2 L224.2 256.4 L217.96 251.6 L212.04 246.8 L206.44 242.0 L201.16 237.2 L196.2 232.4 L191.56 227.6 L187.24 222.8 L183.24 218.0 L179.56 213.2 L176.2 208.4 L173.16 203.6 L170.44 198.8 L168.04 194.0 L165.96 189.2 L164.2 184.4 L162.76 179.6 L161.64 174.8 L160.84 170.0 L160.36 165.2 L160.2 160.4 L160.36 155.6 L160.84 150.8 L161.64 146.0 L162.76 141.2 L164.2 136.4 L165.96 131.6 L168.04 126.8 L170.44 122.0 L173.16 117.2 L176.2 112.4 L179.56 107.6 L183.24 102.8 L187.24 98.0 L191.56 93.2 L196.2 88.4 L201.16 83.6 L206.44 78.8 L212.04 74.0 L217.96 69.2 L224.2 64.4 L230.76 59.6 L237.64 54.8 L244.84 50.0 L252.36 45.2 L260.2 40.4 L268.36 35.6 L276.84 30.8 L285.64 26.0 L294.76 21.2 L304.2 16.4"/><line class="t-out" x1="124.2" y1="304.4" x2="124.2" y2="16.4"/><line class="t-ref" x1="124.2" y1="160.4" x2="328.2" y2="160.4"/><line class="t-aux" x1="235.31" y1="292.4" x2="235.31" y2="28.4"/><path class="t-aux" d="M251.1 63.8 A111.11111111111111 111.11111111111111 0 0 0 218.56 51.56"/><path class="t-aux" d="M218.56 269.24 A111.11111111111111 111.11111111111111 0 0 0 251.1 257.0"/><circle class="t-pto" cx="124.2" cy="160.4" r="2.80"/><circle class="t-pto" cx="160.2" cy="160.4" r="2.80"/><circle class="t-pto" cx="196.2" cy="160.4" r="2.80"/><circle class="t-tra" cx="235.31" cy="160.4" r="2.80"/><circle class="t-pto" cx="235.31" cy="56.4" r="2.80"/><circle class="t-pto" cx="235.31" cy="264.4" r="2.80"/><text class="t-p t-halo" x="131.0" y="20.8" style="text-anchor:start">d</text><text class="t-p t-halo" x="103.8" y="164.8" style="text-anchor:start">A</text><text class="t-p t-halo" x="137.84" y="148.11" style="text-anchor:start">V</text><text class="t-p t-halo" x="189.4" y="149.6" style="text-anchor:start">F</text><text class="t-p t-halo" x="243.25" y="148.11" style="text-anchor:start">M</text><text class="t-p t-halo" x="215.11" y="36.2" style="text-anchor:start">P</text></svg><figcaption>FP es igual a AM, que es la distancia de P a la directriz.</figcaption></figure>
+<h3>Con el vértice, el eje y un punto</h3>
+<ol class="steps">
+<li>Se dibuja un rectángulo con un vértice en V, un lado sobre el eje y el vértice opuesto en P.</li>
+<li>Se dividen en el mismo número de partes iguales el lado perpendicular al eje que sale de V y el lado paralelo al eje que llega a P.</li>
+<li>Por las divisiones del primero se trazan paralelas al eje. Las del segundo se unen con V.</li>
+<li>Las líneas con el mismo número se cortan en puntos de la parábola. La otra mitad se hace por simetría.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 295.6"  role="img" aria-label="Trazado de la parábola con el vértice, el eje y un punto"><line class="t-ref" x1="89.8" y1="159.6" x2="321.8" y2="159.6"/><line class="t-ref" x1="113.8" y1="287.6" x2="113.8" y2="31.6"/><line class="t-ref" x1="113.8" y1="31.6" x2="289.8" y2="31.6"/><line class="t-aux" x1="113.8" y1="127.6" x2="124.8" y2="127.6"/><line class="t-ref" x1="113.8" y1="159.6" x2="157.8" y2="31.6"/><line class="t-aux" x1="113.8" y1="95.6" x2="157.8" y2="95.6"/><line class="t-ref" x1="113.8" y1="159.6" x2="201.8" y2="31.6"/><line class="t-aux" x1="113.8" y1="63.6" x2="212.8" y2="63.6"/><line class="t-ref" x1="113.8" y1="159.6" x2="245.8" y2="31.6"/><path class="t-sol" d="M289.8 287.6 L278.26 283.33 L267.12 279.07 L256.36 274.8 L246.0 270.53 L236.02 266.27 L226.44 262.0 L217.25 257.73 L208.45 253.47 L200.04 249.2 L192.02 244.93 L184.4 240.67 L177.16 236.4 L170.32 232.13 L163.86 227.87 L157.8 223.6 L152.13 219.33 L146.85 215.07 L141.96 210.8 L137.46 206.53 L133.36 202.27 L129.64 198.0 L126.32 193.73 L123.38 189.47 L120.84 185.2 L118.69 180.93 L116.93 176.67 L115.56 172.4 L114.58 168.13 L114.0 163.87 L113.8 159.6 L114.0 155.33 L114.58 151.07 L115.56 146.8 L116.93 142.53 L118.69 138.27 L120.84 134.0 L123.38 129.73 L126.32 125.47 L129.64 121.2 L133.36 116.93 L137.46 112.67 L141.96 108.4 L146.85 104.13 L152.13 99.87 L157.8 95.6 L163.86 91.33 L170.32 87.07 L177.16 82.8 L184.4 78.53 L192.02 74.27 L200.04 70.0 L208.45 65.73 L217.25 61.47 L226.44 57.2 L236.02 52.93 L246.0 48.67 L256.36 44.4 L267.12 40.13 L278.26 35.87 L289.8 31.6"/><circle class="t-pto" cx="113.8" cy="127.6" r="2.80"/><circle class="t-pto" cx="157.8" cy="31.6" r="2.80"/><circle class="t-pto" cx="124.8" cy="127.6" r="2.80"/><circle class="t-pto" cx="113.8" cy="95.6" r="2.80"/><circle class="t-pto" cx="201.8" cy="31.6" r="2.80"/><circle class="t-pto" cx="157.8" cy="95.6" r="2.80"/><circle class="t-pto" cx="113.8" cy="63.6" r="2.80"/><circle class="t-pto" cx="245.8" cy="31.6" r="2.80"/><circle class="t-pto" cx="212.8" cy="63.6" r="2.80"/><circle class="t-pto" cx="113.8" cy="159.6" r="2.80"/><circle class="t-pto" cx="289.8" cy="31.6" r="2.80"/><text class="t-p t-halo" x="328.6" y="164.0" style="text-anchor:start">e</text><text class="t-p t-halo" x="93.4" y="132.0" style="text-anchor:start">1</text><text class="t-p t-halo" x="151.0" y="20.8" style="text-anchor:start">1</text><text class="t-p t-halo" x="93.4" y="100.0" style="text-anchor:start">2</text><text class="t-p t-halo" x="195.0" y="20.8" style="text-anchor:start">2</text><text class="t-p t-halo" x="93.4" y="68.0" style="text-anchor:start">3</text><text class="t-p t-halo" x="239.0" y="20.8" style="text-anchor:start">3</text><text class="t-p t-halo" x="91.44" y="180.69" style="text-anchor:start">V</text><text class="t-p t-halo" x="296.6" y="36.0" style="text-anchor:start">P</text></svg><figcaption>Con cuatro partes salen tres puntos intermedios. No hace falta conocer el foco.</figcaption></figure>
+</article>
+
+<!-- ===== 3. Teoría: tangentes ===== -->
+<article class="sec art" id="tangentes">
+<h2>Tangentes</h2>
+<h3>En un punto de la curva</h3>
+<ol class="steps">
+<li>Por P se traza una perpendicular a la directriz. El pie es D.</li>
+<li>La tangente es la mediatriz de FD, que pasa por P.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 314.8"  role="img" aria-label="Tangente a la parábola en un punto"><path class="t-out" d="M304.44 306.8 L296.02 302.27 L287.89 297.73 L280.04 293.2 L272.48 288.67 L265.2 284.13 L258.2 279.6 L251.5 275.07 L245.07 270.53 L238.94 266.0 L233.09 261.47 L227.52 256.93 L222.24 252.4 L217.24 247.87 L212.54 243.33 L208.11 238.8 L203.97 234.27 L200.12 229.73 L196.55 225.2 L193.27 220.67 L190.27 216.13 L187.56 211.6 L185.13 207.07 L182.99 202.53 L181.14 198.0 L179.57 193.47 L178.28 188.93 L177.28 184.4 L176.57 179.87 L176.14 175.33 L176.0 170.8 L176.14 166.27 L176.57 161.73 L177.28 157.2 L178.28 152.67 L179.57 148.13 L181.14 143.6 L182.99 139.07 L185.13 134.53 L187.56 130.0 L190.27 125.47 L193.27 120.93 L196.55 116.4 L200.12 111.87 L203.97 107.33 L208.11 102.8 L212.54 98.27 L217.24 93.73 L222.24 89.2 L227.52 84.67 L233.09 80.13 L238.94 75.6 L245.07 71.07 L251.5 66.53 L258.2 62.0 L265.2 57.47 L272.48 52.93 L280.04 48.4 L287.89 43.87 L296.02 39.33 L304.44 34.8"/><line class="t-out" x1="140.0" y1="306.8" x2="140.0" y2="34.8"/><line class="t-ref" x1="140.0" y1="170.8" x2="320.0" y2="170.8"/><line class="t-ref" x1="176.0" y1="250.8" x2="176.0" y2="34.8"/><line class="t-aux" x1="240.0" y1="74.8" x2="140.0" y2="74.8"/><line class="t-aux" x1="240.0" y1="74.8" x2="212.0" y2="170.8"/><line class="t-ref" x1="140.0" y1="74.8" x2="212.0" y2="170.8"/><line class="t-sol" x1="112.0" y1="170.8" x2="297.6" y2="31.6"/><circle class="t-pto" cx="212.0" cy="170.8" r="2.80"/><circle class="t-pto" cx="176.0" cy="170.8" r="2.80"/><circle class="t-pto" cx="240.0" cy="74.8" r="2.80"/><circle class="t-tra" cx="140.0" cy="74.8" r="2.80"/><circle class="t-pto" cx="176.0" cy="122.8" r="2.80"/><text class="t-p t-halo" x="146.8" y="39.2" style="text-anchor:start">d</text><text class="t-p t-halo" x="290.8" y="20.8" style="text-anchor:start">t</text><text class="t-p t-halo" x="205.2" y="190.4" style="text-anchor:start">F</text><text class="t-p t-halo" x="153.64" y="191.89" style="text-anchor:start">V</text><text class="t-p t-halo" x="224.6" y="62.92" style="text-anchor:start">P</text><text class="t-p t-halo" x="119.6" y="79.2" style="text-anchor:start">D</text><text class="t-p t-halo" x="147.95" y="121.09" style="text-anchor:start">N</text></svg><figcaption>La tangente es la bisectriz del ángulo FPD.</figcaption></figure>
+<p>De aquí salen dos propiedades muy útiles:</p>
+<ul class="rules">
+<li><b>El simétrico del foco</b><span>respecto a cualquier tangente está en la directriz. En la figura es D.</span></li>
+<li><b>El pie de la perpendicular</b><span>trazada desde el foco a una tangente está en la tangente en el vértice. En la figura es N.</span></li>
+</ul>
+<h3>Desde un punto exterior</h3>
+<ol class="steps">
+<li>Con centro en Q se traza un arco que pase por F. Corta a la directriz en G y en H.</li>
+<li>Las mediatrices de FG y FH son las dos tangentes.</li>
+<li>Por G y por H se trazan paralelas al eje. Cortan a las tangentes en los puntos de tangencia, T y U.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 279.6"  role="img" aria-label="Tangentes a la parábola desde un punto exterior"><line class="t-out" x1="150.28" y1="271.6" x2="150.28" y2="31.6"/><path class="t-out" d="M261.39 271.6 L255.72 267.6 L250.28 263.6 L245.06 259.6 L240.06 255.6 L235.28 251.6 L230.72 247.6 L226.39 243.6 L222.28 239.6 L218.39 235.6 L214.72 231.6 L211.28 227.6 L208.06 223.6 L205.06 219.6 L202.28 215.6 L199.72 211.6 L197.39 207.6 L195.28 203.6 L193.39 199.6 L191.72 195.6 L190.28 191.6 L189.06 187.6 L188.06 183.6 L187.28 179.6 L186.72 175.6 L186.39 171.6 L186.28 167.6 L186.39 163.6 L186.72 159.6 L187.28 155.6 L188.06 151.6 L189.06 147.6 L190.28 143.6 L191.72 139.6 L193.39 135.6 L195.28 131.6 L197.39 127.6 L199.72 123.6 L202.28 119.6 L205.06 115.6 L208.06 111.6 L211.28 107.6 L214.72 103.6 L218.39 99.6 L222.28 95.6 L226.39 91.6 L230.72 87.6 L235.28 83.6 L240.06 79.6 L245.06 75.6 L250.28 71.6 L255.72 67.6 L261.39 63.6 L267.28 59.6 L273.39 55.6 L279.72 51.6 L286.28 47.6 L293.06 43.6 L300.06 39.6 L307.28 35.6 L314.72 31.6"/><line class="t-ref" x1="150.28" y1="167.6" x2="322.28" y2="167.6"/><path class="t-aux" d="M140.0 238.65 A100.0 100.0 0 0 0 140.0 40.55"/><line class="t-ref" x1="150.28" y1="42.52" x2="294.92" y2="42.52"/><line class="t-sol" x1="126.28" y1="139.6" x2="326.12" y2="24.56"/><line class="t-ref" x1="150.28" y1="236.68" x2="219.42" y2="236.68"/><line class="t-sol" x1="126.28" y1="139.6" x2="244.34" y2="262.65"/><circle class="t-tra" cx="150.28" cy="42.52" r="2.80"/><circle class="t-pto" cx="294.92" cy="42.52" r="2.80"/><circle class="t-tra" cx="150.28" cy="236.68" r="2.80"/><circle class="t-pto" cx="219.42" cy="236.68" r="2.80"/><circle class="t-pto" cx="186.28" cy="167.6" r="2.80"/><circle class="t-pto" cx="222.28" cy="167.6" r="2.80"/><circle class="t-pto" cx="126.28" cy="139.6" r="2.80"/><text class="t-p t-halo" x="143.48" y="20.8" style="text-anchor:start">d</text><text class="t-p t-halo" x="131.32" y="60.22" style="text-anchor:start">G</text><text class="t-p t-halo" x="283.67" y="28.76" style="text-anchor:start">T</text><text class="t-p t-halo" x="131.32" y="227.78" style="text-anchor:start">H</text><text class="t-p t-halo" x="227.51" y="231.68" style="text-anchor:start">U</text><text class="t-p t-halo" x="163.92" y="155.31" style="text-anchor:start">V</text><text class="t-p t-halo" x="204.48" y="151.56" style="text-anchor:start">F</text><text class="t-p t-halo" x="105.88" y="144.0" style="text-anchor:start">Q</text></svg><figcaption>Es el método de la elipse y la hipérbola, con la directriz en lugar de la circunferencia focal.</figcaption></figure>
+</article>
+
+<!-- ===== 4. Teoría: corte con una recta ===== -->
+<article class="sec art" id="recta">
+<h2>Corte con una recta</h2>
+<p>Un punto de la parábola es el centro de una circunferencia que pasa por F y es tangente a la directriz. Hay que hallar las que tienen el centro en la recta r. Es un caso de <a href="5-2-tangencias.html">tangencias</a>: dos puntos y una recta.</p>
+<ol class="steps">
+<li>Se halla F₁, simétrico de F respecto a r. Las circunferencias buscadas pasan por los dos.</li>
+<li>La recta FF₁ corta a la directriz en R, el centro radical.</li>
+<li>Se traza una circunferencia cualquiera que pase por F y F₁, y desde R, una tangente a ella. El punto de tangencia es S.</li>
+<li>La distancia RS se lleva sobre la directriz a los dos lados de R.</li>
+<li>Por esos dos puntos se trazan paralelas al eje. Donde cortan a r están 1 y 2.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 262.872"  role="img" aria-label="Corte de una recta con una parábola"><line class="t-out" x1="139.54" y1="254.87" x2="139.54" y2="22.87"/><line class="t-out" x1="203.61" y1="253.34" x2="292.46" y2="16.4"/><circle class="t-aux" cx="234.66" cy="170.54" r="33.24"/><line class="t-ref" x1="139.54" y1="134.87" x2="265.78" y2="182.21"/><line class="t-aux" x1="139.54" y1="134.87" x2="235.51" y2="137.31"/><path class="t-aux" d="M235.51 137.31 A96.0 96.0 0 0 0 139.54 38.87"/><path class="t-aux" d="M139.54 230.87 A96.0 96.0 0 0 0 235.51 137.31"/><line class="t-ref" x1="139.54" y1="230.87" x2="212.04" y2="230.87"/><line class="t-ref" x1="139.54" y1="38.87" x2="284.04" y2="38.87"/><circle class="t-pto" cx="139.54" cy="230.87" r="2.80"/><circle class="t-tra" cx="212.04" cy="230.87" r="2.80"/><circle class="t-pto" cx="139.54" cy="38.87" r="2.80"/><circle class="t-tra" cx="284.04" cy="38.87" r="2.80"/><circle class="t-pto" cx="139.54" cy="134.87" r="2.80"/><circle class="t-pto" cx="265.78" cy="182.21" r="2.80"/><circle class="t-pto" cx="235.51" cy="137.31" r="2.80"/><circle class="t-pto" cx="203.54" cy="158.87" r="2.80"/><text class="t-p t-halo" x="146.34" y="27.27" style="text-anchor:start">d</text><text class="t-p t-halo" x="299.26" y="20.8" style="text-anchor:start">r</text><text class="t-p t-halo" x="222.44" y="235.27" style="text-anchor:start">1</text><text class="t-p t-halo" x="289.4" y="56.57" style="text-anchor:start">2</text><text class="t-p t-halo" x="119.14" y="139.27" style="text-anchor:start">R</text><text class="t-p t-halo" x="276.18" y="186.61" style="text-anchor:start">F₁</text><text class="t-p t-halo" x="213.15" y="125.03" style="text-anchor:start">S</text><text class="t-p t-halo" x="177.68" y="175.07" style="text-anchor:start">F</text></svg><figcaption>La circunferencia auxiliar más cómoda es la de diámetro FF₁, que tiene el centro en r.</figcaption></figure>
+<p>Una recta paralela al eje es un caso aparte: corta a la parábola en un solo punto.</p>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> De una parábola se conocen un punto A, la tangente r en ese punto y la tangente s en el vértice. Halla el foco, el vértice y la directriz, y los puntos en los que la curva corta a la recta t.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 299.44"  role="img" aria-label="Datos: el punto A, las tangentes r y s y la recta t"><line class="t-out" x1="174.46" y1="283.04" x2="174.46" y2="23.04"/><line class="t-out" x1="121.84" y1="155.47" x2="295.62" y2="35.16"/><line class="t-out" x1="211.66" y1="269.68" x2="310.16" y2="16.4"/><circle class="t-pto" cx="249.57" cy="67.04" r="2.80"/><text class="t-p t-halo" x="181.26" y="287.44" style="text-anchor:start">s</text><text class="t-p t-halo" x="101.44" y="159.87" style="text-anchor:start">r</text><text class="t-p t-halo" x="316.96" y="20.8" style="text-anchor:start">t</text><text class="t-p t-halo" x="238.32" y="53.28" style="text-anchor:start">A</text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>El foco y la directriz</h3>
+<ol class="steps">
+<li>r y s se cortan en N. Ahí está el pie de la perpendicular a r trazada desde el foco, así que se traza esa perpendicular.</li>
+<li>Por A se traza una paralela al eje, es decir, una perpendicular a s. Corta a la recta anterior en G, el simétrico del foco.</li>
+<li>Se lleva NF, igual a NG, al otro lado de N. F es el foco.</li>
+<li>La directriz pasa por G y es paralela a s. La perpendicular a s por F es el eje, y da el vértice V.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 292.8"  role="img" aria-label="Foco, directriz y vértice"><line class="t-ref" x1="176.45" y1="276.4" x2="176.45" y2="16.4"/><line class="t-out" x1="123.83" y1="148.83" x2="297.61" y2="28.52"/><line class="t-out" x1="140.45" y1="276.4" x2="140.45" y2="16.4"/><line class="t-aux" x1="251.57" y1="60.4" x2="140.45" y2="60.4"/><line class="t-aux" x1="140.45" y1="60.4" x2="212.45" y2="164.4"/><line class="t-ref" x1="140.45" y1="164.4" x2="328.45" y2="164.4"/><path class="t-sol" d="M263.57 276.4 L256.96 272.07 L250.61 267.73 L244.52 263.4 L238.69 259.07 L233.12 254.73 L227.82 250.4 L222.77 246.07 L217.99 241.73 L213.46 237.4 L209.2 233.07 L205.2 228.73 L201.45 224.4 L197.97 220.07 L194.75 215.73 L191.79 211.4 L189.1 207.07 L186.66 202.73 L184.48 198.4 L182.57 194.07 L180.91 189.73 L179.52 185.4 L178.38 181.07 L177.51 176.73 L176.9 172.4 L176.55 168.07 L176.46 163.73 L176.63 159.4 L177.06 155.07 L177.75 150.73 L178.7 146.4 L179.92 142.07 L181.39 137.73 L183.13 133.4 L185.12 129.07 L187.38 124.73 L189.9 120.4 L192.68 116.07 L195.72 111.73 L199.02 107.4 L202.58 103.07 L206.4 98.73 L210.48 94.4 L214.83 90.07 L219.43 85.73 L224.29 81.4 L229.42 77.07 L234.81 72.73 L240.45 68.4 L246.36 64.07 L252.53 59.73 L258.96 55.4 L265.65 51.07 L272.6 46.73 L279.82 42.4 L287.29 38.07 L295.02 33.73 L303.02 29.4 L311.27 25.07 L319.79 20.73 L328.57 16.4"/><circle class="t-tra" cx="140.45" cy="60.4" r="2.80"/><circle class="t-tra" cx="212.45" cy="164.4" r="2.80"/><circle class="t-pto" cx="176.45" cy="164.4" r="2.80"/><circle class="t-pto" cx="176.45" cy="112.4" r="2.80"/><circle class="t-pto" cx="251.57" cy="60.4" r="2.80"/><text class="t-p t-halo" x="183.25" y="280.8" style="text-anchor:start">s</text><text class="t-p t-halo" x="103.43" y="153.23" style="text-anchor:start">r</text><text class="t-p t-halo" x="147.25" y="20.8" style="text-anchor:start">d</text><text class="t-p t-halo" x="120.05" y="64.8" style="text-anchor:start">G</text><text class="t-p t-halo" x="205.65" y="184.0" style="text-anchor:start">F</text><text class="t-p t-halo" x="154.1" y="152.11" style="text-anchor:start">V</text><text class="t-p t-halo" x="148.4" y="110.69" style="text-anchor:start">N</text><text class="t-p t-halo" x="240.31" y="46.64" style="text-anchor:start">A</text></svg><figcaption>Se usan las dos propiedades de las tangentes: N está en s, y G, en la directriz.</figcaption></figure>
+<h3>El corte con t</h3>
+<ol class="steps">
+<li>Se halla F₁, simétrico de F respecto a t. FF₁ corta a la directriz en R.</li>
+<li>Desde R se traza la tangente RS a la circunferencia de diámetro FF₁.</li>
+<li>RS se lleva sobre la directriz a los dos lados de R, y por esos puntos se trazan paralelas al eje hasta t.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 306.24"  role="img" aria-label="Corte con la recta t"><line class="t-out" x1="132.14" y1="298.24" x2="132.14" y2="38.24"/><line class="t-out" x1="205.34" y1="284.88" x2="303.84" y2="31.6"/><path class="t-out" d="M255.26 298.24 L248.65 293.91 L242.3 289.57 L236.21 285.24 L230.38 280.91 L224.81 276.57 L219.51 272.24 L214.46 267.91 L209.68 263.57 L205.15 259.24 L200.89 254.91 L196.89 250.57 L193.14 246.24 L189.66 241.91 L186.44 237.57 L183.48 233.24 L180.79 228.91 L178.35 224.57 L176.17 220.24 L174.26 215.91 L172.6 211.57 L171.21 207.24 L170.07 202.91 L169.2 198.57 L168.59 194.24 L168.24 189.91 L168.15 185.57 L168.32 181.24 L168.75 176.91 L169.44 172.57 L170.39 168.24 L171.61 163.91 L173.08 159.57 L174.82 155.24 L176.81 150.91 L179.07 146.57 L181.59 142.24 L184.37 137.91 L187.41 133.57 L190.71 129.24 L194.27 124.91 L198.09 120.57 L202.17 116.24 L206.52 111.91 L211.12 107.57 L215.98 103.24 L221.11 98.91 L226.5 94.57 L232.14 90.24 L238.05 85.91 L244.22 81.57 L250.65 77.24 L257.34 72.91 L264.29 68.57 L271.51 64.24 L278.98 59.91 L286.71 55.57 L294.71 51.24 L302.96 46.91 L311.48 42.57 L320.26 38.24"/><circle class="t-aux" cx="238.5" cy="199.6" r="36.87"/><line class="t-ref" x1="132.14" y1="158.24" x2="272.86" y2="212.96"/><line class="t-aux" x1="132.14" y1="158.24" x2="240.05" y2="162.77"/><path class="t-aux" d="M240.05 162.77 A108.0 108.0 0 0 0 132.14 50.24"/><path class="t-aux" d="M132.14 266.24 A108.0 108.0 0 0 0 240.05 162.77"/><line class="t-ref" x1="132.14" y1="266.24" x2="212.59" y2="266.24"/><line class="t-ref" x1="132.14" y1="50.24" x2="296.59" y2="50.24"/><circle class="t-pto" cx="132.14" cy="266.24" r="2.80"/><circle class="t-tra" cx="212.59" cy="266.24" r="2.80"/><circle class="t-pto" cx="132.14" cy="50.24" r="2.80"/><circle class="t-tra" cx="296.59" cy="50.24" r="2.80"/><circle class="t-pto" cx="132.14" cy="158.24" r="2.80"/><circle class="t-pto" cx="272.86" cy="212.96" r="2.80"/><circle class="t-pto" cx="240.05" cy="162.77" r="2.80"/><circle class="t-pto" cx="204.14" cy="186.24" r="2.80"/><text class="t-p t-halo" x="125.34" y="27.44" style="text-anchor:start">d</text><text class="t-p t-halo" x="297.04" y="20.8" style="text-anchor:start">t</text><text class="t-p t-halo" x="227.04" y="264.53" style="text-anchor:start">1</text><text class="t-p t-halo" x="301.95" y="67.93" style="text-anchor:start">2</text><text class="t-p t-halo" x="111.74" y="162.64" style="text-anchor:start">R</text><text class="t-p t-halo" x="283.26" y="217.36" style="text-anchor:start">F₁</text><text class="t-p t-halo" x="217.69" y="150.48" style="text-anchor:start">S</text><text class="t-p t-halo" x="178.29" y="202.44" style="text-anchor:start">F</text></svg><figcaption>Los puntos 1 y 2 se obtienen sin usar la curva.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: el foco está a 18,0 mm de la directriz, RS = 27,0 mm, y la distancia entre 1 y 2 es de 57,9 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<p class="nota">El modelo de examen de Madrid para 2027 propone, en la pregunta 1.2, hallar dónde impacta un proyectil que sigue una parábola. Se resuelve con estas mismas propiedades. Puedes ver el <a href="https://www.uam.es/uam/media/doc/1606850501754/2027-modelo-dibujo-tecnico-ii.pdf">modelo oficial con su solución</a>.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: trazado y tangentes, una parábola dada por el vértice, el eje y un punto, y el corte con una recta. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Parábola</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Parabola.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>¿Qué puntos forman una parábola?</legend><label><input type="radio" name="p1" value="0"> <span>Los que están a la misma distancia de un punto y de una recta</span></label><label><input type="radio" name="p1" value="1"> <span>Los que están a la misma distancia de dos puntos</span></label><label><input type="radio" name="p1" value="2"> <span>Aquellos cuya distancia a un punto es constante</span></label><p class="resp" hidden aria-live="polite"><b></b> El punto es el foco y la recta, la directriz. Los otros dos lugares son la mediatriz y la circunferencia.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>El foco está a 24 mm de la directriz. ¿A qué distancia del foco está el vértice?</legend><label><input type="radio" name="p2" value="0"> <span>24 mm</span></label><label><input type="radio" name="p2" value="1"> <span>12 mm</span></label><label><input type="radio" name="p2" value="2"> <span>48 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> El vértice también es un punto de la curva, así que está en el punto medio.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Un punto P está a 40 mm de la directriz. ¿Cuánto mide PF?</legend><label><input type="radio" name="p3" value="0"> <span>20 mm</span></label><label><input type="radio" name="p3" value="1"> <span>80 mm</span></label><label><input type="radio" name="p3" value="2"> <span>40 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Las dos distancias son iguales en todos los puntos.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Dónde están los simétricos del foco respecto a las tangentes?</legend><label><input type="radio" name="p4" value="0"> <span>En la directriz</span></label><label><input type="radio" name="p4" value="1"> <span>En el eje</span></label><label><input type="radio" name="p4" value="2"> <span>En la propia curva</span></label><p class="resp" hidden aria-live="polite"><b></b> La directriz hace aquí el papel de la circunferencia focal.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Desde el foco trazas una perpendicular a una tangente. ¿Dónde queda el pie?</legend><label><input type="radio" name="p5" value="0"> <span>En la directriz</span></label><label><input type="radio" name="p5" value="1"> <span>En la tangente en el vértice</span></label><label><input type="radio" name="p5" value="2"> <span>En el punto de tangencia</span></label><p class="resp" hidden aria-live="polite"><b></b> Es el punto medio entre el foco y su simétrico, que está en la directriz.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cuántas veces corta a la parábola una recta paralela al eje?</legend><label><input type="radio" name="p6" value="0"> <span>Ninguna</span></label><label><input type="radio" name="p6" value="1"> <span>Una</span></label><label><input type="radio" name="p6" value="2"> <span>Dos</span></label><p class="resp" hidden aria-live="polite"><b></b> Las demás rectas pueden cortarla en dos puntos, ser tangentes o no tocarla.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="7-2-hiperbola.html"><small>Capítulo anterior</small>7.2. Hipérbola</a>
+  <a class="sig" href="8-1-punto-recta.html"><small>Capítulo siguiente</small>8.1 y 8.2. El punto y la recta</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
