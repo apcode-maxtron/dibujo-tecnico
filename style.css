@@ -156,6 +156,11 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 .t-txt{font:500 11px var(--sans);fill:var(--red);text-anchor:middle}
 .t-lab{font:italic 500 11px var(--serif);fill:var(--soft);text-anchor:middle;letter-spacing:.05em}
 
+.t-hat{stroke:currentColor;stroke-width:.7;fill:none} /* rayado de los cortes */
+.t-arr{fill:var(--red)} /* flechas de cota */
+.t-num{fill:var(--card);stroke:var(--ink);stroke-width:1}
+.t-n{font:500 11px var(--sans);fill:var(--ink);text-anchor:middle}
+
 /* Pasos numerados y reglas */
 .steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:10px;max-width:40em}
 .steps li{counter-increment:s;position:relative;padding-left:44px}
@@ -217,10 +222,24 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 .ejs{padding-left:24px;max-width:40em}
 .ejs li{margin:0 0 10px}
 .formula{font:italic 500 24px/1.4 var(--serif);text-align:center;margin:18px 0!important;color:var(--blue)}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0}
+.figs .fig{margin:0}
+.figs.tres{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .fig.lam svg{max-width:420px}
 a.capa{color:var(--ink)}
 .lectura{font:500 14px/1.5 var(--sans);color:var(--red);text-align:center;margin:6px 0 0;font-variant-numeric:tabular-nums}
+
+/* ---------- Autoevaluación ---------- */
+.preg{border:0;border-left:2px solid var(--rule);margin:0 0 26px;padding:2px 0 2px 18px;max-width:40em;min-width:0}
+.preg legend{float:left;width:100%;padding:0;margin:0 0 8px;font-weight:600}
+.preg label{clear:both;display:flex;gap:10px;align-items:baseline;padding:6px 0;cursor:pointer}
+.preg input{accent-color:var(--blue);flex:none}
+.preg .resp{margin:6px 0 0;font-size:17px;color:var(--soft)}
+.preg.bien{border-color:var(--blue)}
+.preg.mal{border-color:var(--red)}
+.preg.bien .resp b{color:var(--blue)}
+.preg.mal .resp b{color:var(--red)}
+.art h3{font-size:23px;margin:26px 0 8px}
 
 /* ---------- Pie de página ---------- */
 footer{border-top:1px solid var(--rule)}
