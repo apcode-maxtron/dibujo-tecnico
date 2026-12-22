@@ -48,7 +48,12 @@
 <article class="sec art" id="perpendicularidad">
 <h2>Perpendicularidad</h2>
 <p>Un ángulo recto no suele verse recto en las proyecciones. Hay una regla que sí se cumple siempre, y es la que se usa:</p>
-<figure class="fig lam"><svg viewBox="0 0 266.8 294.4"  role="img" aria-label="Recta perpendicular a un plano"><line class="t-lt" x1="4.6" y1="156.4" x2="262.2" y2="156.4"/><line class="t-lt" x1="4.6" y1="163.76" x2="27.6" y2="163.76"/><line class="t-lt" x1="262.2" y1="163.76" x2="239.2" y2="163.76"/><line class="t-pln" x1="32.2" y1="156.4" x2="225.4" y2="272.32"/><line class="t-pln" x1="32.2" y1="156.4" x2="197.8" y2="23.92"/><text class="t-p" x="232.3" y="278.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="204.7" y="25.3" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="151.8" y1="228.16" x2="186.3" y2="170.66"/><line class="t-out" x1="128.8" y1="79.12" x2="184.0" y2="148.12"/><text class="t-p" x="190.9" y="181.7" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="189.52" y="142.6" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><path class="t-ang" d="M157.95 217.9 L147.7 211.75 L141.54 222.01"/><path class="t-ang" d="M136.27 88.46 L126.93 95.93 L119.46 86.59"/></svg><figcaption>Si r es perpendicular al plano α, r<sub>1</sub> es perpendicular a α<sub>1</sub>, y r<sub>2</sub> es perpendicular a α<sub>2</sub>.</figcaption></figure>
+<figure class="fig lam"><svg id="per" viewBox="0 0 270 240" role="img" aria-label="Recta perpendicular a un plano: al girar las trazas, las proyecciones de la recta giran con ellas y siguen siendo perpendiculares">
+<path class="t-lt" d="M6 120 H264 M6 124.8 H21 M249 124.8 H264"/>
+<path id="per-a" class="t-pln"/><path id="per-l" class="t-ref"/><path id="per-r" class="t-out"/><path id="per-m" class="t-ang"/>
+<circle id="per-p1" class="t-pto" r="2.4"/><circle id="per-p2" class="t-pto" r="2.4"/><circle id="per-g1" class="t-pto" r="4"/><circle id="per-g2" class="t-pto" r="4"/>
+<text id="per-a1l" class="t-p">α<tspan dy="2.5" font-size=".72em">1</tspan></text><text id="per-a2l" class="t-p">α<tspan dy="2.5" font-size=".72em">2</tspan></text><text id="per-r1l" class="t-p">r<tspan dy="2.5" font-size=".72em">1</tspan></text><text id="per-r2l" class="t-p">r<tspan dy="2.5" font-size=".72em">2</tspan></text><text id="per-p1l" class="t-p">P<tspan dy="2.5" font-size=".72em">1</tspan></text><text id="per-p2l" class="t-p">P<tspan dy="2.5" font-size=".72em">2</tspan></text>
+</svg><figcaption>Si r es perpendicular al plano α, r<sub>1</sub> es perpendicular a α<sub>1</sub>, y r<sub>2</sub> es perpendicular a α<sub>2</sub>. Gira las trazas del plano: la recta r, que pasa por P, gira con ellas y los dos ángulos siguen siendo rectos.</figcaption></figure>
 <p>Al revés, la regla sirve para reconocer la perpendicularidad con cualquier plano que no sea paralelo a la línea de tierra. Con esos planos, r es de perfil y hace falta la tercera vista.</p>
 <h3>Plano perpendicular a una recta por un punto</h3>
 <ol class="steps">
@@ -109,6 +114,7 @@
 <p class="nota" id="nota-final" aria-live="polite"></p>
 </section>
 <script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
   <a class="ant" href="9-1-intersecciones.html"><small>Capítulo anterior</small>9.1. Intersecciones</a>

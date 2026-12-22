@@ -227,4 +227,88 @@
     var s1=arrastrable(svg,$('dis-b1'),'B₁',function(q){planta(q.x,q.y-T);s2();},function(dx,dy){planta(B.x+dx*3,B.y+dy*3);s2();});
     var s2=arrastrable(svg,$('dis-b2'),'B₂',function(q){alzado(q.x,T-q.y);s1();},function(dx,dy){alzado(B.x+dx*3,B.z-dy*3);s1();});
   })();
+
+  /* ===== Figuras de diédrico. T es la altura de la línea de tierra en el dibujo.
+     En la planta se mide hacia abajo (alejamiento) y en el alzado, hacia arriba (cota). ===== */
+  var T=120;
+  function linea(){var s='',a=arguments;for(var i=0;i<a.length;i+=4)s+='M'+f(a[i])+' '+f(a[i+1])+' L'+f(a[i+2])+' '+f(a[i+3])+' ';return s;}
+  function aviso(svg,t){svg.closest('figure').querySelector('.mueve').textContent='Figura interactiva: '+t;}
+
+  /* ---------- Punto de un plano: se mueve P1 y se calcula P2 con una horizontal ---------- */
+  (function(){
+    var svg=$('pla'); if(!svg) return;
+    var N=24, m=.7, n=.8, x=160, y=48;                /* vértice del plano y pendientes de sus trazas */
+    function dibuja(){
+      x=lim(x,62,226);
+      y=lim(y,Math.max(8,m*(x-N-84/n)),Math.min(88,m*(x-N-8/n)));
+      var v=x-y/m, z=n*(v-N);
+      $('pla-r').setAttribute('d',linea(v,T,v,T-z,x,T-z,x,T+y));
+      $('pla-h').setAttribute('d',linea(v,T,x+20,T+y+20*m,v,T-z,x+20,T-z));
+      pos($('pla-v'),v,T-z); pos($('pla-w'),v,T); pos($('pla-p1'),x,T+y); pos($('pla-p2'),x,T-z);
+      txt($('pla-vl'),v-20,T-z-5); txt($('pla-p1l'),x+12,T+y-5); txt($('pla-p2l'),x-3,T-z-8);
+      txt($('pla-h1l'),x+23,T+y+20*m+6); txt($('pla-h2l'),x+24,T-z+4);
+      $('pla-t').textContent=('Alejamiento de P = '+dec(y/3)+' mm · Cota de P = '+dec(z/3)+' mm').replace(/ (=|mm)/g,'\u00a0$1').replace(/= /g,'=\u00a0');
+    }
+    dibuja();
+    arrastrable(svg,$('pla-p1'),'P₁',function(q){x=q.x;y=q.y-T;dibuja();},function(dx,dy){x+=dx*3;y+=dy*3;dibuja();});
+  })();
+
+  /* ---------- Intersección de dos planos: se mueve y se gira el plano β ---------- */
+  (function(){
+    var svg=$('int'); if(!svg) return;
+    var A={N:24,m:.9,n:.4}, B={N:240,m:.4,n:.8};      /* vértice y pendientes de las trazas de cada plano */
+    var R=52;                                         /* distancia del vértice de β a los puntos de giro */
+    function dibuja(){
+      var v=(B.n*B.N+A.n*A.N)/(A.n+B.n), z=A.n*(v-A.N), h=(B.m*B.N+A.m*A.N)/(A.m+B.m), y=A.m*(h-A.N);
+      var c1=Math.hypot(1,B.m), c2=Math.hypot(1,B.n);
+      function b1(d){return [B.N-d/c1,T+d*B.m/c1];}
+      function b2(d){return [B.N-d/c2,T-d*B.n/c2];}
+      var e1=b1((B.N-h)*c1+20), e2=b2((B.N-v)*c2+20), g1=b1(R), g2=b2(R);
+      $('int-b').setAttribute('d',linea(B.N,T,e1[0],e1[1],B.N,T,e2[0],e2[1]));
+      $('int-r').setAttribute('d',linea(v,T,v,T-z,h,T,h,T+y));
+      $('int-i').setAttribute('d',linea(v,T,h,T+y,h,T,v,T-z));
+      pos($('int-v'),v,T-z); pos($('int-h'),h,T+y); pos($('int-v1'),v,T); pos($('int-h2'),h,T);
+      pos($('int-n'),B.N,T); pos($('int-g1'),g1[0],g1[1]); pos($('int-g2'),g2[0],g2[1]);
+      txt($('int-b1l'),e1[0]-20,e1[1]+4); txt($('int-b2l'),e2[0]-20,e2[1]);
+      txt($('int-vl'),v-2,T-z-9); txt($('int-hl'),h-5,T+y+19);
+      txt($('int-i2l'),h+.45*(v-h)+8,T-.45*z+9); txt($('int-i1l'),v+.45*(h-v)-17,T+.45*y+1);
+    }
+    function vertice(x){B.N=lim(x,180,246);dibuja();}
+    function giro1(m){B.m=lim(m,.25,.9);dibuja();}
+    function giro2(n){B.n=lim(n,.35,1.5);dibuja();}
+    function pend(dx,dy){return dy/Math.max(dx,1);}
+    dibuja();
+    var sN=arrastrable(svg,$('int-n'),'del vértice de β',function(q){vertice(q.x);s1();s2();},function(dx){vertice(B.N+dx*3);s1();s2();});
+    var s1=arrastrable(svg,$('int-g1'),'que gira β₁',function(q){giro1(pend(B.N-q.x,q.y-T));},function(dx,dy){giro1(B.m+(dy+dx)*.03);});
+    var s2=arrastrable(svg,$('int-g2'),'que gira β₂',function(q){giro2(pend(B.N-q.x,T-q.y));},function(dx,dy){giro2(B.n+(dx-dy)*.03);});
+    aviso(svg,'arrastra los puntos rojos para mover el plano β o girar sus trazas');
+  })();
+
+  /* ---------- Recta perpendicular a un plano: se giran las trazas ---------- */
+  (function(){
+    var svg=$('per'); if(!svg) return;
+    var N=40, L=150, P={x:172,y:28,z:28}, g1=31*Math.PI/180, g2=38*Math.PI/180;
+    /* traza con ángulo g en la planta (s=1) o en el alzado (s=-1), y pie de la perpendicular desde P */
+    function traza(g,s,p){
+      var c=Math.cos(g), k=Math.sin(g), t=(P.x-N)*c+p*k, q=[N+t*c,T+s*t*k], a=[P.x,T+s*p], d=Math.hypot(a[0]-q[0],a[1]-q[1]), w=[(a[0]-q[0])/d,(a[1]-q[1])/d], u=[-c,-s*k];
+      return {fin:[N+L*c,T+s*L*k], pie:q, w:w, marca:'M'+f(q[0]+7*u[0])+' '+f(q[1]+7*u[1])+' L'+f(q[0]+7*(u[0]+w[0]))+' '+f(q[1]+7*(u[1]+w[1]))+' L'+f(q[0]+7*w[0])+' '+f(q[1]+7*w[1])+' '};
+    }
+    function dibuja(){
+      var a=traza(g1,1,P.y), b=traza(g2,-1,P.z);
+      $('per-a').setAttribute('d',linea(N,T,a.fin[0],a.fin[1],N,T,b.fin[0],b.fin[1]));
+      $('per-l').setAttribute('d',linea(P.x,T+P.y,P.x,T-P.z));
+      $('per-r').setAttribute('d',linea(P.x,T+P.y,a.pie[0],a.pie[1],P.x,T-P.z,b.pie[0],b.pie[1]));
+      $('per-m').setAttribute('d',a.marca+b.marca);
+      pos($('per-p1'),P.x,T+P.y); pos($('per-p2'),P.x,T-P.z);
+      pos($('per-g1'),a.fin[0],a.fin[1]); pos($('per-g2'),b.fin[0],b.fin[1]);
+      txt($('per-a1l'),a.fin[0]+14,a.fin[1]+8); txt($('per-a2l'),b.fin[0]+14,b.fin[1]+2);
+      txt($('per-r1l'),(P.x+a.pie[0])/2+9,(T+P.y+a.pie[1])/2+9); txt($('per-r2l'),(P.x+b.pie[0])/2+9,(T-P.z+b.pie[1])/2);
+      txt($('per-p1l'),P.x+8,T+P.y+2); txt($('per-p2l'),P.x+8,T-P.z+5);
+    }
+    function ang(v){return lim(v,24*Math.PI/180,45*Math.PI/180);}
+    dibuja();
+    arrastrable(svg,$('per-g1'),'que gira α₁',function(q){g1=ang(Math.atan2(q.y-T,q.x-N));dibuja();},function(dx,dy){g1=ang(g1+(dy-dx)*Math.PI/180);dibuja();});
+    arrastrable(svg,$('per-g2'),'que gira α₂',function(q){g2=ang(Math.atan2(T-q.y,q.x-N));dibuja();},function(dx,dy){g2=ang(g2+(-dy-dx)*Math.PI/180);dibuja();});
+    aviso(svg,'arrastra los puntos rojos para girar las trazas');
+  })();
 })();
