@@ -993,4 +993,26 @@
     arrastrable(svg,$('enl-po'),'O',function(m){po((m.x-OX)/E,(OY-m.y)/E);s();},function(dx,dy){po(o[0]+dx,o[1]-dy);s();});
     aviso(svg,'arrastra los puntos T\u00a0y\u00a0O');
   })();
+
+  /* ---------- Elipse: la suma de distancias a los focos ---------- */
+  (function(){
+    var svg=$('eli'); if(!svg) return;
+    var OX=135, OY=120, E=2.35, A=44;        /* centro, unidades por mm y semieje mayor en mm */
+    var c=29, g=1;                          /* semidistancia focal, en mm, y ángulo que sitúa a P */
+    function dibuja(){
+      var b=Math.sqrt(A*A-c*c), x=A*Math.cos(g), y=b*Math.sin(g), X=OX+E*x, Y=OY-E*y, e=$('eli-e');
+      e.setAttribute('rx',f(E*A)); e.setAttribute('ry',f(E*b));
+      $('eli-x').setAttribute('d',linea(OX-E*A,OY,OX+E*A,OY)+linea(OX,OY-E*b,OX,OY+E*b));
+      $('eli-r').setAttribute('d',linea(OX-E*c,OY,X,Y)+linea(X,Y,OX+E*c,OY));
+      pos($('eli-f'),OX+E*c,OY); pos($('eli-g'),OX-E*c,OY); pos($('eli-p'),X,Y);
+      var s=y>0?18:-9; txt($('eli-fl'),OX+E*c-4,OY+s); txt($('eli-gl'),OX-E*c-6,OY+s);
+      var n=Math.hypot(x,y); txt($('eli-pl'),X-5+15*x/n,Y+5-14*y/n);
+      var p=Math.round(10*Math.hypot(x-c,y))/10;
+      $('eli-t').textContent='PF + PF\u2032 = '+dec(p)+' + '+dec(2*A-p)+' = '+dec(2*A)+' mm';
+    }
+    dibuja();
+    var sp=arrastrable(svg,$('eli-p'),'P',function(m){g=Math.atan2((OY-m.y)/Math.sqrt(A*A-c*c),(m.x-OX)/A); dibuja();},function(dx,dy){g-=(dx-dy)*.03; dibuja();});
+    function pf(v){c=lim(v,8,36); dibuja(); sp();}
+    arrastrable(svg,$('eli-f'),'F',function(m){pf((m.x-OX)/E);},function(dx,dy){pf(c+(dx||-dy));});
+  })();
 })();
