@@ -702,4 +702,36 @@
     },function(dx,dy){g+=(dx||dy)>0?3:-3;dibuja();});
     aviso(svg,'arrastra el punto P');
   })();
+
+  /* ---------- Cónica: el mismo cubo desde distintos puntos de vista ---------- */
+  (function(){
+    var svg=$('con'); if(!svg) return;
+    var OX=95, OY=205, E=2, A=30, X0=-15;    /* origen en LT, unidades por mm, arista del cubo y su lado izquierdo */
+    var px=22, h=58, d=50;                   /* punto principal, altura del horizonte y distancia, en mm */
+    function c(x,y){return [OX+E*x,OY-E*y];}
+    function per(p){var t=d/(d+p[1]);return c(px+(p[0]-px)*t,h+(p[2]-h)*t);}  /* p: a lo ancho, detrás del cuadro y altura */
+    function l(m,n){return linea(m[0],m[1],n[0],n[1]);}
+    var V=[[0,0,0],[1,0,0],[1,0,1],[0,0,1],[0,1,0],[1,1,0],[1,1,1],[0,1,1]].map(function(v){return [X0+A*v[0],A*v[1],A*v[2]];});
+    /* aristas que no son de la cara delantera, con las dos caras a las que pertenecen: i izquierda, d derecha, s superior, b inferior, t trasera */
+    var R=[[0,4,'ib'],[1,5,'db'],[2,6,'ds'],[3,7,'is'],[4,5,'bt'],[5,6,'dt'],[6,7,'st'],[7,4,'it']];
+    function dibuja(){
+      var q=V.map(per), P=c(px,h), D=c(px+d,h), vis='', hid='';
+      var ve={i:px<X0, d:px>X0+A, s:h>A, b:false, t:false};
+      R.forEach(function(e){var s=l(q[e[0]],q[e[1]]); if(ve[e[2].charAt(0)]||ve[e[2].charAt(1)]) vis+=s; else hid+=s;});
+      $('con-e').setAttribute('d',linea(4,OY,266,OY)+linea(4,P[1],266,P[1]));
+      $('con-r').setAttribute('d',[0,1,2,3].map(function(i){return l(q[i],P);}).join(''));
+      $('con-a').setAttribute('d',l(q[0],D));
+      $('con-v').setAttribute('d',vis); $('con-o').setAttribute('d',hid);
+      $('con-f').setAttribute('d',l(q[0],q[1])+l(q[1],q[2])+l(q[2],q[3])+l(q[3],q[0]));
+      pos($('con-p'),P[0],P[1]); pos($('con-d'),D[0],D[1]);
+      txt($('con-pl'),P[0]-4,P[1]-10); txt($('con-dl'),D[0]-4,D[1]-10); txt($('con-hl'),4,P[1]-5);
+      $('con-t').textContent='Punto de vista a '+num(h)+' mm de altura y a '+num(d)+' mm del cuadro';
+    }
+    function ponP(x,y){px=lim(x,-32,38); h=lim(y,6,88); d=lim(d,25,82-px); dibuja();}
+    function ponD(v){d=lim(v,25,82-px); dibuja();}
+    dibuja();
+    var a=arrastrable(svg,$('con-p'),'P',function(m){ponP((m.x-OX)/E,(OY-m.y)/E);b();},function(dx,dy){ponP(px+(dx?(dx>0?1:-1):0),h-(dy?(dy>0?1:-1):0));b();});
+    var b=arrastrable(svg,$('con-d'),'D',function(m){ponD((m.x-OX)/E-px);},function(dx,dy){ponD(d+((dx||-dy)>0?1:-1));});
+    aviso(svg,'arrastra los puntos P\u00a0y\u00a0D');
+  })();
 })();
