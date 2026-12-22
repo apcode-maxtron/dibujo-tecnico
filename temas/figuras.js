@@ -1321,4 +1321,28 @@
     },function(dx,dy){elige(i+(dx||dy));});
     aviso(svg,'elige los puntos y arrastra el rojo');
   })();
+
+  /* ---------- Óvalo dados los dos ejes: C cambia el eje menor ---------- */
+  (function(){
+    var svg=$('ovl'); if(!svg) return;
+    var O=[135,120], a=95, b=56, K=40/a;    /* centro, semiejes en el dibujo y milímetros por unidad */
+    function arco(p,q,r){return 'M'+p.map(f).join(' ')+' A'+f(r)+' '+f(r)+' 0 0 1 '+q.map(f).join(' ')+' ';}
+    function dibuja(){
+      var c=Math.hypot(a,b), k=(c-a+b)/2, r=k*c/a, R=(a-b+k)*c/b, h=R-b, m=a-r;   /* k: mitad de AF */
+      function T(x,y){var u=R/(R-r); return [O[0]+x*m*u,O[1]+y*(h-h*u)];}      /* punto de unión, en la recta de los centros */
+      var t=[T(-1,1),T(1,1),T(1,-1),T(-1,-1)], P=[O[0],O[1]+h], Q=[O[0],O[1]-h], x='', g='';
+      [P,P,Q,Q].forEach(function(p,i){x+=linea(p[0],p[1],t[i][0],t[i][1]);});
+      t.concat([[O[0]-m,O[1]],[O[0]+m,O[1]],P,Q,[O[0]-a,O[1]],[O[0]+a,O[1]],[O[0],O[1]+b]]).forEach(function(p){g+='<circle class="t-pto" r="2.4" cx="'+f(p[0])+'" cy="'+f(p[1])+'"/>';});
+      $('ovl-e').setAttribute('d',linea(O[0]-a,O[1],O[0]+a,O[1],O[0],O[1]-b,O[0],O[1]+b)); $('ovl-x').setAttribute('d',x); $('ovl-g').innerHTML=g;
+      $('ovl-s').setAttribute('d',arco(t[0],t[1],R)+arco(t[1],t[2],r)+arco(t[2],t[3],R)+arco(t[3],t[0],r));
+      pos($('ovl-c'),O[0],O[1]-b);
+      txt($('ovl-al'),O[0]-a-16,O[1]+5); txt($('ovl-bl'),O[0]+a+7,O[1]+5); txt($('ovl-cl'),O[0]+8,O[1]-b-7); txt($('ovl-dl'),O[0]+8,O[1]+b+16);
+      txt($('ovl-ml'),O[0]-m-6,O[1]+18); txt($('ovl-nl'),O[0]+m-4,O[1]+18); txt($('ovl-pl'),O[0]-18,O[1]+h+5); txt($('ovl-ql'),O[0]-18,O[1]-h+5);
+      $('ovl-t').textContent='CD = '+dec(2*b*K)+' mm. Radios: '+dec(r*K)+' y '+dec(R*K)+' mm';
+    }
+    function mueve(v){b=lim(v,52,78); dibuja();}
+    dibuja();
+    arrastrable(svg,$('ovl-c'),'C',function(m){mueve(O[1]-m.y);},function(dx,dy){mueve(b-2*dy);});
+    aviso(svg,'arrastra C para cambiar el eje menor');
+  })();
 })();
