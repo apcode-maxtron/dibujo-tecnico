@@ -1043,4 +1043,28 @@
     function pf(v){c=lim(v,25,42); dibuja(); sp();}
     arrastrable(svg,$('hip-f'),'F',function(m){pf((m.x-OX)/E);},function(dx,dy){pf(c+(dx||-dy));});
   })();
+
+  /* ---------- Parábola: misma distancia al foco y a la directriz ---------- */
+  (function(){
+    var svg=$('par'); if(!svg) return;
+    var OX=40, OY=120, E=2.4, H=42, L=92;   /* directriz, eje, unidades por mm y límites del dibujo en mm */
+    var p=24, y=28;                         /* distancia del foco a la directriz y altura de P, en mm */
+    function dibuja(){
+      var t=Math.min(H,Math.sqrt(2*p*(L-p/2))), d='', i, v;
+      y=lim(y,-t,t);
+      function X(v){return p/2+v*v/2/p;}      /* distancia a la directriz */
+      for(i=0;i<=48;i++){v=-t+t*i/24; d+=(i?'L':'M')+f(OX+E*X(v))+' '+f(OY-E*v);}
+      $('par-c').setAttribute('d',d); $('par-x').setAttribute('d',linea(OX-14,OY,264,OY));
+      var PX=OX+E*X(y), PY=OY-E*y, FX=OX+E*p, VX=OX+E*p/2;
+      $('par-r').setAttribute('d',linea(OX,PY,PX,PY)+linea(PX,PY,FX,OY));
+      pos($('par-f'),FX,OY); pos($('par-v'),VX,OY); pos($('par-d'),OX,PY); pos($('par-p'),PX,PY);
+      var s=y>0?19:-10; txt($('par-fl'),FX-3,OY+s); txt($('par-vl'),VX-14,OY+s);
+      txt($('par-dl'),OX-19,PY+(Math.abs(PY-14)<16?12:5)); txt($('par-pl'),PX-5,PY+(y>0?-9:19));
+      $('par-t').textContent='PF = PD = '+dec(X(y))+' mm';
+    }
+    dibuja();
+    var sp=arrastrable(svg,$('par-p'),'P',function(m){y=(OY-m.y)/E; dibuja();},function(dx,dy){y-=dy||-dx; dibuja();});
+    function pf(v){p=lim(v,16,48); dibuja(); sp();}
+    arrastrable(svg,$('par-f'),'F',function(m){pf((m.x-OX)/E);},function(dx,dy){pf(p+(dx||-dy));});
+  })();
 })();
