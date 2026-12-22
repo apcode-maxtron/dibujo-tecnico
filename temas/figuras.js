@@ -1103,4 +1103,45 @@
       pl(n>1.02?n*a[1]/(n-1):43);
     },function(dx,dy){pl(l-(dy||-dx)*.5);});
   })();
+
+  /* ---------- Homotecia: razón positiva y negativa ---------- */
+  (function(){
+    var svg=$('htc'); if(!svg) return;
+    var E=2.4, o=[96,140], k=1.7;           /* unidades por mm, centro y razón */
+    var T=[['a',[136,92]],['b',[168,122]],['c',[132,132]]];
+    function hom(p){return [o[0]+k*(p[0]-o[0]),o[1]+k*(p[1]-o[1])];}
+    function topes(){                       /* razones con las que toda la figura cabe en el dibujo */
+      var a=-9, b=9;
+      T.forEach(function(w){[[0,23,250],[1,18,220]].forEach(function(z){
+        var d=w[1][z[0]]-o[z[0]]; if(Math.abs(d)<1) return;
+        var p=(z[1]-o[z[0]])/d, q=(z[2]-o[z[0]])/d; a=Math.max(a,Math.min(p,q)); b=Math.min(b,Math.max(p,q));
+      });});
+      return [a,b];
+    }
+    function dibuja(){
+      var t=topes(), r='', P=[], Q=[]; k=lim(k,t[0],t[1]);
+      if(Math.abs(k+1)<.03) k=-1;
+      if(Math.abs(k)<.4) k=k<0?-.4:.4;
+      T.forEach(function(w){
+        var q=hom(w[1]), n=Math.hypot(w[1][0]-o[0],w[1][1]-o[1]), i=w[0], g=(T[0][1][0]+T[1][1][0]+T[2][1][0])/3, h=(T[0][1][1]+T[1][1][1]+T[2][1][1])/3;
+        var u=[w[1][0]-g,w[1][1]-h], m=Math.hypot(u[0],u[1]); u=[u[0]/m,u[1]/m];
+        P.push(f(w[1][0])+' '+f(w[1][1])); Q.push(f(q[0])+' '+f(q[1]));
+        r+=k>0?linea(o[0],o[1],k>1?q[0]:w[1][0],k>1?q[1]:w[1][1]):linea(q[0],q[1],w[1][0],w[1][1]);
+        pos($('htc-'+i),w[1][0],w[1][1]); txt($('htc-'+i+'l'),w[1][0]-5+13*u[0],w[1][1]+5+13*u[1]);
+        var s=k<0?-1:1; pos($('htc-'+i+'2'),q[0],q[1]); txt($('htc-'+i+'2l'),q[0]-6+15*s*u[0],q[1]+5+15*s*u[1]);
+      });
+      $('htc-p').setAttribute('d','M'+P.join(' L')+' Z'); $('htc-q').setAttribute('d','M'+Q.join(' L')+' Z'); $('htc-r').setAttribute('d',r);
+      pos($('htc-o'),o[0],o[1]); txt($('htc-ol'),o[0]+3,o[1]+20);
+      var A=T[0][1], d=Math.hypot(A[0]-o[0],A[1]-o[1])/E, z=k.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}).replace('-','\u2212');
+      $('htc-t').textContent='k = '+z+(Math.abs(k+1)<.005?' (simetría central)':'')+'. OA = '+dec(d)+' mm. OA\u2032 = '+dec(d*Math.abs(k))+' mm';
+    }
+    dibuja();
+    var s2, s1=arrastrable(svg,$('htc-o'),'O',function(m){po(m.x,m.y);},function(dx,dy){po(o[0]+2*dx,o[1]+2*dy);});
+    function po(x,y){o=[lim(x,96,116),lim(y,118,150)]; dibuja(); s2();}
+    s2=arrastrable(svg,$('htc-a2'),'A\u2032',function(m){
+      var u=T[0][1][0]-o[0], v=T[0][1][1]-o[1]; k=((m.x-o[0])*u+(m.y-o[1])*v)/(u*u+v*v);
+      if(Math.abs(k+1)<.06) k=-1;
+      dibuja();
+    },function(dx,dy){k+=(dx||-dy)*.05; if(Math.abs(k)<.4) k=(dx||-dy)>0?.4:-.4; dibuja();});
+  })();
 })();
