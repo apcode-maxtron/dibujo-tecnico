@@ -1144,4 +1144,33 @@
       dibuja();
     },function(dx,dy){k+=(dx||-dy)*.05; if(Math.abs(k)<.4) k=(dx||-dy)>0?.4:-.4; dibuja();});
   })();
+
+  /* ---------- Proyectividad: la razón doble se conserva ---------- */
+  (function(){
+    var svg=$('prv'); if(!svg) return;
+    var E=2.4, h=98, o=[134,26], xd=180;   /* unidades por mm, altura de r, centro V y punto D */
+    var A=100, B=121, C=148, S=[[14,216],[258,146]];   /* A, B y C en r; extremos de s */
+    function enS(x){                        /* corte del rayo que sale de V y pasa por el punto x de r con la recta s */
+      var u=[x-o[0],h-o[1]], v=[S[1][0]-S[0][0],S[1][1]-S[0][1]], w=[S[0][0]-o[0],S[0][1]-o[1]];
+      var t=(w[0]*v[1]-w[1]*v[0])/(u[0]*v[1]-u[1]*v[0]); return [o[0]+t*u[0],o[1]+t*u[1]];
+    }
+    function n2(v){return v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});}
+    function dibuja(){
+      var r='', q=[], p=[A,B,C,xd];
+      p.forEach(function(x,i){
+        var k='abcd'[i], z=enS(x); q.push(z[0]); r+=linea(o[0],o[1],z[0],z[1]);
+        pos($('prv-'+k),x,h); txt($('prv-'+k+'l'),x<o[0]?x-15:x+6,h-7);
+        pos($('prv-'+k+'2'),z[0],z[1]); txt($('prv-'+k+'2l'),z[0]-4,z[1]+19);
+      });
+      $('prv-v').setAttribute('d',r); $('prv-r').setAttribute('d',linea(30,h,240,h)); $('prv-s').setAttribute('d',linea(S[0][0],S[0][1],S[1][0],S[1][1]));
+      pos($('prv-o'),o[0],o[1]); txt($('prv-ol'),o[0]+10,o[1]-4); txt($('prv-ml'),244,h+4); txt($('prv-nl'),254,137);
+      function simple(v){return (v[2]-v[0])/(v[2]-v[1]);}
+      function doble(v){return simple(v)/((v[3]-v[0])/(v[3]-v[1]));}
+      $('prv-t').textContent='Razón doble: '+n2(doble(p))+' en r y '+n2(doble(q))+' en s. Razón simple AC / BC: '+n2(simple(p))+' en r y '+n2(simple(q))+' en s';
+    }
+    dibuja();
+    arrastrable(svg,$('prv-o'),'V',function(m){pv(m.x,m.y);},function(dx,dy){pv(o[0]+2*dx,o[1]+2*dy);});
+    function pv(x,y){o=[lim(x,118,148),lim(y,20,30)]; dibuja();}
+    arrastrable(svg,$('prv-d'),'D',function(m){xd=lim(m.x,170,188); dibuja();},function(dx,dy){xd=lim(xd+2*(dx||-dy),170,188); dibuja();});
+  })();
 })();

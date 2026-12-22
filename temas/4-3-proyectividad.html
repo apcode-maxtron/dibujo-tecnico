@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.3 Proyectividad · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Perspectividad, razón doble, cuaterna armónica y eje de una proyectividad, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-04-transformaciones-geometricas.html">Tema 4. Transformaciones geométricas e inversión</a></p>
+  <h1><span class="num-tema">Capítulo 4.3</span>Proyectividad</h1>
+  <p class="lead">Qué se mantiene cuando una figura se proyecta y ya no se conservan ni las medidas ni las proporciones. Es la base de la homología y la afinidad, que son los dos capítulos siguientes.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#perspectividad">Perspectividad</a><a href="#razon-doble">Razón doble</a><a href="#armonica">Cuaterna armónica</a><a href="#proyectividad">Proyectividad</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: perspectividad ===== -->
+<article class="sec art" id="perspectividad">
+<h2>Perspectividad entre dos rectas</h2>
+<p>Desde un punto V se proyectan los puntos de una recta r y se cortan los rayos con otra recta s. A cada punto A de r le corresponde un punto A′ de s, su <b>homólogo</b>.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 305.753"  role="img" aria-label="Perspectividad de centro V entre las rectas r y s"><line class="t-out" x1="75.31" y1="223.02" x2="334.0" y2="138.96"/><line class="t-out" x1="75.07" y1="208.98" x2="336.53" y2="283.96"/><line class="t-aux" x1="218.14" y1="31.6" x2="150.57" y2="230.64"/><line class="t-aux" x1="218.14" y1="31.6" x2="209.51" y2="247.53"/><line class="t-aux" x1="218.14" y1="31.6" x2="298.57" y2="273.07"/><circle class="t-pto" cx="162.81" cy="194.59" r="2.80"/><circle class="t-pto" cx="150.57" cy="230.64" r="2.80"/><circle class="t-pto" cx="212.27" cy="178.52" r="2.80"/><circle class="t-pto" cx="209.51" cy="247.53" r="2.80"/><circle class="t-pto" cx="261.72" cy="162.45" r="2.80"/><circle class="t-pto" cx="298.57" cy="273.07" r="2.80"/><circle class="t-pto" cx="218.14" cy="31.6" r="2.80"/><circle class="t-pto" cx="98.14" cy="215.6" r="2.80"/><text class="t-p t-halo" x="340.8" y="143.36" style="text-anchor:start">r</text><text class="t-p t-halo" x="343.33" y="288.36" style="text-anchor:start">s</text><text class="t-p t-halo" x="168.17" y="212.28" style="text-anchor:start">A</text><text class="t-p t-halo" x="129.77" y="251.32" style="text-anchor:start">A′</text><text class="t-p t-halo" x="193.3" y="169.62" style="text-anchor:start">B</text><text class="t-p t-halo" x="188.71" y="268.22" style="text-anchor:start">B′</text><text class="t-p t-halo" x="243.92" y="187.29" style="text-anchor:start">C</text><text class="t-p t-halo" x="277.77" y="293.75" style="text-anchor:start">C′</text><text class="t-p t-halo" x="211.34" y="20.8" style="text-anchor:start">V</text><text class="t-p t-halo" x="77.34" y="196.4" style="text-anchor:start">M = M′</text></svg><figcaption>V es el centro de la perspectividad.</figcaption></figure>
+<ul class="defs">
+<li>Cada punto y su homólogo están alineados con V. Con dos pares de puntos ya se puede hallar el centro.</li>
+<li>El punto M, donde se cortan r y s, es su propio homólogo. Se llama <b>punto doble</b>.</li>
+</ul>
+</article>
+
+<!-- ===== 2. Teoría: razón doble, con figura interactiva ===== -->
+<article class="sec art" id="razon-doble">
+<h2>Razón doble</h2>
+<p>La <b>razón simple</b> de tres puntos alineados A, B y C es AC / BC. Al proyectar, en general cambia.</p>
+<p>La <b>razón doble</b> de cuatro puntos alineados es el cociente de dos razones simples:</p>
+<p>(ABCD) = (AC / BC) : (AD / BD)</p>
+<p>Esta sí se conserva al proyectar.</p>
+<figure class="fig lam"><svg id="prv" viewBox="0 0 270 240" role="img" aria-label="Razón doble: al mover V o D cambian las medidas, pero la razón doble es la misma en r y en s">
+<path id="prv-v" class="t-ref"/><path id="prv-r" class="t-out"/><path id="prv-s" class="t-sol"/><circle id="prv-a" class="t-pto" r="2.4"/><circle id="prv-b" class="t-pto" r="2.4"/><circle id="prv-c" class="t-pto" r="2.4"/><circle id="prv-a2" class="t-pto" r="2.4"/><circle id="prv-b2" class="t-pto" r="2.4"/><circle id="prv-c2" class="t-pto" r="2.4"/><circle id="prv-d2" class="t-pto" r="2.4"/><circle id="prv-o" class="t-pto" r="4"/><circle id="prv-d" class="t-pto" r="4"/>
+<text id="prv-ol" class="t-p t-halo">V</text><text id="prv-al" class="t-p t-halo">A</text><text id="prv-bl" class="t-p t-halo">B</text><text id="prv-cl" class="t-p t-halo">C</text><text id="prv-dl" class="t-p t-halo">D</text><text id="prv-a2l" class="t-p t-halo">A′</text><text id="prv-b2l" class="t-p t-halo">B′</text><text id="prv-c2l" class="t-p t-halo">C′</text><text id="prv-d2l" class="t-p t-halo">D′</text><text id="prv-ml" class="t-p t-halo">r</text><text id="prv-nl" class="t-p t-halo">s</text>
+</svg><p class="lectura" id="prv-t" aria-live="polite"></p><figcaption>Mueve V: en s cambian las distancias y también la razón simple, pero la razón doble sigue siendo la misma que en r. Mueve D y verás que cambia a la vez en las dos rectas.</figcaption></figure>
+<p>Los segmentos llevan signo: AC y BC tienen signos distintos cuando C está entre A y B.</p>
+</article>
+
+<!-- ===== 3. Teoría: cuaterna armónica ===== -->
+<article class="sec art" id="armonica">
+<h2>Cuaterna armónica</h2>
+<p>Cuando la razón doble vale −1, los cuatro puntos forman una <b>cuaterna armónica</b>. C y D dividen al segmento AB en la misma proporción, uno por dentro y otro por fuera.</p>
+<p>Dados A, B y C, el cuarto armónico D se halla solo con la regla:</p>
+<ol class="steps">
+<li>Se elige un punto P fuera de la recta y se une con A, B y C.</li>
+<li>Se elige un punto Q en PC. AQ corta a PB en M, y BQ corta a PA en N.</li>
+<li>La recta MN corta a r en D.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 207.2"  role="img" aria-label="Cuarto armónico con un cuadrilátero completo"><line class="t-out" x1="35.8" y1="175.6" x2="375.8" y2="175.6"/><line class="t-aux" x1="107.8" y1="31.6" x2="59.8" y2="175.6"/><line class="t-aux" x1="107.8" y1="31.6" x2="203.8" y2="175.6"/><line class="t-aux" x1="107.8" y1="31.6" x2="155.8" y2="175.6"/><line class="t-ref" x1="59.8" y1="175.6" x2="146.2" y2="89.2"/><line class="t-ref" x1="203.8" y1="175.6" x2="95.8" y2="67.6"/><line class="t-sol" x1="95.8" y1="67.6" x2="347.8" y2="175.6"/><circle class="t-pto" cx="107.8" cy="31.6" r="2.80"/><circle class="t-pto" cx="131.8" cy="103.6" r="2.80"/><circle class="t-pto" cx="146.2" cy="89.2" r="2.80"/><circle class="t-pto" cx="95.8" cy="67.6" r="2.80"/><circle class="t-tra" cx="347.8" cy="175.6" r="2.80"/><circle class="t-pto" cx="59.8" cy="175.6" r="2.80"/><circle class="t-pto" cx="203.8" cy="175.6" r="2.80"/><circle class="t-pto" cx="155.8" cy="175.6" r="2.80"/><text class="t-p t-halo" x="382.6" y="180.0" style="text-anchor:start">r</text><text class="t-p t-halo" x="101.0" y="20.8" style="text-anchor:start">P</text><text class="t-p t-halo" x="98.2" y="108.0" style="text-anchor:start">Q</text><text class="t-p t-halo" x="150.74" y="80.31" style="text-anchor:start">M</text><text class="t-p t-halo" x="76.84" y="58.71" style="text-anchor:start">N</text><text class="t-p t-halo" x="341.0" y="195.2" style="text-anchor:start">D</text><text class="t-p t-halo" x="53.0" y="195.2" style="text-anchor:start">A</text><text class="t-p t-halo" x="197.0" y="195.2" style="text-anchor:start">B</text><text class="t-p t-halo" x="149.0" y="195.2" style="text-anchor:start">C</text></svg><figcaption>P y Q se eligen libremente. El punto D sale siempre en el mismo sitio.</figcaption></figure>
+<p>Aparece, por ejemplo, en las bisectrices de un triángulo: la interior y la exterior de un mismo vértice cortan al lado opuesto en dos puntos que forman cuaterna armónica con los extremos del lado. Si el triángulo tiene iguales los dos lados que salen de ese vértice, la exterior es paralela al lado opuesto y el segundo punto está en el infinito.</p>
+</article>
+
+<!-- ===== 4. Teoría: proyectividad ===== -->
+<article class="sec art" id="proyectividad">
+<h2>Proyectividad entre dos rectas</h2>
+<p>Es una correspondencia entre los puntos de dos rectas que conserva la razón doble. La perspectividad es un caso particular. En general, las rectas AA′, BB′ y CC′ no pasan por un mismo punto.</p>
+<ul class="defs">
+<li>Queda definida por <b>tres pares</b> de puntos homólogos.</li>
+<li>Tiene un <b>eje</b>, la recta e. Si se toman dos puntos cualesquiera A y B y sus homólogos, las rectas AB′ y A′B se cortan en el eje.</li>
+</ul>
+<p>Con los tres pares se dibuja el eje, y con el eje se halla el homólogo de cualquier otro punto. El ejercicio siguiente lo hace paso a paso.</p>
+<p>La idea se extiende de las rectas a los planos. La <a href="4-4-homologia.html">homología</a> y la <a href="4-5-afinidad.html">afinidad</a> son proyectividades de un plano en sí mismo.</p>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Una proyectividad entre las rectas r y s está dada por los pares A y A′, B y B′, C y C′. Halla el homólogo de D y el punto límite de s, que es el homólogo del punto del infinito de r.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 228.378"  role="img" aria-label="Datos: tres pares de puntos homólogos y el punto D"><line class="t-out" x1="17.83" y1="62.54" x2="391.77" y2="23.24"/><line class="t-out" x1="17.83" y1="218.54" x2="393.77" y2="211.98"/><circle class="t-pto" cx="49.65" cy="59.2" r="2.80"/><circle class="t-pto" cx="97.39" cy="54.18" r="2.80"/><circle class="t-pto" cx="312.21" cy="31.6" r="2.80"/><circle class="t-pto" cx="57.82" cy="217.84" r="2.80"/><circle class="t-pto" cx="129.81" cy="216.59" r="2.80"/><circle class="t-pto" cx="249.79" cy="214.49" r="2.80"/><circle class="t-pto" cx="184.91" cy="44.98" r="2.80"/><text class="t-p t-halo" x="398.57" y="27.64" style="text-anchor:start">r</text><text class="t-p t-halo" x="400.57" y="216.38" style="text-anchor:start">s</text><text class="t-p t-halo" x="42.85" y="48.4" style="text-anchor:start">A</text><text class="t-p t-halo" x="90.59" y="73.78" style="text-anchor:start">B</text><text class="t-p t-halo" x="305.41" y="20.8" style="text-anchor:start">C</text><text class="t-p t-halo" x="47.42" y="207.04" style="text-anchor:start">A′</text><text class="t-p t-halo" x="119.41" y="205.79" style="text-anchor:start">B′</text><text class="t-p t-halo" x="239.39" y="203.69" style="text-anchor:start">C′</text><text class="t-p t-halo" x="178.11" y="34.18" style="text-anchor:start">D</text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>El eje</h3>
+<ol class="steps">
+<li>AB′ y A′B se cortan en el punto 1.</li>
+<li>AC′ y A′C se cortan en el punto 2. La recta que une 1 y 2 es el eje e.</li>
+<li>Para comprobarlo, BC′ y B′C se cortan en 3, que también está en el eje.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 249.442"  role="img" aria-label="El eje de la proyectividad"><line class="t-out" x1="17.83" y1="62.54" x2="391.77" y2="23.24"/><line class="t-out" x1="17.83" y1="218.54" x2="393.77" y2="211.98"/><line class="t-ref" x1="49.65" y1="59.2" x2="129.81" y2="216.59"/><line class="t-ref" x1="97.39" y1="54.18" x2="57.82" y2="217.84"/><line class="t-ref" x1="49.65" y1="59.2" x2="249.79" y2="214.49"/><line class="t-ref" x1="312.21" y1="31.6" x2="57.82" y2="217.84"/><line class="t-ref" x1="97.39" y1="54.18" x2="249.79" y2="214.49"/><line class="t-ref" x1="312.21" y1="31.6" x2="129.81" y2="216.59"/><line class="t-sol" x1="50.49" y1="112.14" x2="222.62" y2="162.61"/><circle class="t-pto" cx="81.2" cy="121.14" r="2.80"/><circle class="t-pto" cx="158.82" cy="143.9" r="2.80"/><circle class="t-pto" cx="191.91" cy="153.6" r="2.80"/><circle class="t-pto" cx="49.65" cy="59.2" r="2.80"/><circle class="t-pto" cx="97.39" cy="54.18" r="2.80"/><circle class="t-pto" cx="312.21" cy="31.6" r="2.80"/><circle class="t-pto" cx="57.82" cy="217.84" r="2.80"/><circle class="t-pto" cx="129.81" cy="216.59" r="2.80"/><circle class="t-pto" cx="249.79" cy="214.49" r="2.80"/><text class="t-p t-halo" x="398.57" y="27.64" style="text-anchor:start">r</text><text class="t-p t-halo" x="400.57" y="216.38" style="text-anchor:start">s</text><text class="t-p t-halo" x="229.42" y="167.01" style="text-anchor:start">e</text><text class="t-p t-halo" x="55.35" y="137.34" style="text-anchor:start">1</text><text class="t-p t-halo" x="152.02" y="167.1" style="text-anchor:start">2</text><text class="t-p t-halo" x="178.31" y="144.84" style="text-anchor:start">3</text><text class="t-p t-halo" x="42.85" y="48.4" style="text-anchor:start">A</text><text class="t-p t-halo" x="90.59" y="43.38" style="text-anchor:start">B</text><text class="t-p t-halo" x="305.41" y="20.8" style="text-anchor:start">C</text><text class="t-p t-halo" x="47.42" y="237.44" style="text-anchor:start">A′</text><text class="t-p t-halo" x="119.41" y="236.19" style="text-anchor:start">B′</text><text class="t-p t-halo" x="239.39" y="234.09" style="text-anchor:start">C′</text></svg><figcaption>Los puntos 1, 2 y 3 están alineados.</figcaption></figure>
+<h3>El homólogo de D</h3>
+<ol class="steps">
+<li>Se une D con A′. La recta corta al eje en X.</li>
+<li>La recta AX corta a s en D′.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 249.442"  role="img" aria-label="El homólogo de D"><line class="t-out" x1="17.83" y1="62.54" x2="391.77" y2="23.24"/><line class="t-out" x1="17.83" y1="218.54" x2="393.77" y2="211.98"/><line class="t-aux" x1="50.49" y1="112.14" x2="222.62" y2="162.61"/><line class="t-ref" x1="184.91" y1="44.98" x2="57.82" y2="217.84"/><line class="t-ref" x1="49.65" y1="59.2" x2="200.17" y2="215.36"/><circle class="t-pto" cx="120.45" cy="132.65" r="2.80"/><circle class="t-pto" cx="49.65" cy="59.2" r="2.80"/><circle class="t-pto" cx="97.39" cy="54.18" r="2.80"/><circle class="t-pto" cx="312.21" cy="31.6" r="2.80"/><circle class="t-pto" cx="57.82" cy="217.84" r="2.80"/><circle class="t-pto" cx="129.81" cy="216.59" r="2.80"/><circle class="t-pto" cx="249.79" cy="214.49" r="2.80"/><circle class="t-pto" cx="184.91" cy="44.98" r="2.80"/><circle class="t-tra" cx="200.17" cy="215.36" r="2.80"/><text class="t-p t-halo" x="398.57" y="27.64" style="text-anchor:start">r</text><text class="t-p t-halo" x="400.57" y="216.38" style="text-anchor:start">s</text><text class="t-p t-halo" x="229.42" y="167.01" style="text-anchor:start">e</text><text class="t-p t-halo" x="113.65" y="165.45" style="text-anchor:start">X</text><text class="t-p t-halo" x="42.85" y="48.4" style="text-anchor:start">A</text><text class="t-p t-halo" x="90.59" y="73.78" style="text-anchor:start">B</text><text class="t-p t-halo" x="305.41" y="20.8" style="text-anchor:start">C</text><text class="t-p t-halo" x="47.42" y="237.44" style="text-anchor:start">A′</text><text class="t-p t-halo" x="119.41" y="205.79" style="text-anchor:start">B′</text><text class="t-p t-halo" x="239.39" y="203.69" style="text-anchor:start">C′</text><text class="t-p t-halo" x="178.11" y="34.18" style="text-anchor:start">D</text><text class="t-p t-halo" x="189.77" y="234.96" style="text-anchor:start">D′</text></svg><figcaption>AD′ y A′D se cortan en el eje, como los demás pares.</figcaption></figure>
+<h3>El punto límite</h3>
+<ol class="steps">
+<li>El punto del infinito de r está en la dirección de r. Unirlo con A′ es trazar por A′ la paralela a r, que corta al eje en Y.</li>
+<li>La recta AY corta a s en I′, el punto límite.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 249.442"  role="img" aria-label="El punto límite de s"><line class="t-out" x1="17.83" y1="62.54" x2="391.77" y2="23.24"/><line class="t-out" x1="17.83" y1="218.54" x2="393.77" y2="211.98"/><line class="t-aux" x1="50.49" y1="112.14" x2="348.5" y2="199.52"/><line class="t-ref" x1="57.82" y1="217.84" x2="341.66" y2="188.01"/><line class="t-ref" x1="49.65" y1="59.2" x2="362.72" y2="212.52"/><circle class="t-pto" cx="317.79" cy="190.52" r="2.80"/><circle class="t-tra" cx="362.72" cy="212.52" r="2.80"/><circle class="t-pto" cx="49.65" cy="59.2" r="2.80"/><circle class="t-pto" cx="97.39" cy="54.18" r="2.80"/><circle class="t-pto" cx="312.21" cy="31.6" r="2.80"/><circle class="t-pto" cx="57.82" cy="217.84" r="2.80"/><circle class="t-pto" cx="129.81" cy="216.59" r="2.80"/><circle class="t-pto" cx="249.79" cy="214.49" r="2.80"/><text class="t-p t-halo" x="398.57" y="27.64" style="text-anchor:start">r</text><text class="t-p t-halo" x="400.57" y="216.38" style="text-anchor:start">s</text><text class="t-p t-halo" x="358.31" y="199.06" style="text-anchor:start">e</text><text class="t-p t-halo" x="315.44" y="176.76" style="text-anchor:start">Y</text><text class="t-p t-halo" x="352.32" y="232.12" style="text-anchor:start">I′</text><text class="t-p t-halo" x="42.85" y="48.4" style="text-anchor:start">A</text><text class="t-p t-halo" x="90.59" y="43.38" style="text-anchor:start">B</text><text class="t-p t-halo" x="305.41" y="20.8" style="text-anchor:start">C</text><text class="t-p t-halo" x="47.42" y="237.44" style="text-anchor:start">A′</text><text class="t-p t-halo" x="119.41" y="236.19" style="text-anchor:start">B′</text><text class="t-p t-halo" x="239.39" y="234.09" style="text-anchor:start">C′</text></svg><figcaption>La recta A′Y es paralela a r.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: C′D′ mide 12,4 mm y C′I′ mide 28,2 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: el centro de una perspectividad, un cuarto armónico y una proyectividad dada por tres pares. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Proyectividad</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Proyectividad.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>En una perspectividad entre dos rectas, ¿dónde se cortan las rectas que unen cada punto con su homólogo?</legend><label><input type="radio" name="p1" value="0"> <span>En el punto común de r y s</span></label><label><input type="radio" name="p1" value="1"> <span>En el centro V</span></label><label><input type="radio" name="p1" value="2"> <span>En el eje</span></label><p class="resp" hidden aria-live="polite"><b></b> Cada punto y su homólogo están alineados con el centro.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>¿Qué se conserva siempre al proyectar cuatro puntos alineados sobre otra recta?</legend><label><input type="radio" name="p2" value="0"> <span>Las distancias</span></label><label><input type="radio" name="p2" value="1"> <span>La razón simple</span></label><label><input type="radio" name="p2" value="2"> <span>La razón doble</span></label><p class="resp" hidden aria-live="polite"><b></b> Las distancias y la razón simple cambian, salvo en casos especiales.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Cuánto vale la razón doble de una cuaterna armónica?</legend><label><input type="radio" name="p3" value="0"> <span>−1</span></label><label><input type="radio" name="p3" value="1"> <span>0</span></label><label><input type="radio" name="p3" value="2"> <span>1</span></label><p class="resp" hidden aria-live="polite"><b></b> C y D dividen al segmento AB en la misma proporción, uno por dentro y otro por fuera.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>C es el punto medio de AB. ¿Dónde está su cuarto armónico D?</legend><label><input type="radio" name="p4" value="0"> <span>En el infinito</span></label><label><input type="radio" name="p4" value="1"> <span>En A</span></label><label><input type="radio" name="p4" value="2"> <span>En el punto medio de CB</span></label><p class="resp" hidden aria-live="polite"><b></b> Al construirlo, la recta MN sale paralela a AB.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>¿Cuántos pares de puntos homólogos definen una proyectividad entre dos rectas?</legend><label><input type="radio" name="p5" value="0"> <span>Uno</span></label><label><input type="radio" name="p5" value="1"> <span>Dos</span></label><label><input type="radio" name="p5" value="2"> <span>Tres</span></label><p class="resp" hidden aria-live="polite"><b></b> Con tres pares queda fijado el homólogo de cualquier otro punto.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Conoces el eje e, y los pares A y A′, B y B′. ¿Dónde se cortan AB′ y A′B?</legend><label><input type="radio" name="p6" value="0"> <span>En el eje</span></label><label><input type="radio" name="p6" value="1"> <span>En la recta r</span></label><label><input type="radio" name="p6" value="2"> <span>En la recta s</span></label><p class="resp" hidden aria-live="polite"><b></b> Pasa con cualquier par de puntos y sus homólogos. Por eso el eje sirve para hallar puntos nuevos.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="4-1-isometrias-homotecia.html"><small>Capítulo anterior</small>4.1 y 4.2. Isometrías y homotecia</a>
+  <a class="sig" href="4-4-homologia.html"><small>Siguiente capítulo</small>4.4. Homología plana</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
