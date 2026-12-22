@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3 Enlaces · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Enlaces de rectas y arcos: con radio conocido y con un punto de tangencia dado, con figura interactiva, ejercicio resuelto de una carretera y una glorieta, y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-05-tangencias-enlaces.html">Tema 5. Tangencias y enlaces</a></p>
+  <h1><span class="num-tema">Capítulo 5.3</span>Enlaces</h1>
+  <p class="lead">Enlazar es unir rectas y arcos de forma que se pase de uno a otro sin que se note. Es una aplicación directa de las tangencias.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#radio">Radio conocido</a><a href="#punto">Punto de tangencia dado</a><a href="#trazado">El trazado</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: radio conocido ===== -->
+<article class="sec art" id="radio">
+<h2>Con el radio conocido</h2>
+<p>Se busca el centro del arco con los mismos <a href="5-2-tangencias.html#radio">lugares geométricos</a> del capítulo anterior.</p>
+<h3>Dos rectas</h3>
+<ol class="steps">
+<li>Se traza una paralela a cada recta, por dentro del ángulo, a una distancia igual al radio.</li>
+<li>Donde se cortan está el centro, C.</li>
+<li>Desde C se trazan perpendiculares a las rectas. Los pies, T y U, son los puntos de enlace.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 309.352"  role="img" aria-label="Enlace de dos rectas con un arco de radio conocido"><line class="t-out" x1="136.31" y1="277.75" x2="381.8" y2="277.75"/><line class="t-out" x1="79.81" y1="183.71" x2="168.76" y2="16.4"/><line class="t-ref" x1="29.8" y1="277.75" x2="136.31" y2="277.75"/><line class="t-ref" x1="29.8" y1="277.75" x2="79.81" y2="183.71"/><line class="t-aux" x1="80.31" y1="213.75" x2="365.8" y2="213.75"/><line class="t-aux" x1="117.54" y1="249.07" x2="214.0" y2="67.64"/><line class="t-ref" x1="136.31" y1="213.75" x2="136.31" y2="277.75"/><line class="t-ref" x1="136.31" y1="213.75" x2="79.81" y2="183.71"/><path class="t-sol" d="M79.81 183.71 A64 64 0 0 0 136.31 277.75"/><circle class="t-pto" cx="136.31" cy="277.75" r="2.80"/><circle class="t-pto" cx="79.81" cy="183.71" r="2.80"/><circle class="t-tra" cx="136.31" cy="213.75" r="2.80"/><text class="t-p t-halo" x="388.6" y="282.15" style="text-anchor:start">r</text><text class="t-p t-halo" x="175.56" y="20.8" style="text-anchor:start">s</text><text class="t-p t-halo" x="129.51" y="297.35" style="text-anchor:start">T</text><text class="t-p t-halo" x="60.84" y="174.81" style="text-anchor:start">U</text><text class="t-p t-halo" x="145.07" y="234.84" style="text-anchor:start">C</text></svg><figcaption>Enlace de las rectas r y s. El arco empieza en T y termina en U.</figcaption></figure>
+<h3>Dos circunferencias</h3>
+<p>Hay dos formas habituales, y se pueden combinar en la misma pieza:</p>
+<ul class="rules">
+<li><b>Arco exterior a las dos</b><span>Se suman los radios. Con centros O y P se trazan arcos de radios r + R y r + R′. Se cortan en C.</span></li>
+<li><b>Arco que las encierra</b><span>Se restan. Los radios de los arcos auxiliares son r − R y r − R′. Se cortan en E.</span></li>
+</ul>
+<figure class="fig lam"><svg viewBox="0 0 432 283.875"  role="img" aria-label="Dos circunferencias enlazadas con dos arcos, uno exterior y otro que las encierra"><circle class="t-out" cx="112.0" cy="178.75" r="64"/><circle class="t-out" cx="344.0" cy="178.75" r="40"/><line class="t-ref" x1="247.45" y1="31.6" x2="112.0" y2="178.75"/><line class="t-ref" x1="247.45" y1="31.6" x2="344.0" y2="178.75"/><path class="t-sol" d="M155.34 131.66 A136 136 0 0 0 322.06 145.31"/><line class="t-aux" x1="210.21" y1="52.44" x2="72.72" y2="229.28"/><line class="t-aux" x1="210.21" y1="52.44" x2="373.09" y2="206.21"/><path class="t-sol" d="M72.72 229.28 A224 224 0 0 0 373.09 206.21"/><circle class="t-pto" cx="155.34" cy="131.66" r="2.80"/><circle class="t-pto" cx="322.06" cy="145.31" r="2.80"/><circle class="t-pto" cx="72.72" cy="229.28" r="2.80"/><circle class="t-pto" cx="373.09" cy="206.21" r="2.80"/><circle class="t-tra" cx="247.45" cy="31.6" r="2.80"/><circle class="t-tra" cx="210.21" cy="52.44" r="2.80"/><circle class="t-pto" cx="112.0" cy="178.75" r="2.80"/><circle class="t-pto" cx="344.0" cy="178.75" r="2.80"/><text class="t-p t-halo" x="240.65" y="20.8" style="text-anchor:start">C</text><text class="t-p t-halo" x="203.41" y="41.64" style="text-anchor:start">E</text><text class="t-p t-halo" x="93.04" y="169.86" style="text-anchor:start">O</text><text class="t-p t-halo" x="349.36" y="169.86" style="text-anchor:start">P</text></svg><figcaption>Arriba, un arco exterior de centro C. Abajo, uno de centro E que encierra a las dos. En este último hay que prolongar EO y EP hasta la circunferencia para hallar los puntos de enlace.</figcaption></figure>
+<p>Para enlazar una recta y una circunferencia se combinan los dos casos: una paralela a la recta y un arco concéntrico a la circunferencia.</p>
+</article>
+
+<!-- ===== 2. Teoría: punto dado, con figura interactiva ===== -->
+<article class="sec art" id="punto">
+<h2>Con un punto de tangencia dado</h2>
+<p>Ahora no se conoce el radio, pero sí el punto T en el que la recta empieza a curvarse. El arco tiene que terminar siendo tangente a una circunferencia de centro O y radio R.</p>
+<figure class="fig lam"><svg id="enl" viewBox="0 0 270 210" role="img" aria-label="Enlace de una recta con una circunferencia: al mover T y O cambia el arco">
+<path id="enl-r" class="t-out"/><path id="enl-x" class="t-ref"/><circle id="enl-o" class="t-out"/><path id="enl-l" class="t-ref"/><path id="enl-s" class="t-sol"/><circle id="enl-v" class="t-pto" r="2.4"/><circle id="enl-c" class="t-tra" r="2.6"/><circle id="enl-pt" class="t-pto" r="4"/><circle id="enl-po" class="t-pto" r="4"/>
+<text id="enl-vl" class="t-p t-halo">V</text><text id="enl-cl" class="t-p t-halo">C</text><text id="enl-ptl" class="t-p t-halo">T</text><text id="enl-pol" class="t-p t-halo">O</text>
+</svg><p class="lectura" id="enl-t" aria-live="polite"></p><figcaption>Mueve T por la recta y O por el plano. El arco sale siempre tangente a la recta en T, y V está en la línea que une los centros. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<ol class="steps">
+<li>El centro está en la perpendicular a la recta por T.</li>
+<li>Sobre esa perpendicular, al lado contrario de O, se lleva el radio R. Se obtiene G.</li>
+<li>C está a la misma distancia de G que de O, porque las dos valen r + R. Se traza la mediatriz de GO, que corta a la perpendicular en C.</li>
+<li>CO corta a la circunferencia en V, el otro punto de enlace.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 280.4"  role="img" aria-label="Enlace de una recta con una circunferencia a partir de un punto de tangencia dado"><line class="t-out" x1="38.0" y1="204" x2="150.0" y2="204"/><circle class="t-out" cx="334.0" cy="68" r="60"/><line class="t-ref" x1="150.0" y1="264" x2="150.0" y2="79.63"/><line class="t-ref" x1="150.0" y1="79.63" x2="334.0" y2="68"/><line class="t-ref" x1="150.0" y1="264" x2="334.0" y2="68"/><line class="t-aux" x1="262.41" y1="185.16" x2="129.59" y2="60.47"/><path class="t-sol" d="M150.0 204.0 A124.36734693877551 124.36734693877551 0 0 0 274.12 71.79"/><circle class="t-pto" cx="150.0" cy="264" r="2.80"/><circle class="t-pto" cx="274.12" cy="71.79" r="2.80"/><circle class="t-tra" cx="150.0" cy="79.63" r="2.80"/><circle class="t-pto" cx="150.0" cy="204" r="2.80"/><circle class="t-pto" cx="334.0" cy="68" r="2.80"/><text class="t-p t-halo" x="129.6" y="268.4" style="text-anchor:start">G</text><text class="t-p t-halo" x="255.16" y="62.89" style="text-anchor:start">V</text><text class="t-p t-halo" x="151.8" y="67.75" style="text-anchor:start">C</text><text class="t-p t-halo" x="155.36" y="221.69" style="text-anchor:start">T</text><text class="t-p t-halo" x="340.8" y="72.4" style="text-anchor:start">O</text></svg><figcaption>CG = CO. Al quitar R a las dos distancias quedan CT y CV, que son el radio del arco.</figcaption></figure>
+<p>Si G se lleva hacia el mismo lado que O sale otra solución, en la que una de las dos circunferencias queda dentro de la otra.</p>
+</article>
+
+<!-- ===== 3. Teoría: el trazado ===== -->
+<article class="sec art" id="trazado">
+<h2>El trazado</h2>
+<ul class="defs">
+<li>Antes de pasar a limpio se marcan todos los centros y todos los puntos de enlace.</li>
+<li>Se dibujan primero los arcos y después las rectas. Es más fácil ajustar una recta a un arco que al revés.</li>
+<li>Cada arco empieza y termina exactamente en sus puntos de enlace.</li>
+<li>Los puntos y las líneas auxiliares se dejan en trazo fino. En un examen son la justificación del dibujo.</li>
+</ul>
+</article>
+
+<!-- ===== 4. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Una carretera recta empieza a curvarse en T y se incorpora a una glorieta de centro O. El eje de la curva es tangente al eje de la carretera en T y al eje circular de la glorieta. Dibuja la curva con sus dos bordes.</p>
+<figure class="fig lam"><svg viewBox="0 0 460 292"  role="img" aria-label="Datos: la carretera, el punto T y la glorieta"><line class="t-aux" x1="8.0" y1="268" x2="272.0" y2="268"/><circle class="t-aux" cx="368.0" cy="92" r="68"/><circle class="t-out" cx="368.0" cy="92" r="84"/><circle class="t-out" cx="368.0" cy="92" r="52"/><line class="t-out" x1="8.0" y1="252" x2="136.0" y2="252"/><line class="t-out" x1="8.0" y1="284" x2="136.0" y2="284"/><circle class="t-pto" cx="136.0" cy="268" r="2.80"/><circle class="t-pto" cx="368.0" cy="92" r="2.80"/><text class="t-p t-halo" x="144.76" y="255.71" style="text-anchor:start">T</text><text class="t-p t-halo" x="374.8" y="96.4" style="text-anchor:start">O</text></svg><figcaption>Datos del ejercicio. Los ejes, a trazos. Los bordes, en línea continua.</figcaption></figure>
+<h3>El eje</h3>
+<ol class="steps">
+<li>Por T se traza la perpendicular al eje de la carretera. En ella estará el centro.</li>
+<li>Hacia abajo se lleva TG, igual al radio del eje circular.</li>
+<li>La mediatriz de GO corta a la perpendicular en C.</li>
+<li>CO corta al eje circular en V. Con centro en C se traza el arco de T a V.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 460 352.4"  role="img" aria-label="El eje del enlace"><line class="t-aux" x1="8.0" y1="268" x2="272.0" y2="268"/><circle class="t-aux" cx="368.0" cy="92" r="68"/><circle class="t-out" cx="368.0" cy="92" r="84"/><circle class="t-out" cx="368.0" cy="92" r="52"/><line class="t-out" x1="8.0" y1="252" x2="136.0" y2="252"/><line class="t-out" x1="8.0" y1="284" x2="136.0" y2="284"/><line class="t-ref" x1="136.0" y1="336" x2="136.0" y2="103.7"/><line class="t-ref" x1="136.0" y1="103.7" x2="368.0" y2="92"/><line class="t-ref" x1="136.0" y1="336" x2="368.0" y2="92"/><line class="t-aux" x1="272.29" y1="233.29" x2="115.71" y2="84.41"/><path class="t-sol" d="M136.0 268.0 A164.29508196721312 164.29508196721312 0 0 0 300.09 95.43"/><circle class="t-pto" cx="136.0" cy="336" r="2.80"/><circle class="t-pto" cx="300.09" cy="95.43" r="2.80"/><circle class="t-tra" cx="136.0" cy="103.7" r="2.80"/><circle class="t-pto" cx="136.0" cy="268" r="2.80"/><circle class="t-pto" cx="368.0" cy="92" r="2.80"/><text class="t-p t-halo" x="115.6" y="340.4" style="text-anchor:start">G</text><text class="t-p t-halo" x="137.8" y="91.82" style="text-anchor:start">C</text><text class="t-p t-halo" x="144.76" y="255.71" style="text-anchor:start">T</text><text class="t-p t-halo" x="374.8" y="96.4" style="text-anchor:start">O</text><text class="t-p t-halo" x="322.46" y="87.9" style="text-anchor:start">V</text></svg><figcaption>El eje de la curva, tangente en T y en V.</figcaption></figure>
+<h3>Los bordes</h3>
+<ol class="steps">
+<li>La anchura no cambia, así que los bordes son arcos con el mismo centro, C. Empiezan en la perpendicular por T, donde acaban los bordes rectos.</li>
+<li>El borde interior es tangente al borde exterior de la glorieta. El punto de tangencia, A, está en la recta CO.</li>
+<li>El borde exterior corta al de la glorieta en B, y ahí se termina.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 460 310.4"  role="img" aria-label="El enlace con sus dos bordes"><line class="t-aux" x1="8.0" y1="268" x2="136.0" y2="268"/><circle class="t-aux" cx="368.0" cy="92" r="68"/><circle class="t-out" cx="368.0" cy="92" r="84"/><circle class="t-out" cx="368.0" cy="92" r="52"/><line class="t-out" x1="8.0" y1="252" x2="136.0" y2="252"/><line class="t-out" x1="8.0" y1="284" x2="136.0" y2="284"/><line class="t-ref" x1="136.0" y1="296" x2="136.0" y2="103.7"/><line class="t-ref" x1="136.0" y1="103.7" x2="368.0" y2="92"/><path class="t-aux" d="M136.0 268.0 A164.29508196721312 164.29508196721312 0 0 0 300.09 95.43"/><path class="t-sol" d="M136.0 252.0 A148.29508196721312 148.29508196721312 0 0 0 284.11 96.23"/><path class="t-sol" d="M136.0 284.0 A180.29508196721312 180.29508196721312 0 0 0 309.6 152.38"/><circle class="t-pto" cx="300.09" cy="95.43" r="2.80"/><circle class="t-tra" cx="136.0" cy="103.7" r="2.80"/><circle class="t-pto" cx="309.6" cy="152.38" r="2.80"/><circle class="t-pto" cx="284.11" cy="96.23" r="2.80"/><circle class="t-pto" cx="136.0" cy="268" r="2.80"/><circle class="t-pto" cx="368.0" cy="92" r="2.80"/><text class="t-p t-halo" x="129.2" y="92.9" style="text-anchor:start">C</text><text class="t-p t-halo" x="309.74" y="184.21" style="text-anchor:start">B</text><text class="t-p t-halo" x="261.75" y="83.94" style="text-anchor:start">A</text><text class="t-p t-halo" x="374.8" y="96.4" style="text-anchor:start">O</text><text class="t-p t-halo" x="322.46" y="87.9" style="text-anchor:start">V</text><text class="t-p t-halo" x="129.6" y="302.4" style="text-anchor:end">T</text></svg><figcaption>La curva terminada.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: el radio del eje, CT, mide 41,1 mm, y CO, 58,1 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<p class="nota">En la PAU de Madrid de 2026, la pregunta 1.1 planteaba el enlace de una carretera con una rotonda. Puedes ver el <a href="https://www.uam.es/uam/media/doc/1606957507256/enunciado-y-soluciones-2026.pdf">examen y su solución oficial</a>.</p>
+</article>
+
+<!-- ===== 5. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: dos circunferencias, dos rectas, y una recta con una circunferencia desde un punto dado. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Enlaces</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Enlaces.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 6. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>¿Qué hace que un enlace entre dos líneas esté bien hecho?</legend><label><input type="radio" name="p1" value="0"> <span>Que se toquen en un punto</span></label><label><input type="radio" name="p1" value="1"> <span>Que sean tangentes en el punto de unión</span></label><label><input type="radio" name="p1" value="2"> <span>Que tengan el mismo grosor</span></label><p class="resp" hidden aria-live="polite"><b></b> Si se tocan sin ser tangentes se ve un pico.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Un arco enlaza con una recta en T. ¿Dónde está su centro?</legend><label><input type="radio" name="p2" value="0"> <span>En la recta</span></label><label><input type="radio" name="p2" value="1"> <span>En la perpendicular a la recta por T</span></label><label><input type="radio" name="p2" value="2"> <span>En la bisectriz de T</span></label><p class="resp" hidden aria-live="polite"><b></b> El radio en el punto de tangencia es perpendicular a la recta.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Quieres redondear con radio 10 la esquina de dos rectas. ¿Dónde está el centro del arco?</legend><label><input type="radio" name="p3" value="0"> <span>En el corte de dos paralelas a las rectas, a 10 mm</span></label><label><input type="radio" name="p3" value="1"> <span>En la esquina</span></label><label><input type="radio" name="p3" value="2"> <span>En cualquier punto de la bisectriz</span></label><p class="resp" hidden aria-live="polite"><b></b> Está a 10 mm de cada recta, por el lado interior del ángulo.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Dos circunferencias de radios 12 y 8 se enlazan con un arco de radio 30, exterior a las dos. ¿Con qué radios se busca el centro?</legend><label><input type="radio" name="p4" value="0"> <span>42 y 38 mm</span></label><label><input type="radio" name="p4" value="1"> <span>18 y 22 mm</span></label><label><input type="radio" name="p4" value="2"> <span>30 y 30 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> En las tangencias exteriores se suman: 30 + 12 y 30 + 8.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Las mismas circunferencias, ahora con un arco de radio 30 que las encierra. ¿Con qué radios?</legend><label><input type="radio" name="p5" value="0"> <span>42 y 38 mm</span></label><label><input type="radio" name="p5" value="1"> <span>18 y 22 mm</span></label><label><input type="radio" name="p5" value="2"> <span>12 y 8 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Ahora se restan: 30 − 12 y 30 − 8.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Has dibujado el eje de una curva de carretera con centro C. ¿Cómo son sus bordes?</legend><label><input type="radio" name="p6" value="0"> <span>Arcos con el mismo radio y otro centro</span></label><label><input type="radio" name="p6" value="1"> <span>Arcos con el mismo centro y otro radio</span></label><label><input type="radio" name="p6" value="2"> <span>Rectas paralelas al eje</span></label><p class="resp" hidden aria-live="polite"><b></b> La anchura es constante, así que los bordes son concéntricos con el eje.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="5-2-tangencias.html"><small>Capítulo anterior</small>5.2. Tangencias</a>
+  <a class="sig" href="8-1-punto-recta.html"><small>Siguiente capítulo publicado</small>8.1 y 8.2. El punto y la recta</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
