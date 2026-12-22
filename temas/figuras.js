@@ -460,4 +460,49 @@
     arrastrable(svg,$('sup-g'),'que inclina el plano α',function(q){gira(Math.atan2(T-I.z-q.y,Math.max(q.x-X-I.x,0)),.035);},function(dx,dy){gira(g-(dy-dx)*Math.PI/90*(dx?-1:1),.0174);});
     aviso(svg,'arrastra el punto rojo para inclinar el plano');
   })();
+
+  /* ---------- Poliedros regulares: se elige uno y se gira alrededor de un eje vertical ---------- */
+  (function(){
+    var svg=$('pol'); if(!svg) return;
+    var X=135, Y=184, L=72, g=2.7, cual=2, q2=Math.SQRT2;          /* centro de la planta, arista, giro y poliedro elegido */
+    /* corona de n vértices a distancia r del eje y cota z */
+    function corona(n,r,z){var v=[],i;for(i=0;i<n;i++)v.push([r*Math.cos(2*Math.PI*i/n),r*Math.sin(2*Math.PI*i/n),z]);return v;}
+    var P=[
+      {n:'Tetraedro',r:L/Math.sqrt(3),h:L*Math.sqrt(2/3),v:corona(3,L/Math.sqrt(3),0).concat([[0,0,L*Math.sqrt(2/3)]]),c:[[0,1,2],[0,1,3],[1,2,3],[2,0,3]]},
+      {n:'Cubo',r:L/q2,h:L,v:corona(4,L/q2,0).concat(corona(4,L/q2,L)),c:[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]},
+      {n:'Octaedro',r:L/q2,h:L*q2,v:corona(4,L/q2,L/q2).concat([[0,0,0],[0,0,L*q2]]),c:[[0,1,4],[1,2,4],[2,3,4],[3,0,4],[0,1,5],[1,2,5],[2,3,5],[3,0,5]]}
+    ];
+    function dibuja(){
+      var p=P[cual], co=Math.cos(g), se=Math.sin(g), A={}, k, ve='', oc='', re='';
+      var v=p.v.map(function(a){return [a[0]*co-a[1]*se,a[0]*se+a[1]*co,a[2]];});   /* x, alejamiento, cota */
+      /* una arista se ve si se ve alguna de sus dos caras; una cara se ve según hacia dónde mira */
+      p.c.forEach(function(c){
+        var a=v[c[0]], b=v[c[1]], d=v[c[2]], u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], w=[d[0]-a[0],d[1]-a[1],d[2]-a[2]];
+        var n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+        var s=n[0]*a[0]+n[1]*a[1]+n[2]*(a[2]-(cual===0?p.h/4:p.h/2))<0?-1:1;      /* que mire hacia fuera */
+        c.forEach(function(i,j){
+          var e=c[(j+1)%c.length], id=Math.min(i,e)+'-'+Math.max(i,e), t=A[id]||(A[id]={a:i,b:e,pl:false,al:false});
+          if(s*n[2]>1) t.pl=true;
+          if(s*n[1]>1) t.al=true;
+        });
+      });
+      for(k in A){
+        var a=v[A[k].a], b=v[A[k].b], pl=linea(X+a[0],Y+a[1],X+b[0],Y+b[1]), al=linea(X+a[0],T-a[2],X+b[0],T-b[2]);
+        if(A[k].pl) ve+=pl; else oc+=pl;
+        if(A[k].al) ve+=al; else oc+=al;
+      }
+      v.forEach(function(a){re+=linea(X+a[0],Y+a[1],X+a[0],T-a[2]);});
+      /* las aristas vistas se dibujan encima de las ocultas */
+      $('pol-r').setAttribute('d',re); $('pol-o').setAttribute('d',oc); $('pol-v').setAttribute('d',ve);
+      pos($('pol-g'),X+v[0][0],Y+v[0][1]); txt($('pol-l'),X+v[0][0]+(v[0][0]<0?-26:12),Y+v[0][1]+(v[0][1]>0?15:1));
+      $('pol-t').textContent=(p.n+' · Arista = '+dec(L/3)+' mm · Altura = '+dec(p.h/3)+' mm').replace(/ (=|mm)/g,'\u00a0$1').replace(/= /g,'=\u00a0');
+    }
+    dibuja();
+    var sigue=arrastrable(svg,$('pol-g'),'A₁',function(q){g=Math.atan2(q.y-Y,q.x-X);dibuja();},function(dx,dy){g+=(dx+dy)*Math.PI/60;dibuja();});
+    aviso(svg,'elige un poliedro y arrastra A₁ para girarlo');
+    var b=$('pol-b').querySelectorAll('button');
+    b.forEach(function(x,i){x.addEventListener('click',function(){
+      cual=i; b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false');}); dibuja(); sigue();
+    });});
+  })();
 })();
