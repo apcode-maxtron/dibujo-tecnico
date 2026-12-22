@@ -1232,4 +1232,35 @@
     dibuja();
     arrastrable(svg,$('eqt-d'),'C\u2032',function(m){mueve(m.x);},function(dx,dy){mueve(x+2*(dx||-dy));});
   })();
+
+  /* ---------- Puntos notables del triángulo y recta de Euler ---------- */
+  (function(){
+    var svg=$('pno'); if(!svg) return;
+    var E=2.4, A=[36,204], B=[228,204], C=[92,58];   /* unidades por mm y vértices */
+    pos($('pno-a'),A[0],A[1]); pos($('pno-b'),B[0],B[1]); txt($('pno-al'),A[0]-6,A[1]+20); txt($('pno-bl'),B[0]-4,B[1]+20);
+    function dibuja(){
+      var m=(A[0]+B[0])/2, y0=A[1], h=y0-C[1], w=m-A[0], x=C[0]-m;
+      var o=[m,y0-(x*x+h*h-w*w)/(2*h)], g=[(A[0]+B[0]+C[0])/3,(2*y0+C[1])/3], q=[C[0],y0-(w*w-x*x)/h];   /* circuncentro, baricentro y ortocentro */
+      var L=Math.hypot(q[0]-o[0],q[1]-o[1]), u=[(q[0]-o[0])/L,(q[1]-o[1])/L];
+      $('pno-n').setAttribute('d','M'+A.join(' ')+' L'+B.join(' ')+' L'+C.join(' ')+' Z');
+      $('pno-x').setAttribute('d',linea(m,Math.max(y0,o[1]),m,Math.min(o[1],y0)-14)+linea(C[0],C[1],m,y0)+linea(C[0],Math.min(C[1],q[1]),C[0],y0));
+      $('pno-e').setAttribute('d',linea(o[0]-5*u[0],o[1]-5*u[1],q[0]+5*u[0],q[1]+5*u[1]));
+      pos($('pno-c'),C[0],C[1]); var junto=Math.abs(q[1]-C[1])<26; txt($('pno-cl'),C[0]+((x<0)!==junto?-20:12),C[1]-6);   /* si H queda junto a C, los rótulos van a lados distintos */
+      var s=x<0?1:-1;
+      pos($('pno-o'),o[0],o[1]); txt($('pno-ol'),o[0]+(s>0?8:-19),o[1]+4);
+      pos($('pno-g'),g[0],g[1]); txt($('pno-gl'),g[0]+(s>0?4:-14),g[1]-9);
+      pos($('pno-h'),q[0],q[1]); txt($('pno-hl'),q[0]+(s>0?-19:8),q[1]+5);
+      var a=Math.hypot(g[0]-o[0],g[1]-o[1])/E;
+      $('pno-t').textContent='OG = '+dec(a)+' mm. GH = '+dec(2*a)+' mm';
+    }
+    function mueve(x,y){
+      var m=(A[0]+B[0])/2; x=lim(x,56,208); if(Math.abs(x-m)<22) x=x<m?m-22:m+22;   /* sin llegar al isósceles, donde las tres líneas coinciden */
+      C=[x,lim(y,40,126)]; dibuja();
+    }
+    dibuja();
+    arrastrable(svg,$('pno-c'),'C',function(p){mueve(p.x,p.y);},function(dx,dy){
+      var m=(A[0]+B[0])/2, x=C[0]+3*dx; if(Math.abs(x-m)<22&&dx) x=m+22*dx;
+      mueve(x,C[1]+3*dy);
+    });
+  })();
 })();
