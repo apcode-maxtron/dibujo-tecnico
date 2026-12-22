@@ -1067,4 +1067,40 @@
     function pf(v){p=lim(v,16,48); dibuja(); sp();}
     arrastrable(svg,$('par-f'),'F',function(m){pf((m.x-OX)/E);},function(dx,dy){pf(p+(dx||-dy));});
   })();
+
+  /* ---------- Homología: triángulo homólogo y rectas límite ---------- */
+  (function(){
+    var svg=$('hol'); if(!svg) return;
+    var OX=135, OY=134, E=2.36, H=50;       /* origen en el eje, unidades por mm y altura del centro O */
+    var l=34, a=[-18,6], b=[4,14], c=[20,5];  /* altura de la recta límite L y vértices, en mm */
+    function X(u){return OX+E*u;} function Y(v){return OY-E*v;}
+    function hom(p){var k=l/(l-p[1]); return [p[0]*k,H+(p[1]-H)*k];}
+    function tri(p,q,r){return 'M'+[p,q,r].map(function(z){return f(X(z[0]))+' '+f(Y(z[1]));}).join(' L')+' Z';}
+    function dibuja(){
+      var A=hom(a), B=hom(b), C=hom(c), x='';
+      $('hol-u').setAttribute('d',tri(a,b,c)); $('hol-h').setAttribute('d',tri(A,B,C));
+      $('hol-r').setAttribute('d',[A,B,C].map(function(z){return linea(OX,Y(H),X(z[0]),Y(z[1]));}).join(''));
+      [[a,b,A,B],[b,c,B,C],[a,c,A,C]].forEach(function(w){      /* prolonga cada lado y su homólogo hasta el eje */
+        if(Math.abs(w[0][1]-w[1][1])<.3) return;
+        var m=w[0][0]-w[0][1]*(w[1][0]-w[0][0])/(w[1][1]-w[0][1]); if(Math.abs(m)>50) return;
+        var p=w[0][1]<w[1][1]?w[0]:w[1], q=w[0][1]<w[1][1]?w[2]:w[3];
+        x+=linea(X(p[0]),Y(p[1]),X(m),OY)+linea(X(q[0]),Y(q[1]),X(m),OY);
+      });
+      $('hol-x').setAttribute('d',x);
+      $('hol-l').setAttribute('d',linea(8,Y(l),250,Y(l))+linea(8,Y(H-l),250,Y(H-l)));
+      txt($('hol-ll'),255,Y(l)+5); txt($('hol-ml'),253,Y(H-l)+5);
+      [['a',a,-17,-3],['b',b,-3,-9],['c',c,8,-3],['a2',A,-20,12],['b2',B,-3,20],['c2',C,8,12]].forEach(function(w){
+        pos($('hol-'+w[0]),X(w[1][0]),Y(w[1][1])); txt($('hol-'+w[0]+'l'),X(w[1][0])+w[2],Y(w[1][1])+w[3]);
+      });
+      $('hol-t').textContent='De O a L: '+dec(H-l)+' mm. De e a L\u2032: '+dec(H-l)+' mm';
+    }
+    dibuja();
+    var s2, s1=arrastrable(svg,$('hol-a'),'A',function(m){pa((m.x-OX)/E,(OY-m.y)/E);},function(dx,dy){pa(a[0]+dx,a[1]-dy);});
+    function pa(u,v){a=[lim(u,-24,-4),lim(v,3,14)]; dibuja(); s2();}
+    function pl(v){l=lim(v,30,43); dibuja();}
+    s2=arrastrable(svg,$('hol-a2'),'A\u2032',function(m){
+      var u=(m.x-OX)/E, v=(OY-m.y)/E-H, n=(u*a[0]+v*(a[1]-H))/(a[0]*a[0]+(a[1]-H)*(a[1]-H));   /* OA'/OA sobre la recta OA */
+      pl(n>1.02?n*a[1]/(n-1):43);
+    },function(dx,dy){pl(l-(dy||-dx)*.5);});
+  })();
 })();

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4 Homología · Dibujo técnico · CEFYPO</title>
+<meta name="description" content="Homología plana: centro, eje y rectas límite, figuras homólogas y transformación de un cuadrilátero en un cuadrado, con figura interactiva, ejercicio resuelto y lámina con solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="../cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#temario">Temario</a>
+      <a href="../geometria.html">Geometría</a>
+      <a href="../normalizado.html">Dibujo normalizado</a>
+      <a href="../examen.html">El examen</a>
+      <a href="../index.html#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-04-transformaciones-geometricas.html">Tema 4. Transformaciones geométricas e inversión</a></p>
+  <h1><span class="num-tema">Capítulo 4.4</span>Homología plana</h1>
+  <p class="lead">Relaciona dos figuras del mismo plano como si una fuera la perspectiva de la otra. Con ella se convierte un cuadrilátero en un cuadrado o una circunferencia en una cónica.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#elementos">Elementos</a><a href="#limite">Rectas límite</a><a href="#figuras">Figuras homólogas</a><a href="#angulos">Ángulos</a><a href="#circunferencia">Circunferencia</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Láminas</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+</section>
+
+<!-- ===== 1. Teoría: elementos, con figura interactiva ===== -->
+<article class="sec art" id="elementos">
+<h2>Elementos</h2>
+<p>Una homología tiene un <b>centro</b>, O, y un <b>eje</b>, e. Se cumplen siempre dos condiciones:</p>
+<ul class="rules">
+<li><b>Dos puntos homólogos están alineados con el centro</b><span>A, A′ y O están en una misma recta.</span></li>
+<li><b>Dos rectas homólogas se cortan en el eje</b><span>Los puntos del eje son dobles, es decir, coinciden con sus homólogos.</span></li>
+</ul>
+<figure class="fig lam"><svg id="hol" viewBox="0 0 270 240" role="img" aria-label="Homología de centro y eje fijos: al mover A o su homólogo cambian el triángulo homólogo y las rectas límite">
+<path id="hol-r" class="t-ref"/><path id="hol-x" class="t-aux"/><path id="hol-l" class="t-aux"/><path class="t-out" d="M8 134 H250"/><path id="hol-u" class="t-out"/><path id="hol-h" class="t-sol"/><circle class="t-pto" cx="135" cy="16" r="2.4"/><circle id="hol-b" class="t-pto" r="2.4"/><circle id="hol-c" class="t-pto" r="2.4"/><circle id="hol-b2" class="t-pto" r="2.4"/><circle id="hol-c2" class="t-pto" r="2.4"/><circle id="hol-a" class="t-pto" r="4"/><circle id="hol-a2" class="t-pto" r="4"/>
+<text class="t-p t-halo" x="143" y="16">O</text><text class="t-p t-halo" x="255" y="139">e</text><text id="hol-ll" class="t-p t-halo">L</text><text id="hol-ml" class="t-p t-halo">L′</text><text id="hol-al" class="t-p t-halo">A</text><text id="hol-bl" class="t-p t-halo">B</text><text id="hol-cl" class="t-p t-halo">C</text><text id="hol-a2l" class="t-p t-halo">A′</text><text id="hol-b2l" class="t-p t-halo">B′</text><text id="hol-c2l" class="t-p t-halo">C′</text>
+</svg><p class="lectura" id="hol-t" aria-live="polite"></p><figcaption>Mueve A o A′. Cada lado y su homólogo siguen cortándose en el eje, y las rectas límite, a trazos, están siempre a la misma distancia: L de O y L′ de e. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<p>Con el centro, el eje y un par de puntos homólogos, A y A′, la homología queda determinada. Para hallar el homólogo de otro punto B:</p>
+<ol class="steps">
+<li>Se une B con A y se prolonga hasta el eje. El punto de corte es doble.</li>
+<li>Se une ese punto con A′. Es la recta homóloga de AB.</li>
+<li>La recta OB la corta en B′.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 355.771"  role="img" aria-label="Dos triángulos homólogos, con el centro y el eje de la homología"><line class="t-out" x1="49.8" y1="231.6" x2="361.8" y2="231.6"/><line class="t-out" x1="121.8" y1="207.6" x2="177.8" y2="159.6"/><line class="t-out" x1="177.8" y1="159.6" x2="241.8" y2="203.6"/><line class="t-out" x1="241.8" y1="203.6" x2="121.8" y2="207.6"/><line class="t-ref" x1="209.8" y1="31.6" x2="101.49" y2="248.22"/><line class="t-ref" x1="209.8" y1="31.6" x2="136.66" y2="324.17"/><line class="t-ref" x1="209.8" y1="31.6" x2="250.76" y2="251.76"/><line class="t-sol" x1="101.49" y1="248.22" x2="136.66" y2="324.17"/><line class="t-sol" x1="136.66" y1="324.17" x2="250.76" y2="251.76"/><line class="t-sol" x1="250.76" y1="251.76" x2="101.49" y2="248.22"/><line class="t-aux" x1="121.8" y1="207.6" x2="93.8" y2="231.6"/><line class="t-aux" x1="101.49" y1="248.22" x2="93.8" y2="231.6"/><line class="t-aux" x1="241.8" y1="203.6" x2="282.53" y2="231.6"/><line class="t-aux" x1="250.76" y1="251.76" x2="282.53" y2="231.6"/><circle class="t-pto" cx="121.8" cy="207.6" r="2.80"/><circle class="t-pto" cx="177.8" cy="159.6" r="2.80"/><circle class="t-pto" cx="241.8" cy="203.6" r="2.80"/><circle class="t-pto" cx="101.49" cy="248.22" r="2.80"/><circle class="t-pto" cx="136.66" cy="324.17" r="2.80"/><circle class="t-pto" cx="250.76" cy="251.76" r="2.80"/><circle class="t-pto" cx="93.8" cy="231.6" r="2.80"/><circle class="t-pto" cx="282.53" cy="231.6" r="2.80"/><circle class="t-pto" cx="209.8" cy="31.6" r="2.80"/><text class="t-p t-halo" x="368.6" y="236.0" style="text-anchor:start">e</text><text class="t-p t-halo" x="102.84" y="198.71" style="text-anchor:start">A</text><text class="t-p t-halo" x="190.05" y="152.2" style="text-anchor:start">B</text><text class="t-p t-halo" x="247.16" y="194.71" style="text-anchor:start">C</text><text class="t-p t-halo" x="71.0" y="257.48" style="text-anchor:start">A′</text><text class="t-p t-halo" x="126.26" y="343.77" style="text-anchor:start">B′</text><text class="t-p t-halo" x="250.76" y="272.44" style="text-anchor:start">C′</text><text class="t-p t-halo" x="203.0" y="20.8" style="text-anchor:start">O</text></svg><figcaption>Cada lado y su homólogo, prolongados, se cortan en el eje.</figcaption></figure>
+</article>
+
+<!-- ===== 2. Teoría: rectas límite ===== -->
+<article class="sec art" id="limite">
+<h2>Rectas límite</h2>
+<p>Hay puntos cuyo homólogo está en el infinito. Todos están en una recta paralela al eje, la <b>recta límite</b> L. En la figura homóloga hay otra, L′, que contiene los homólogos de los puntos del infinito.</p>
+<p>Para hallarlas con O, e y el par A, A′:</p>
+<ol class="steps">
+<li>Por A se traza una recta r cualquiera, que corta al eje en M. Su homóloga r′ pasa por M y por A′.</li>
+<li>Por O se traza una paralela a r′. Corta a r en J, un punto de L.</li>
+<li>Por O se traza una paralela a r. Corta a r′ en K′, un punto de L′.</li>
+<li>L y L′ son las paralelas al eje por J y por K′.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 348"  role="img" aria-label="Construcción de las rectas límite"><line class="t-out" x1="46.2" y1="223.6" x2="358.2" y2="223.6"/><line class="t-sol" x1="46.2" y1="103.6" x2="358.2" y2="103.6"/><line class="t-sol" x1="46.2" y1="151.6" x2="358.2" y2="151.6"/><line class="t-out" x1="162.83" y1="223.6" x2="301.78" y2="103.6"/><line class="t-out" x1="83.25" y1="151.6" x2="282.2" y2="331.6"/><line class="t-aux" x1="222.2" y1="31.6" x2="301.78" y2="103.6"/><line class="t-aux" x1="222.2" y1="31.6" x2="83.25" y2="151.6"/><line class="t-ref" x1="222.2" y1="31.6" x2="282.2" y2="331.6"/><circle class="t-pto" cx="222.2" cy="31.6" r="2.80"/><circle class="t-tra" cx="301.78" cy="103.6" r="2.80"/><circle class="t-tra" cx="83.25" cy="151.6" r="2.80"/><circle class="t-pto" cx="162.83" cy="223.6" r="2.80"/><circle class="t-pto" cx="246.2" cy="151.6" r="2.80"/><circle class="t-pto" cx="282.2" cy="331.6" r="2.80"/><text class="t-p t-halo" x="365.0" y="228.0" style="text-anchor:start">e</text><text class="t-p t-halo" x="215.4" y="20.8" style="text-anchor:start">O</text><text class="t-p t-halo" x="365.0" y="108.0" style="text-anchor:start">L</text><text class="t-p t-halo" x="365.0" y="156.0" style="text-anchor:start">L′</text><text class="t-p t-halo" x="303.58" y="91.72" style="text-anchor:start">J</text><text class="t-p t-halo" x="62.45" y="139.72" style="text-anchor:start">K′</text><text class="t-p t-halo" x="143.23" y="244.28" style="text-anchor:start">M</text><text class="t-p t-halo" x="220.45" y="135.92" style="text-anchor:start">A</text><text class="t-p t-halo" x="289.0" y="336.0" style="text-anchor:start">A′</text></svg><figcaption>La distancia de O a L es igual a la de e a L′.</figcaption></figure>
+<p>Esa igualdad permite dibujar una de las dos rectas límite en cuanto se conoce la otra. Se lleva en sentidos opuestos: si L está por debajo de O, L′ está por encima del eje.</p>
+</article>
+
+<!-- ===== 3. Teoría: figuras homólogas con la recta límite ===== -->
+<article class="sec art" id="figuras">
+<h2>Figuras homólogas con la recta límite</h2>
+<p>En muchos ejercicios los datos son el centro, el eje y L. Entonces no hace falta ningún par de puntos:</p>
+<ol class="steps">
+<li>El lado AB se prolonga hasta cortar al eje en M y a L en J.</li>
+<li>El lado homólogo pasa por M y es paralelo a OJ, porque el homólogo de J está en el infinito en esa dirección.</li>
+<li>OA y OB lo cortan en A′ y B′.</li>
+<li>Los demás vértices se hallan igual, o a partir de A′ y B′ como en el primer apartado.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 330.892"  role="img" aria-label="Triángulo homólogo con la recta límite"><line class="t-out" x1="61.8" y1="215.6" x2="349.8" y2="215.6"/><line class="t-out" x1="61.8" y1="95.6" x2="349.8" y2="95.6"/><line class="t-out" x1="125.8" y1="191.6" x2="181.8" y2="147.6"/><line class="t-out" x1="181.8" y1="147.6" x2="253.8" y2="183.6"/><line class="t-out" x1="253.8" y1="183.6" x2="125.8" y2="191.6"/><line class="t-ref" x1="189.8" y1="31.6" x2="109.8" y2="231.6"/><line class="t-ref" x1="189.8" y1="31.6" x2="171.34" y2="299.29"/><line class="t-ref" x1="189.8" y1="31.6" x2="277.07" y2="238.87"/><line class="t-sol" x1="109.8" y1="231.6" x2="171.34" y2="299.29"/><line class="t-sol" x1="171.34" y1="299.29" x2="277.07" y2="238.87"/><line class="t-sol" x1="277.07" y1="238.87" x2="109.8" y2="231.6"/><line class="t-aux" x1="125.8" y1="191.6" x2="95.25" y2="215.6"/><line class="t-aux" x1="109.8" y1="231.6" x2="95.25" y2="215.6"/><line class="t-aux" x1="253.8" y1="183.6" x2="317.8" y2="215.6"/><line class="t-aux" x1="277.07" y1="238.87" x2="317.8" y2="215.6"/><line class="t-aux" x1="181.8" y1="147.6" x2="247.98" y2="95.6"/><line class="t-aux" x1="189.8" y1="31.6" x2="247.98" y2="95.6"/><circle class="t-pto" cx="125.8" cy="191.6" r="2.80"/><circle class="t-pto" cx="181.8" cy="147.6" r="2.80"/><circle class="t-pto" cx="253.8" cy="183.6" r="2.80"/><circle class="t-pto" cx="109.8" cy="231.6" r="2.80"/><circle class="t-pto" cx="171.34" cy="299.29" r="2.80"/><circle class="t-pto" cx="277.07" cy="238.87" r="2.80"/><circle class="t-pto" cx="95.25" cy="215.6" r="2.80"/><circle class="t-pto" cx="317.8" cy="215.6" r="2.80"/><circle class="t-tra" cx="247.98" cy="95.6" r="2.80"/><circle class="t-pto" cx="189.8" cy="31.6" r="2.80"/><text class="t-p t-halo" x="356.6" y="220.0" style="text-anchor:start">e</text><text class="t-p t-halo" x="356.6" y="100.0" style="text-anchor:start">L</text><text class="t-p t-halo" x="106.84" y="182.71" style="text-anchor:start">A</text><text class="t-p t-halo" x="160.1" y="142.6" style="text-anchor:start">B</text><text class="t-p t-halo" x="259.16" y="174.71" style="text-anchor:start">C</text><text class="t-p t-halo" x="84.69" y="249.29" style="text-anchor:start">A′</text><text class="t-p t-halo" x="160.94" y="318.89" style="text-anchor:start">B′</text><text class="t-p t-halo" x="277.07" y="259.55" style="text-anchor:start">C′</text><text class="t-p t-halo" x="75.65" y="203.72" style="text-anchor:start">M</text><text class="t-p t-halo" x="249.78" y="83.72" style="text-anchor:start">J</text><text class="t-p t-halo" x="183.0" y="20.8" style="text-anchor:start">O</text></svg><figcaption>MA′ es paralela a OJ.</figcaption></figure>
+<p>Si dos rectas se cortan en un punto de L, sus homólogas son paralelas. Si un lado es paralelo al eje, su homólogo también lo es.</p>
+</article>
+
+<!-- ===== 4. Teoría: ángulos ===== -->
+<article class="sec art" id="angulos">
+<h2>Ángulos de la figura homóloga</h2>
+<p>Dos rectas cortan a L en J y en K. Sus homólogas son paralelas a OJ y a OK, así que forman un ángulo igual a JOK. Con esto se puede elegir el centro para que la figura homóloga tenga la forma que interesa:</p>
+<ul class="rules">
+<li><b>Un paralelogramo</b><span>L es la recta que une los puntos de corte de los lados opuestos del cuadrilátero.</span></li>
+<li><b>Un rectángulo</b><span>Además, O está en la circunferencia de diámetro JK, desde la que ese segmento se ve bajo 90°.</span></li>
+<li><b>Un cuadrado</b><span>También las diagonales son perpendiculares. Si cortan a L en M y N, O está además en la circunferencia de diámetro MN.</span></li>
+</ul>
+<p>Para otro ángulo se usa el <a href="1-3-arco-capaz.html">arco capaz</a> en lugar de la circunferencia.</p>
+</article>
+
+<!-- ===== 5. Teoría: circunferencia ===== -->
+<article class="sec art" id="circunferencia">
+<h2>Homóloga de una circunferencia</h2>
+<p>Es una <a href="tema-07-curvas-conicas.html">cónica</a>. Cuál, depende de la posición de la recta límite L:</p>
+<ul class="defs">
+<li><b>Exterior</b>, como L₁: ningún punto va al infinito y sale una curva cerrada, una elipse. En algún caso particular es otra circunferencia.</li>
+<li><b>Tangente</b>, como L₂: un punto va al infinito y sale una parábola.</li>
+<li><b>Secante</b>, como L₃: van dos y sale una hipérbola.</li>
+</ul>
+<figure class="fig lam"><svg viewBox="0 0 432 168.4"  role="img" aria-label="Tres posiciones de la recta límite respecto a una circunferencia"><circle class="t-out" cx="202.2" cy="104.4" r="56"/><line class="t-sol" x1="98.2" y1="16.4" x2="306.2" y2="16.4"/><line class="t-sol" x1="98.2" y1="48.4" x2="306.2" y2="48.4"/><line class="t-sol" x1="98.2" y1="88.4" x2="306.2" y2="88.4"/><circle class="t-pto" cx="202.2" cy="104.4" r="2.80"/><text class="t-p t-halo" x="313.0" y="20.8" style="text-anchor:start">L₁</text><text class="t-p t-halo" x="313.0" y="52.8" style="text-anchor:start">L₂</text><text class="t-p t-halo" x="313.0" y="92.8" style="text-anchor:start">L₃</text><text class="t-p t-halo" x="209.0" y="108.8" style="text-anchor:start">C</text></svg><figcaption>Antes de empezar a dibujar conviene mirar esto, porque dice qué curva hay que esperar.</figcaption></figure>
+</article>
+
+<!-- ===== 6. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Halla el centro y la recta límite de la homología de eje e que transforma el cuadrilátero ABCD en un cuadrado, y dibuja el cuadrado.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 169.114"  role="img" aria-label="Datos: el cuadrilátero y el eje"><line class="t-out" x1="21.8" y1="152.71" x2="389.8" y2="152.71"/><line class="t-out" x1="193.16" y1="31.6" x2="223.01" y2="41.65"/><line class="t-out" x1="223.01" y1="41.65" x2="221.88" y2="102.55"/><line class="t-out" x1="221.88" y1="102.55" x2="168.95" y2="62.22"/><line class="t-out" x1="168.95" y1="62.22" x2="193.16" y2="31.6"/><circle class="t-pto" cx="193.16" cy="31.6" r="2.80"/><circle class="t-pto" cx="223.01" cy="41.65" r="2.80"/><circle class="t-pto" cx="221.88" cy="102.55" r="2.80"/><circle class="t-pto" cx="168.95" cy="62.22" r="2.80"/><text class="t-p t-halo" x="396.6" y="157.11" style="text-anchor:start">e</text><text class="t-p t-halo" x="186.36" y="20.8" style="text-anchor:start">A</text><text class="t-p t-halo" x="229.81" y="46.05" style="text-anchor:start">B</text><text class="t-p t-halo" x="228.68" y="106.95" style="text-anchor:start">C</text><text class="t-p t-halo" x="148.55" y="66.62" style="text-anchor:start">D</text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>La recta límite y el centro</h3>
+<ol class="steps">
+<li>AB y DC se cortan en J. BC y AD se cortan en K. La recta JK es L, paralela al eje.</li>
+<li>Las diagonales AC y BD cortan a L en M y en N.</li>
+<li>Se trazan las semicircunferencias de diámetros JK y MN. Se cortan en O.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 272.4"  role="img" aria-label="Recta límite y centro de la homología"><line class="t-out" x1="21.8" y1="256.0" x2="389.8" y2="256.0"/><line class="t-out" x1="193.16" y1="134.89" x2="223.01" y2="144.94"/><line class="t-out" x1="223.01" y1="144.94" x2="221.88" y2="205.83"/><line class="t-out" x1="221.88" y1="205.83" x2="168.95" y2="165.5"/><line class="t-out" x1="168.95" y1="165.5" x2="193.16" y2="134.89"/><line class="t-sol" x1="21.8" y1="96.0" x2="389.8" y2="96.0"/><line class="t-ref" x1="193.16" y1="134.89" x2="77.71" y2="96.0"/><line class="t-ref" x1="168.95" y1="165.5" x2="77.71" y2="96.0"/><line class="t-ref" x1="223.01" y1="144.94" x2="223.91" y2="96.0"/><line class="t-ref" x1="193.16" y1="134.89" x2="223.91" y2="96.0"/><line class="t-aux" x1="221.88" y1="205.83" x2="177.42" y2="96.0"/><line class="t-aux" x1="168.95" y1="165.5" x2="351.66" y2="96.0"/><path class="t-aux" d="M223.91 96.0 A73.10280820260752 73.10280820260752 0 0 0 77.71 96.0"/><path class="t-aux" d="M351.66 96.0 A87.12053430418314 87.12053430418314 0 0 0 177.42 96.0"/><circle class="t-pto" cx="193.16" cy="134.89" r="2.80"/><circle class="t-pto" cx="223.01" cy="144.94" r="2.80"/><circle class="t-pto" cx="221.88" cy="205.83" r="2.80"/><circle class="t-pto" cx="168.95" cy="165.5" r="2.80"/><circle class="t-tra" cx="77.71" cy="96.0" r="2.80"/><circle class="t-tra" cx="223.91" cy="96.0" r="2.80"/><circle class="t-pto" cx="177.42" cy="96.0" r="2.80"/><circle class="t-pto" cx="351.66" cy="96.0" r="2.80"/><circle class="t-tra" cx="197.8" cy="40.0" r="2.80"/><text class="t-p t-halo" x="396.6" y="260.4" style="text-anchor:start">e</text><text class="t-p t-halo" x="160.47" y="146.64" style="text-anchor:start">A</text><text class="t-p t-halo" x="228.37" y="162.63" style="text-anchor:start">B</text><text class="t-p t-halo" x="228.68" y="210.23" style="text-anchor:start">C</text><text class="t-p t-halo" x="149.98" y="183.2" style="text-anchor:start">D</text><text class="t-p t-halo" x="396.6" y="100.4" style="text-anchor:start">L</text><text class="t-p t-halo" x="62.31" y="116.68" style="text-anchor:start">J</text><text class="t-p t-halo" x="232.67" y="83.71" style="text-anchor:start">K</text><text class="t-p t-halo" x="150.28" y="83.71" style="text-anchor:start">M</text><text class="t-p t-halo" x="344.86" y="119.2" style="text-anchor:start">N</text><text class="t-p t-halo" x="191.0" y="20.8" style="text-anchor:start">O</text></svg><figcaption>Desde O, los segmentos JK y MN se ven bajo un ángulo de 90°. Hay otra solución, simétrica respecto a L.</figcaption></figure>
+<h3>El cuadrado</h3>
+<ol class="steps">
+<li>AD, BC y DC se prolongan hasta el eje. AB lo corta fuera del dibujo, pero no hace falta.</li>
+<li>Por el corte de DC se traza una paralela a OJ, y por los de BC y AD, paralelas a OK. Se cortan en C′ y D′.</li>
+<li>La recta OA corta a la homóloga de AD en A′.</li>
+<li>Por A′ se traza una paralela a OJ, que completa el cuadrado en B′. Para comprobarlo, OB tiene que pasar por B′.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 453.62"  role="img" aria-label="El cuadrado homólogo"><line class="t-out" x1="21.8" y1="247.6" x2="389.8" y2="247.6"/><line class="t-out" x1="193.16" y1="126.49" x2="223.01" y2="136.54"/><line class="t-out" x1="223.01" y1="136.54" x2="221.88" y2="197.43"/><line class="t-out" x1="221.88" y1="197.43" x2="168.95" y2="157.1"/><line class="t-out" x1="168.95" y1="157.1" x2="193.16" y2="126.49"/><line class="t-out" x1="21.8" y1="87.6" x2="389.8" y2="87.6"/><line class="t-ref" x1="193.16" y1="126.49" x2="77.71" y2="87.6"/><line class="t-ref" x1="168.95" y1="157.1" x2="77.71" y2="87.6"/><line class="t-ref" x1="223.01" y1="136.54" x2="223.91" y2="87.6"/><line class="t-ref" x1="193.16" y1="126.49" x2="223.91" y2="87.6"/><line class="t-aux" x1="197.8" y1="31.6" x2="77.71" y2="87.6"/><line class="t-aux" x1="197.8" y1="31.6" x2="223.91" y2="87.6"/><line class="t-sol" x1="178.71" y1="422.02" x2="280.22" y2="374.69"/><line class="t-sol" x1="280.22" y1="374.69" x2="232.89" y2="273.18"/><line class="t-sol" x1="232.89" y1="273.18" x2="131.38" y2="320.51"/><line class="t-sol" x1="131.38" y1="320.51" x2="178.71" y2="422.02"/><line class="t-ref" x1="221.88" y1="197.43" x2="220.96" y2="247.6"/><line class="t-ref" x1="232.89" y1="273.18" x2="220.96" y2="247.6"/><line class="t-ref" x1="221.88" y1="197.43" x2="287.74" y2="247.6"/><line class="t-ref" x1="232.89" y1="273.18" x2="287.74" y2="247.6"/><line class="t-ref" x1="168.95" y1="157.1" x2="97.38" y2="247.6"/><line class="t-ref" x1="131.38" y1="320.51" x2="97.38" y2="247.6"/><line class="t-ref" x1="197.8" y1="31.6" x2="178.71" y2="422.02"/><circle class="t-pto" cx="193.16" cy="126.49" r="2.80"/><circle class="t-pto" cx="223.01" cy="136.54" r="2.80"/><circle class="t-pto" cx="221.88" cy="197.43" r="2.80"/><circle class="t-pto" cx="168.95" cy="157.1" r="2.80"/><circle class="t-tra" cx="77.71" cy="87.6" r="2.80"/><circle class="t-tra" cx="223.91" cy="87.6" r="2.80"/><circle class="t-pto" cx="178.71" cy="422.02" r="2.80"/><circle class="t-pto" cx="280.22" cy="374.69" r="2.80"/><circle class="t-pto" cx="232.89" cy="273.18" r="2.80"/><circle class="t-pto" cx="131.38" cy="320.51" r="2.80"/><circle class="t-pto" cx="220.96" cy="247.6" r="2.80"/><circle class="t-pto" cx="287.74" cy="247.6" r="2.80"/><circle class="t-pto" cx="97.38" cy="247.6" r="2.80"/><circle class="t-tra" cx="197.8" cy="31.6" r="2.80"/><text class="t-p t-halo" x="396.6" y="252.0" style="text-anchor:start">e</text><text class="t-p t-halo" x="199.76" y="155.48" style="text-anchor:start">A</text><text class="t-p t-halo" x="229.81" y="140.94" style="text-anchor:start">B</text><text class="t-p t-halo" x="229.98" y="192.43" style="text-anchor:start">C</text><text class="t-p t-halo" x="162.15" y="189.9" style="text-anchor:start">D</text><text class="t-p t-halo" x="396.6" y="92.0" style="text-anchor:start">L</text><text class="t-p t-halo" x="70.91" y="73.2" style="text-anchor:start">J</text><text class="t-p t-halo" x="232.67" y="75.31" style="text-anchor:start">K</text><text class="t-p t-halo" x="168.31" y="441.62" style="text-anchor:start">A′</text><text class="t-p t-halo" x="287.02" y="379.09" style="text-anchor:start">B′</text><text class="t-p t-halo" x="251.85" y="284.93" style="text-anchor:start">C′</text><text class="t-p t-halo" x="100.89" y="329.78" style="text-anchor:start">D′</text><text class="t-p t-halo" x="191.0" y="20.8" style="text-anchor:start">O</text></svg><figcaption>Los lados del cuadrado son paralelos a OJ y a OK.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: O está a 14,0 mm de L, y el lado del cuadrado mide 28,0 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+</article>
+
+<!-- ===== 7. Láminas ===== -->
+<section class="sec" id="lamina">
+<h2>Láminas para practicar</h2>
+<p>Empieza por la primera, que tiene la solución en la segunda hoja. La otra es la colección completa del tema.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Homología, primeros ejercicios</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Homologia-basica.pdf" download>Descargar lámina</a></div></article>
+<article class="card"><span class="meta">PDF · 28 páginas · 2,1 MB</span><h3>Homología plana</h3><p>18 ejercicios del capítulo y 13 exámenes de acceso (PAU) de Extremadura (2008–2019).</p><div><a class="btn" href="../Homologia.pdf" download>Descargar láminas</a></div></article></div>
+</section>
+
+<!-- ===== 8. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="1"><legend>¿Dónde se cortan una recta y su homóloga?</legend><label><input type="radio" name="p1" value="0"> <span>En el centro</span></label><label><input type="radio" name="p1" value="1"> <span>En el eje</span></label><label><input type="radio" name="p1" value="2"> <span>En la recta límite</span></label><p class="resp" hidden aria-live="polite"><b></b> Los puntos del eje son dobles: coinciden con sus homólogos.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Un punto está en la recta límite L. ¿Dónde está su homólogo?</legend><label><input type="radio" name="p2" value="0"> <span>En el infinito</span></label><label><input type="radio" name="p2" value="1"> <span>En el eje</span></label><label><input type="radio" name="p2" value="2"> <span>En L′</span></label><p class="resp" hidden aria-live="polite"><b></b> Por eso las rectas que se cortan en un punto de L se transforman en paralelas.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>El centro O está a 60 mm del eje y L está a 15 mm de O, entre O y el eje. ¿A qué distancia del eje está L′?</legend><label><input type="radio" name="p3" value="0"> <span>45 mm</span></label><label><input type="radio" name="p3" value="1"> <span>60 mm</span></label><label><input type="radio" name="p3" value="2"> <span>15 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> La distancia de O a L es igual a la del eje a L′, en este caso del lado del centro.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>La recta r corta a L en J y al eje en M. ¿Cómo es su homóloga?</legend><label><input type="radio" name="p4" value="0"> <span>Pasa por J y es paralela a OM</span></label><label><input type="radio" name="p4" value="1"> <span>Pasa por M y es paralela a OJ</span></label><label><input type="radio" name="p4" value="2"> <span>Pasa por O y por M</span></label><p class="resp" hidden aria-live="polite"><b></b> M es doble, y J tiene su homólogo en el infinito, en la dirección OJ.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Quieres transformar un cuadrilátero en un paralelogramo. ¿Cuál es L?</legend><label><input type="radio" name="p5" value="0"> <span>La recta que une los cortes de los lados opuestos</span></label><label><input type="radio" name="p5" value="1"> <span>Una diagonal</span></label><label><input type="radio" name="p5" value="2"> <span>Cualquier recta paralela al eje</span></label><p class="resp" hidden aria-live="polite"><b></b> Así los dos lados de cada pareja se cortan en L y pasan a ser paralelos.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>La recta límite L es tangente a una circunferencia. ¿Qué curva es su homóloga?</legend><label><input type="radio" name="p6" value="0"> <span>Una elipse</span></label><label><input type="radio" name="p6" value="1"> <span>Una hipérbola</span></label><label><input type="radio" name="p6" value="2"> <span>Una parábola</span></label><p class="resp" hidden aria-live="polite"><b></b> Tiene un solo punto con el homólogo en el infinito.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
+<script src="figuras.js"></script>
+
+<nav class="pasa" aria-label="Otros capítulos">
+  <a class="ant" href="1-4-circunferencia.html"><small>Capítulo anterior publicado</small>1.4. La circunferencia</a>
+  <a class="sig" href="4-5-afinidad.html"><small>Capítulo siguiente</small>4.5. Afinidad plana</a>
+</nav>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="../index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
