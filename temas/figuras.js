@@ -536,4 +536,37 @@
     arrastrable(svg,$('axo-x'),'X',function(q){if(q.x<OX)ponX(ang(q));},function(dx,dy){ponX(b+(dx+dy>0?1:-1));});
     arrastrable(svg,$('axo-y'),'Y',function(q){if(q.x>OX)ponY(ang(q));},function(dx,dy){ponY(a+(dy-dx>0?1:-1));});
   })();
+
+  /* ---------- Axonometría: intersección de recta y plano ---------- */
+  (function(){
+    var svg=$('axi'); if(!svg) return;
+    var OX=135, OY=124, E=2.8, K=Math.sqrt(3)/2;                   /* origen y unidades del dibujo por milímetro */
+    var P={a:38,b:42,c:34}, MIN={a:26,b:26,c:24}, MAX={a:46,b:46,c:38};   /* cortes de α con los ejes, en mm, y sus límites */
+    var H=[16,44,0], V=[14,0,10];                                  /* la recta r: H en XOY y V en XOZ */
+    function q(p){return [OX+E*K*(p[1]-p[0]),OY-E*(p[2]-(p[0]+p[1])/2)];}
+    function l(m,n){m=q(m);n=q(n);return linea(m[0],m[1],n[0],n[1]);}
+    function en(p){return p[0]/P.a+p[1]/P.b+p[2]/P.c;}             /* 1 si p está en α */
+    function entre(m,n){var u=en(m),w=en(n),t=(1-u)/(w-u);return m.map(function(v,i){return v+t*(n[i]-v);});}
+    function pon(id,p,dx,dy){var s=q(p);pos($('axi-'+id),s[0],s[1]);if(dx!==undefined)txt($('axi-'+id+'l'),s[0]+dx,s[1]+dy);}
+    function dibuja(){
+      var O=[0,0,0], A=[P.a,0,0], B=[0,P.b,0], C=[0,0,P.c], V1=[V[0],0,0];
+      var M=entre(H,V1), N=[V[0],0,P.c*(1-V[0]/P.a)], I=entre(H,V);
+      $('axi-e').setAttribute('d',l(O,[50,0,0])+l(O,[0,50,0])+l(O,[0,0,42]));
+      $('axi-p').setAttribute('d',l(A,B)+l(B,C)+l(C,A));
+      $('axi-f').setAttribute('d',l(H,V1)+l(V1,N));
+      $('axi-s').setAttribute('d',l(M,N));
+      $('axi-o').setAttribute('d',l(I,V)); $('axi-v').setAttribute('d',l(H,I));
+      pon('m',M); pon('n',N); pon('h',H); pon('w',V); pon('i',I,8,-3);
+      pon('a',A,-10,-10); pon('b',B,2,-10); pon('c',C,10,2);
+      var r=q([H[0]+.1*(V[0]-H[0]),H[1]*.9,V[2]*.1]), s=q(M.map(function(v,i){return .55*v+.45*I[i];})); txt($('axi-rl'),r[0]+8,r[1]-2); txt($('axi-sl'),s[0]-13,s[1]+6);
+      $('axi-t').textContent='I: '+['x','y','z'].map(function(n,i){return n+'\u00a0=\u00a0'+dec(I[i])+'\u00a0mm';}).join(' · ');
+    }
+    dibuja();
+    /* cada punto se mueve por su eje: u es la dirección del eje en el dibujo */
+    [['a','A',-K,.5],['b','B',K,.5],['c','C',0,-1]].forEach(function(e){
+      function pone(v){P[e[0]]=lim(v,MIN[e[0]],MAX[e[0]]);dibuja();}
+      arrastrable(svg,$('axi-'+e[0]),e[1],function(q){pone(((q.x-OX)*e[2]+(q.y-OY)*e[3])/E);},function(dx,dy){pone(P[e[0]]+(dx*e[2]+dy*e[3]>0?1:-1));});
+    });
+    aviso(svg,'arrastra los puntos A,\u00a0B\u00a0y\u00a0C');
+  })();
 })();
