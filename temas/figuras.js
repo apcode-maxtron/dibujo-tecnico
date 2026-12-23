@@ -102,6 +102,44 @@
       function(dx,dy){t=lim(t-dx*3*Math.PI/180,10*Math.PI/180,170*Math.PI/180);dibuja();});
   })();
 
+  /* ---------- Ángulo interior y exterior: V se mueve dentro y fuera de la circunferencia ---------- */
+  (function(){
+    var svg=$('vin'); if(!svg) return;
+    var O={x:135,y:152}, R=70, G=Math.PI/180;
+    function en(a){return {x:O.x+R*Math.cos(a),y:O.y-R*Math.sin(a)};}
+    var A=en(200*G), B=en(340*G), V={x:120,y:22};
+    function otro(P){                                      /* segundo corte de la recta PV con la circunferencia, y su posición en ella */
+      var u={x:V.x-P.x,y:V.y-P.y}, k=-2*((P.x-O.x)*u.x+(P.y-O.y)*u.y)/(u.x*u.x+u.y*u.y), q={x:P.x+k*u.x,y:P.y+k*u.y};
+      q.a=Math.atan2(O.y-q.y,q.x-O.x); q.k=k; return q;
+    }
+    function rotulo(id,p){var d=Math.hypot(p.x-O.x,p.y-O.y)||1; txt($(id),p.x+15*(p.x-O.x)/d-5,p.y+15*(p.y-O.y)/d+5);}
+    function arco(p,q){return 'M'+f(p.x)+' '+f(p.y)+' A70 70 0 0 0 '+f(q.x)+' '+f(q.y);}  /* de p a q en sentido antihorario */
+    function dibuja(){
+      var C=otro(A), D=otro(B), d=Math.hypot(V.x-O.x,V.y-O.y), en0=Math.abs(d-R)<.5, dentro=d<R;
+      var de=dentro?C:D, a=dentro?D:C, w=en0?0:(a.a-de.a+4*Math.PI)%(2*Math.PI), n=Math.round(w/G), v=(dentro?140+n:140-n)/2;
+      pos($('vin-v'),V.x,V.y);
+      [['a',A],['b',B],['c',C],['d',D]].forEach(function(z){pos($('vin-p'+z[0]),z[1].x,z[1].y); rotulo('vin-'+z[0]+'l',z[1]);});
+      ['vin-pc','vin-pd','vin-cl','vin-dl'].forEach(function(i){$(i).style.display=en0?'none':'';});
+      $('vin-s').setAttribute('d',linea(A.x,A.y,V.x,V.y)+linea(B.x,B.y,V.x,V.y));
+      $('vin-x').setAttribute('d',dentro&&!en0?linea(V.x,V.y,C.x,C.y)+linea(V.x,V.y,D.x,D.y):'M0 0');
+      $('vin-e').setAttribute('d',arco(A,B)+(en0?'':' M'+f(de.x)+' '+f(de.y)+' A70 70 0 '+(w>Math.PI?1:0)+' 0 '+f(a.x)+' '+f(a.y)));
+      if(dentro&&!en0) txt($('vin-vl'),V.x-5,V.y+22); else rotulo('vin-vl',V);
+      var g=v.toLocaleString('es-ES')+'°';
+      $('vin-t').textContent=en0?'V en la circunferencia: 140° / 2 = 70°':dentro?'V dentro: (140° + '+n+'°) / 2 = '+g:'V fuera: (140° − '+n+'°) / 2 = '+g;
+    }
+    function cabe(){var h=A.y; function l(P){var q=otro(P);return q.k>0&&Math.hypot(q.x-P.x,q.y-P.y)>34;} return V.y<h-22&&l(A)&&l(B)&&V.x>16&&V.x<254&&V.y>18;}
+    function pon(x,y){
+      var o=V, k, d;
+      for(k=40;k>0;k--){V={x:o.x+(x-o.x)*k/40,y:o.y+(y-o.y)*k/40}; if(cabe()) break;}
+      if(!k) V=o;
+      d=Math.hypot(V.x-O.x,V.y-O.y);
+      if(Math.abs(d-R)<12) V={x:O.x+(V.x-O.x)*R/d,y:O.y+(V.y-O.y)*R/d};   /* cerca de la circunferencia, se queda en ella */
+      dibuja();
+    }
+    dibuja();
+    arrastrable(svg,$('vin-v'),'V',function(q){pon(q.x,q.y);},function(dx,dy){pon(V.x+dx*13,V.y+dy*13);});
+  })();
+
   /* ---------- Arco capaz: P se mueve por el arco ---------- */
   (function(){
     var svg=$('ac'); if(!svg) return;
