@@ -163,6 +163,24 @@
       function(dx,dy){t=lim(t-dx*3*Math.PI/180,MIN,MAX);dibuja();});
   })();
 
+  /* ---------- Arco capaz según el ángulo: O se mueve por la mediatriz ---------- */
+  (function(){
+    var svg=$('acv'); if(!svg) return;
+    var X=135, Y=150, M=50, G=Math.PI/180, g=60;            /* M: mitad de AB; g: ángulo en grados */
+    function dibuja(){
+      var h=M/Math.tan(g*G), R=M/Math.sin(g*G), oy=Y-h, t=(90+(180-g)*.4)*G, px=X+R*Math.cos(t), py=oy-R*Math.sin(t);
+      pos($('acv-o'),X,oy); pos($('acv-p'),px,py);
+      $('acv-a').setAttribute('d','M85 150 A'+f(R)+' '+f(R)+' 0 '+(g<90?1:0)+' 1 185 150');
+      $('acv-l').setAttribute('d',linea(px,py,85,Y)+linea(px,py,185,Y));
+      $('acv-r').setAttribute('d',linea(X,oy,85,Y)+linea(X,oy,185,Y));
+      txt($('acv-pl'),px-16,py-5); txt($('acv-ol'),X+10,oy+(g<=90?-6:18));
+      $('acv-t').textContent='α = '+g+'°: '+(g<90?'O está en el lado del arco':g>90?'O está al otro lado de AB':'O es el punto medio de AB');
+    }
+    dibuja();
+    arrastrable(svg,$('acv-o'),'O',function(q){g=Math.round(Math.atan2(M,Y-q.y)/G);if(Math.abs(g-90)<4)g=90;g=lim(g,42,138);dibuja();},
+      function(dx,dy){g=lim(g+(dx+dy)*3,42,138);dibuja();});
+  })();
+
   /* ---------- Potencia: se gira la secante moviendo B′ ---------- */
   (function(){
     var svg=$('pot'); if(!svg) return;
