@@ -1449,4 +1449,26 @@
     });
     aviso(svg,'elige la perspectiva y arrastra el punto rojo');
   })();
+
+  /* ---------- Formatos y escalas: qué medida real cabe en un A3 ---------- */
+  (function(){
+    var svg=$('fmt'); if(!svg) return;
+    var K=.6, X=9, Y=26, x0=40, y0=30, w=240, h=150, n=50;   /* px por mm de papel, esquina de la hoja, esquina del dibujo y sus medidas en mm */
+    var bs=$('fmt-b').querySelectorAll('button');
+    function caja(x,y,a,b){return 'M'+f(X+K*x)+' '+f(Y+K*y)+' h'+f(K*a)+' v'+f(K*b)+' h'+f(-K*a)+' Z ';}
+    $('fmt-h').setAttribute('d',caja(0,0,420,297)); $('fmt-m').setAttribute('d',caja(20,10,390,277)+caja(230,247,180,40));
+    function real(v){return n<10?num(v*n):(v*n/1000).toLocaleString('es-ES',{maximumFractionDigits:2});}
+    function dibuja(){
+      $('fmt-s').setAttribute('d',caja(x0,y0,w,h)); pos($('fmt-p'),X+K*(x0+w),Y+K*(y0+h));
+      txt($('fmt-e'),X+K*(x0+w/2),Y+K*(y0+h/2)+5); $('fmt-e').textContent='E 1:'+n;
+      $('fmt-t').textContent='Papel: '+w+' \u00d7 '+h+' mm. Realidad: '+real(w)+' \u00d7 '+real(h)+(n<10?' mm':' m');
+    }
+    function mueve(a,b){w=5*Math.round(lim(a,60,370)/5); h=5*Math.round(lim(b,40,215)/5); dibuja();}
+    [].forEach.call(bs,function(b){b.addEventListener('click',function(){
+      n=+b.textContent.slice(2); [].forEach.call(bs,function(c){c.setAttribute('aria-pressed',c===b?'true':'false');}); dibuja();
+    });});
+    dibuja();
+    arrastrable(svg,$('fmt-p'),'rojo',function(m){mueve((m.x-X)/K-x0,(m.y-Y)/K-y0);},function(dx,dy){mueve(w+5*dx,h+5*dy);});
+    aviso(svg,'elige la escala y arrastra la esquina roja');
+  })();
 })();
