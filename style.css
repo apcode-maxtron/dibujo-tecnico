@@ -283,3 +283,20 @@ footer a{color:inherit}
   .indice .e{grid-column:2}
   .top nav{gap:8px 16px}
 }
+
+/* ---------- Tabla de exámenes por comunidades ---------- */
+.tbl-pau th[scope="row"]{font:500 18px/1.3 var(--serif);color:var(--ink)}
+.tbl-pau small{display:block;font:400 14px/1.4 var(--sans);color:var(--soft);margin-top:2px}
+.tbl-pau td{vertical-align:top}
+.tbl-pau tbody th{vertical-align:top}
+.tbl-pau tr:last-child th{border-bottom:0}
+@media (max-width:640px){ /* en el móvil, cada comunidad pasa a ser una ficha */
+  .tbl-pau table{min-width:0}
+  .tbl-pau table,.tbl-pau tbody,.tbl-pau tr,.tbl-pau th[scope="row"],.tbl-pau td{display:block}
+  .tbl-pau thead{display:none}
+  .tbl-pau tr{padding:14px 16px;border-bottom:1px solid var(--rule)}
+  .tbl-pau tr:last-child{border-bottom:0}
+  .tbl-pau th[scope="row"]{padding:0 0 6px;border:0;font-size:21px}
+  .tbl-pau td{padding:6px 0;border:0;line-height:1.9}
+  .tbl-pau td::before{content:attr(data-t);display:block;font:600 13px/1.4 var(--sans);color:var(--soft)}
+}
