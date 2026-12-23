@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1.1 Definiciones geométricas básicas y lugares geométricos · Dibujo técnico · CEFYPO</title>
-<meta name="description" content="Los elementos con los que se construye todo lo demás, y la idea de lugar geométrico, que está detrás de casi cualquier trazado.">
+<meta name="description" content="Qué es un lugar geométrico y cómo se usa: mediatriz, bisectriz y paralelas, con figuras interactivas, ejercicio resuelto y lámina con solución.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,10 +29,11 @@
   <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-01-trazados-fundamentales.html">Tema 1. Trazados fundamentales en el plano</a></p>
   <h1><span class="num-tema">Capítulo 1.1</span>Definiciones geométricas básicas y lugares geométricos</h1>
   <p class="lead">Los elementos con los que se construye todo lo demás, y la idea de lugar geométrico, que está detrás de casi cualquier trazado.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#elementos">Elementos</a><a href="#lugares">Lugares geométricos</a><a href="#uso">Cómo se usan</a><a href="#fuera">Rectas que se cortan fuera</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
 </section>
 
-<!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
-<article class="sec art">
+<!-- ===== 1. Teoría: elementos básicos ===== -->
+<article class="sec art" id="elementos">
 <h2>Los elementos básicos</h2>
 <ul class="defs">
 <li><b>Punto.</b> Es el elemento geométrico más simple. Se nombra con letras mayúsculas: A, B, C…</li>
@@ -42,7 +43,10 @@
 <li><b>Plano.</b> Superficie determinada por tres puntos no alineados, por dos rectas paralelas, por dos rectas que se cortan o por una recta y un punto exterior a ella. Se nombra con letras griegas: α, β, γ…</li>
 <li><b>Ángulo.</b> Porción del plano limitada por dos semirrectas, los lados, que parten de un punto común, el vértice. Se nombra con tres letras (la del vértice en medio), solo con la del vértice o con una letra griega. Se estudia a fondo en el <a href="1-2-angulos.html">capítulo 1.2</a>.</li>
 </ul>
+</article>
 
+<!-- ===== 2. Teoría: lugares geométricos, con dos figuras interactivas ===== -->
+<article class="sec art" id="lugares">
 <h2>Lugares geométricos</h2>
 <p>Un <b>lugar geométrico</b> es el conjunto de todos los puntos que cumplen una misma condición respecto a otros elementos: un punto, dos puntos, un segmento, una recta, una circunferencia… Decir «lugar geométrico de los puntos del plano que…» es lo mismo que decir «el conjunto de puntos que cumplen que…».</p>
 <p>Es importante interiorizar este concepto. Muchos de los trazados auxiliares que hacemos para resolver un ejercicio, y casi todos los razonamientos de los problemas complejos, se apoyan en él. Los más habituales son estos:</p>
@@ -71,16 +75,83 @@
 <text class="h-lb" x="22" y="256">V</text><text id="bis-pl" class="h-lb" x="234" y="168">P</text><text class="h-lb b" x="300" y="128">bisectriz</text><text id="bis-d1" class="h-lb" x="236" y="232">d</text><text id="bis-d2" class="h-lb" x="190" y="155">d</text>
 </svg><p class="lectura" id="bis-d" aria-live="polite"></p><figcaption>Bisectriz del ángulo de vértice V. Mueve el punto P por la bisectriz: las dos distancias d son siempre iguales. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
 </div>
-
-<h2>Teorema de Tales</h2>
-<p>Si varias rectas paralelas cortan a otras dos, los segmentos que determinan en una son proporcionales a los que determinan en la otra. Con él se <b>divide un segmento en partes iguales</b> sin medir. La construcción está paso a paso en el capítulo <a href="2-1-tales-semejanza.html#tales">2.1. Tales y semejanza</a>.</p>
-
-<h2>Para practicar</h2>
-<ol class="ejs">
-<li>Obtener la bisectriz de un ángulo cuyos lados no se cortan dentro de los límites del dibujo.</li>
-<li>Trazar una recta que, pasando por un punto P, sea concurrente con otras dos rectas r y s que se cortan fuera de los límites del dibujo.</li>
-</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 151.2"  role="img" aria-label="Las dos paralelas a r a la distancia d"><line class="t-out" x1="85.8" y1="75.6" x2="317.8" y2="75.6"/><line class="t-sol" x1="85.8" y1="31.6" x2="317.8" y2="31.6"/><line class="t-sol" x1="85.8" y1="119.6" x2="317.8" y2="119.6"/><line class="t-aux" x1="149.8" y1="75.6" x2="149.8" y2="31.6"/><line class="t-aux" x1="229.8" y1="75.6" x2="229.8" y2="119.6"/><circle class="t-pto" cx="149.8" cy="31.6" r="2.80"/><circle class="t-pto" cx="229.8" cy="119.6" r="2.80"/><text class="t-p t-halo" x="332.6" y="80.0" style="text-anchor:start">r</text><text class="t-p t-halo" x="332.6" y="36.0" style="text-anchor:start">m</text><text class="t-p t-halo" x="332.6" y="124.0" style="text-anchor:start">n</text><text class="t-p t-halo" x="143.0" y="20.8" style="text-anchor:start">P</text><text class="t-p t-halo" x="223.0" y="139.2" style="text-anchor:start">Q</text><text class="t-p t-halo" x="164.6" y="62.0" style="text-anchor:start">d</text><text class="t-p t-halo" x="244.6" y="106.0" style="text-anchor:start">d</text></svg><figcaption>P y Q están a la distancia d de r. Cualquier otro punto de m o de n, también.</figcaption></figure>
 </article>
+
+<!-- ===== 3. Teoría: uso ===== -->
+<article class="sec art" id="uso">
+<h2>Cómo se usan</h2>
+<p>Cuando un punto tiene que cumplir dos condiciones, cada una da un lugar geométrico. El punto está donde se cortan los dos.</p>
+<p><b>Ejemplo.</b> Se buscan los puntos que equidistan de A y de B y que están a una distancia d de la recta r.</p>
+<ol class="steps">
+<li>Por equidistar de A y de B, están en la mediatriz de AB.</li>
+<li>Por estar a la distancia d de r, están en una de las dos paralelas a r a esa distancia.</li>
+<li>La mediatriz corta a las paralelas en P y Q. Hay dos soluciones.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 206.79"  role="img" aria-label="Dos puntos que equidistan de A y B y están a la distancia d de r"><line class="t-out" x1="85.8" y1="131.6" x2="317.8" y2="131.6"/><line class="t-aux" x1="85.8" y1="87.6" x2="317.8" y2="87.6"/><line class="t-aux" x1="85.8" y1="175.6" x2="317.8" y2="175.6"/><line class="t-ref" x1="141.8" y1="31.6" x2="261.8" y2="63.6"/><line class="t-aux" x1="207.98" y1="24.41" x2="161.48" y2="198.79"/><circle class="t-pto" cx="201.8" cy="47.6" r="2.80"/><circle class="t-tra" cx="191.13" cy="87.6" r="2.80"/><circle class="t-tra" cx="167.67" cy="175.6" r="2.80"/><circle class="t-pto" cx="141.8" cy="31.6" r="2.80"/><circle class="t-pto" cx="261.8" cy="63.6" r="2.80"/><text class="t-p t-halo" x="332.6" y="136.0" style="text-anchor:start">r</text><text class="t-p t-halo" x="213.68" y="40.2" style="text-anchor:start">M</text><text class="t-p t-halo" x="173.33" y="71.56" style="text-anchor:start">P</text><text class="t-p t-halo" x="149.87" y="159.56" style="text-anchor:start">Q</text><text class="t-p t-halo" x="135.0" y="20.8" style="text-anchor:start">A</text><text class="t-p t-halo" x="268.6" y="68.0" style="text-anchor:start">B</text></svg><figcaption>P y Q cumplen las dos condiciones.</figcaption></figure>
+<p>Las tangencias se resuelven con la misma idea. El centro de una circunferencia de radio R que pasa por un punto A está en la circunferencia de centro A y radio R. Si es tangente a una recta, está en una paralela a la distancia R. Lo tienes en el <a href="5-2-tangencias.html">capítulo 5.2</a>.</p>
+</article>
+
+<!-- ===== 4. Teoría: punto de corte inaccesible ===== -->
+<article class="sec art" id="fuera">
+<h2>Rectas que se cortan fuera del dibujo</h2>
+<p>A veces hay que trazar por un punto P la recta que pasa por el punto de corte de r y s, y ese corte queda fuera del papel. Se resuelve con dos triángulos de lados paralelos:</p>
+<ol class="steps">
+<li>Se corta a r y a s con una recta cualquiera, en A y B, y se dibuja el triángulo ABP.</li>
+<li>Se traza una paralela a AB, que corta a r en C y a s en D.</li>
+<li>Por C se traza la paralela a AP, y por D, la paralela a BP. Se cortan en Q.</li>
+<li>La recta PQ es la que se busca.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 229.917"  role="img" aria-label="Recta que pasa por P y por el punto de corte de r y s, que está fuera del dibujo"><line class="t-out" x1="77.8" y1="15.45" x2="325.8" y2="91.76"/><line class="t-out" x1="77.8" y1="207.45" x2="325.8" y2="169.3"/><line class="t-aux" x1="133.8" y1="32.68" x2="133.8" y2="198.84"/><line class="t-aux" x1="133.8" y1="32.68" x2="189.8" y2="103.45"/><line class="t-aux" x1="133.8" y1="198.84" x2="189.8" y2="103.45"/><line class="t-aux" x1="229.8" y1="62.22" x2="229.8" y2="184.07"/><line class="t-aux" x1="229.8" y1="62.22" x2="270.87" y2="114.12"/><line class="t-aux" x1="229.8" y1="184.07" x2="270.87" y2="114.12"/><line class="t-sol" x1="77.8" y1="88.71" x2="325.8" y2="121.35"/><circle class="t-pto" cx="133.8" cy="32.68" r="2.80"/><circle class="t-pto" cx="133.8" cy="198.84" r="2.80"/><circle class="t-pto" cx="229.8" cy="62.22" r="2.80"/><circle class="t-pto" cx="229.8" cy="184.07" r="2.80"/><circle class="t-pto" cx="270.87" cy="114.12" r="2.80"/><circle class="t-pto" cx="189.8" cy="103.45" r="2.80"/><text class="t-p t-halo" x="340.6" y="96.16" style="text-anchor:start">r</text><text class="t-p t-halo" x="340.6" y="173.7" style="text-anchor:start">s</text><text class="t-p t-halo" x="135.6" y="20.8" style="text-anchor:start">A</text><text class="t-p t-halo" x="130.52" y="217.92" style="text-anchor:start">B</text><text class="t-p t-halo" x="231.6" y="50.34" style="text-anchor:start">C</text><text class="t-p t-halo" x="226.52" y="203.15" style="text-anchor:start">D</text><text class="t-p t-halo" x="272.67" y="102.24" style="text-anchor:start">Q</text><text class="t-p t-halo" x="191.6" y="91.57" style="text-anchor:start">P</text></svg><figcaption>Los triángulos ABP y CDQ son homotéticos. El centro de la homotecia es el punto de corte de r y s, y por él pasa PQ.</figcaption></figure>
+<p>La <a href="4-1-isometrias-homotecia.html">homotecia</a> se explica en el tema 4.</p>
+</article>
+
+<article class="sec art">
+<h2 id="tales">Teorema de Tales</h2>
+<p>Si varias rectas paralelas cortan a otras dos, los segmentos que determinan en una son proporcionales a los que determinan en la otra. Con él se <b>divide un segmento en partes iguales</b> sin medir. La construcción está paso a paso en el capítulo <a href="2-1-tales-semejanza.html#tales">2.1. Tales y semejanza</a>.</p>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Las rectas r y s se cortan fuera del dibujo. Traza la bisectriz del ángulo que forman.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 184.4"  role="img" aria-label="Datos: dos rectas que se cortan fuera del dibujo"><line class="t-out" x1="81.8" y1="8" x2="321.8" y2="104"/><line class="t-out" x1="81.8" y1="168" x2="321.8" y2="168"/><text class="t-p t-halo" x="336.6" y="108.4" style="text-anchor:start">r</text><text class="t-p t-halo" x="336.6" y="172.4" style="text-anchor:start">s</text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>Dos puntos de la bisectriz</h3>
+<ol class="steps">
+<li>Se traza una recta cualquiera que corte a r en A y a s en B.</li>
+<li>En A se trazan las bisectrices de los dos ángulos que forman r y AB.</li>
+<li>En B se hace lo mismo con s y AB.</li>
+<li>Las bisectrices se cortan en I, a un lado de AB, y en J, al otro.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 199.6"  role="img" aria-label="La secante AB y las cuatro bisectrices"><line class="t-out" x1="81.8" y1="8" x2="321.8" y2="104"/><line class="t-out" x1="81.8" y1="168" x2="321.8" y2="168"/><line class="t-sol" x1="189.8" y1="51.2" x2="213.8" y2="168"/><line class="t-aux" x1="189.8" y1="51.2" x2="257.87" y2="132.6"/><line class="t-aux" x1="189.8" y1="51.2" x2="121.73" y2="108.13"/><line class="t-aux" x1="213.8" y1="168" x2="257.76" y2="114.09"/><line class="t-aux" x1="213.8" y1="168" x2="121.63" y2="92.85"/><circle class="t-pto" cx="189.8" cy="51.2" r="2.80"/><circle class="t-pto" cx="213.8" cy="168" r="2.80"/><circle class="t-tra" cx="250.17" cy="123.39" r="2.80"/><circle class="t-tra" cx="130.93" cy="100.43" r="2.80"/><text class="t-p t-halo" x="336.6" y="108.4" style="text-anchor:start">r</text><text class="t-p t-halo" x="336.6" y="172.4" style="text-anchor:start">s</text><text class="t-p t-halo" x="195.16" y="42.31" style="text-anchor:start">A</text><text class="t-p t-halo" x="207.0" y="187.6" style="text-anchor:start">B</text><text class="t-p t-halo" x="265.37" y="127.79" style="text-anchor:start">I</text><text class="t-p t-halo" x="124.13" y="81.23" style="text-anchor:start">J</text></svg><figcaption>En rojo, la recta auxiliar AB. A trazos, las cuatro bisectrices.</figcaption></figure>
+<p>I está en una bisectriz de A, así que equidista de r y de AB. También está en una de B, y equidista de s y de AB. Por tanto, equidista de r y de s. Con J pasa lo mismo.</p>
+<h3>La bisectriz</h3>
+<p>I y J equidistan de r y de s, así que la recta IJ es la bisectriz.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 199.6"  role="img" aria-label="La bisectriz pasa por I y por J"><line class="t-out" x1="81.8" y1="8" x2="321.8" y2="104"/><line class="t-out" x1="81.8" y1="168" x2="321.8" y2="168"/><line class="t-ref" x1="189.8" y1="51.2" x2="213.8" y2="168"/><line class="t-aux" x1="189.8" y1="51.2" x2="257.87" y2="132.6"/><line class="t-aux" x1="189.8" y1="51.2" x2="121.73" y2="108.13"/><line class="t-aux" x1="213.8" y1="168" x2="257.76" y2="114.09"/><line class="t-aux" x1="213.8" y1="168" x2="121.63" y2="92.85"/><line class="t-sol" x1="81.8" y1="90.97" x2="321.8" y2="137.19"/><circle class="t-pto" cx="189.8" cy="51.2" r="2.80"/><circle class="t-pto" cx="213.8" cy="168" r="2.80"/><circle class="t-pto" cx="250.17" cy="123.39" r="2.80"/><circle class="t-pto" cx="130.93" cy="100.43" r="2.80"/><text class="t-p t-halo" x="336.6" y="108.4" style="text-anchor:start">r</text><text class="t-p t-halo" x="336.6" y="172.4" style="text-anchor:start">s</text><text class="t-p t-halo" x="195.16" y="42.31" style="text-anchor:start">A</text><text class="t-p t-halo" x="207.0" y="187.6" style="text-anchor:start">B</text><text class="t-p t-halo" x="249.07" y="150.59" style="text-anchor:start">I</text><text class="t-p t-halo" x="124.13" y="81.23" style="text-anchor:start">J</text></svg><figcaption>La recta IJ es la bisectriz del ángulo que forman r y s.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: la bisectriz queda 19,3 mm por encima de s en el extremo izquierdo y 7,7 mm en el derecho. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<p>Por si quieres repetirlo, en milímetros: s es horizontal y mide 60. El extremo izquierdo de r está 40 por encima del de s, y el derecho, 16.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: la bisectriz de dos rectas que se cortan fuera del papel, la recta que pasa por un punto y por ese corte, y unos puntos que cumplen dos condiciones. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Lugares geométricos</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Lugares-geometricos.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>¿Qué puntos del plano equidistan de A y de B?</legend><label><input type="radio" name="p1" value="0"> <span>Los de la mediatriz de AB</span></label><label><input type="radio" name="p1" value="1"> <span>Solo el punto medio de AB</span></label><label><input type="radio" name="p1" value="2"> <span>Los de la circunferencia de diámetro AB</span></label><p class="resp" hidden aria-live="polite"><b></b> El punto medio es uno de ellos, pero cualquier otro punto de la mediatriz también cumple.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cuál es el lugar geométrico de los puntos del plano que están a 20 mm de una recta?</legend><label><input type="radio" name="p2" value="0"> <span>Una recta paralela a ella</span></label><label><input type="radio" name="p2" value="1"> <span>Dos rectas paralelas a ella</span></label><label><input type="radio" name="p2" value="2"> <span>Una circunferencia de radio 20 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Hay una a cada lado.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Una circunferencia de radio 12 mm es tangente a una recta r. ¿Dónde puede estar su centro?</legend><label><input type="radio" name="p3" value="0"> <span>En cualquier punto de r</span></label><label><input type="radio" name="p3" value="1"> <span>En una circunferencia de radio 12 mm</span></label><label><input type="radio" name="p3" value="2"> <span>En una de las dos paralelas a r a 12 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> El centro está siempre a una distancia de la recta igual al radio.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Buscas un punto que equidiste de A y de B y que esté a 30 mm de C. ¿Qué trazas?</legend><label><input type="radio" name="p4" value="0"> <span>La mediatriz de AB y la de AC</span></label><label><input type="radio" name="p4" value="1"> <span>La mediatriz de AB y una circunferencia de centro C</span></label><label><input type="radio" name="p4" value="2"> <span>La bisectriz del ángulo ACB</span></label><p class="resp" hidden aria-live="polite"><b></b> Cada condición da un lugar geométrico, y la solución está donde se cortan. Puede haber dos, uno o ningún punto.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Dos rectas se cortan. ¿Qué puntos del plano equidistan de las dos?</legend><label><input type="radio" name="p5" value="0"> <span>Solo el punto donde se cortan</span></label><label><input type="radio" name="p5" value="1"> <span>Los de una recta</span></label><label><input type="radio" name="p5" value="2"> <span>Los de dos rectas perpendiculares entre sí</span></label><p class="resp" hidden aria-live="polite"><b></b> Son las dos bisectrices de los ángulos que forman las rectas.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>P está en la bisectriz de un ángulo. ¿Cómo se mide su distancia a cada lado?</legend><label><input type="radio" name="p6" value="0"> <span>Sobre la perpendicular al lado</span></label><label><input type="radio" name="p6" value="1"> <span>Sobre una paralela al otro lado</span></label><label><input type="radio" name="p6" value="2"> <span>Desde P hasta el vértice</span></label><p class="resp" hidden aria-live="polite"><b></b> La distancia de un punto a una recta se mide siempre en perpendicular.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
 <script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
