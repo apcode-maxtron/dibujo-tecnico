@@ -81,6 +81,7 @@ a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
 /* Botones */
 .btn{display:inline-block;font:600 15px/1 var(--sans);padding:11px 16px;background:var(--blue);color:#fff;text-decoration:none;border-radius:3px}
 .btn:hover{background:#246aa5}
+.mas{display:block;width:fit-content;padding:12px 0 0;font:500 15px/1.2 var(--sans)}
 .enlace{font:600 15px/1 var(--sans)}
 
 /* Portada: «Ya puedes descargar», en tres columnas */
