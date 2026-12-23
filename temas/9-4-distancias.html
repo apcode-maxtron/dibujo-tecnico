@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.4 Distancias en diédrico · Dibujo técnico · CEFYPO</title>
-<meta name="description" content="Distancias en sistema diédrico: entre dos puntos, de un punto a un plano y de un punto a una recta, con un ejercicio resuelto paso a paso, una lámina con solución y autoevaluación.">
+<meta name="description" content="Distancias en sistema diédrico: entre dos puntos, de un punto a un plano, de un punto a una recta y entre dos rectas que se cruzan, con un ejercicio resuelto paso a paso, una lámina con solución y autoevaluación.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="CEFYPO">
 <meta property="og:title" content="9.4 Distancias en diédrico · Dibujo técnico">
-<meta property="og:description" content="Distancias en sistema diédrico: entre dos puntos, de un punto a un plano y de un punto a una recta, con un ejercicio resuelto paso a paso, una lámina con solución y autoevaluación.">
+<meta property="og:description" content="Distancias en sistema diédrico: entre dos puntos, de un punto a un plano, de un punto a una recta y entre dos rectas que se cruzan, con un ejercicio resuelto paso a paso, una lámina con solución y autoevaluación.">
 <meta property="og:url" content="https://apcode-maxtron.github.io/dibujo-tecnico/temas/9-4-distancias.html">
 <meta property="og:image" content="https://apcode-maxtron.github.io/dibujo-tecnico/compartir.png">
 <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@
   <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-09-diedrico-2.html">Tema 9. Sistema diédrico II</a></p>
   <h1><span class="num-tema">Capítulo 9.4</span>Distancias</h1>
   <p class="lead">De un punto a otro, a un plano y a una recta. Se apoya en las intersecciones, la perpendicularidad y la verdadera magnitud.</p>
-  <nav class="toc" aria-label="En esta página"><a href="#puntos">Dos puntos</a><a href="#plano">Punto y plano</a><a href="#recta">Punto y recta</a><a href="#otros">Otros casos</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+  <nav class="toc" aria-label="En esta página"><a href="#puntos">Dos puntos</a><a href="#plano">Punto y plano</a><a href="#recta">Punto y recta</a><a href="#otros">Otros casos</a><a href="#cruzan">Rectas que se cruzan</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
 </section>
 
 <!-- ===== 1. Teoría: dos puntos ===== -->
@@ -101,10 +101,71 @@
 <li><b>Una recta y un plano paralelos</b><span>Distancia de un punto de la recta al plano.</span></li>
 <li><b>Dos rectas paralelas</b><span>Distancia de un punto de una a la otra recta.</span></li>
 </ul>
-<p>La mínima distancia entre dos rectas que se cruzan necesita otra construcción, y no se trata en este capítulo.</p>
 </article>
 
-<!-- ===== 5. Ejercicio resuelto ===== -->
+<!-- ===== 5. Teoría: dos rectas que se cruzan, con figura interactiva ===== -->
+<article class="sec art" id="cruzan">
+<h2>Entre dos rectas que se cruzan</h2>
+<p>No se cortan ni son paralelas. Entre un punto de una y otro de la otra hay muchas distancias. La menor es la del segmento MN que es perpendicular a las dos a la vez.</p>
+<h3>Si una de las rectas es vertical</h3>
+<p>Es el caso más rápido. Toda recta perpendicular a una vertical es horizontal, así que MN se ve en verdadera magnitud en la planta.</p>
+<figure class="fig lam"><svg id="crz" viewBox="0 0 270 240" role="img" aria-label="Una recta vertical r y una oblicua s: al mover M por r y N por s cambia la longitud de MN, que es mínima cuando es perpendicular a las dos">
+<path class="t-lt" d="M6 126 H264 M6 130.8 H21 M249 130.8 H264"/><path id="crz-l" class="t-ref"/><path class="t-out" d="M105 120 V14 M75 140 L235 205 M75 106 L235 16"/><path id="crz-m" class="t-sol"/><path id="crz-a" class="t-ang"/><circle id="crz-n2" class="t-pto" r="2.4"/><circle id="crz-r" class="t-pto" r="2.4"/><circle id="crz-m2" class="t-pto" r="4"/><circle id="crz-n1" class="t-pto" r="4"/>
+<text class="t-p t-halo" x="108.0" y="14.0">r<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="238.0" y="208.0">s<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="238.0" y="20.0">s<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="70.0" y="230.0">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5"> ≡ M</tspan><tspan dy="2.5" font-size=".72em">1</tspan></text><text id="crz-m2l" class="t-p t-halo">M<tspan dy="2.5" font-size=".72em">2</tspan></text><text id="crz-n1l" class="t-p t-halo">N<tspan dy="2.5" font-size=".72em">1</tspan></text><text id="crz-n2l" class="t-p t-halo">N<tspan dy="2.5" font-size=".72em">2</tspan></text>
+</svg><p class="lectura" id="crz-t" aria-live="polite"></p><figcaption>Mueve M por r y N por s. MN es más corto cuanto más se acerca a ser perpendicular a las dos. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<ol class="steps">
+<li>En la planta, r es un punto. Desde él se traza la perpendicular a s<sub>1</sub>, que la corta en N<sub>1</sub>.</li>
+<li>N<sub>2</sub> está en s<sub>2</sub>, en la perpendicular a LT que pasa por N<sub>1</sub>.</li>
+<li>M<sub>2</sub> está en r<sub>2</sub>, a la misma cota que N<sub>2</sub>.</li>
+<li>La distancia es M<sub>1</sub>N<sub>1</sub>.</li>
+</ol>
+<p>Si una de las rectas es de punta se hace igual, pero en el alzado.</p>
+<h3>Si las dos son oblicuas</h3>
+<p>Se busca un plano α que contenga a r y sea paralelo a s. Todos los puntos de s están a la misma distancia de α, y esa es la que se pide. Este ejemplo se puede repetir en papel:</p>
+<figure class="fig lam"><svg viewBox="0 0 272 328" role="img" aria-label="Datos: la recta r por sus trazas y la recta s por dos puntos">
+<line class="t-lt" x1="6.0" y1="174.0" x2="266.0" y2="174.0"/><line class="t-lt" x1="6.0" y1="178.8" x2="21.0" y2="178.8"/><line class="t-lt" x1="251.0" y1="178.8" x2="266.0" y2="178.8"/><line class="t-ref" x1="220.2" y1="308.4" x2="220.2" y2="174.0"/><line class="t-ref" x1="102.6" y1="270.6" x2="102.6" y2="106.8"/><line class="t-ref" x1="144.6" y1="237.0" x2="144.6" y2="48.0"/><line class="t-out" x1="220.2" y1="308.4" x2="136.2" y2="174.0"/><line class="t-out" x1="220.2" y1="174.0" x2="136.2" y2="115.2"/><line class="t-out" x1="83.7" y1="285.7" x2="174.0" y2="213.5"/><line class="t-out" x1="83.7" y1="133.3" x2="174.0" y2="6.8"/><circle class="t-pto" cx="220.2" cy="308.4" r="2.4"/><circle class="t-pto" cx="220.2" cy="174.0" r="2.4"/><text class="t-p t-halo" x="226.2" y="313.4">H<tspan dy="2.5" font-size=".72em">1</tspan></text><circle class="t-pto" cx="102.6" cy="270.6" r="2.4"/><circle class="t-pto" cx="102.6" cy="106.8" r="2.4"/><text class="t-p t-halo" x="83.6" y="273.6">B<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="83.6" y="106.8">B<tspan dy="2.5" font-size=".72em">2</tspan></text><circle class="t-pto" cx="144.6" cy="237.0" r="2.4"/><circle class="t-pto" cx="144.6" cy="48.0" r="2.4"/><text class="t-p t-halo" x="150.6" y="245.0">C<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="151.6" y="52.0">C<tspan dy="2.5" font-size=".72em">2</tspan></text><circle class="t-pto" cx="136.2" cy="115.2" r="2.4"/><text class="t-p t-halo" x="141.2" y="110.2">V<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="186.2" y="296.4">r<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="194.2" y="142.0">r<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="68.7" y="293.7">s<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="67.7" y="136.3">s<tspan dy="2.5" font-size=".72em">2</tspan></text>
+</svg><figcaption>Datos. Las rectas se cruzan: r<sub>1</sub> y s<sub>1</sub> no se cortan en la misma perpendicular a LT que r<sub>2</sub> y s<sub>2</sub>.</figcaption></figure>
+<div class="tbl"><table style="min-width:0">
+<thead><tr><th>Punto</th><th>Posición</th><th>Alejamiento</th><th>Cota</th></tr></thead>
+<tbody>
+<tr><td>H</td><td class="num">51</td><td class="num">32</td><td class="num">0</td></tr>
+<tr><td>V</td><td class="num">31</td><td class="num">0</td><td class="num">14</td></tr>
+<tr><td>B</td><td class="num">23</td><td class="num">23</td><td class="num">16</td></tr>
+<tr><td>C</td><td class="num">33</td><td class="num">15</td><td class="num">30</td></tr>
+</tbody></table></div>
+<p class="nota">Medidas en milímetros. La recta r se da por sus trazas, H y V, y la recta s, por los puntos B y C. La posición se mide sobre la línea de tierra, desde su extremo izquierdo; la línea se dibuja de 62 mm.</p>
+<h4>El plano α</h4>
+<ol class="steps">
+<li>Por V se traza s′, paralela a s. Se halla su traza horizontal, H′.</li>
+<li>H<sub>1</sub> y H′<sub>1</sub> dan la traza α<sub>1</sub>.</li>
+<li>Desde donde α<sub>1</sub> corta a la línea de tierra, y por V<sub>2</sub>, se traza α<sub>2</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 272 328" role="img" aria-label="Plano que contiene a r y es paralelo a s">
+<line class="t-lt" x1="6.0" y1="174.0" x2="266.0" y2="174.0"/><line class="t-lt" x1="6.0" y1="178.8" x2="21.0" y2="178.8"/><line class="t-lt" x1="251.0" y1="178.8" x2="266.0" y2="178.8"/><line class="t-ref" x1="94.2" y1="207.6" x2="94.2" y2="174.0"/><line class="t-pln" x1="52.2" y1="174.0" x2="234.9" y2="320.2"/><line class="t-pln" x1="52.2" y1="174.0" x2="253.8" y2="32.9"/><line class="t-out" x1="220.2" y1="308.4" x2="136.2" y2="174.0"/><line class="t-out" x1="220.2" y1="174.0" x2="136.2" y2="115.2"/><line class="t-out" x1="83.7" y1="285.7" x2="174.0" y2="213.5"/><line class="t-out" x1="83.7" y1="133.3" x2="174.0" y2="6.8"/><line class="t-aux" x1="94.2" y1="207.6" x2="136.2" y2="174.0"/><line class="t-aux" x1="94.2" y1="174.0" x2="136.2" y2="115.2"/><line class="t-aux" x1="136.2" y1="115.2" x2="165.6" y2="74.0"/><circle class="t-pto" cx="94.2" cy="207.6" r="2.4"/><circle class="t-pto" cx="94.2" cy="174.0" r="2.4"/><text class="t-p t-halo" x="72.2" y="217.6">H′<tspan dy="2.5" font-size=".72em">1</tspan></text><circle class="t-pto" cx="220.2" cy="308.4" r="2.4"/><text class="t-p t-halo" x="228.2" y="307.4">H<tspan dy="2.5" font-size=".72em">1</tspan></text><circle class="t-tra" cx="136.2" cy="115.2" r="2.4"/><text class="t-p t-halo" x="114.2" y="116.2">V<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="112.2" y="201.0">s′<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="204.2" y="262.4">r<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="194.2" y="142.0">r<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="68.7" y="293.7">s<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="67.7" y="136.3">s<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="239.9" y="323.2">α<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="243.8" y="26.9">α<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="169.6" y="77.0">s′<tspan dy="2.5" font-size=".72em">2</tspan></text>
+</svg><figcaption>En azul, el plano α. A trazos, s′, que pasa por V y es paralela a s.</figcaption></figure>
+<h4>La distancia</h4>
+<ol class="steps">
+<li>Por B, un punto cualquiera de s, se traza t, perpendicular a α: t<sub>1</sub> perpendicular a α<sub>1</sub>, y t<sub>2</sub>, a α<sub>2</sub>.</li>
+<li>Se halla Q, el punto donde t corta a α, con un plano auxiliar proyectante, como en <a href="9-2-paralelismo-perpendicularidad.html#resuelto">paralelismo y perpendicularidad</a>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 272 328" role="img" aria-label="Recta perpendicular al plano por el punto B de s, y su pie Q">
+<line class="t-lt" x1="6.0" y1="174.0" x2="266.0" y2="174.0"/><line class="t-lt" x1="6.0" y1="178.8" x2="21.0" y2="178.8"/><line class="t-lt" x1="251.0" y1="178.8" x2="266.0" y2="178.8"/><line class="t-ref" x1="130.1" y1="236.3" x2="130.1" y2="174.0"/><line class="t-ref" x1="179.9" y1="174.0" x2="179.9" y2="84.6"/><line class="t-ref" x1="102.6" y1="270.6" x2="102.6" y2="106.8"/><line class="t-ref" x1="138.7" y1="225.4" x2="138.7" y2="158.4"/><line class="t-pln" x1="52.2" y1="174.0" x2="234.9" y2="320.2"/><line class="t-pln" x1="52.2" y1="174.0" x2="253.8" y2="32.9"/><line class="t-out" x1="83.7" y1="285.7" x2="174.0" y2="213.5"/><line class="t-out" x1="83.7" y1="133.3" x2="174.0" y2="6.8"/><line class="t-ref" x1="138.7" y1="225.4" x2="179.9" y2="174.0"/><line class="t-aux" x1="130.1" y1="174.0" x2="179.9" y2="84.6"/><line class="t-sol" x1="102.6" y1="270.6" x2="138.7" y2="225.4"/><line class="t-sol" x1="102.6" y1="106.8" x2="138.7" y2="158.4"/><circle class="t-pto" cx="130.1" cy="174.0" r="2.4"/><circle class="t-pto" cx="179.9" cy="174.0" r="2.4"/><circle class="t-pto" cx="130.1" cy="236.3" r="2.4"/><circle class="t-pto" cx="179.9" cy="84.6" r="2.4"/><circle class="t-pto" cx="102.6" cy="270.6" r="2.4"/><circle class="t-pto" cx="102.6" cy="106.8" r="2.4"/><text class="t-p t-halo" x="83.6" y="273.6">B<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="83.6" y="106.8">B<tspan dy="2.5" font-size=".72em">2</tspan></text><circle class="t-tra" cx="138.7" cy="225.4" r="2.4"/><circle class="t-tra" cx="138.7" cy="158.4" r="2.4"/><text class="t-p t-halo" x="115.7" y="223.4">Q<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="118.7" y="164.4">Q<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="127.7" y="132.6">t<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="101.6" y="248.6">t<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="68.7" y="293.7">s<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="67.7" y="136.3">s<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="239.9" y="323.2">α<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="243.8" y="26.9">α<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="166.9" y="118.6">i<tspan dy="2.5" font-size=".72em">2</tspan></text>
+</svg><figcaption>En rojo, la perpendicular t desde B hasta Q. La recta i<sub>2</sub>, a trazos, sale del plano auxiliar.</figcaption></figure>
+<p>BQ ya mide lo mismo que la distancia. Si solo se pide la medida, basta con ponerlo en verdadera magnitud.</p>
+<h4>El segmento MN</h4>
+<p>Si también se pide su posición, se traslada BQ hasta que toque a las dos rectas:</p>
+<ol class="steps">
+<li>Por Q se traza una paralela a s. Corta a r en M.</li>
+<li>Por M se traza una paralela a t. Corta a s en N.</li>
+<li>Se mide MN con el triángulo rectángulo de <a href="#puntos">dos puntos</a>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 272 328" role="img" aria-label="Segmento MN, perpendicular a r y a s, y su verdadera magnitud">
+<line class="t-lt" x1="6.0" y1="174.0" x2="266.0" y2="174.0"/><line class="t-lt" x1="6.0" y1="178.8" x2="21.0" y2="178.8"/><line class="t-lt" x1="251.0" y1="178.8" x2="266.0" y2="178.8"/><line class="t-ref" x1="138.7" y1="225.4" x2="138.7" y2="158.4"/><line class="t-ref" x1="158.5" y1="209.6" x2="158.5" y2="130.8"/><line class="t-ref" x1="122.3" y1="254.8" x2="122.3" y2="79.2"/><line class="t-out" x1="220.2" y1="308.4" x2="136.2" y2="174.0"/><line class="t-out" x1="220.2" y1="174.0" x2="136.2" y2="115.2"/><line class="t-out" x1="83.7" y1="285.7" x2="174.0" y2="213.5"/><line class="t-out" x1="83.7" y1="133.3" x2="174.0" y2="6.8"/><line class="t-aux" x1="138.7" y1="225.4" x2="158.5" y2="209.6"/><line class="t-aux" x1="138.7" y1="158.4" x2="158.5" y2="130.8"/><line class="t-sol" x1="158.5" y1="209.6" x2="122.3" y2="254.8"/><line class="t-sol" x1="158.5" y1="130.8" x2="122.3" y2="79.2"/><line class="t-ref" x1="122.3" y1="254.8" x2="82.0" y2="222.6"/><line class="t-vm" x1="158.5" y1="209.6" x2="82.0" y2="222.6"/><circle class="t-pto" cx="138.7" cy="225.4" r="2.4"/><circle class="t-pto" cx="138.7" cy="158.4" r="2.4"/><text class="t-p t-halo" x="119.7" y="232.4">Q<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="118.7" y="166.4">Q<tspan dy="2.5" font-size=".72em">2</tspan></text><circle class="t-tra" cx="158.5" cy="209.6" r="2.4"/><circle class="t-tra" cx="158.5" cy="130.8" r="2.4"/><text class="t-p t-halo" x="165.5" y="211.6">M<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="165.5" y="136.8">M<tspan dy="2.5" font-size=".72em">2</tspan></text><circle class="t-tra" cx="122.3" cy="254.8" r="2.4"/><circle class="t-tra" cx="122.3" cy="79.2" r="2.4"/><text class="t-p t-halo" x="130.3" y="268.8">N<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="102.3" y="78.2">N<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="186.2" y="296.4">r<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="194.2" y="142.0">r<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="68.7" y="293.7">s<tspan dy="2.5" font-size=".72em">1</tspan></text><text class="t-p t-halo" x="67.7" y="136.3">s<tspan dy="2.5" font-size=".72em">2</tspan></text><text class="t-p t-halo" x="106.2" y="213.1">d</text><text class="t-p t-halo" x="80.2" y="241.7">Δz</text>
+</svg><figcaption>En rojo, MN. En azul, su verdadera magnitud, que es la distancia d.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: M tiene 8,5 mm de alejamiento y 10,3 de cota; N, 19,2 de alejamiento y 22,6 de cota; la distancia es de 18,5 mm.</p>
+</article>
+
+<!-- ===== 6. Ejercicio resuelto ===== -->
 <article class="sec art" id="resuelto">
 <h2>Ejercicio resuelto</h2>
 <p><b>Enunciado.</b> Halla la distancia del punto P a la recta r, que pasa por A y B.</p>
@@ -135,14 +196,14 @@
 <p>Medidas para comprobar el dibujo: Q tiene 18,2 mm de alejamiento y 21,4 de cota, y la distancia es de 26,6 mm.</p>
 </article>
 
-<!-- ===== 6. Lámina ===== -->
+<!-- ===== 7. Lámina ===== -->
 <section class="sec" id="lamina">
 <h2>Lámina para practicar</h2>
 <p>Tres ejercicios: distancia de un punto a una recta oblicua, entre dos puntos y de un punto a una recta frontal. La segunda hoja es la solución, con la medida de cada una; no la mires hasta terminar.</p>
 <div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Distancias</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Diedrico-distancias.pdf" download>Descargar lámina</a></div></article></div>
 </section>
 
-<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<!-- ===== 8. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
 <section class="sec" id="autoevaluacion">
 <h2>Comprueba si lo tienes</h2>
 <p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
