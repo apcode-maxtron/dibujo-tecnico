@@ -325,3 +325,16 @@ ul.laminas .acc{display:flex;align-items:center;flex-wrap:wrap;justify-content:f
   ul.laminas li{display:block}
   ul.laminas .acc{justify-content:flex-start;margin-top:10px}
 }
+
+/* ===== Móvil: letras de los dibujos anchos y tablas que caben en la pantalla ===== */
+@media (max-width:640px){
+  svg.ancho .t-p{font-size:18.5px}
+  svg.ancho .t-lab,svg.ancho .t-txt{font-size:12.5px}
+  .tbl table{min-width:0!important;font-size:15.5px}
+  .tbl th,.tbl td{padding-left:7px;padding-right:7px}
+  .tbl th{font-size:12.5px;hyphens:manual}
+  .tbl .cinco th,.tbl .cinco td{padding-left:4px;padding-right:4px}
+  .tbl .cinco{font-size:15px}
+  .tbl .sample{width:84px}
+  .tbl .sample svg{width:70px}
+}
