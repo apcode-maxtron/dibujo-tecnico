@@ -300,3 +300,10 @@ footer a{color:inherit}
   .tbl-pau td{padding:6px 0;border:0;line-height:1.9}
   .tbl-pau td::before{content:attr(data-t);display:block;font:600 13px/1.4 var(--sans);color:var(--soft)}
 }
+
+/* ---------- Aviso destacado (portada y examen): fondo azul claro, borde azul y botón ---------- */
+.aviso{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin:0 0 52px;padding:26px 30px;background:#e6eff7;border-left:5px solid var(--blue);border-radius:3px}
+.aviso h2{font-size:28px;margin-bottom:6px}
+.aviso p{margin:0;font-size:18px;max-width:36em}
+.aviso .btn{flex:none;font-size:17px;padding:15px 22px}
+@media (max-width:760px){.aviso{flex-direction:column;align-items:flex-start;padding:22px 20px;margin-bottom:36px}.aviso h2{font-size:25px}}
