@@ -307,3 +307,21 @@ footer a{color:inherit}
 .aviso p{margin:0;font-size:18px;max-width:36em}
 .aviso .btn{flex:none;font-size:17px;padding:15px 22px}
 @media (max-width:760px){.aviso{flex-direction:column;align-items:flex-start;padding:22px 20px;margin-bottom:36px}.aviso h2{font-size:25px}}
+
+/* ===== Página de láminas: una fila por PDF ===== */
+.toc.temas{align-items:baseline}
+.toc.temas span{font:400 14px/1 var(--sans);color:var(--soft)}
+.toc.temas a{padding:6px 4px}
+.imprime{margin:0 0 34px}
+ul.laminas .mas{padding:0}
+.sec h2 a{color:inherit;text-decoration:none}
+.sec h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+ul.laminas{list-style:none;margin:14px 0 0;padding:0}
+ul.laminas li{display:flex;align-items:center;justify-content:space-between;gap:10px 28px;padding:14px 0;border-top:1px solid var(--rule)}
+ul.laminas b{font-weight:500;font-size:20px}
+ul.laminas p{margin:2px 0 0;font-size:16.5px;color:var(--soft);max-width:60ch}
+ul.laminas .acc{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px 18px;flex:none;font:500 14px/1.2 var(--sans)}
+@media (max-width:760px){
+  ul.laminas li{display:block}
+  ul.laminas .acc{justify-content:flex-start;margin-top:10px}
+}
