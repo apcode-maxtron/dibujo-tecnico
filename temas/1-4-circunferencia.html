@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1.4 La circunferencia · Dibujo técnico · CEFYPO</title>
-<meta name="description" content="Elementos de la circunferencia, cómo encontrar la que pasa por tres puntos y las tangentes comunes a dos circunferencias.">
+<meta name="description" content="Elementos de la circunferencia, circunferencia por tres puntos y rectas tangentes, con figura interactiva, ejercicio resuelto y lámina con solución.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,38 +28,124 @@
 <section class="hero">
   <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-01-trazados-fundamentales.html">Tema 1. Trazados fundamentales en el plano</a></p>
   <h1><span class="num-tema">Capítulo 1.4</span>La circunferencia</h1>
-  <p class="lead">Elementos de la circunferencia, cómo encontrar la que pasa por tres puntos y las tangentes comunes a dos circunferencias.</p>
+  <p class="lead">Elementos de la circunferencia, cómo encontrar la que pasa por tres puntos y cómo trazar rectas tangentes.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#elementos">Elementos</a><a href="#tres-puntos">Tres puntos</a><a href="#posiciones">Posiciones</a><a href="#tangentes">Tangentes</a><a href="#comunes">Tangentes comunes</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
 </section>
 
-<!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
-<article class="sec art">
-<p>Una <b>circunferencia</b> es una línea curva, cerrada y plana cuyos puntos están todos a la misma distancia de otro punto, el centro O. Queda determinada cuando conocemos su centro y su radio.</p>
-
+<!-- ===== 1. Teoría: elementos ===== -->
+<article class="sec art" id="elementos">
 <h2>Elementos</h2>
+<p>Una <b>circunferencia</b> es una línea curva, cerrada y plana cuyos puntos están todos a la misma distancia de otro punto, el centro O. Queda determinada cuando se conocen su centro y su radio.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 267.887"  role="img" aria-label="Elementos de la circunferencia: radio OP, cuerda AB, diámetro DC y flecha MN"><circle class="t-out" cx="213.48" cy="135.6" r="104"/><line class="t-sol" x1="293.15" y1="68.75" x2="133.81" y2="68.75"/><line class="t-out" x1="115.75" y1="100.03" x2="311.21" y2="171.17"/><line class="t-out" x1="213.48" y1="135.6" x2="249.05" y2="233.33"/><line class="t-aux" x1="213.48" y1="68.75" x2="213.48" y2="31.6"/><circle class="t-pto" cx="293.15" cy="68.75" r="2.80"/><circle class="t-pto" cx="133.81" cy="68.75" r="2.80"/><circle class="t-pto" cx="311.21" cy="171.17" r="2.80"/><circle class="t-pto" cx="115.75" cy="100.03" r="2.80"/><circle class="t-pto" cx="249.05" cy="233.33" r="2.80"/><circle class="t-pto" cx="213.48" cy="68.75" r="2.80"/><circle class="t-pto" cx="213.48" cy="31.6" r="2.80"/><circle class="t-pto" cx="213.48" cy="135.6" r="2.80"/><text class="t-p t-halo" x="301.25" y="63.75" style="text-anchor:start">A</text><text class="t-p t-halo" x="118.41" y="56.87" style="text-anchor:start">B</text><text class="t-p t-halo" x="321.61" y="175.57" style="text-anchor:start">C</text><text class="t-p t-halo" x="96.79" y="91.14" style="text-anchor:start">D</text><text class="t-p t-halo" x="237.8" y="255.89" style="text-anchor:start">P</text><text class="t-p t-halo" x="203.88" y="88.35" style="text-anchor:start">M</text><text class="t-p t-halo" x="206.68" y="20.8" style="text-anchor:start">N</text><text class="t-p t-halo" x="218.84" y="126.71" style="text-anchor:start">O</text></svg><figcaption>OP es un radio; AB, una cuerda; CD, un diámetro, y MN, la flecha de la cuerda AB.</figcaption></figure>
 <ul class="defs">
-<li><b>Centro</b>: el punto O del que equidistan todos los puntos de la circunferencia.</li>
 <li><b>Radio</b>: segmento que une el centro con cualquier punto de la circunferencia.</li>
-<li><b>Cuerda</b>: segmento que une dos puntos de la circunferencia.</li>
-<li><b>Diámetro</b>: la cuerda que pasa por el centro. Es la cuerda de mayor longitud.</li>
-<li><b>Arco</b>: parte de la circunferencia comprendida entre dos de sus puntos.</li>
+<li><b>Cuerda</b>: segmento que une dos puntos de la circunferencia. Su mediatriz pasa siempre por el centro.</li>
+<li><b>Diámetro</b>: la cuerda que pasa por el centro. Es la de mayor longitud.</li>
+<li><b>Arco</b>: parte de la circunferencia comprendida entre dos de sus puntos. La mitad es una semicircunferencia, y la cuarta parte, un cuadrante.</li>
 <li><b>Flecha</b>: segmento perpendicular a una cuerda, comprendido entre su punto medio y el arco.</li>
-<li><b>Semicircunferencia y cuadrante</b>: la mitad y la cuarta parte de la circunferencia.</li>
 <li><b>Ángulo central</b>: el que tiene el vértice en el centro y por lados dos radios. Un arco se mide en grados y vale lo mismo que su ángulo central.</li>
 </ul>
-
-<h2>Circunferencia que pasa por tres puntos</h2>
-<p>Dados tres puntos A, B y C no alineados, se trazan las mediatrices de los segmentos AB y BC. El punto donde se cortan es el centro O, porque está a la misma distancia de los tres puntos. El radio es OA.</p>
-
-<h2>Tangentes comunes a dos circunferencias</h2>
-<p>Dos circunferencias exteriores tienen, en general, cuatro rectas tangentes comunes: dos <b>exteriores</b>, que dejan las dos circunferencias al mismo lado, y dos <b>interiores</b>, que pasan entre ellas. Las tangentes y sus puntos de tangencia son simétricos respecto a la recta que une los centros.</p>
-<p>Para trazarlas se reduce el problema al de las tangentes desde un punto, que se resuelve con el <a href="1-3-arco-capaz.html">arco capaz de 90°</a>:</p>
-<ul class="defs">
-<li><b>Exteriores</b>: se traza una circunferencia auxiliar concéntrica a la mayor con radio igual a la diferencia de radios, y las tangentes a ella desde el centro de la menor. Si las dos circunferencias son iguales, no hace falta: las tangentes exteriores son paralelas a la recta que une los centros, a una distancia igual al radio.</li>
-<li><b>Interiores</b>: igual, pero con radio igual a la suma de los radios.</li>
-</ul>
-<p>Las tangentes buscadas son paralelas a las auxiliares, desplazadas una distancia igual al radio de la menor.</p>
-<p>La potencia de un punto, el eje radical y el centro radical, que también son relaciones de la circunferencia, están en el <a href="5-1-potencia.html">capítulo 5.1</a>.</p>
 </article>
+
+<!-- ===== 2. Teoría: tres puntos, con figura interactiva ===== -->
+<article class="sec art" id="tres-puntos">
+<h2>Circunferencia que pasa por tres puntos</h2>
+<p>Por tres puntos no alineados, A, B y C, pasa una sola circunferencia. Se trazan las mediatrices de AB y de BC. Se cortan en el centro O, porque está a la misma distancia de los tres puntos. El radio es OA.</p>
+<figure class="fig lam"><svg id="tre" viewBox="0 0 270 240" role="img" aria-label="Circunferencia que pasa por tres puntos: al mover A, B y C cambian las mediatrices y el centro O">
+<circle id="tre-c" class="t-sol"/><path id="tre-s" class="t-ref"/><path id="tre-m" class="t-aux"/><circle id="tre-m1" class="t-pto" r="2.4"/><circle id="tre-m2" class="t-pto" r="2.4"/><circle id="tre-o" class="t-tra" r="3"/><circle id="tre-a" class="t-pto" r="4"/><circle id="tre-b" class="t-pto" r="4"/><circle id="tre-d" class="t-pto" r="4"/>
+<text id="tre-ol" class="t-p t-halo">O</text><text id="tre-al" class="t-p t-halo">A</text><text id="tre-bl" class="t-p t-halo">B</text><text id="tre-dl" class="t-p t-halo">C</text>
+</svg><p class="lectura" id="tre-t" aria-live="polite"></p><figcaption>Mueve A, B y C. Las mediatrices de AB y de BC, a trazos, se cortan siempre en el centro O. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<p>Con el mismo método se halla el centro de un arco ya dibujado: se marcan en él tres puntos cualesquiera, lo más separados posible.</p>
+</article>
+
+<!-- ===== 3. Teoría: posiciones relativas ===== -->
+<article class="sec art" id="posiciones">
+<h2>Posiciones relativas</h2>
+<p>Una recta es <b>secante</b>, <b>tangente</b> o <b>exterior</b> a una circunferencia según que su distancia al centro sea menor, igual o mayor que el radio.</p>
+<p>Con dos circunferencias de radios R y r, siendo R el mayor, se compara la distancia d entre los centros con la suma y con la diferencia de los radios:</p>
+<ul class="defs">
+<li><b>Exteriores</b>: d es mayor que R + r. Tienen cuatro tangentes comunes.</li>
+<li><b>Tangentes exteriores</b>: d = R + r. Tienen tres.</li>
+<li><b>Secantes</b>: d está entre R − r y R + r. Tienen dos.</li>
+<li><b>Tangentes interiores</b>: d = R − r. Tienen una.</li>
+<li><b>Interiores</b>: d es menor que R − r. No tienen ninguna.</li>
+</ul>
+</article>
+
+<!-- ===== 4. Teoría: rectas tangentes ===== -->
+<article class="sec art" id="tangentes">
+<h2>Rectas tangentes</h2>
+<p><b>En un punto T de la circunferencia.</b> Se traza el radio OT y, por T, su perpendicular.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 212.135"  role="img" aria-label="Tangente a una circunferencia en un punto"><circle class="t-out" cx="199.21" cy="136.14" r="68"/><line class="t-ref" x1="199.21" y1="136.14" x2="254.91" y2="97.13"/><line class="t-sol" x1="300.79" y1="162.66" x2="209.02" y2="31.6"/><circle class="t-pto" cx="199.21" cy="136.14" r="2.80"/><circle class="t-pto" cx="254.91" cy="97.13" r="2.80"/><text class="t-p t-halo" x="178.81" y="140.54" style="text-anchor:start">O</text><text class="t-p t-halo" x="263.0" y="92.13" style="text-anchor:start">T</text><text class="t-p t-halo" x="202.22" y="20.8" style="text-anchor:start">t</text></svg><figcaption>La tangente t es perpendicular al radio OT.</figcaption></figure>
+<p><b>Desde un punto exterior P.</b> El ángulo OTP tiene que medir 90°, así que T está en el <a href="1-3-arco-capaz.html">arco capaz de 90°</a> de OP:</p>
+<ol class="steps">
+<li>Se une O con P y se halla su punto medio, M.</li>
+<li>Con centro en M y radio MO se traza una circunferencia. Corta a la dada en T y U.</li>
+<li>PT y PU son las tangentes. Las dos miden lo mismo.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 192.071"  role="img" aria-label="Tangentes a una circunferencia desde un punto exterior"><circle class="t-out" cx="149.8" cy="102.59" r="56"/><line class="t-ref" x1="149.8" y1="102.59" x2="317.8" y2="82.59"/><circle class="t-aux" cx="233.8" cy="92.59" r="84.59"/><line class="t-sol" x1="317.8" y1="82.59" x2="130.72" y2="40.98"/><line class="t-ref" x1="149.8" y1="102.59" x2="161.96" y2="47.93"/><line class="t-sol" x1="317.8" y1="82.59" x2="145.72" y2="166.96"/><line class="t-ref" x1="149.8" y1="102.59" x2="174.45" y2="152.87"/><circle class="t-pto" cx="161.96" cy="47.93" r="2.80"/><circle class="t-pto" cx="174.45" cy="152.87" r="2.80"/><circle class="t-pto" cx="233.8" cy="92.59" r="2.80"/><circle class="t-pto" cx="149.8" cy="102.59" r="2.80"/><circle class="t-pto" cx="317.8" cy="82.59" r="2.80"/><text class="t-p t-halo" x="149.47" y="29.53" style="text-anchor:start">T</text><text class="t-p t-halo" x="161.96" y="180.07" style="text-anchor:start">U</text><text class="t-p t-halo" x="214.2" y="113.27" style="text-anchor:start">M</text><text class="t-p t-halo" x="129.4" y="106.99" style="text-anchor:start">O</text><text class="t-p t-halo" x="324.6" y="86.99" style="text-anchor:start">P</text></svg><figcaption>T y U ven el segmento OP con un ángulo de 90°.</figcaption></figure>
+</article>
+
+<!-- ===== 5. Teoría: tangentes comunes ===== -->
+<article class="sec art" id="comunes">
+<h2>Tangentes comunes a dos circunferencias</h2>
+<p>Dos circunferencias exteriores tienen dos tangentes comunes <b>exteriores</b>, que dejan las dos circunferencias al mismo lado, y dos <b>interiores</b>, que pasan entre ellas.</p>
+<p>El problema se reduce al anterior. La circunferencia pequeña se encoge hasta quedarse en su centro, O<sub>2</sub>, y el radio de la grande cambia lo mismo. Para las exteriores:</p>
+<ol class="steps">
+<li>Con centro en O<sub>1</sub> se traza una circunferencia auxiliar de radio R − r.</li>
+<li>Desde O<sub>2</sub> se hallan los puntos de tangencia con la auxiliar, K y L.</li>
+<li>Se prolongan O<sub>1</sub>K y O<sub>1</sub>L hasta la circunferencia grande. Salen T y V.</li>
+<li>Por O<sub>2</sub> se trazan paralelas a esos radios, hacia el mismo lado. Dan U y W en la pequeña.</li>
+<li>Las tangentes son TU y VW. Son paralelas a O<sub>2</sub>K y a O<sub>2</sub>L.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 215.905"  role="img" aria-label="Tangentes comunes exteriores a dos circunferencias"><circle class="t-out" cx="140.0" cy="107.01" r="76"/><circle class="t-out" cx="332.0" cy="107.01" r="36"/><line class="t-ref" x1="140.0" y1="107.01" x2="332.0" y2="107.01"/><circle class="t-ref" cx="236.0" cy="107.01" r="96.0"/><circle class="t-aux" cx="140.0" cy="107.01" r="40"/><line class="t-aux" x1="332.0" y1="107.01" x2="148.33" y2="67.89"/><line class="t-aux" x1="332.0" y1="107.01" x2="148.33" y2="146.14"/><line class="t-sol" x1="128.45" y1="26.85" x2="366.89" y2="77.64"/><line class="t-ref" x1="140.0" y1="107.01" x2="155.83" y2="32.68"/><line class="t-ref" x1="332.0" y1="107.01" x2="339.5" y2="71.8"/><line class="t-sol" x1="128.45" y1="187.18" x2="366.89" y2="136.39"/><line class="t-ref" x1="140.0" y1="107.01" x2="155.83" y2="181.35"/><line class="t-ref" x1="332.0" y1="107.01" x2="339.5" y2="142.22"/><circle class="t-pto" cx="148.33" cy="67.89" r="2.80"/><circle class="t-pto" cx="148.33" cy="146.14" r="2.80"/><circle class="t-pto" cx="236.0" cy="107.01" r="2.80"/><circle class="t-pto" cx="155.83" cy="32.68" r="2.80"/><circle class="t-pto" cx="339.5" cy="71.8" r="2.80"/><circle class="t-pto" cx="155.83" cy="181.35" r="2.80"/><circle class="t-pto" cx="339.5" cy="142.22" r="2.80"/><circle class="t-pto" cx="140.0" cy="107.01" r="2.80"/><circle class="t-pto" cx="332.0" cy="107.01" r="2.80"/><text class="t-p t-halo" x="130.53" y="51.85" style="text-anchor:start">K</text><text class="t-p t-halo" x="125.98" y="167.22" style="text-anchor:start">L</text><text class="t-p t-halo" x="212.2" y="119.01" style="text-anchor:start">M</text><text class="t-p t-halo" x="157.63" y="20.8" style="text-anchor:start">T</text><text class="t-p t-halo" x="341.3" y="59.92" style="text-anchor:start">U</text><text class="t-p t-halo" x="144.58" y="203.91" style="text-anchor:start">V</text><text class="t-p t-halo" x="328.25" y="164.78" style="text-anchor:start">W</text><text class="t-p t-halo" x="112.4" y="111.41" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="338.8" y="111.41" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Tangentes comunes exteriores. La auxiliar, a trazos, tiene por radio la diferencia de los radios.</figcaption></figure>
+<p>Si los dos radios son iguales no hace falta la auxiliar: las tangentes exteriores son paralelas a la línea de centros.</p>
+<p>Las interiores se trazan igual, con una auxiliar de radio R + r. Es el ejercicio resuelto.</p>
+</article>
+
+<!-- ===== 6. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Dibuja las tangentes comunes interiores a las dos circunferencias y marca los puntos de tangencia.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 152"  role="img" aria-label="Datos: dos circunferencias exteriores"><circle class="t-out" cx="130.0" cy="76" r="68"/><circle class="t-out" cx="330.0" cy="52" r="40"/><circle class="t-pto" cx="130.0" cy="76" r="2.80"/><circle class="t-pto" cx="330.0" cy="52" r="2.80"/><text class="t-p t-halo" x="136.8" y="80.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="336.8" y="56.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>La circunferencia auxiliar</h3>
+<ol class="steps">
+<li>Con centro en O<sub>1</sub> se traza una circunferencia de radio 17 + 10 = 27 mm, la suma de los dos radios.</li>
+<li>Se halla M, punto medio de O<sub>1</sub>O<sub>2</sub>. Con centro en M y radio MO<sub>1</sub> se traza otra circunferencia, que corta a la auxiliar en K y L.</li>
+<li>O<sub>2</sub>K y O<sub>2</sub>L son las tangentes a la auxiliar.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 250.791"  role="img" aria-label="La circunferencia auxiliar y las tangentes a ella"><circle class="t-out" cx="150.0" cy="132.61" r="68"/><circle class="t-out" cx="350.0" cy="108.61" r="40"/><line class="t-ref" x1="150.0" y1="132.61" x2="350.0" y2="108.61"/><circle class="t-ref" cx="250.0" cy="120.61" r="100.72"/><circle class="t-aux" cx="150.0" cy="132.61" r="108"/><line class="t-sol" x1="350.0" y1="108.61" x2="196.63" y2="35.2"/><line class="t-sol" x1="350.0" y1="108.61" x2="218.35" y2="216.23"/><circle class="t-tra" cx="196.63" cy="35.2" r="2.80"/><circle class="t-tra" cx="218.35" cy="216.23" r="2.80"/><circle class="t-pto" cx="250.0" cy="120.61" r="2.80"/><circle class="t-pto" cx="150.0" cy="132.61" r="2.80"/><circle class="t-pto" cx="350.0" cy="108.61" r="2.80"/><text class="t-p t-halo" x="189.83" y="20.8" style="text-anchor:start">K</text><text class="t-p t-halo" x="216.01" y="238.79" style="text-anchor:start">L</text><text class="t-p t-halo" x="230.4" y="141.3" style="text-anchor:start">M</text><text class="t-p t-halo" x="122.4" y="137.01" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="356.8" y="113.01" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>En rojo, las tangentes a la auxiliar desde O<sub>2</sub>.</figcaption></figure>
+<h3>Las tangentes</h3>
+<ol class="steps">
+<li>O<sub>1</sub>K y O<sub>1</sub>L cortan a la circunferencia grande en T y V.</li>
+<li>Por O<sub>2</sub> se trazan paralelas a O<sub>1</sub>K y a O<sub>1</sub>L, hacia el lado contrario. Dan U y W en la pequeña.</li>
+<li>Se unen T con U y V con W.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 250.791"  role="img" aria-label="Las dos tangentes comunes interiores"><circle class="t-out" cx="150.0" cy="132.61" r="68"/><circle class="t-out" cx="350.0" cy="108.61" r="40"/><line class="t-ref" x1="150.0" y1="132.61" x2="350.0" y2="108.61"/><circle class="t-ref" cx="250.0" cy="120.61" r="100.72"/><circle class="t-aux" cx="150.0" cy="132.61" r="108"/><line class="t-aux" x1="350.0" y1="108.61" x2="196.63" y2="35.2"/><line class="t-aux" x1="350.0" y1="108.61" x2="218.35" y2="216.23"/><line class="t-sol" x1="154.1" y1="59.19" x2="357.99" y2="156.78"/><line class="t-ref" x1="150.0" y1="132.61" x2="196.63" y2="35.2"/><line class="t-ref" x1="350.0" y1="108.61" x2="332.73" y2="144.69"/><line class="t-sol" x1="171.36" y1="202.98" x2="346.36" y2="59.92"/><line class="t-ref" x1="150.0" y1="132.61" x2="218.35" y2="216.23"/><line class="t-ref" x1="350.0" y1="108.61" x2="324.68" y2="77.65"/><circle class="t-pto" cx="196.63" cy="35.2" r="2.80"/><circle class="t-pto" cx="218.35" cy="216.23" r="2.80"/><circle class="t-pto" cx="250.0" cy="120.61" r="2.80"/><circle class="t-pto" cx="179.36" cy="71.28" r="2.80"/><circle class="t-pto" cx="332.73" cy="144.69" r="2.80"/><circle class="t-pto" cx="193.04" cy="185.26" r="2.80"/><circle class="t-pto" cx="324.68" cy="77.65" r="2.80"/><circle class="t-pto" cx="150.0" cy="132.61" r="2.80"/><circle class="t-pto" cx="350.0" cy="108.61" r="2.80"/><text class="t-p t-halo" x="189.83" y="20.8" style="text-anchor:start">K</text><text class="t-p t-halo" x="216.01" y="238.79" style="text-anchor:start">L</text><text class="t-p t-halo" x="224.56" y="128.95" style="text-anchor:start">M</text><text class="t-p t-halo" x="198.45" y="68.33" style="text-anchor:start">T</text><text class="t-p t-halo" x="313.77" y="162.39" style="text-anchor:start">U</text><text class="t-p t-halo" x="186.24" y="161.26" style="text-anchor:start">V</text><text class="t-p t-halo" x="302.99" y="72.65" style="text-anchor:start">W</text><text class="t-p t-halo" x="122.4" y="137.01" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="356.8" y="113.01" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Las dos tangentes interiores se cortan en la línea de centros.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: TU y VW miden 42,5 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<p>Por si quieres repetirlo, en milímetros: O<sub>2</sub> está 50 a la derecha de O<sub>1</sub> y 6 por encima. Los radios miden 17 y 10.</p>
+</article>
+
+<!-- ===== 7. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: las tangentes comunes exteriores a dos circunferencias, el centro de un arco y las tangentes desde un punto. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>La circunferencia</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Circunferencia.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 8. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>¿Dónde está el centro de la circunferencia que pasa por A, B y C?</legend><label><input type="radio" name="p1" value="0"> <span>Donde se cortan las mediatrices de AB y BC</span></label><label><input type="radio" name="p1" value="1"> <span>Donde se cortan las bisectrices del triángulo ABC</span></label><label><input type="radio" name="p1" value="2"> <span>Donde se cortan las alturas del triángulo ABC</span></label><p class="resp" hidden aria-live="polite"><b></b> Cada mediatriz reúne los puntos que están a la misma distancia de dos de ellos.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Qué ángulo forman la tangente en T y el radio OT?</legend><label><input type="radio" name="p2" value="0"> <span>45°</span></label><label><input type="radio" name="p2" value="1"> <span>90°</span></label><label><input type="radio" name="p2" value="2"> <span>Depende del radio</span></label><p class="resp" hidden aria-live="polite"><b></b> Por eso, para trazar la tangente en un punto basta con dibujar una perpendicular.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Una recta está a 15 mm del centro de una circunferencia de radio 12 mm. ¿Cómo es?</legend><label><input type="radio" name="p3" value="0"> <span>Secante</span></label><label><input type="radio" name="p3" value="1"> <span>Tangente</span></label><label><input type="radio" name="p3" value="2"> <span>Exterior</span></label><p class="resp" hidden aria-live="polite"><b></b> La distancia al centro es mayor que el radio, así que no la toca.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Se traza por el centro la perpendicular a una cuerda. ¿Por dónde la corta?</legend><label><input type="radio" name="p4" value="0"> <span>Por su punto medio</span></label><label><input type="radio" name="p4" value="1"> <span>Por uno de sus extremos</span></label><label><input type="radio" name="p4" value="2"> <span>Depende de la cuerda</span></label><p class="resp" hidden aria-live="polite"><b></b> Esa perpendicular es la mediatriz de la cuerda.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Dos circunferencias de radios 12 y 10 mm tienen los centros a 30 mm. ¿Cuántas tangentes comunes hay?</legend><label><input type="radio" name="p5" value="0"> <span>Dos</span></label><label><input type="radio" name="p5" value="1"> <span>Tres</span></label><label><input type="radio" name="p5" value="2"> <span>Cuatro</span></label><p class="resp" hidden aria-live="polite"><b></b> 30 es mayor que 12 + 10, así que son exteriores: dos tangentes exteriores y dos interiores.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Para trazar las tangentes comunes exteriores a dos circunferencias de radios 20 y 8 mm, ¿qué radio tiene la auxiliar?</legend><label><input type="radio" name="p6" value="0"> <span>28 mm</span></label><label><input type="radio" name="p6" value="1"> <span>12 mm</span></label><label><input type="radio" name="p6" value="2"> <span>20 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> En las exteriores se restan los radios. En las interiores se suman.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
 <script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
