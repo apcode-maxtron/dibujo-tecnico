@@ -1191,6 +1191,30 @@
     arrastrable(svg,$('eli-f'),'F',function(m){pf((m.x-OX)/E);},function(dx,dy){pf(c+(dx||-dy));});
   })();
 
+  /* ---------- Elipse: dos diámetros conjugados; se mueve N ---------- */
+  (function(){
+    var svg=$('cnj'); if(!svg) return;
+    var OX=135, OY=110, E=2.3, A=44, B=27, g=.55;           /* centro, unidades por mm, semiejes en mm y posición de N */
+    function dibuja(){
+      var n={x:A*Math.cos(g),y:B*Math.sin(g)}, r={x:-A*Math.sin(g),y:B*Math.cos(g)}, d='', L=Math.hypot(r.x,r.y);
+      function q(i,j){return [OX+E*(i*n.x+j*r.x),OY-E*(i*n.y+j*r.y)];}
+      function seg(p,s){return linea(p[0],p[1],s[0],s[1]);}
+      $('cnj-d').setAttribute('d',seg(q(-1,0),q(1,0))+seg(q(0,-1),q(0,1)));
+      var k=24/L; $('cnj-t').setAttribute('d',seg(q(1,-k),q(1,k))+seg(q(-1,-k),q(-1,k)));
+      [.6,-.6].forEach(function(i){d+=seg(q(i,-.8),q(i,.8));}); $('cnj-c').setAttribute('d',d);
+      function pon(id,i,j,l){
+        var p=q(i,j); pos($(id),p[0],p[1]); if(!l) return;
+        var vx=p[0]-OX, vy=p[1]-OY, h=Math.hypot(vx,vy); txt($(id+'l'),p[0]-5+15*vx/h,p[1]+5+14*vy/h);
+      }
+      pon('cnj-g',.6,0); pon('cnj-h',-.6,0); pon('cnj-m',-1,0,1); pon('cnj-n',1,0,1); pon('cnj-r',0,1,1); pon('cnj-s',0,-1,1);
+      var N=Math.hypot(n.x,n.y), w=Math.acos(Math.min(1,Math.abs(n.x*r.x+n.y*r.y)/N/L))*180/Math.PI;
+      $('cnj-lee').textContent='MN = '+dec(2*N)+' \u00b7 RS = '+dec(2*L)+' mm \u00b7 '+(w>89.5?'son los ejes':'ángulo = '+Math.round(w)+'°');
+    }
+    function gira(v){var c=Math.round(v/(Math.PI/2))*Math.PI/2; g=Math.abs(v-c)<.05?c:v; dibuja();}
+    dibuja();
+    arrastrable(svg,$('cnj-n'),'N',function(m){gira(Math.atan2((OY-m.y)/B,(m.x-OX)/A));},function(dx,dy){g-=(dx-dy)*.06; dibuja();});
+  })();
+
   /* ---------- Hipérbola: la diferencia de distancias a los focos ---------- */
   (function(){
     var svg=$('hip'); if(!svg) return;
