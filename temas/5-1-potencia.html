@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5.1 Potencia. Eje y centro radical · Dibujo técnico · CEFYPO</title>
-<meta name="description" content="La potencia de un punto respecto a una circunferencia y los lugares geométricos que salen de ella. Es la base de las tangencias y de la inversión.">
+<meta name="description" content="Potencia de un punto, eje radical, centro radical y haces de circunferencias, con figuras interactivas, ejercicio resuelto y lámina con solución.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,14 +29,15 @@
   <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-05-tangencias-enlaces.html">Tema 5. Tangencias y enlaces</a></p>
   <h1><span class="num-tema">Capítulo 5.1</span>Potencia. Eje y centro radical</h1>
   <p class="lead">La potencia de un punto respecto a una circunferencia y los lugares geométricos que salen de ella. Es la base de las tangencias y de la inversión.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#potencia">Potencia</a><a href="#eje-radical">Eje radical</a><a href="#centro">Centro radical</a><a href="#haces">Haces</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
 </section>
 
-<!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
-<article class="sec art">
+<!-- ===== 1. Teoría: potencia, con figura interactiva ===== -->
+<article class="sec art" id="potencia">
 <h2>Potencia de un punto respecto a una circunferencia</h2>
-<p>Si fijamos un punto P y desde él trazamos rectas secantes a una circunferencia, cada secante la corta en dos puntos: A y A′, B y B′… El producto de las distancias de P a cada pareja de puntos es constante, e igual al cuadrado de la distancia de P al punto de tangencia T:</p>
+<p>Desde un punto P se trazan rectas secantes a una circunferencia. Cada una la corta en dos puntos: A y A′, B y B′… El producto de las distancias de P a cada pareja es constante, e igual al cuadrado de la distancia de P al punto de tangencia T:</p>
 <p class="formula">PA · PA′ = PB · PB′ = PT²</p>
-<p>Ese valor constante es la <b>potencia</b> del punto P respecto a la circunferencia.</p>
+<p>Ese valor constante es la <b>potencia</b> de P respecto a la circunferencia.</p>
 <figure class="fig lam"><svg id="pot" viewBox="20 40 340 200" role="img" aria-label="Potencia del punto P: PA por PA prima es igual a PB por PB prima y al cuadrado de PT">
 <circle class="h-f1" style="fill:none" cx="230" cy="150" r="80"/>
 <path class="h-aux" d="M40 150 L330 150"/><path id="pot-s" class="h-aux" d="M40 150 L310 92.5"/>
@@ -47,37 +48,101 @@
 <circle class="h-pt" cx="196.3" cy="77.4" r="3.2"/>
 <text class="h-lb" x="22" y="156">P</text><text class="h-lb" x="138" y="170">A</text><text class="h-lb" x="314" y="170">A′</text><text id="pot-bl" class="h-lb" x="146" y="117">B</text><text id="pot-b2l" class="h-lb" x="292" y="88">B′</text><text class="h-lb b" x="190" y="66">T</text><text class="h-lb" x="236" y="168">O</text>
 </svg><p class="lectura" id="pot-d" aria-live="polite"></p><figcaption>Mueve el punto B′ para girar la secante. Desde P, cualquier secante corta a la circunferencia en dos puntos cuyo producto de distancias a P es el mismo: PA · PA′ = PB · PB′ = PT². Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
-<p><b>Por qué se cumple.</b> Si desde P trazamos dos secantes, PAA′ y PBB′, los triángulos PAB′ y PBA′ son semejantes, porque los ángulos en A′ y en B′ son inscritos y abarcan el mismo arco. De esa semejanza sale que PA / PB = PB′ / PA′, es decir, PA · PA′ = PB · PB′.</p>
-<p><b>Potencia negativa.</b> Si P está dentro de la circunferencia, el producto de las distancias a los extremos de cualquier cuerda que pase por P también es constante, pero se considera negativo. Si P está sobre la circunferencia, su potencia es cero.</p>
-<p><b>Relación con la media proporcional.</b> Si P está dentro y trazamos por P el diámetro AA′ y la cuerda BB′ perpendicular a él, PB = PB′. Entonces PB² = PA · PA′: la semicuerda PB es la media proporcional de los dos segmentos del diámetro.</p>
-
-<h2>Eje radical de dos circunferencias</h2>
-<p>El <b>eje radical</b> es el lugar geométrico de los puntos del plano que tienen la misma potencia respecto a dos circunferencias. Tiene dos características:</p>
-<ul class="defs">
-<li>Es una recta perpendicular a la que une los centros de las dos circunferencias.</li>
-<li>Si las circunferencias tienen tangentes comunes, pasa por el punto medio del segmento comprendido entre los puntos de tangencia de cada una.</li>
-</ul>
-<p>Según la posición de las circunferencias:</p>
-<ul class="defs">
-<li><b>Secantes</b>: el eje radical es la recta que pasa por los dos puntos de corte.</li>
-<li><b>Tangentes</b>: es la tangente común en el punto de tangencia.</li>
-<li><b>Exteriores, o una interior a la otra</b>: se traza una circunferencia auxiliar que corte a las dos. Los ejes radicales de la auxiliar con cada una (las rectas por sus puntos de corte) se cortan en un punto del eje buscado. Por ese punto se traza la perpendicular a la línea de centros. Para comprobarlo, se puede repetir con una segunda auxiliar y obtener otro punto.</li>
-<li><b>Solo si son exteriores</b>, hay otra opción: trazar una tangente común y, por el punto medio de sus puntos de tangencia, la perpendicular a la línea de centros. Si una es interior a la otra no hay tangentes comunes.</li>
-<li><b>Concéntricas</b>: no tienen eje radical.</li>
-</ul>
-<p>Hay que ser especialmente cuidadoso al trazar los ejes radicales auxiliares: un pequeño error se arrastra hasta la solución.</p>
-
-<h2>Centro radical</h2>
-<p>El <b>centro radical</b> de tres circunferencias es el punto que tiene la misma potencia respecto a las tres. Está en la intersección de los tres ejes radicales que forman las circunferencias tomadas de dos en dos. Basta con trazar dos de ellos. Si los tres centros están alineados, los ejes radicales son paralelos entre sí y no hay centro radical, salvo que coincidan.</p>
-
-<h2>Haces de circunferencias</h2>
-<p>Un <b>haz coaxial</b> es un conjunto de circunferencias que comparten el mismo eje radical. Sus centros están alineados en una recta perpendicular al eje.</p>
-<ul class="defs">
-<li><b>Haz secante</b>: todas las circunferencias pasan por los mismos dos puntos, que están en el eje radical.</li>
-<li><b>Haz tangente</b>: todas son tangentes entre sí en un mismo punto del eje radical.</li>
-<li><b>Haz no secante</b>: las circunferencias no se cortan. Sus ortogonales forman un haz secante.</li>
-</ul>
+<p><b>Por qué se cumple.</b> Los triángulos PAB′ y PBA′ son semejantes: comparten el ángulo en P, y los ángulos en A′ y en B′ son inscritos y abarcan el mismo arco. De ahí sale que PA / PB = PB′ / PA′, es decir, PA · PA′ = PB · PB′.</p>
+<p><b>Potencia negativa.</b> Si P está dentro de la circunferencia, el producto también es constante, pero se considera negativo. Si P está en la circunferencia, su potencia es cero.</p>
+<p><b>Relación con la media proporcional.</b> Si P está dentro y se trazan por él el diámetro AA′ y la cuerda BB′ perpendicular, PB = PB′. Entonces PB² = PA · PA′: PB es la <a href="2-1-tales-semejanza.html#media">media proporcional</a> de los dos segmentos del diámetro.</p>
 </article>
+
+<!-- ===== 2. Teoría: eje radical, con figura interactiva ===== -->
+<article class="sec art" id="eje-radical">
+<h2>Eje radical de dos circunferencias</h2>
+<p>El <b>eje radical</b> es el lugar geométrico de los puntos del plano que tienen la misma potencia respecto a dos circunferencias. Es una recta perpendicular a la línea de centros.</p>
+<figure class="fig lam"><svg id="eje" viewBox="0 24 270 182" role="img" aria-label="Eje radical de dos circunferencias: al mover el centro O2 y el punto X, la potencia de X es la misma respecto a las dos">
+<path class="t-ref" d="M20 115 H262"/><circle class="t-out" cx="80" cy="115" r="44"/><circle id="eje-c" class="t-out" r="28"/><path id="eje-e" class="t-sol"/><path id="eje-r" class="t-aux"/><circle id="eje-pt" class="t-pto" r="2.4"/><circle id="eje-pu" class="t-pto" r="2.4"/><circle class="t-pto" cx="80" cy="115" r="2.4"/><circle id="eje-o" class="t-pto" r="4"/><circle id="eje-x" class="t-pto" r="4"/>
+<text class="t-p t-halo" x="60" y="132">O<tspan dy="2.5" font-size=".72em">1</tspan></text><text id="eje-ol" class="t-p t-halo">O<tspan dy="2.5" font-size=".72em">2</tspan></text><text id="eje-xl" class="t-p t-halo">X</text><text id="eje-ptl" class="t-p t-halo">T</text><text id="eje-pul" class="t-p t-halo">U</text>
+</svg><p class="lectura" id="eje-t" aria-live="polite"></p><figcaption>Mueve O<sub>2</sub> para acercar o alejar las circunferencias, y X por el eje radical, en rojo. La potencia de X es siempre la misma respecto a las dos. Cuando X queda fuera, las tangentes XT y XU miden lo mismo. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<p>Dos circunferencias concéntricas no tienen eje radical. En los demás casos se traza así:</p>
+<div class="figs">
+<figure class="fig lam"><svg viewBox="0 0 432 144"  role="img" aria-label="Eje radical de dos circunferencias secantes"><circle class="t-out" cx="182.0" cy="72" r="64"/><circle class="t-out" cx="266.0" cy="72" r="48"/><line class="t-ref" x1="182.0" y1="72" x2="266.0" y2="72"/><line class="t-sol" x1="234.67" y1="11.64" x2="234.67" y2="132.36"/><circle class="t-pto" cx="234.67" cy="35.64" r="2.80"/><circle class="t-pto" cx="234.67" cy="108.36" r="2.80"/><circle class="t-pto" cx="182.0" cy="72" r="2.80"/><circle class="t-pto" cx="266.0" cy="72" r="2.80"/><text class="t-p t-halo" x="171.6" y="61.2" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="272.8" y="76.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Secantes: la recta que pasa por los dos puntos de corte.</figcaption></figure>
+<figure class="fig lam"><svg viewBox="0 0 432 160"  role="img" aria-label="Eje radical de dos circunferencias tangentes"><circle class="t-out" cx="176.0" cy="80" r="56"/><circle class="t-out" cx="272.0" cy="80" r="40"/><line class="t-ref" x1="176.0" y1="80" x2="272.0" y2="80"/><line class="t-sol" x1="232.0" y1="8" x2="232.0" y2="152"/><circle class="t-pto" cx="232.0" cy="80" r="2.80"/><circle class="t-pto" cx="176.0" cy="80" r="2.80"/><circle class="t-pto" cx="272.0" cy="80" r="2.80"/><text class="t-p t-halo" x="248.41" y="98.6" style="text-anchor:start">T</text><text class="t-p t-halo" x="165.6" y="69.2" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="278.8" y="84.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Tangentes: la tangente común en el punto de tangencia T.</figcaption></figure>
+</div>
+<h3>Si no se tocan</h3>
+<p>Con circunferencias exteriores, o con una dentro de la otra, se usa una circunferencia auxiliar:</p>
+<ol class="steps">
+<li>Se dibuja una circunferencia cualquiera que corte a las dos.</li>
+<li>Se traza la recta que une sus cortes con la primera, y la que une sus cortes con la segunda. Son dos ejes radicales, y se cortan en N.</li>
+<li>N tiene la misma potencia respecto a las tres circunferencias. Por N se traza la perpendicular a la línea de centros: es el eje buscado.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 276"  role="img" aria-label="Eje radical de dos circunferencias exteriores con una circunferencia auxiliar"><circle class="t-out" cx="138.0" cy="204" r="64"/><circle class="t-out" cx="314.0" cy="204" r="44"/><line class="t-ref" x1="138.0" y1="204" x2="314.0" y2="204"/><circle class="t-ref" cx="218.0" cy="108" r="100"/><line class="t-aux" x1="244.43" y1="242.11" x2="111.52" y2="131.35"/><line class="t-aux" x1="313.77" y1="150.23" x2="220.82" y2="243.18"/><line class="t-sol" x1="232.14" y1="255.86" x2="232.14" y2="116.0"/><circle class="t-pto" cx="201.94" cy="206.7" r="2.80"/><circle class="t-pto" cx="123.81" cy="141.59" r="2.80"/><circle class="t-pto" cx="302.46" cy="161.54" r="2.80"/><circle class="t-pto" cx="271.54" cy="192.46" r="2.80"/><circle class="t-pto" cx="232.14" cy="231.86" r="2.80"/><circle class="t-pto" cx="138.0" cy="204" r="2.80"/><circle class="t-pto" cx="314.0" cy="204" r="2.80"/><text class="t-p t-halo" x="252.14" y="236.26" style="text-anchor:start">N</text><text class="t-p t-halo" x="110.4" y="208.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="320.8" y="208.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>La circunferencia auxiliar va en línea fina, y el eje radical, en rojo.</figcaption></figure>
+<p>Conviene elegir la auxiliar de forma que las dos rectas se corten con un ángulo amplio. Si son casi paralelas, un pequeño error mueve mucho el punto N.</p>
+<p>Si son exteriores hay otra opción: trazar una tangente común. El eje pasa por el punto medio de sus puntos de tangencia.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 147.096"  role="img" aria-label="Eje radical por el punto medio de la tangente común"><circle class="t-out" cx="154.0" cy="83.1" r="52"/><circle class="t-out" cx="298.0" cy="83.1" r="32"/><line class="t-ref" x1="154.0" y1="83.1" x2="298.0" y2="83.1"/><line class="t-aux" x1="141.42" y1="28.82" x2="322.25" y2="54.18"/><line class="t-sol" x1="231.83" y1="17.5" x2="231.83" y2="139.1"/><circle class="t-pto" cx="161.22" cy="31.6" r="2.80"/><circle class="t-pto" cx="302.44" cy="51.41" r="2.80"/><circle class="t-pto" cx="231.83" cy="41.5" r="2.80"/><circle class="t-pto" cx="154.0" cy="83.1" r="2.80"/><circle class="t-pto" cx="298.0" cy="83.1" r="2.80"/><text class="t-p t-halo" x="154.42" y="20.8" style="text-anchor:start">T</text><text class="t-p t-halo" x="295.64" y="40.61" style="text-anchor:start">U</text><text class="t-p t-halo" x="239.77" y="29.22" style="text-anchor:start">M</text><text class="t-p t-halo" x="143.6" y="72.3" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="287.6" y="102.7" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>M es el punto medio de TU: MT = MU, así que tiene la misma potencia respecto a las dos.</figcaption></figure>
+</article>
+
+<!-- ===== 3. Teoría: centro radical ===== -->
+<article class="sec art" id="centro">
+<h2>Centro radical</h2>
+<p>El <b>centro radical</b> de tres circunferencias es el punto que tiene la misma potencia respecto a las tres. Está donde se cortan los ejes radicales de las circunferencias tomadas de dos en dos. Basta con trazar dos.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 260"  role="img" aria-label="Centro radical de tres circunferencias"><circle class="t-out" cx="132.0" cy="64" r="56"/><circle class="t-out" cx="316.0" cy="48" r="40"/><circle class="t-out" cx="220.0" cy="216" r="36"/><line class="t-sol" x1="236.25" y1="148.84" x2="225.02" y2="19.78"/><line class="t-ref" x1="132.0" y1="64" x2="316.0" y2="48"/><line class="t-sol" x1="201.87" y1="95.12" x2="298.87" y2="150.54"/><line class="t-ref" x1="316.0" y1="48" x2="220.0" y2="216"/><line class="t-sol" x1="264.28" y1="94.94" x2="147.47" y2="162.57"/><line class="t-ref" x1="132.0" y1="64" x2="220.0" y2="216"/><circle class="t-pto" cx="233.13" cy="112.98" r="2.80"/><circle class="t-pto" cx="132.0" cy="64" r="2.80"/><circle class="t-pto" cx="316.0" cy="48" r="2.80"/><circle class="t-pto" cx="220.0" cy="216" r="2.80"/><text class="t-p t-halo" x="239.73" y="92.78" style="text-anchor:start">C</text><text class="t-p t-halo" x="104.4" y="68.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="322.8" y="52.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="209.6" y="235.6" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Los tres ejes radicales pasan por C, el centro radical.</figcaption></figure>
+<p>Si los tres centros están alineados, los ejes son paralelos y no hay centro radical, salvo que coincidan.</p>
+<p>Si C queda fuera de las circunferencias, las tangentes trazadas desde él a las tres miden lo mismo. Esta propiedad es la que se usa en las <a href="5-2-tangencias.html#circunferencia">tangencias</a>.</p>
+</article>
+
+<!-- ===== 4. Teoría: haces ===== -->
+<article class="sec art" id="haces">
+<h2>Haces de circunferencias</h2>
+<p>Un <b>haz coaxial</b> es un conjunto de circunferencias que comparten el mismo eje radical. Sus centros están en una recta perpendicular al eje.</p>
+<div class="figs tres">
+<figure class="fig lam"><svg viewBox="0 0 432 168"  role="img" aria-label="Haz de circunferencias secante"><line class="t-ref" x1="123.07" y1="84" x2="323.07" y2="84"/><circle class="t-out" cx="171.07" cy="84" r="65.6"/><circle class="t-out" cx="203.07" cy="84" r="44.72"/><circle class="t-out" cx="239.07" cy="84" r="43.08"/><circle class="t-out" cx="267.07" cy="84" r="59.46"/><line class="t-sol" x1="223.07" y1="8" x2="223.07" y2="160"/><circle class="t-pto" cx="171.07" cy="84" r="2.80"/><circle class="t-pto" cx="203.07" cy="84" r="2.80"/><circle class="t-pto" cx="239.07" cy="84" r="2.80"/><circle class="t-pto" cx="267.07" cy="84" r="2.80"/><circle class="t-pto" cx="223.07" cy="44" r="2.80"/><circle class="t-pto" cx="223.07" cy="124" r="2.80"/><text class="t-p t-halo" x="203.13" y="44.47" style="text-anchor:start">A</text><text class="t-p t-halo" x="203.13" y="132.33" style="text-anchor:start">B</text></svg><figcaption>Haz secante: todas pasan por los mismos dos puntos, A y B, que están en el eje.</figcaption></figure>
+<figure class="fig lam"><svg viewBox="0 0 432 168"  role="img" aria-label="Haz de circunferencias tangente"><line class="t-ref" x1="116.0" y1="84" x2="316.0" y2="84"/><circle class="t-out" cx="168.0" cy="84" r="48"/><circle class="t-out" cx="184.0" cy="84" r="32"/><circle class="t-out" cx="198.0" cy="84" r="18.0"/><circle class="t-out" cx="240.0" cy="84" r="24"/><circle class="t-out" cx="260.0" cy="84" r="44"/><line class="t-sol" x1="216.0" y1="8" x2="216.0" y2="160"/><circle class="t-pto" cx="168.0" cy="84" r="2.80"/><circle class="t-pto" cx="184.0" cy="84" r="2.80"/><circle class="t-pto" cx="198.0" cy="84" r="2.80"/><circle class="t-pto" cx="240.0" cy="84" r="2.80"/><circle class="t-pto" cx="260.0" cy="84" r="2.80"/><circle class="t-pto" cx="216.0" cy="84" r="2.80"/><text class="t-p t-halo" x="220.98" y="80.8" style="text-anchor:start">T</text></svg><figcaption>Haz tangente: todas son tangentes entre sí en un mismo punto T del eje.</figcaption></figure>
+<figure class="fig lam"><svg viewBox="0 0 432 168"  role="img" aria-label="Haz de circunferencias no secante"><line class="t-ref" x1="125.71" y1="84" x2="325.71" y2="84"/><circle class="t-out" cx="161.71" cy="84" r="55.43"/><circle class="t-out" cx="179.71" cy="84" r="33.05"/><circle class="t-out" cx="189.71" cy="84" r="16.49"/><circle class="t-out" cx="263.71" cy="84" r="20.49"/><circle class="t-out" cx="277.71" cy="84" r="40.99"/><line class="t-sol" x1="225.71" y1="8" x2="225.71" y2="160"/><circle class="t-pto" cx="161.71" cy="84" r="2.80"/><circle class="t-pto" cx="179.71" cy="84" r="2.80"/><circle class="t-pto" cx="189.71" cy="84" r="2.80"/><circle class="t-pto" cx="263.71" cy="84" r="2.80"/><circle class="t-pto" cx="277.71" cy="84" r="2.80"/></svg><figcaption>Haz no secante: no se cortan. Sus circunferencias ortogonales forman un haz secante.</figcaption></figure>
+</div>
+</article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> Halla el centro radical de las tres circunferencias y dibuja la circunferencia ortogonal a las tres.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 332"  role="img" aria-label="Datos: tres circunferencias"><circle class="t-out" cx="176.0" cy="88" r="72"/><circle class="t-out" cx="276.0" cy="60" r="52"/><circle class="t-out" cx="224.0" cy="276" r="48"/><circle class="t-pto" cx="176.0" cy="88" r="2.80"/><circle class="t-pto" cx="276.0" cy="60" r="2.80"/><circle class="t-pto" cx="224.0" cy="276" r="2.80"/><text class="t-p t-halo" x="182.8" y="92.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="282.8" y="64.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="230.8" y="280.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>El centro radical</h3>
+<ol class="steps">
+<li>Las circunferencias de centros O<sub>1</sub> y O<sub>2</sub> son secantes. Su eje radical es la recta que une los dos cortes.</li>
+<li>Las de centros O<sub>1</sub> y O<sub>3</sub> son exteriores. Se dibuja una auxiliar que corte a las dos y se obtiene N.</li>
+<li>Por N se traza la perpendicular a O<sub>1</sub>O<sub>3</sub>. Es el segundo eje radical.</li>
+<li>Los dos ejes se cortan en C, el centro radical.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 332"  role="img" aria-label="Los dos ejes radicales y el centro radical"><circle class="t-out" cx="208.0" cy="88" r="72"/><circle class="t-out" cx="308.0" cy="60" r="52"/><circle class="t-out" cx="256.0" cy="276" r="48"/><line class="t-sol" x1="252.98" y1="11.8" x2="305.61" y2="199.76"/><line class="t-ref" x1="208.0" y1="88" x2="256.0" y2="276"/><circle class="t-ref" cx="156.0" cy="196" r="84"/><line class="t-aux" x1="126.22" y1="106.48" x2="290.19" y2="185.42"/><line class="t-aux" x1="285.77" y1="165.99" x2="200.9" y2="272.07"/><line class="t-sol" x1="210.58" y1="195.13" x2="321.32" y2="166.86"/><circle class="t-pto" cx="260.53" cy="38.76" r="2.80"/><circle class="t-pto" cx="278.46" cy="102.8" r="2.80"/><circle class="t-pto" cx="140.64" cy="113.42" r="2.80"/><circle class="t-pto" cx="230.14" cy="156.51" r="2.80"/><circle class="t-pto" cx="230.08" cy="235.6" r="2.80"/><circle class="t-pto" cx="210.9" cy="259.58" r="2.80"/><circle class="t-pto" cx="275.77" cy="178.48" r="2.80"/><circle class="t-tra" cx="298.06" cy="172.79" r="2.80"/><circle class="t-pto" cx="208.0" cy="88" r="2.80"/><circle class="t-pto" cx="308.0" cy="60" r="2.80"/><circle class="t-pto" cx="256.0" cy="276" r="2.80"/><text class="t-p t-halo" x="263.28" y="160.09" style="text-anchor:start">N</text><text class="t-p t-halo" x="302.26" y="156.75" style="text-anchor:start">C</text><text class="t-p t-halo" x="197.6" y="77.2" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="314.8" y="64.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="262.8" y="280.4" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>Los dos ejes radicales, en rojo. No hace falta el tercero.</figcaption></figure>
+<h3>La circunferencia ortogonal</h3>
+<ol class="steps">
+<li>Dos circunferencias son ortogonales si sus radios forman 90° en los puntos de corte. Es decir, el radio de una es tangente a la otra.</li>
+<li>Desde C se traza la tangente a una de las tres, por ejemplo CT, con el <a href="1-3-arco-capaz.html">arco capaz</a> de 90° sobre CO<sub>1</sub>.</li>
+<li>Como C es el centro radical, CT = CU = CV. La circunferencia de centro C y radio CT es ortogonal a las tres.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 332"  role="img" aria-label="La circunferencia ortogonal a las tres"><circle class="t-out" cx="156.68" cy="88" r="72"/><circle class="t-out" cx="256.68" cy="60" r="52"/><circle class="t-out" cx="204.68" cy="276" r="48"/><line class="t-aux" x1="201.66" y1="11.8" x2="254.29" y2="199.76"/><line class="t-aux" x1="155.38" y1="196.12" x2="273.87" y2="165.87"/><line class="t-ref" x1="246.74" y1="172.79" x2="147.06" y2="159.35"/><line class="t-ref" x1="246.74" y1="172.79" x2="300.6" y2="87.84"/><line class="t-ref" x1="246.74" y1="172.79" x2="172.36" y2="240.51"/><circle class="t-sol" cx="246.74" cy="172.79" r="100.58"/><circle class="t-pto" cx="209.21" cy="38.76" r="2.80"/><circle class="t-pto" cx="227.14" cy="102.8" r="2.80"/><circle class="t-pto" cx="147.06" cy="159.35" r="2.80"/><circle class="t-pto" cx="300.6" cy="87.84" r="2.80"/><circle class="t-pto" cx="172.36" cy="240.51" r="2.80"/><circle class="t-tra" cx="246.74" cy="172.79" r="2.80"/><circle class="t-pto" cx="156.68" cy="88" r="2.80"/><circle class="t-pto" cx="256.68" cy="60" r="2.80"/><circle class="t-pto" cx="204.68" cy="276" r="2.80"/><text class="t-p t-halo" x="124.7" y="180.44" style="text-anchor:start">T</text><text class="t-p t-halo" x="315.05" y="86.13" style="text-anchor:start">U</text><text class="t-p t-halo" x="143.56" y="244.91" style="text-anchor:start">V</text><text class="t-p t-halo" x="258.99" y="188.99" style="text-anchor:start">C</text><text class="t-p t-halo" x="158.44" y="81.65" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="262.89" y="60.47" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="177.66" y="284.33" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>T, U y V son puntos de tangencia de las rectas trazadas desde C.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: CT mide 25,1 mm, y C está a 30,9 mm de O<sub>1</sub>. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<p>Por si quieres repetirlo, en milímetros y con el origen en O<sub>1</sub>: O<sub>2</sub> está 25 a la derecha y 7 por encima; O<sub>3</sub>, 12 a la derecha y 47 por debajo. Los radios miden 18, 13 y 12.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: un eje radical, un centro radical y un punto de una recta con la misma potencia respecto a dos circunferencias. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Potencia, eje y centro radical</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Potencia.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>P está a 13 mm del centro de una circunferencia de radio 5 mm. ¿Cuánto mide la tangente PT?</legend><label><input type="radio" name="p1" value="0"> <span>12 mm</span></label><label><input type="radio" name="p1" value="1"> <span>8 mm</span></label><label><input type="radio" name="p1" value="2"> <span>18 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> PT² = 13² − 5² = 144. El radio que va a T es perpendicular a la tangente.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Una secante por P corta a la circunferencia a 4 y a 9 mm de P. ¿Cuánto mide la tangente PT?</legend><label><input type="radio" name="p2" value="0"> <span>36 mm</span></label><label><input type="radio" name="p2" value="1"> <span>6,5 mm</span></label><label><input type="radio" name="p2" value="2"> <span>6 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> PT² = 4 · 9 = 36. PT es la media proporcional de las dos distancias.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cómo es el eje radical respecto a la línea de centros?</legend><label><input type="radio" name="p3" value="0"> <span>Paralelo</span></label><label><input type="radio" name="p3" value="1"> <span>Perpendicular</span></label><label><input type="radio" name="p3" value="2"> <span>Depende de los radios</span></label><p class="resp" hidden aria-live="polite"><b></b> Siempre es perpendicular. Los radios solo influyen en el punto por el que la corta.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Dos circunferencias se cortan en A y B. ¿Cuál es su eje radical?</legend><label><input type="radio" name="p4" value="0"> <span>La mediatriz de AB</span></label><label><input type="radio" name="p4" value="1"> <span>La recta que une los centros</span></label><label><input type="radio" name="p4" value="2"> <span>La recta AB</span></label><p class="resp" hidden aria-live="polite"><b></b> A y B tienen potencia cero respecto a las dos, así que están en el eje.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Dos circunferencias son exteriores. ¿Para qué se dibuja una circunferencia auxiliar que corta a las dos?</legend><label><input type="radio" name="p5" value="0"> <span>Para hallar un punto del eje radical</span></label><label><input type="radio" name="p5" value="1"> <span>Para hallar el punto medio de los centros</span></label><label><input type="radio" name="p5" value="2"> <span>Para hallar los puntos de tangencia</span></label><p class="resp" hidden aria-live="polite"><b></b> Las cuerdas comunes de la auxiliar con cada una se cortan en un punto que tiene la misma potencia respecto a las tres.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Cuántos ejes radicales hay que trazar para hallar el centro radical de tres circunferencias?</legend><label><input type="radio" name="p6" value="0"> <span>Uno</span></label><label><input type="radio" name="p6" value="1"> <span>Dos</span></label><label><input type="radio" name="p6" value="2"> <span>Tres</span></label><p class="resp" hidden aria-live="polite"><b></b> El tercero pasa por el mismo punto. Sirve para comprobar el trazado.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
 <script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
