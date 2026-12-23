@@ -303,6 +303,29 @@
     var s2=arrastrable(svg,$('dis-b2'),'B₂',function(q){alzado(q.x,T-q.y);s1();},function(dx,dy){alzado(B.x+dx*3,B.z-dy*3);s1();});
   })();
 
+  /* ---------- Rectas que se cruzan: r es vertical; M se mueve por r y N por s ---------- */
+  (function(){
+    var svg=$('crz'); if(!svg) return;
+    var LT=126, R={x:105,y:215}, A={x:75,y:140,z:20}, D={x:160,y:65,z:90}, e=3;   /* línea de tierra, planta de r, un punto de s, su dirección y unidades por mm */
+    var k0=((R.x-A.x)*D.x+(R.y-A.y)*D.y)/(D.x*D.x+D.y*D.y), z0=A.z+k0*D.z;         /* posición de N y cota de los dos cuando MN es mínimo */
+    var k=.8, z=88;                                                               /* posición de N en s y cota de M */
+    function dibuja(){
+      var x=A.x+k*D.x, y=A.y+k*D.y, h=A.z+k*D.z, p=Math.hypot(x-R.x,y-R.y), L=Math.hypot(p,h-z), ok=k===k0&&z===z0;
+      $('crz-l').setAttribute('d',linea(x,y,x,LT-h)+linea(R.x,R.y,R.x,120));
+      $('crz-m').setAttribute('d',linea(R.x,R.y,x,y)+linea(R.x,LT-z,x,LT-h));
+      var u=(R.x-x)/p*8, v=(R.y-y)/p*8;
+      $('crz-a').setAttribute('d',k===k0?'M'+f(x+u)+' '+f(y+v)+' L'+f(x+u-v)+' '+f(y+v+u)+' L'+f(x-v)+' '+f(y+u):'');
+      pos($('crz-r'),R.x,R.y); pos($('crz-n1'),x,y); pos($('crz-n2'),x,LT-h); pos($('crz-m2'),R.x,LT-z);
+      txt($('crz-n1l'),x+4,y-10); txt($('crz-n2l'),x+5,LT-h+17); txt($('crz-m2l'),R.x-29,LT-z+5);
+      $('crz-t').textContent='MN = '+dec(L/e)+' mm'+(ok?' \u00b7 es la distancia mínima':'');
+    }
+    function planta(v){v=lim(v,.04,.96); k=Math.abs(v-k0)<.025?k0:v; dibuja();}
+    function alzado(v){v=lim(v,10,106); z=Math.abs(v-z0)<3?z0:v; dibuja();}
+    dibuja();
+    arrastrable(svg,$('crz-n1'),'N₁',function(q){planta(((q.x-A.x)*D.x+(q.y-A.y)*D.y)/(D.x*D.x+D.y*D.y));},function(dx,dy){planta(k+(dx+dy)*.03);});
+    arrastrable(svg,$('crz-m2'),'M₂',function(q){alzado(LT-q.y);},function(dx,dy){alzado(z-dy*4);});
+  })();
+
   /* ---------- Recta de perfil: se mueven A1 y A2 y se dibuja la vista de perfil ---------- */
   (function(){
     var svg=$('prf'); if(!svg) return;
