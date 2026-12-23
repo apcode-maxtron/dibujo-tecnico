@@ -923,6 +923,37 @@
     aviso(svg,'arrastra los puntos A\u00a0y\u00a0B del plano');
   })();
 
+  /* ---------- Eje radical de dos circunferencias ---------- */
+  (function(){
+    var svg=$('eje'); if(!svg) return;
+    var X0=80, Y=115, R1=44, R2=28, d=115, y=62, K=.5;      /* K: milímetros por unidad del dibujo */
+    function tangente(px,py,cx,r,s){                        /* punto de tangencia desde P; s elige el lado */
+      var D=Math.hypot(cx-px,Y-py), t=Math.sqrt(D*D-r*r), b=Math.atan2(Y-py,cx-px)+s*Math.asin(r/D);
+      return [px+t*Math.cos(b),py+t*Math.sin(b)];
+    }
+    function dibuja(){
+      var cx=X0+d, x=X0+(d*d+R1*R1-R2*R2)/(2*d), p=((x-X0)*(x-X0)+(y-Y)*(y-Y)-R1*R1)*K*K, fuera=p>.5;
+      $('eje-c').setAttribute('cx',f(cx)); $('eje-c').setAttribute('cy',Y);
+      $('eje-e').setAttribute('d',linea(x,32,x,198));
+      pos($('eje-o'),cx,Y); txt($('eje-ol'),cx+7,Y+18);
+      pos($('eje-x'),x,y); txt($('eje-xl'),x+10,y<48?y+12:y-4);
+      var s=y<Y?1:-1, T=fuera?tangente(x,y,X0,R1,s):[x,y], U=fuera?tangente(x,y,cx,R2,d>R1-R2?-s:s):[x,y];
+      $('eje-r').setAttribute('d',fuera?linea(x,y,T[0],T[1])+linea(x,y,U[0],U[1]):'');
+      [['pt',T,-16],['pu',U,8]].forEach(function(w){
+        $('eje-'+w[0]).style.display=$('eje-'+w[0]+'l').style.display=fuera?'':'none';
+        pos($('eje-'+w[0]),w[1][0],w[1][1]); txt($('eje-'+w[0]+'l'),w[1][0]+w[2],w[1][1]+(s>0?-6:16));
+      });
+      var caso=d>R1+R2+.5?'Exteriores':d>R1+R2-.5?'Tangentes exteriores':d>R1-R2+.5?'Secantes':d>R1-R2-.5?'Tangentes interiores':'Una dentro de la otra';
+      $('eje-t').textContent=caso+'. Potencia de X respecto a las dos: '+(p<-.5?'−':'')+num(Math.abs(p))+'\u00a0mm²'+(fuera?'. XT = XU = '+dec(Math.sqrt(p))+'\u00a0mm':'');
+    }
+    function pon(nd,ny){d=lim(nd,9,150); y=lim(ny,38,192); dibuja();}
+    dibuja();
+    var so, sx;
+    so=arrastrable(svg,$('eje-o'),'O₂',function(m){pon(m.x-X0,y);sx();},function(dx){pon(d+3*dx,y);sx();});
+    sx=arrastrable(svg,$('eje-x'),'X',function(m){pon(d,m.y);},function(dx,dy){pon(d,y+3*dy);});
+    aviso(svg,'arrastra los puntos O₂\u00a0y\u00a0X');
+  })();
+
   /* ---------- Tangencias: circunferencias por A y B tangentes a una recta ---------- */
   (function(){
     var svg=$('tan'); if(!svg) return;
