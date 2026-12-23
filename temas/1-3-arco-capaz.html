@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1.3 Arco capaz · Dibujo técnico · CEFYPO</title>
-<meta name="description" content="Un lugar geométrico que aparece una y otra vez en la PAU, sobre todo en los problemas de triángulos y de tangentes.">
+<meta name="description" content="Qué es el arco capaz, cómo se traza y para qué sirve, con figuras interactivas, un ejercicio resuelto y una lámina con solución.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,10 +29,12 @@
   <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-01-trazados-fundamentales.html">Tema 1. Trazados fundamentales en el plano</a></p>
   <h1><span class="num-tema">Capítulo 1.3</span>Arco capaz</h1>
   <p class="lead">Un lugar geométrico que aparece una y otra vez en la PAU, sobre todo en los problemas de triángulos y de tangentes.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#que-es">Qué es</a><a href="#trazado">Cómo se traza</a><a href="#angulo">Según el ángulo</a><a href="#uso">Para qué sirve</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
 </section>
 
-<!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
-<article class="sec art">
+<!-- ===== 1. Teoría: qué es, con figura interactiva ===== -->
+<article class="sec art" id="que-es">
+<h2>Qué es</h2>
 <p>El <b>arco capaz</b> de un segmento AB bajo un ángulo α es el lugar geométrico de los puntos del plano desde los que se ve el segmento AB con ese ángulo α. Son <b>dos arcos iguales, uno a cada lado de AB</b>. Normalmente se traza solo el del lado que interesa, pero en un problema hay que mirar los dos: el otro puede dar más soluciones.</p>
 <figure class="fig lam"><svg id="ac" viewBox="60 38 290 234" role="img" aria-label="Arco capaz del segmento AB bajo 60 grados. Arrastra el punto P por el arco: el ángulo con el que ve el segmento AB sigue siendo 60 grados">
 <path class="h-f2" style="fill:none" d="M100 250 A115.5 115.5 0 1 1 300 250"/>
@@ -46,7 +48,10 @@
 <text class="h-lb" x="82" y="266">A</text><text class="h-lb" x="306" y="266">B</text><text class="h-lb" x="207" y="190">O</text>
 <text id="ac-pl" class="h-lb" x="124" y="86">P</text><text id="ac-ang" class="h-lb" x="146" y="136">60°</text>
 </svg><figcaption><b>Prueba a mover el punto P</b> arrastrándolo por el arco azul (o con las flechas del teclado). Esté donde esté, el segmento AB se ve siempre con 60°. El ángulo central AOB mide el doble, 120°.</figcaption></figure>
+</article>
 
+<!-- ===== 2. Teoría: trazado ===== -->
+<article class="sec art" id="trazado">
 <h2>Cómo se traza</h2>
 <ol class="steps">
 <li>Se traza la mediatriz del segmento AB.</li>
@@ -65,22 +70,72 @@
 <text class="h-lb" x="80" y="156">A</text><text class="h-lb" x="306" y="156">B</text><text class="h-lb" x="207" y="106">O</text><text class="h-lb" x="131" y="174">α</text>
 <g style="fill:var(--red)"><text class="h-lb" style="fill:inherit" x="207" y="208">1</text><text class="h-lb" style="fill:inherit" x="154" y="230">2</text><text class="h-lb" style="fill:inherit" x="238" y="72">3</text><text class="h-lb" style="fill:inherit" x="318" y="50">4</text></g>
 </svg><figcaption>Construcción para α = 60°. Los números rojos son los de los pasos: mediatriz, ángulo copiado, perpendicular y arco.</figcaption></figure>
-<p><b>Según el valor de α.</b> Si α es agudo, el centro O queda en el mismo lado de AB que el arco. Si es de 90°, O es el punto medio de AB y el arco es media circunferencia. Si es obtuso, los pasos son los mismos, pero O queda al otro lado de AB y el arco es menor que media circunferencia.</p>
 <p>El porqué de la construcción está en el <a href="1-2-angulos.html">capítulo 1.2</a>: el ángulo inscrito siempre es la mitad del ángulo central que abarca el mismo arco. Por eso todos los puntos del arco ven AB con el mismo ángulo. Y el lado copiado en el paso 2 es la tangente al arco en A: forma con AB un ángulo semiinscrito, que también vale α.</p>
+</article>
 
+<!-- ===== 3. Teoría: según el ángulo, con figura interactiva ===== -->
+<article class="sec art" id="angulo">
+<h2>Según el valor del ángulo</h2>
+<p>Si α es agudo, el centro O queda en el mismo lado de AB que el arco. Si es de 90°, O es el punto medio de AB y el arco es media circunferencia. Si es obtuso, los pasos son los mismos, pero O queda al otro lado de AB y el arco es menor que media circunferencia.</p>
+<figure class="fig lam"><svg id="acv" viewBox="0 0 270 240" role="img" aria-label="Arco capaz del segmento AB: al mover el centro O por la mediatriz cambia el ángulo">
+<path class="t-ref" d="M135 14 V232"/><path id="acv-r" class="t-aux" style="fill:none"/><path class="t-out" d="M85 150 H185"/><path id="acv-a" class="t-sol" style="fill:none"/><path id="acv-l" class="t-out" style="fill:none"/><circle class="t-pto" cx="85" cy="150" r="2.4"/><circle class="t-pto" cx="185" cy="150" r="2.4"/><circle id="acv-p" class="t-pto" r="2.4"/><circle id="acv-o" class="t-pto" r="4"/>
+<text class="t-p t-halo" x="66" y="156">A</text><text class="t-p t-halo" x="194" y="156">B</text><text id="acv-pl" class="t-p t-halo">P</text><text id="acv-ol" class="t-p t-halo">O</text>
+</svg><p class="lectura" id="acv-t" aria-live="polite"></p><figcaption>Mueve O por la mediatriz de AB. En rojo, el arco capaz. El ángulo α es el que forman PA y PB.</figcaption></figure>
+</article>
+
+<!-- ===== 4. Teoría: usos ===== -->
+<article class="sec art" id="uso">
 <h2>Para qué sirve</h2>
 <ul class="defs">
-<li><b>Tangentes desde un punto a una circunferencia.</b> El arco capaz de 90° de un segmento es la circunferencia que tiene ese segmento como diámetro. Si unimos un punto exterior P con el centro de la circunferencia y trazamos el arco capaz de 90° de ese segmento, donde corta a la circunferencia están los puntos de tangencia.</li>
-<li><b>Problemas de triángulos.</b> Cuando el enunciado da un lado y el ángulo opuesto, el vértice que falta está sobre el arco capaz de ese lado bajo ese ángulo. Casi siempre que un problema de triángulos da un ángulo, la solución pasa por aquí.</li>
+<li><b>Tangentes desde un punto a una circunferencia.</b> El arco capaz de 90° de un segmento es la circunferencia que tiene ese segmento como diámetro. Si unimos un punto exterior P con el centro de la circunferencia y trazamos el arco capaz de 90° de ese segmento, donde corta a la circunferencia están los puntos de tangencia. La construcción está en el <a href="1-4-circunferencia.html#tangentes">capítulo 1.4</a>.</li>
+<li><b>Problemas de triángulos.</b> Cuando el enunciado da un lado y el ángulo opuesto, el vértice que falta está sobre el arco capaz de ese lado bajo ese ángulo. Casi siempre que un problema de triángulos da un ángulo, la solución pasa por aquí. Hay varios ejemplos en el <a href="3-1-triangulos.html#arco-capaz">capítulo 3.1</a>.</li>
+<li><b>Posición de un punto desde el que se ven otros.</b> Si se sabe con qué ángulos se ven tres puntos, el lugar desde el que se miran está donde se cortan dos arcos capaces. Es el ejercicio resuelto.</li>
 </ul>
-
-<h2>Para practicar</h2>
-<ol class="ejs">
-<li>Construir un triángulo ABC conociendo el ángulo A = 60°, el lado a = 40 mm y la altura h<sub>a</sub> = 28 mm.</li>
-<li>Construir un triángulo ABC conocidos dos lados, a = 50 mm y b = 25 mm, y el ángulo A = 60°, opuesto al lado a.</li>
-<li>En cada uno de los puntos A, B y C hay un faro. Determinar la posición de un barco P sabiendo que las visuales desde el barco hacia A y B forman 45°, y hacia B y C forman 60°.</li>
-</ol>
 </article>
+
+<!-- ===== 5. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> En A, B y C hay un faro. Desde un barco P, situado por debajo de los tres, las visuales a A y B forman 45°, y las visuales a B y C, 60°. Halla la posición del barco.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 87.2"  role="img" aria-label="Datos: los faros A, B y C"><line class="t-ref" x1="89.2" y1="31.6" x2="217.2" y2="55.6"/><line class="t-ref" x1="217.2" y1="55.6" x2="329.2" y2="23.6"/><circle class="t-pto" cx="89.2" cy="31.6" r="2.80"/><circle class="t-pto" cx="217.2" cy="55.6" r="2.80"/><circle class="t-pto" cx="329.2" cy="23.6" r="2.80"/><text class="t-p t-halo" x="82.4" y="20.8" style="text-anchor:start">A</text><text class="t-p t-halo" x="210.4" y="75.2" style="text-anchor:start">B</text><text class="t-p t-halo" x="336.0" y="28.0" style="text-anchor:start">C</text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>Los dos centros</h3>
+<p>P ve AB con 45°, así que está en el arco capaz de 45° sobre AB. También está en el de 60° sobre BC. Los dos se trazan por debajo, que es donde está el barco.</p>
+<ol class="steps">
+<li>Se traza la mediatriz de AB. Por A, una recta que forme 90 − 45 = 45° con AB. Se cortan en O<sub>1</sub>.</li>
+<li>Se traza la mediatriz de BC. Por B, una recta que forme 90 − 60 = 30° con BC. Se cortan en O<sub>2</sub>.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 139.189"  role="img" aria-label="Centros de los dos arcos capaces"><line class="t-ref" x1="89.2" y1="31.6" x2="217.2" y2="55.6"/><line class="t-ref" x1="217.2" y1="55.6" x2="329.2" y2="23.6"/><line class="t-aux" x1="157.62" y1="20.01" x2="136.78" y2="131.19"/><line class="t-aux" x1="89.2" y1="31.6" x2="152.49" y2="124.11"/><line class="t-aux" x1="266.61" y1="16.52" x2="289.03" y2="95.01"/><line class="t-aux" x1="217.2" y1="55.6" x2="301.84" y2="76.79"/><path class="t-ref" d="M105.01 54.71 A28 28 0 0 0 116.72 36.76"/><path class="t-ref" d="M244.36 62.4 A28 28 0 0 0 244.12 47.91"/><circle class="t-pto" cx="153.2" cy="43.6" r="2.80"/><circle class="t-pto" cx="273.2" cy="39.6" r="2.80"/><circle class="t-tra" cx="141.2" cy="107.6" r="2.80"/><circle class="t-tra" cx="282.44" cy="71.93" r="2.80"/><circle class="t-pto" cx="89.2" cy="31.6" r="2.80"/><circle class="t-pto" cx="217.2" cy="55.6" r="2.80"/><circle class="t-pto" cx="329.2" cy="23.6" r="2.80"/><text class="t-p t-halo" x="150.89" y="107.13" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="286.75" y="63.04" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="82.4" y="20.8" style="text-anchor:start">A</text><text class="t-p t-halo" x="210.4" y="41.2" style="text-anchor:start">B</text><text class="t-p t-halo" x="336.0" y="28.0" style="text-anchor:start">C</text></svg><figcaption>O<sub>1</sub> y O<sub>2</sub> son los centros de los arcos capaces. El ángulo marcado en A mide 45°, y el de B, 30°.</figcaption></figure>
+<h3>El barco</h3>
+<ol class="steps">
+<li>Con centro en O<sub>1</sub> y radio O<sub>1</sub>A se traza el arco de A a B.</li>
+<li>Con centro en O<sub>2</sub> y radio O<sub>2</sub>B se traza el arco de B a C.</li>
+<li>Los dos arcos pasan por B. El otro punto donde se cortan es P.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 215.649"  role="img" aria-label="El barco P está donde se cortan los dos arcos"><line class="t-ref" x1="105.8" y1="39.6" x2="233.8" y2="63.6"/><line class="t-ref" x1="233.8" y1="63.6" x2="345.8" y2="31.6"/><line class="t-aux" x1="174.22" y1="28.01" x2="153.38" y2="139.19"/><line class="t-aux" x1="105.8" y1="39.6" x2="169.1" y2="132.11"/><line class="t-aux" x1="283.21" y1="24.52" x2="305.63" y2="103.01"/><line class="t-aux" x1="233.8" y1="63.6" x2="318.44" y2="84.79"/><path class="t-out" d="M105.8 39.6 A92.08691546577072 92.08691546577072 0 1 0 233.8 63.6"/><path class="t-out" d="M233.8 63.6 A67.25077446889863 67.25077446889863 0 1 0 345.8 31.6"/><line class="t-sol" x1="249.38" y1="125.28" x2="105.8" y2="39.6"/><line class="t-sol" x1="249.38" y1="125.28" x2="233.8" y2="63.6"/><line class="t-sol" x1="249.38" y1="125.28" x2="345.8" y2="31.6"/><circle class="t-pto" cx="169.8" cy="51.6" r="2.80"/><circle class="t-pto" cx="289.8" cy="47.6" r="2.80"/><circle class="t-pto" cx="157.8" cy="115.6" r="2.80"/><circle class="t-pto" cx="299.04" cy="79.93" r="2.80"/><circle class="t-tra" cx="249.38" cy="125.28" r="2.80"/><circle class="t-pto" cx="105.8" cy="39.6" r="2.80"/><circle class="t-pto" cx="233.8" cy="63.6" r="2.80"/><circle class="t-pto" cx="345.8" cy="31.6" r="2.80"/><text class="t-p t-halo" x="167.49" y="115.13" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="310.14" y="104.41" style="text-anchor:start">O<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="223.53" y="141.48" style="text-anchor:start">P</text><text class="t-p t-halo" x="99.0" y="28.8" style="text-anchor:start">A</text><text class="t-p t-halo" x="227.0" y="49.2" style="text-anchor:start">B</text><text class="t-p t-halo" x="339.0" y="20.8" style="text-anchor:start">C</text></svg><figcaption>En rojo, las tres visuales.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: PA mide 41,8 mm, PB, 15,9 mm, y PC, 33,6 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<p>Por si quieres repetirlo, en milímetros: B está 32 a la derecha de A y 6 por debajo. C está 28 a la derecha de B y 8 por encima.</p>
+</article>
+
+<!-- ===== 6. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: la posición de un barco, un triángulo del que se conoce una altura y otro del que se conocen dos lados. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Arco capaz</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Arco-capaz.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 7. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="2"><legend>¿Qué tienen en común los puntos del arco capaz de AB bajo 50°?</legend><label><input type="radio" name="p1" value="0"> <span>Están a 50 mm de A y de B</span></label><label><input type="radio" name="p1" value="1"> <span>Equidistan de A y de B</span></label><label><input type="radio" name="p1" value="2"> <span>Ven el segmento AB con un ángulo de 50°</span></label><p class="resp" hidden aria-live="polite"><b></b> Es un lugar geométrico definido por un ángulo, no por una distancia.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>El arco capaz de AB bajo 70° tiene el centro en O. ¿Cuánto mide el ángulo AOB?</legend><label><input type="radio" name="p2" value="0"> <span>140°</span></label><label><input type="radio" name="p2" value="1"> <span>70°</span></label><label><input type="radio" name="p2" value="2"> <span>35°</span></label><p class="resp" hidden aria-live="polite"><b></b> El ángulo central es el doble del inscrito que abarca el mismo arco.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>¿Dónde está el centro del arco capaz de 90° de AB?</legend><label><input type="radio" name="p3" value="0"> <span>En A</span></label><label><input type="radio" name="p3" value="1"> <span>En el punto medio de AB</span></label><label><input type="radio" name="p3" value="2"> <span>Fuera de AB</span></label><p class="resp" hidden aria-live="polite"><b></b> El arco es media circunferencia, y AB, su diámetro.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Para trazar el arco capaz de 40° sobre AB, ¿qué ángulo forma AO con AB?</legend><label><input type="radio" name="p4" value="0"> <span>40°</span></label><label><input type="radio" name="p4" value="1"> <span>50°</span></label><label><input type="radio" name="p4" value="2"> <span>80°</span></label><p class="resp" hidden aria-live="polite"><b></b> Es el complementario: 90° − 40° = 50°.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>Para un ángulo de 120°, ¿dónde queda el centro respecto al arco?</legend><label><input type="radio" name="p5" value="0"> <span>En el mismo lado de AB</span></label><label><input type="radio" name="p5" value="1"> <span>Sobre AB</span></label><label><input type="radio" name="p5" value="2"> <span>Al otro lado de AB</span></label><p class="resp" hidden aria-live="polite"><b></b> Con ángulos obtusos el arco es menor que media circunferencia.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>Conoces el lado a = BC, el ángulo A y la altura sobre a. ¿Dónde está el vértice A?</legend><label><input type="radio" name="p6" value="0"> <span>Donde una paralela a BC corta al arco capaz</span></label><label><input type="radio" name="p6" value="1"> <span>Donde la mediatriz de BC corta al arco capaz</span></label><label><input type="radio" name="p6" value="2"> <span>En el centro del arco capaz</span></label><p class="resp" hidden aria-live="polite"><b></b> La paralela está a una distancia de BC igual a la altura.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
 <script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
