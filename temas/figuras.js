@@ -923,6 +923,49 @@
     aviso(svg,'arrastra los puntos A\u00a0y\u00a0B del plano');
   })();
 
+  /* ---------- Circunferencia que pasa por tres puntos ---------- */
+  (function(){
+    var svg=$('tre'); if(!svg) return;
+    var P=[[72,150],[118,52],[214,112]], K=.5;             /* A, B y C; K: milímetros por unidad del dibujo */
+    function calcula(q){                                   /* centro y radio, o null si no caben en el dibujo */
+      var a=q[0], b=q[1], c=q[2], D=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1]));
+      if(Math.abs(D)<400) return null;
+      var A=a[0]*a[0]+a[1]*a[1], B=b[0]*b[0]+b[1]*b[1], C=c[0]*c[0]+c[1]*c[1];
+      var x=(A*(b[1]-c[1])+B*(c[1]-a[1])+C*(a[1]-b[1]))/D, y=(A*(c[0]-b[0])+B*(a[0]-c[0])+C*(b[0]-a[0]))/D, r=Math.hypot(a[0]-x,a[1]-y);
+      if(x-r<4||x+r>266||y-r<4||y+r>236) return null;
+      for(var i=0;i<3;i++) if(Math.hypot(q[i][0]-q[(i+1)%3][0],q[i][1]-q[(i+1)%3][1])<34) return null;
+      return {x:x,y:y,r:r};
+    }
+    function dibuja(){
+      var c=calcula(P), m='';
+      pos($('tre-c'),c.x,c.y); $('tre-c').setAttribute('r',f(c.r)); pos($('tre-o'),c.x,c.y);
+      [[P[0],P[1],'tre-m1'],[P[1],P[2],'tre-m2']].forEach(function(w){
+        var a=w[0], b=w[1], n=[(a[0]+b[0])/2,(a[1]+b[1])/2], L=Math.hypot(b[0]-a[0],b[1]-a[1]), u=[(b[1]-a[1])/L,(a[0]-b[0])/L];
+        if((n[0]-c.x)*u[0]+(n[1]-c.y)*u[1]<0) u=[-u[0],-u[1]];
+        m+=linea(c.x-14*u[0],c.y-14*u[1],n[0]+14*u[0],n[1]+14*u[1]); pos($(w[2]),n[0],n[1]);
+      });
+      $('tre-m').setAttribute('d',m);
+      $('tre-s').setAttribute('d',linea(P[0][0],P[0][1],P[1][0],P[1][1])+linea(P[1][0],P[1][1],P[2][0],P[2][1]));
+      txt($('tre-ol'),c.x-5,c.y+20);
+      ['a','b','d'].forEach(function(k,i){                 /* la letra va hacia dentro, para no salirse del dibujo */
+        var p=P[i], u=[(c.x-p[0])/c.r,(c.y-p[1])/c.r]; pos($('tre-'+k),p[0],p[1]); txt($('tre-'+k+'l'),p[0]+19*u[0]-5,p[1]+19*u[1]+5);
+      });
+      $('tre-t').textContent='OA = OB = OC = '+dec(c.r*K)+'\u00a0mm';
+    }
+    function pon(i,x,y){                                   /* si la posición pedida no cabe, se acerca todo lo que puede */
+      [[1,1],[1,0],[0,1]].forEach(function(w){
+        var o=P[i].slice(), d=[w[0]*(x-o[0]),w[1]*(y-o[1])], k, q;
+        for(k=1;k<=40;k++){q=P.slice(); q[i]=[o[0]+d[0]*k/40,o[1]+d[1]*k/40]; if(!calcula(q)) break; P=q;}
+      });
+      dibuja();
+    }
+    dibuja();
+    ['a','b','d'].forEach(function(k,i){
+      arrastrable(svg,$('tre-'+k),'ABC'[i],function(m){pon(i,m.x,m.y);},function(dx,dy){pon(i,P[i][0]+3*dx,P[i][1]+3*dy);});
+    });
+    aviso(svg,'arrastra los puntos A, B\u00a0y\u00a0C');
+  })();
+
   /* ---------- Eje radical de dos circunferencias ---------- */
   (function(){
     var svg=$('eje'); if(!svg) return;
