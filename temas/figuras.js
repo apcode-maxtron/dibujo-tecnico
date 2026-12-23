@@ -303,6 +303,32 @@
     var s2=arrastrable(svg,$('dis-b2'),'B₂',function(q){alzado(q.x,T-q.y);s1();},function(dx,dy){alzado(B.x+dx*3,B.z-dy*3);s1();});
   })();
 
+  /* ---------- Recta de perfil: se mueven A1 y A2 y se dibuja la vista de perfil ---------- */
+  (function(){
+    var svg=$('prf'); if(!svg) return;
+    var T=120, X=130, x=56, e=3;                            /* línea de tierra, plano de perfil, posición de la recta y unidades por milímetro */
+    var A={y:22,z:70}, B={y:64,z:24};                       /* alejamiento y cota */
+    function lleva(P){return 'M'+x+' '+f(T+P.y)+' H'+X+' A'+f(P.y)+' '+f(P.y)+' 0 0 0 '+f(X+P.y)+' '+T+' V'+f(T-P.z)+' H'+x+' ';}
+    function dibuja(){
+      var m=(A.z-B.z)/(B.y-A.y), vz=B.z+m*B.y, hy=B.y+B.z/m, L=Math.hypot(A.z-B.z,B.y-A.y);
+      $('prf-l').setAttribute('d',lleva(A)+lleva(B));
+      $('prf-r').setAttribute('d',linea(x,T+A.y,x,T+B.y)+linea(x,T-A.z,x,T-B.z));
+      $('prf-x').setAttribute('d',linea(X,T-vz,X+hy,T));
+      $('prf-s').setAttribute('d',linea(X+A.y,T-A.z,X+B.y,T-B.z));
+      [['a',A],['b',B]].forEach(function(w){
+        var P=w[1], k='prf-'+w[0]; pos($(k+'1'),x,T+P.y); pos($(k+'2'),x,T-P.z); pos($(k+'3'),X+P.y,T-P.z);
+        txt($(k+'1l'),x-26,T+P.y+5); txt($(k+'2l'),x-26,T-P.z+5); txt($(k+'3l'),X+P.y+8,T-P.z-4);
+      });
+      pos($('prf-v'),X,T-vz); pos($('prf-h'),X+hy,T); txt($('prf-vl'),X-24,T-vz+4); txt($('prf-hl'),X+hy-3,T+18);
+      $('prf-t').textContent='AB = '+dec(L/e)+' mm · ángulo con PH = '+Math.round(Math.atan(m)*180/Math.PI)+'°';
+    }
+    function planta(y){y=lim(y,8,B.y-14); A.y=lim(y,B.y-(A.z-B.z)/.42,B.y-(A.z-B.z)/1.27); dibuja();}
+    function alzado(z){A.z=lim(z,B.z+.42*(B.y-A.y),B.z+1.27*(B.y-A.y)); dibuja();}
+    dibuja();
+    arrastrable(svg,$('prf-a1'),'A₁',function(q){planta(q.y-T);},function(dx,dy){planta(A.y+dy*3);});
+    arrastrable(svg,$('prf-a2'),'A₂',function(q){alzado(T-q.y);},function(dx,dy){alzado(A.z-dy*3);});
+  })();
+
   /* ===== Figuras de diédrico. T es la altura de la línea de tierra en el dibujo.
      En la planta se mide hacia abajo (alejamiento) y en el alzado, hacia arriba (cota). ===== */
   var T=120;
