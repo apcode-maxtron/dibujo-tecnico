@@ -238,6 +238,25 @@
     var sB=arrastrable(svg,$('inv-b'),'B',function(q){B=limita({x:q.x,y:q.y});dibuja();sA();},function(dx,dy){B=limita({x:B.x+dx*4,y:B.y+dy*4});dibuja();});
   })();
 
+  /* ---------- Inversa de una recta: X se mueve por r, y P acerca o aleja la recta ---------- */
+  (function(){
+    var svg=$('rci'); if(!svg) return;
+    var ox=84, oy=120, R=80, K=.25, d=112, y=48;             /* R: radio de puntos dobles; d: distancia de O a r; K: milímetros por unidad del dibujo */
+    function dibuja(){
+      var dx=d, dy=y-oy, L=Math.hypot(dx,dy), q=R*R/(L*L), x2=ox+q*dx, y2=oy+q*dy, c=R*R/d, s=dy<0?-1:1;
+      $('rci-r').setAttribute('d',linea(ox+d,14,ox+d,226)); txt($('rci-rl'),ox+d+7,s<0?224:24);
+      $('rci-x').setAttribute('d',linea(ox,oy,ox+Math.max(d,c),oy)+(L>R?linea(ox,oy,ox+d,y):linea(ox,oy,x2,y2)));
+      $('rci-c').setAttribute('cx',f(ox+c/2)); $('rci-c').setAttribute('r',f(c/2));
+      pos($('rci-q'),ox+d,oy); pos($('rci-q2'),ox+c,oy); pos($('rci-x1'),ox+d,y); pos($('rci-x2'),x2,y2);
+      txt($('rci-ql'),ox+d+8,oy+(s<0?17:-7)); txt($('rci-q2l'),ox+c+5,oy+(s<0?17:-7)); txt($('rci-xl'),d<R?ox+d-22:ox+d+9,y+5); $('rci-q2l').style.display=d===R?'none':''; txt($('rci-x2l'),x2-6,y2+(s<0?-9:20));
+      $('rci-t').textContent='OX · OX′ = '+dec(L*K)+' · '+dec(q*L*K)+' = '+num(R*R*K*K)+' mm²';
+    }
+    function ponY(v){y=lim(v,22,218); if(Math.abs(y-oy)<24) y=y<oy?oy-24:oy+24;}
+    dibuja();
+    var sX=arrastrable(svg,$('rci-x1'),'X',function(q){ponY(q.y);dibuja();},function(dx,dy){ponY(y+dy*(Math.abs(y+dy*4-oy)<24?52:4));dibuja();});
+    arrastrable(svg,$('rci-q'),'P',function(q){d=lim(q.x-ox,56,164);if(Math.abs(d-R)<12)d=R;dibuja();sX();},function(dx,dy){d=lim(d+dx*(Math.abs(d+dx*4-R)<12?12:4),56,164);if(Math.abs(d-R)<12)d=R;dibuja();sX();});
+  })();
+
   /* ---------- Afinidad: se mueve A′ y se recalcula el triángulo afín ---------- */
   (function(){
     var svg=$('afi'); if(!svg) return;

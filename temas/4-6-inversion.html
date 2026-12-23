@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4.6 Inversión · Dibujo técnico · CEFYPO</title>
-<meta name="description" content="Una transformación que no conserva la forma de las rectas, pero sí los ángulos. Muy útil en los problemas de tangencias más difíciles.">
+<meta name="description" content="Inversión: centro, potencia, puntos dobles e inversas de rectas y circunferencias, con figuras interactivas, ejercicio resuelto y lámina con solución.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,10 +29,11 @@
   <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-04-transformaciones-geometricas.html">Tema 4. Transformaciones geométricas e inversión</a></p>
   <h1><span class="num-tema">Capítulo 4.6</span>Inversión</h1>
   <p class="lead">Una transformación que no conserva la forma de las rectas, pero sí los ángulos. Muy útil en los problemas de tangencias más difíciles.</p>
+  <nav class="toc" aria-label="En esta página"><a href="#elementos">Elementos</a><a href="#dobles">Puntos dobles</a><a href="#figuras">Figuras inversas</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
 </section>
 
-<!-- ===== Apuntes del capítulo. El texto se puede editar directamente aquí. ===== -->
-<article class="sec art">
+<!-- ===== 1. Teoría: elementos y propiedades, con figura interactiva ===== -->
+<article class="sec art" id="elementos">
 <p>La <b>inversión</b> es una transformación geométrica en la que a cada punto A se le asocia otro punto A′ alineado con un punto fijo O, el <b>centro de inversión</b> o polo, de forma que el producto de las distancias del centro a los dos puntos es constante:</p>
 <p class="formula">OA · OA′ = k</p>
 <p>Ese valor constante k es la <b>potencia de inversión</b>. Cuanto más se aleja A del centro, más se acerca A′, para que el producto se mantenga.</p>
@@ -65,7 +66,10 @@
 <text class="h-lb" x="24" y="168">O</text><text id="inv-al" class="h-lb" x="104" y="170">A</text><text id="inv-a2l" class="h-lb b" x="184" y="170">A′</text><text id="inv-bl" class="h-lb" x="184" y="66">B</text><text id="inv-b2l" class="h-lb b" x="76" y="112">B′</text>
 <text class="h-lb" x="146" y="226" style="fill:var(--red)">radio √k</text>
 </svg><p class="lectura" id="inv-d" aria-live="polite"></p><figcaption>Inversión positiva de centro O. Mueve A y B: sus inversos A′ y B′ se mueven con ellos y el producto OA · OA′ no cambia, y los cuatro puntos están en una misma circunferencia, la gris de trazos, salvo que A y B estén alineados con O. Los puntos de la circunferencia de radio √k son inversos de sí mismos. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+</article>
 
+<!-- ===== 2. Teoría: puntos dobles ===== -->
+<article class="sec art" id="dobles">
 <h2>La circunferencia de puntos dobles</h2>
 <p>En una inversión positiva hay puntos que coinciden con su inverso: los que están a distancia √k del centro. Forman la <b>circunferencia de puntos dobles</b> o de autoinversión, de centro O y radio √k.</p>
 <p>Es la herramienta habitual para hallar inversos:</p>
@@ -73,15 +77,88 @@
 <li>Si A está fuera de la circunferencia de puntos dobles, se trazan desde A las tangentes a ella. La cuerda que une los puntos de tangencia corta a OA en A′.</li>
 <li>Si A está dentro, se hace al revés: por A se traza la perpendicular a OA y, en los puntos donde corta a la circunferencia, las tangentes. Se cortan en A′, sobre OA.</li>
 </ul>
+<figure class="fig lam"><svg viewBox="0 0 432 184.945"  role="img" aria-label="Inverso de un punto exterior a la circunferencia de puntos dobles"><circle class="t-aux" cx="175.8" cy="90.04" r="72"/><line class="t-ref" x1="175.8" y1="90.04" x2="307.8" y2="90.04"/><line class="t-out" x1="307.8" y1="90.04" x2="215.07" y2="150.39"/><line class="t-out" x1="307.8" y1="90.04" x2="215.07" y2="29.69"/><line class="t-sol" x1="215.07" y1="150.39" x2="215.07" y2="29.69"/><line class="t-ref" x1="175.8" y1="90.04" x2="215.07" y2="150.39"/><circle class="t-pto" cx="175.8" cy="90.04" r="2.80"/><circle class="t-pto" cx="307.8" cy="90.04" r="2.80"/><circle class="t-pto" cx="215.07" cy="150.39" r="2.80"/><circle class="t-pto" cx="215.07" cy="29.69" r="2.80"/><circle class="t-tra" cx="215.07" cy="90.04" r="2.80"/><text class="t-p t-halo" x="169.0" y="79.24" style="text-anchor:start">O</text><text class="t-p t-halo" x="314.6" y="94.44" style="text-anchor:start">A</text><text class="t-p t-halo" x="212.72" y="172.95" style="text-anchor:start">T</text><text class="t-p t-halo" x="220.43" y="20.8" style="text-anchor:start">U</text><text class="t-p t-halo" x="189.96" y="81.15" style="text-anchor:start">A′</text></svg><figcaption>Desde A se trazan las tangentes AT y AU. La cuerda TU corta a OA en A′.</figcaption></figure>
+<p>Si lo que se conoce es un par de puntos inversos A y A′, el radio √k se obtiene con la <a href="5-1-potencia.html">potencia</a>: se dibuja la circunferencia de diámetro AA′ y se traza desde O una tangente a ella. El segmento de tangente mide √k.</p>
 <p>En una <b>inversión negativa</b> no hay puntos dobles ni, por tanto, circunferencia de puntos dobles. Los ejercicios se resuelven con cualquier circunferencia que contenga un par de puntos inversos.</p>
+</article>
 
+<!-- ===== 3. Teoría: figuras inversas, con figura interactiva ===== -->
+<article class="sec art" id="figuras">
 <h2>Figuras inversas</h2>
 <ul class="defs">
 <li>Una <b>recta que pasa por el centro</b> se transforma en sí misma, aunque sus puntos no son dobles: cada uno se transforma en otro de la misma recta.</li>
 <li>Una <b>recta que no pasa por el centro</b> se transforma en una circunferencia que pasa por el centro. Y al revés.</li>
 <li>Una <b>circunferencia que no pasa por el centro</b> se transforma en otra circunferencia que tampoco pasa por él.</li>
 </ul>
+<h3>Inversa de una recta</h3>
+<ol class="steps">
+<li>Por O se traza la perpendicular a la recta r, que la corta en P.</li>
+<li>Se halla P′, el inverso de P.</li>
+<li>La circunferencia de diámetro OP′ es la inversa de r.</li>
+</ol>
+<figure class="fig lam"><svg id="rci" viewBox="0 0 270 240" role="img" aria-label="Inversa de una recta r que no pasa por el centro O: al mover X por la recta, su inverso recorre una circunferencia que pasa por O">
+<circle class="t-aux" cx="84" cy="120" r="80"/><path id="rci-r" class="t-out"/><path id="rci-x" class="t-ref"/><circle id="rci-c" class="t-sol" cy="120"/><circle class="t-pto" cx="84" cy="120" r="2.4"/><circle id="rci-q2" class="t-pto" r="2.4"/><circle id="rci-x2" class="t-tra" r="3"/><circle id="rci-q" class="t-pto" r="4"/><circle id="rci-x1" class="t-pto" r="4"/>
+<text class="t-p t-halo" x="66" y="134">O</text><text id="rci-rl" class="t-p t-halo">r</text><text id="rci-ql" class="t-p t-halo">P</text><text id="rci-q2l" class="t-p t-halo">P′</text><text id="rci-xl" class="t-p t-halo">X</text><text id="rci-x2l" class="t-p t-halo">X′</text>
+</svg><p class="lectura" id="rci-t" aria-live="polite"></p><figcaption>Mueve X por la recta r: su inverso X′ no se sale de la circunferencia roja. Mueve P para acercar o alejar la recta. A trazos, la circunferencia de puntos dobles. Las medidas son las del dibujo a su tamaño original, no las de tu pantalla.</figcaption></figure>
+<p>Si r corta a la circunferencia de puntos dobles, es más rápido: los dos puntos de corte son inversos de sí mismos, y la inversa pasa por ellos y por O.</p>
+<h3>Inversa de una circunferencia</h3>
+<ol class="steps">
+<li>Se une O con el centro de la circunferencia. Esa recta la corta en M y N.</li>
+<li>Se hallan sus inversos, M′ y N′.</li>
+<li>M′N′ es un diámetro de la circunferencia inversa.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 216"  role="img" aria-label="Inversa de una circunferencia que no pasa por el centro"><circle class="t-aux" cx="147.8" cy="108" r="100"/><line class="t-ref" x1="147.8" y1="108" x2="363.8" y2="108"/><circle class="t-out" cx="315.8" cy="108" r="48"/><circle class="t-sol" cx="212.61" cy="108.0" r="18.52"/><line class="t-ref" x1="147.8" y1="108" x2="321.25" y2="56.29"/><line class="t-ref" x1="147.8" y1="108" x2="321.25" y2="159.71"/><circle class="t-pto" cx="147.8" cy="108" r="2.80"/><circle class="t-pto" cx="267.8" cy="108" r="2.80"/><circle class="t-pto" cx="363.8" cy="108" r="2.80"/><circle class="t-pto" cx="231.13" cy="108.0" r="2.80"/><circle class="t-pto" cx="194.1" cy="108.0" r="2.80"/><text class="t-p t-halo" x="127.4" y="112.4" style="text-anchor:start">O</text><text class="t-p t-halo" x="283.83" y="126.6" style="text-anchor:start">M</text><text class="t-p t-halo" x="370.6" y="112.4" style="text-anchor:start">N</text><text class="t-p t-halo" x="235.25" y="104.8" style="text-anchor:start">M′</text><text class="t-p t-halo" x="175.83" y="84.97" style="text-anchor:start">N′</text></svg><figcaption>En rojo, la inversa de la circunferencia de diámetro MN. Las dos tienen las mismas tangentes desde O.</figcaption></figure>
+<p>El centro de la inversa no es el inverso del centro. Es un error frecuente.</p>
 </article>
+
+<!-- ===== 4. Ejercicio resuelto ===== -->
+<article class="sec art" id="resuelto">
+<h2>Ejercicio resuelto</h2>
+<p><b>Enunciado.</b> A y A′ son inversos en una inversión de centro O. La circunferencia c es tangente a la recta r en T. Halla las inversas de r y de c.</p>
+<figure class="fig lam"><svg viewBox="0 0 432 316.4"  role="img" aria-label="Datos: el centro O, los puntos A y A′, la recta r y la circunferencia c, tangente a r en T"><line class="t-out" x1="185.8" y1="304" x2="185.8" y2="32"/><circle class="t-out" cx="241.8" cy="64" r="56"/><circle class="t-pto" cx="141.8" cy="230.35" r="2.80"/><circle class="t-pto" cx="169.8" cy="278.85" r="2.80"/><circle class="t-pto" cx="185.8" cy="64" r="2.80"/><circle class="t-pto" cx="105.8" cy="168" r="2.80"/><text class="t-p t-halo" x="200.6" y="304.4" style="text-anchor:start">r</text><text class="t-p t-halo" x="312.6" y="68.4" style="text-anchor:start">c</text><text class="t-p t-halo" x="148.6" y="234.75" style="text-anchor:start">A</text><text class="t-p t-halo" x="154.95" y="268.57" style="text-anchor:start">A′</text><text class="t-p t-halo" x="165.4" y="68.4" style="text-anchor:start">T</text><text class="t-p t-halo" x="112.6" y="172.4" style="text-anchor:start">O</text></svg><figcaption>Datos del ejercicio.</figcaption></figure>
+<h3>La circunferencia de puntos dobles</h3>
+<ol class="steps">
+<li>Se une O con A y A′, y se dibuja la circunferencia de diámetro AA′.</li>
+<li>Se traza desde O una tangente a ella. El punto de tangencia es S.</li>
+<li>Con centro en O y radio OS se traza la circunferencia de puntos dobles.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 316.4"  role="img" aria-label="La circunferencia de puntos dobles"><line class="t-out" x1="233.8" y1="304" x2="233.8" y2="32"/><circle class="t-out" cx="289.8" cy="64" r="56"/><circle class="t-ref" cx="203.8" cy="254.6" r="28.0"/><line class="t-ref" x1="153.8" y1="168" x2="217.8" y2="278.85"/><line class="t-ref" x1="153.8" y1="168" x2="176.6" y2="261.25"/><circle class="t-sol" cx="153.8" cy="168" r="96"/><circle class="t-pto" cx="189.8" cy="230.35" r="2.80"/><circle class="t-pto" cx="217.8" cy="278.85" r="2.80"/><circle class="t-pto" cx="176.6" cy="261.25" r="2.80"/><circle class="t-pto" cx="233.8" cy="64" r="2.80"/><circle class="t-pto" cx="153.8" cy="168" r="2.80"/><text class="t-p t-halo" x="248.6" y="304.4" style="text-anchor:start">r</text><text class="t-p t-halo" x="360.6" y="68.4" style="text-anchor:start">c</text><text class="t-p t-halo" x="194.0" y="214.32" style="text-anchor:start">A</text><text class="t-p t-halo" x="202.02" y="301.41" style="text-anchor:start">A′</text><text class="t-p t-halo" x="158.8" y="286.09" style="text-anchor:start">S</text><text class="t-p t-halo" x="213.4" y="68.4" style="text-anchor:start">T</text><text class="t-p t-halo" x="147.0" y="157.2" style="text-anchor:start">O</text></svg><figcaption>OS es la raíz cuadrada de la potencia de inversión.</figcaption></figure>
+<h3>La inversa de la recta</h3>
+<ol class="steps">
+<li>r corta a la circunferencia de puntos dobles en D y E, que son dobles.</li>
+<li>La inversa de r es la circunferencia que pasa por O, D y E. Su centro, G, está en la perpendicular a r por O.</li>
+</ol>
+<h3>La inversa de la circunferencia</h3>
+<ol class="steps">
+<li>T está en r. Por eso su inverso, T′, está donde OT corta a la inversa de r.</li>
+<li>La inversión conserva las tangencias, así que la inversa de c es tangente a la de r en T′. Su centro está en la recta GT′.</li>
+<li>El centro también está en la recta OC. Donde se cortan las dos está C′. El radio es C′T′.</li>
+</ol>
+<figure class="fig lam"><svg viewBox="0 0 432 316.4"  role="img" aria-label="Las inversas de r y de c"><line class="t-out" x1="233.8" y1="304" x2="233.8" y2="32"/><circle class="t-out" cx="289.8" cy="64" r="56"/><circle class="t-aux" cx="153.8" cy="168" r="96"/><circle class="t-sol" cx="211.4" cy="168" r="57.6"/><circle class="t-sol" cx="201.68" cy="131.38" r="19.72"/><line class="t-aux" x1="153.8" y1="168" x2="233.8" y2="64"/><line class="t-ref" x1="153.8" y1="168" x2="289.8" y2="64"/><line class="t-ref" x1="211.4" y1="168" x2="196.63" y2="112.33"/><circle class="t-pto" cx="233.8" cy="114.93" r="2.80"/><circle class="t-pto" cx="233.8" cy="221.07" r="2.80"/><circle class="t-pto" cx="211.4" cy="168" r="2.80"/><circle class="t-pto" cx="233.8" cy="64" r="2.80"/><circle class="t-pto" cx="196.63" cy="112.33" r="2.80"/><circle class="t-pto" cx="289.8" cy="64" r="2.80"/><circle class="t-pto" cx="201.68" cy="131.38" r="2.80"/><circle class="t-pto" cx="153.8" cy="168" r="2.80"/><text class="t-p t-halo" x="248.6" y="304.4" style="text-anchor:start">r</text><text class="t-p t-halo" x="360.6" y="68.4" style="text-anchor:start">c</text><text class="t-p t-halo" x="217.38" y="130.08" style="text-anchor:start">D</text><text class="t-p t-halo" x="214.84" y="212.17" style="text-anchor:start">E</text><text class="t-p t-halo" x="204.6" y="187.6" style="text-anchor:start">G</text><text class="t-p t-halo" x="240.6" y="68.4" style="text-anchor:start">T</text><text class="t-p t-halo" x="171.52" y="103.43" style="text-anchor:start">T′</text><text class="t-p t-halo" x="296.6" y="68.4" style="text-anchor:start">C</text><text class="t-p t-halo" x="174.08" y="135.78" style="text-anchor:start">C′</text><text class="t-p t-halo" x="133.4" y="172.4" style="text-anchor:start">O</text></svg><figcaption>En rojo, las inversas de r y de c, tangentes en T′.</figcaption></figure>
+<p>Medidas para comprobar el dibujo: el radio de la inversa de r mide 14,4 mm, y el de la inversa de c, 4,9 mm. Son las del dibujo a su tamaño original, no las de tu pantalla.</p>
+<p>Por si quieres repetirlo, en milímetros: r es vertical y está 20 a la derecha de O. T está 26 por encima de O, y c tiene 14 de radio y queda a la derecha de r. OA mide 18 y OA′, 32, en una recta que baja hacia la derecha y forma 60° con la horizontal.</p>
+</article>
+
+<!-- ===== 5. Lámina ===== -->
+<section class="sec" id="lamina">
+<h2>Lámina para practicar</h2>
+<p>Tres ejercicios: las inversas de una recta y una circunferencia tangentes, los inversos de dos puntos y la inversa de una circunferencia que pasa por el centro. La segunda hoja es la solución; no la mires hasta terminar.</p>
+<div class="ejer"><article class="card"><span class="meta">PDF · 2 páginas · A4, escala 1:1</span><h3>Inversión</h3><p>Hoja 1, enunciados. Hoja 2, soluciones.</p><div><a class="btn" href="../Inversion.pdf" download>Descargar lámina</a></div></article></div>
+</section>
+
+<!-- ===== 6. Autoevaluación. data-ok indica la respuesta correcta, empezando a contar en 0 ===== -->
+<section class="sec" id="autoevaluacion">
+<h2>Comprueba si lo tienes</h2>
+<p>Seis preguntas. Al elegir una respuesta verás si es correcta y por qué.</p>
+<fieldset class="preg" data-ok="0"><legend>En una inversión de centro O y k = 400 mm², OA mide 10 mm. ¿Cuánto mide OA′?</legend><label><input type="radio" name="p1" value="0"> <span>40 mm</span></label><label><input type="radio" name="p1" value="1"> <span>20 mm</span></label><label><input type="radio" name="p1" value="2"> <span>390 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> OA · OA′ = 400, así que OA′ = 400 / 10 = 40 mm.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>En la misma inversión, ¿qué radio tiene la circunferencia de puntos dobles?</legend><label><input type="radio" name="p2" value="0"> <span>400 mm</span></label><label><input type="radio" name="p2" value="1"> <span>20 mm</span></label><label><input type="radio" name="p2" value="2"> <span>200 mm</span></label><p class="resp" hidden aria-live="polite"><b></b> Es la raíz cuadrada de k.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>¿En qué se transforma una recta que no pasa por el centro?</legend><label><input type="radio" name="p3" value="0"> <span>En otra recta</span></label><label><input type="radio" name="p3" value="1"> <span>En una circunferencia con centro en O</span></label><label><input type="radio" name="p3" value="2"> <span>En una circunferencia que pasa por O</span></label><p class="resp" hidden aria-live="polite"><b></b> O corresponde a los puntos de la recta que están en el infinito.</p></fieldset>
+<fieldset class="preg" data-ok="0"><legend>¿Y una circunferencia que pasa por el centro?</legend><label><input type="radio" name="p4" value="0"> <span>En una recta</span></label><label><input type="radio" name="p4" value="1"> <span>En una circunferencia igual</span></label><label><input type="radio" name="p4" value="2"> <span>En una elipse</span></label><p class="resp" hidden aria-live="polite"><b></b> Es el caso anterior al revés.</p></fieldset>
+<fieldset class="preg" data-ok="1"><legend>Dos circunferencias son tangentes en un punto distinto del centro. ¿Cómo son sus inversas?</legend><label><input type="radio" name="p5" value="0"> <span>Siempre secantes</span></label><label><input type="radio" name="p5" value="1"> <span>Tangentes</span></label><label><input type="radio" name="p5" value="2"> <span>Siempre concéntricas</span></label><p class="resp" hidden aria-live="polite"><b></b> La inversión conserva los ángulos, y con ellos las tangencias. Si una de las dos pasa por O, su inversa es una recta, también tangente a la otra.</p></fieldset>
+<fieldset class="preg" data-ok="2"><legend>A está fuera de la circunferencia de puntos dobles. ¿Dónde está A′?</legend><label><input type="radio" name="p6" value="0"> <span>También fuera</span></label><label><input type="radio" name="p6" value="1"> <span>En la circunferencia</span></label><label><input type="radio" name="p6" value="2"> <span>Dentro</span></label><p class="resp" hidden aria-live="polite"><b></b> Si OA es mayor que √k, OA′ tiene que ser menor para que el producto no cambie.</p></fieldset>
+<p class="nota" id="nota-final" aria-live="polite"></p>
+</section>
+<script src="autoevaluacion.js"></script>
 <script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
