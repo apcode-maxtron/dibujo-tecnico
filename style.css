@@ -431,8 +431,8 @@ button.btn{border:0;cursor:pointer}
 .barras table{min-width:0}
 .barras td:first-child{width:46%}
 .barras td div{display:flex;align-items:center;gap:12px}
-.barra{flex:1;height:14px;background:#eee8da;border-radius:2px}
-.barra i{display:block;height:100%;background:var(--blue);border-radius:2px}
+.barras .barra{flex:1;height:14px;margin:0;background:#eee8da;border-radius:2px}
+.barras .barra i{display:block;height:100%;background:var(--blue);border-radius:2px}
 .barras td b{width:1.6em;font:600 16px/1 var(--sans);font-variant-numeric:tabular-nums}
 
 /* ---------- Buscador y glosario ---------- */
