@@ -247,6 +247,8 @@ sub{font-size:.7em;line-height:0}
 .figs .fig{margin:0}
 .figs.tres{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .fig.lam svg{max-width:420px}
+/* Vídeos de ejercicios resueltos: cambia 520px para verlos más grandes o más pequeños */
+.fig.vid video{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border:1px solid var(--rule)}
 a.capa{color:var(--ink)}
 .mueve{margin:0 0 12px;font:600 14px/1.4 var(--sans);color:var(--red)} /* aviso de las figuras que se pueden mover */
 .asa{fill:var(--red);fill-opacity:.2;stroke:transparent;stroke-width:14;pointer-events:all} /* halo del punto que se arrastra; el borde invisible lo hace más fácil de coger */
