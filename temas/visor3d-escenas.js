@@ -391,10 +391,11 @@
     };
   }
   /* Superficie de revolución: perfil de radios y alturas, con «n» divisiones. Un radio cero es un vértice */
-  function vuelta(per, n, C, giro) {
+  function vuelta(per, n, C, giro, cambia) {
     var vs = [], fi = per.map(function (r) {
       var f = []; for (var i = 0; i < (r[0] ? n : 1); i++) { var g = 2 * Math.PI * i / n + (giro || 0); vs.push([C[0] + r[0] * Math.cos(g), C[1] + r[0] * Math.sin(g), r[1]]); f.push(vs.length - 1); } return f;
     }), caras = [], cen = [C[0], C[1], (per[0][1] + per[per.length - 1][1]) / 2];
+    if (cambia) { vs = vs.map(cambia); cen = cambia(cen); }                  // para tumbar el cuerpo sobre otra cara
     function pon(ix) {
       var n = uni(vec(men(vs[ix[1]], vs[ix[0]]), men(vs[ix[2]], vs[ix[0]]))); if (esc(n, men(vs[ix[0]], cen)) < 0) n = mas([0, 0, 0], n, -1);
       caras.push({ i: ix, n: n });
@@ -407,6 +408,7 @@
     return remata(caras, vs, n > 10);
   }
   /* Dibuja un cuerpo: en el espacio y sus dos proyecciones. Con «pl», quita lo que queda por encima de ese plano */
+  var DIEDRICO = [[p1, ph, [0, 0, 1], 1], [p2, pv, [0, 1, 0], 0]];           // [papel, espacio, desde dónde se mira, es la planta]
   function pinta(D, c, pl) {
     c.caras.forEach(function (f) { var p = pl ? V.recorta(f.p, pl, -1) : f.p; if (p.length > 2) D.esp(p, 'v-cara', { cara: f.n }); });
     c.aristas.forEach(function (a) {
@@ -414,7 +416,7 @@
       if (pl) { var x = V.dist(pl, p[0]), y = V.dist(pl, p[1]); if (x > -1e-6 && y > -1e-6) p = null; else if (x * y < 0) { var m = entre(p[0], p[1], x / (x - y)); p = x < 0 ? [p[0], m] : [m, p[1]]; } }
       if (p) D.esp(p, '', { arista: a.n, suave: a.suave });
     });
-    [[p1, ph, [0, 0, 1], 1], [p2, pv, [0, 1, 0], 0]].forEach(function (q) {
+    (D.caras || DIEDRICO).forEach(function (q) {
       var oc = [], vi = [];
       c.aristas.forEach(function (a) { var f = esc(a.n[0], q[2]) > 1e-6, k = esc(a.n[1], q[2]) > 1e-6; if (a.suave && f === k) return; if (d3(q[1](a.p[0]), q[1](a.p[1])) < 1e-6) return; (f || k ? vi : oc).push(a.p); });
       // Una arista oculta que cae justo sobre una vista no se dibuja
@@ -424,6 +426,10 @@
       vi.forEach(function (p) { D.pap(p.map(q[0]), 't-out').esp(p.map(q[1]), 'v-proy', { h: q[3] }); });
     });
   }
+
+  /* Lo que usan también las figuras de axonometría */
+  V.cuentas = { mas: mas, men: men, vec: vec, lar: lar, uni: uni, d3: d3, por: por, tres: tres, corta: corta, comun: comun, mm: mm, gr: gr };
+  V.cuerpos = { cuerpo: cuerpo, cara: cara, vuelta: vuelta, pinta: pinta };
 
   /* 11.1 Cuerpos cortados por un plano proyectante vertical */
   E['secciones'] = function () {

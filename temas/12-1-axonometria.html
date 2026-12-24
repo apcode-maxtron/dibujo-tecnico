@@ -52,7 +52,8 @@
 <article class="sec art" id="triedro">
 <h2>El triedro y el plano del cuadro</h2>
 <p>El objeto se coloca en un triedro: tres planos perpendiculares entre sí, como el suelo y dos paredes de una habitación. Se cortan en los ejes X, Y y Z, y los tres ejes se juntan en O.</p>
-<p>Todo se proyecta en perpendicular sobre el papel, que se llama plano del cuadro. Los tres ejes están inclinados respecto a él, así que las medidas sobre los ejes se acortan. El número por el que se multiplican es el coeficiente de reducción.</p>
+<p>Todo<figure class="fig" data-visor="cuadro"><figcaption>El plano del cuadro, en azul, corta a los tres ejes. Los rayos que salen del cubo llegan a él en perpendicular y dibujan la perspectiva, en rojo. Con «Perpendicular al cuadro» las dos coinciden: es lo que se ve en el papel.</figcaption></figure>
+ se proyecta en perpendicular sobre el papel, que se llama plano del cuadro. Los tres ejes están inclinados respecto a él, así que las medidas sobre los ejes se acortan. El número por el que se multiplican es el coeficiente de reducción.</p>
 </article>
 
 <!-- ===== 2. Teoría: tipos ===== -->
@@ -74,6 +75,7 @@
 <path id="axo-e" class="t-lt"/><path id="axo-o" class="t-hid"/><path id="axo-v" class="t-out"/><circle id="axo-x" class="t-pto" r="4"/><circle id="axo-y" class="t-pto" r="4"/>
 <text id="axo-xl" class="t-p t-halo">X</text><text id="axo-yl" class="t-p t-halo">Y</text><text class="t-p t-halo" x="142" y="24">Z</text>
 </svg><p class="lectura" id="axo-t" aria-live="polite"></p><figcaption>Mueve los ejes X e Y. El cubo es siempre el mismo; lo que cambia es desde dónde se mira. Cuando dos ángulos son iguales, también lo son dos coeficientes.</figcaption></figure>
+<figure class="fig" data-visor="ejes"><figcaption>Ahora con el triedro en el espacio. Arrástralo y mira cómo cambian los ángulos y los coeficientes. A la derecha, las tres caras puestas en plano: no cambian, porque el cubo es el mismo.</figcaption></figure>
 </article>
 
 <!-- ===== 4. Teoría: triángulo de trazas ===== -->
@@ -87,6 +89,7 @@
 <li>Se prolonga el eje Z hasta la semicircunferencia. Ahí está (O).</li>
 <li>Las medidas se llevan desde (O), sobre (O)A las de X y sobre (O)B las de Y. Después se pasan a los ejes con paralelas al eje Z.</li>
 </ol>
+<figure class="fig" data-visor="abatir-cara"><figcaption>El mismo abatimiento en el espacio. La cara XOY gira alrededor de AB hasta quedar en el plano del cuadro, y O pasa a (O).</figcaption></figure>
 <figure class="fig lam"><svg viewBox="0 0 341.373 333.897"  role="img" aria-label="Triángulo de trazas y abatimiento de la cara XOY para medir sobre los ejes X e Y"><line class="t-lt" x1="174.92" y1="183.6" x2="39.6" y2="232.85"/><line class="t-lt" x1="174.92" y1="183.6" x2="301.77" y2="290.05"/><line class="t-lt" x1="174.92" y1="183.6" x2="174.92" y2="39.6"/><line class="t-pln" x1="66.66" y1="223.0" x2="174.92" y2="93.99"/><line class="t-pln" x1="221.87" y1="223.0" x2="66.66" y2="223.0"/><line class="t-pln" x1="174.92" y1="93.99" x2="221.87" y2="223.0"/><line class="t-aux" x1="174.92" y1="183.6" x2="174.92" y2="294.3"/><line class="t-sol" x1="174.92" y1="294.3" x2="66.66" y2="223.0"/><line class="t-sol" x1="174.92" y1="294.3" x2="221.87" y2="223.0"/><path class="t-ang" d="M182.12 223.0 L182.12 215.8 L174.92 215.8"/><path class="t-ref" d="M66.66 223.0 A77.60427006723039 77.60427006723039 0 0 0 221.87 223.0"/><circle class="t-pto" cx="66.66" cy="223.0" r="2.52"/><circle class="t-pto" cx="221.87" cy="223.0" r="2.52"/><circle class="t-pto" cx="174.92" cy="93.99" r="2.52"/><circle class="t-tra" cx="174.92" cy="294.3" r="2.52"/><circle class="t-pto" cx="174.92" cy="183.6" r="2.52"/><text class="t-p t-halo" x="21.31" y="233.18" style="text-anchor:start">X</text><text class="t-p t-halo" x="308.25" y="294.01" style="text-anchor:start">Y</text><text class="t-p t-halo" x="181.4" y="43.56" style="text-anchor:start">Z</text><text class="t-p t-halo" x="52.08" y="211.06" style="text-anchor:start">A</text><text class="t-p t-halo" x="230.4" y="217.78" style="text-anchor:start">B</text><text class="t-p t-halo" x="185.72" y="97.95" style="text-anchor:start">C</text><text class="t-p t-halo" x="163.04" y="316.62" style="text-anchor:start">(O)</text><text class="t-p t-halo" x="180.76" y="174.58" style="text-anchor:start">O</text></svg><figcaption>En rojo, los ejes X e Y abatidos: (O)A mide lo que mide OA en la realidad.</figcaption></figure>
 <p>Para medir sobre Z se hace lo mismo con otra cara, por ejemplo XOZ. Entonces la charnela es AC y se prolonga el eje Y.</p>
 </article>
@@ -102,6 +105,7 @@
 <article class="sec art" id="punto">
 <h2>Representación del punto</h2>
 <p>De un punto se dibujan su perspectiva, P, y sus proyecciones sobre las tres caras: P<sub>1</sub> en XOY, P<sub>2</sub> en XOZ y P<sub>3</sub> en YOZ.</p>
+<figure class="fig" data-visor="punto-axo"><figcaption>Mueve P con los tres mandos. Al mirarlo de frente, desde arriba o de perfil, P coincide con P<sub>2</sub>, con P<sub>1</sub> o con P<sub>3</sub>.</figcaption></figure>
 <figure class="fig lam"><svg viewBox="0 0 264 234"  role="img" aria-label="Punto P en axonometría con sus proyecciones sobre las tres caras del triedro"><line class="t-lt" x1="126.0" y1="138.0" x2="27.27" y2="195.0"/><line class="t-lt" x1="126.0" y1="138.0" x2="235.12" y2="201.0"/><line class="t-lt" x1="126.0" y1="138.0" x2="126.0" y2="18.0"/><line class="t-ref" x1="58.12" y1="177.19" x2="92.06" y2="196.79"/><line class="t-ref" x1="159.94" y1="157.6" x2="92.06" y2="196.79"/><line class="t-ref" x1="58.12" y1="177.19" x2="58.12" y2="98.81"/><line class="t-ref" x1="126.0" y1="59.62" x2="58.12" y2="98.81"/><line class="t-ref" x1="159.94" y1="157.6" x2="159.94" y2="79.21"/><line class="t-ref" x1="126.0" y1="59.62" x2="159.94" y2="79.21"/><line class="t-aux" x1="92.06" y1="118.4" x2="92.06" y2="196.79"/><line class="t-aux" x1="92.06" y1="118.4" x2="58.12" y2="98.81"/><line class="t-aux" x1="92.06" y1="118.4" x2="159.94" y2="79.21"/><circle class="t-pto" cx="58.12" cy="177.19" r="2.10"/><circle class="t-pto" cx="159.94" cy="157.6" r="2.10"/><circle class="t-pto" cx="126.0" cy="59.62" r="2.10"/><circle class="t-pto" cx="92.06" cy="196.79" r="2.10"/><circle class="t-pto" cx="58.12" cy="98.81" r="2.10"/><circle class="t-pto" cx="159.94" cy="79.21" r="2.10"/><circle class="t-tra" cx="92.06" cy="118.4" r="2.10"/><circle class="t-pto" cx="126" cy="138" r="2.10"/><text class="t-p t-halo" x="12.03" y="195.27" style="text-anchor:start">X</text><text class="t-p t-halo" x="240.52" y="204.3" style="text-anchor:start">Y</text><text class="t-p t-halo" x="131.4" y="21.3" style="text-anchor:start">Z</text><text class="t-p t-halo" x="80.84" y="211.39" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="37.57" y="99.08" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="165.34" y="82.51" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">3</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p t-halo" x="86.96" y="106.4" style="text-anchor:start">P</text><text class="t-p t-halo" x="130.87" y="130.48" style="text-anchor:start">O</text></svg><figcaption>P<sub>1</sub>, P<sub>2</sub> y P<sub>3</sub> se unen con P por paralelas a los ejes Z, Y y X.</figcaption></figure>
 <p>P solo no basta, porque muchos puntos del espacio coinciden en ese lugar del dibujo. Con P y una de sus proyecciones ya se pueden sacar las otras dos trazando paralelas a los ejes.</p>
 <ul class="rules">
@@ -152,6 +156,9 @@
 <p class="nota" id="nota-final" aria-live="polite"></p>
 </section>
 <script src="autoevaluacion.js"></script>
+<script src="visor3d.js"></script>
+<script src="visor3d-escenas.js"></script>
+<script src="visor3d-axonometria.js"></script>
 <script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
