@@ -3,7 +3,8 @@
    Se pone en una página con una sola línea:
      <figure class="fig" data-visor="punto"></figure>
    Aquí están «punto», «recta» y «plano» (al final); las figuras de los
-   temas 9, 10 y 11 están en visor3d-escenas.js.
+   temas 9, 10 y 11 están en visor3d-escenas.js, y las de axonometría y
+   caballera (tema 12), en visor3d-axonometria.js.
    Coordenadas en milímetros: x a lo largo de la línea de tierra,
    y = alejamiento, z = cota. Al lado se dibuja lo mismo en el papel.
    ===================================================================== */
@@ -125,8 +126,9 @@
 
   /* ---------- El visor ---------- */
   function visor(fig, escena) {
-    var caja = escena.caja || ENTERA, vistas = VISTAS.concat(escena.vistas || []);
-    var pie = fig.innerHTML, giro = INICIO.giro, alto = INICIO.alto, abat = 0, anim = 0, pedido = 0;
+    /* tri: la figura es un triedro de ejes X, Y, Z. sesgo: 1 en caballera, 0 en las vistas ortogonales */
+    var tri = escena.triedro, caja = escena.caja || ENTERA, vistas = (tri ? tri.vistas : VISTAS).concat(escena.vistas || []);
+    var pie = fig.innerHTML, giro = tri ? vistas[0][1] : INICIO.giro, alto = tri ? vistas[0][2] : INICIO.alto, sesgo = tri && vistas[0][3] || 0, abat = 0, anim = 0, pedido = 0;
     fig.classList.add('visor');
     fig.innerHTML = '<p class="mueve">Figura en 3D: arrástrala para girarla</p>' + (escena.mandos || '') +
       '<div class="visor-dos"><div><svg class="visor-esp ancho" viewBox="0 0 380 344" tabindex="0" role="img" aria-label="' + escena.titulo +
@@ -134,17 +136,18 @@
       '<div class="seg visor-vistas" role="group" aria-label="Punto de vista">' + vistas.map(function (v, i) { return '<button type="button" data-v="' + i + '">' + v[0] + '</button>'; }).join('') +
       (escena.sinAbatir ? '' : '<button type="button" class="visor-abate" aria-pressed="false">Abatir hasta el papel</button>') +
       (escena.cuatro ? '<button type="button" class="visor-cuatro" aria-pressed="false">Los 4 cuadrantes</button>' : '') + '</div></div>' +
-      '<div><svg class="visor-pap" viewBox="0 0 250 250" role="img" aria-label="' + escena.titulo + ' en el papel, con sus dos proyecciones"></svg></div></div>' +
+      '<div><svg class="visor-pap" viewBox="0 0 250 250" role="img" aria-label="' + escena.titulo + (tri ? ' en el papel' : ' en el papel, con sus dos proyecciones') + '"></svg></div></div>' +
       '<p class="lectura" aria-live="polite"></p>' + pie;
     var esp = fig.querySelector('.visor-esp'), pap = fig.querySelector('.visor-pap'), lec = fig.querySelector('.lectura'), bAb = fig.querySelector('.visor-abate'), bCu = fig.querySelector('.visor-cuatro');
     var bVi = [].slice.call(fig.querySelectorAll('[data-v]'));
 
     /* Dirección de una vista: fija, o la que mira de cara a un plano de la figura (se da su normal). */
     function mira(i) {
-      var v = vistas[i]; if (typeof v[1] === 'number') return [v[1], v[2]];
+      var v = vistas[i]; if (typeof v[1] === 'number') return [v[1], v[2], v[3] || 0];
       var n = v[1](); if (!n) return null;
       var m = Math.sqrt(esc(n, n)), s = n[2] < -1e-6 || (n[2] < 1e-6 && n[1] < 0) ? -1 : 1, al = Math.asin(s * n[2] / m) * 180 / Math.PI;
-      return [al > 89.9 ? 0 : Math.atan2(s * n[0], s * n[1]) * 180 / Math.PI, al];
+      if (tri) { s = n[0] + n[1] + n[2] < 0 ? -1 : 1; return [Math.atan2(s * n[1], s * n[0]) * 180 / Math.PI, Math.asin(s * n[2] / m) * 180 / Math.PI, 0]; }
+      return [al > 89.9 ? 0 : Math.atan2(s * n[0], s * n[1]) * 180 / Math.PI, al, 0];
     }
 
     function dibuja() {
@@ -155,10 +158,24 @@
       var E = Math.min(312 / Math.hypot(LX, pri ? Y : 2 * Y), 312 / (Y + Z));
       var my = pri ? Y / 2 * (1 - abat / 90) : 0, mz = pri ? Z / 2 - Y / 2 * abat / 90 : 0;   // centro de lo dibujado
       function pant(p) { var x = p[0] - LX / 2, y = p[1] - my, z = p[2] - mz; return [CX + E * (x * cg - y * sg), CY - E * (-x * sg * sh - y * cg * sh + z * ch)]; }
+      var R, U;
+      if (tri) {                                       // R y U: lo que avanza cada eje hacia la derecha y hacia arriba del papel
+        var ob = tri.sesgo ? tri.sesgo() : [0, 0];
+        R = [-sg, cg + sesgo * ob[0], 0]; U = [-cg * sh, -sg * sh - sesgo * ob[1], ch];
+        ojo = [R[1] * U[2] - R[2] * U[1], R[2] * U[0] - R[0] * U[2], R[0] * U[1] - R[1] * U[0]];
+        E = 330 / Math.sqrt(LX * LX + Y * Y + Z * Z);
+        pant = function (p) { var q = [p[0] - LX / 2, p[1] - Y / 2, p[2] - Z / 2]; return [CX + E * esc(q, R), CY - E * esc(q, U)]; };
+      }
       function gira(p) { return [p[0], p[1] * cw, -p[1] * sw]; }        // un punto del horizontal, ya abatido
       var d = escena.datos(), ps = [], act = d.cuadrantes || [];
       function hay(a, b) { return act.indexOf(a) >= 0 || act.indexOf(b) >= 0 ? ' on' : ''; }
       function pieza(p, cl, r, op, capa, tono) { ps.push({ p: p, cl: cl, r: r, op: op, capa: capa, tono: tono }); }
+      if (tri) {
+        pieza([[0, 0, 0], [LX, 0, 0], [LX, Y, 0], [0, Y, 0]], 'v-ph');
+        pieza([[0, 0, 0], [LX, 0, 0], [LX, 0, Z], [0, 0, Z]], 'v-pv');
+        pieza([[0, 0, 0], [0, Y, 0], [0, Y, Z], [0, 0, Z]], 'v-pf');
+        [[LX, 0, 0], [0, Y, 0], [0, 0, Z]].forEach(function (p) { pieza([[0, 0, 0], p], 't-lt'); });
+      } else {
       // Los dos planos, cada uno en dos mitades
       pieza([[0, 0, 0], [LX, 0, 0], [LX, 0, Z], [0, 0, Z]], 'v-pv' + hay(1, 2));
       pieza([[0, 0, 0], [LX, 0, 0], [LX, Y, 0], [0, Y, 0]].map(gira), 'v-ph' + hay(1, 4));
@@ -167,17 +184,20 @@
         pieza([[0, 0, 0], [LX, 0, 0], [LX, -Y, 0], [0, -Y, 0]].map(gira), 'v-ph' + hay(2, 3));
       }
       pieza([[0, 0, 0], [LX, 0, 0]], 't-lt');
-      var rot = [], planos = [{ n: [0, 1, 0], d: 0 }, { n: [0, sw, cw], d: 0 }];
+      }
+      var rot = [], planos = [{ n: [0, 1, 0], d: 0 }, { n: [0, sw, cw], d: 0 }].concat(tri ? { n: [1, 0, 0], d: 0 } : []);
       (d.piezas || []).forEach(function (z) {
         var q = z.h ? z.p.map(gira) : z.p;
         var cl = z.cl, capa = z.capa, tono;
         if (z.cara) {                                      // cara de un cuerpo, con su sombra
-          capa = esc(z.cara, ojo) > 0 ? 1 : -2; tono = 0.74 + 0.26 * Math.max(0, esc(z.cara, [-0.35, 0.55, 0.76]));
+          capa = esc(z.cara, ojo) > 0 ? 1 : -2; tono = 0.74 + 0.26 * Math.max(0, esc(z.cara, [tri ? 0.2 : -0.35, 0.55, 0.8]));
         } else if (z.arista) {                             // arista: se ve si se ve alguna de sus dos caras
           var f = esc(z.arista[0], ojo) > 1e-6, k = esc(z.arista[1], ojo) > 1e-6;
           if (z.suave && f === k) return;
           capa = f || k ? 2 : -1; cl = f || k ? 't-out' : 't-hid';
         }
+        if (z.capaCara) { if (esc(z.capaCara, ojo) <= 0) return; capa = 3; }                       // dibujo sobre una cara: solo se ve si se ve la cara
+        if (z.lado && esc(z.lado, ojo) <= 0) { cl = 't-soh'; }                                      // lado de una sección en una cara que no se ve
         pieza(q, cl, z.r, /^v-pla/.test(cl) ? 1 - 0.75 * abat / 90 : 1, capa, tono);
         if (z.t) rot.push({ p: pant(z.en ? (z.h ? gira(z.en) : z.en) : q[0]), t: z.t, cl: z.tc, pto: q.length === 1 });
         if (z.arco && abat > 0) for (var i = 0; i < 12; i++) {       // camino que recorre P1 al abatir
@@ -193,14 +213,22 @@
         return '<polygon class="' + z.cl + '"' + o + ' points="' + q.map(function (p) { return n1(p[0]) + ',' + n1(p[1]); }).join(' ') + '"/>';
       }).join('');
       // Rótulos: siempre encima. Los cuadrantes, en su sitio del espacio
-      if (abat < 1 && !pri) [[1, 1, 1], [2, -1, 1], [3, -1, -1], [4, 1, -1]].forEach(function (c) {
+      if (abat < 1 && !pri && !tri) [[1, 1, 1], [2, -1, 1], [3, -1, -1], [4, 1, -1]].forEach(function (c) {
         if (alto > 80 || alto < -80 || (Math.abs(alto) < 8 && Math.abs(sg) < 0.14)) return;  // de frente o desde arriba se tapan entre sí
         var q = pant([LX - 1, c[1] * Y * 0.68, c[2] * Z * 0.68]);
         s += '<text class="v-cua' + (act.indexOf(c[0]) >= 0 ? ' on' : '') + '" x="' + n1(q[0]) + '" y="' + n1(q[1] + 5) + '">' + c[0] + '.º</text>';
       });
       var a = pant([LX * 0.05, 0, Z - LX * 0.07]), b = pant(gira([LX * 0.05, Y - LX * 0.07, 0]));
+      if (tri) {
+        [['X', 0], ['Y', 1], ['Z', 2]].forEach(function (e) {
+          var v = Math.hypot(R[e[1]], U[e[1]]); if (v < 0.12) return;       // el eje se ve de punta
+          var q = [0, 0, 0]; q[e[1]] = [LX, Y, Z][e[1]]; q = pant(q);
+          s += '<text class="t-p t-halo v-eje" x="' + n1(q[0] + 11 * R[e[1]] / v) + '" y="' + n1(q[1] - 11 * U[e[1]] / v + 5) + '">' + e[0] + '</text>';
+        });
+      } else {
       if (Math.abs(cg * ch) > 0.12) s += rotulo(a[0], a[1], 'PV', 't-sua');
       if (Math.abs(esc([0, sw, cw], ojo)) > 0.12) s += rotulo(b[0], b[1], 'PH', 't-sua');
+      }
       // Si dos puntos se ven uno sobre otro, se rotulan juntos: P ≡ P2
       var jun = [];
       rot.forEach(function (r) {
@@ -209,13 +237,24 @@
       });
       s += coloca(jun, movil && movil.matches ? 1.3 : 1);
       esp.innerHTML = s;
-      bVi.forEach(function (x, i) { x.hidden = !mira(i); x.setAttribute('aria-pressed', !!mira(i) && Math.abs(giro - mira(i)[0]) < 0.5 && Math.abs(alto - mira(i)[1]) < 0.5); });
-      if (d !== dibuja.ult) { papel(d); if (lec.textContent !== d.lectura) lec.textContent = d.lectura; dibuja.ult = d; }
+      bVi.forEach(function (x, i) { x.hidden = !mira(i); x.setAttribute('aria-pressed', !!mira(i) && Math.abs(giro - mira(i)[0]) < 0.5 && Math.abs(alto - mira(i)[1]) < 0.5 && Math.abs(sesgo - mira(i)[2]) < 0.05); });
+      var lee = d.lectura.call ? d.lectura(R, U) : d.lectura;             // puede depender de cómo se mira
+      if (lec.textContent !== lee) lec.textContent = lee;
+      if (d !== dibuja.ult) { papel(d); dibuja.ult = d; }
     }
 
     function papel(d) {
       var K = Math.min(217 / caja.L, 232 / (caja.Y + caja.Z)), X = 125 - caja.L * K / 2, Y = 125 + (caja.Z - caja.Y) * K / 2, jun = [];
       var s = '<path class="t-lt" d="M' + n1(X) + ' ' + n1(Y) + 'h' + n1(caja.L * K) + 'M' + n1(X) + ' ' + n1(Y + 4.6) + 'h15M' + n1(X + caja.L * K) + ' ' + n1(Y + 4.6) + 'h-15"/>';
+      if (tri) {
+        // marco = [x mínima, x máxima, y mínima, y máxima]. Sin él se dibujan las tres caras desplegadas alrededor de O
+        var m = d.marco || [-caja.L, caja.Y, -caja.Y, caja.Z];
+        K = Math.min(224 / (m[1] - m[0]), 224 / (m[3] - m[2])); X = 125 - (m[0] + m[1]) / 2 * K; Y = 125 + (m[2] + m[3]) / 2 * K; s = '';
+        if (!d.marco) {
+          s = '<path class="t-lt" d="M' + n1(X - caja.L * K) + ' ' + n1(Y) + 'H' + n1(X + caja.Y * K) + 'M' + n1(X) + ' ' + n1(Y - caja.Z * K) + 'V' + n1(Y + caja.Y * K) + '"/>';
+          [['X', -caja.L, 0, 2, -5], ['Y', caja.Y, 0, -10, -5], ['Z', 0, caja.Z, 5, 10], ['Y', 0, -caja.Y, 5, -1]].forEach(function (e) { s += rotulo(X + e[1] * K + e[3], Y - e[2] * K + e[4], e[0], 't-sua'); });
+        }
+      }
       function q(p) { return [X + p[0] * K, Y - p[1] * K]; }
       (d.papel || []).forEach(function (z) {
         var a = q(z.p[0]), b = z.p[1] && q(z.p[1]);
@@ -234,9 +273,10 @@
     function lleva(pasos) {
       cancelAnimationFrame(anim);
       var p = pasos.shift(); if (!p) return;
-      var g0 = giro, a0 = alto, b0 = abat, t0 = 0;
+      var g0 = giro, a0 = alto, b0 = abat, s0 = sesgo, t0 = 0;
       function va(u) {
         if (p.giro !== undefined) { giro = g0 + (p.giro - g0) * u; alto = a0 + (p.alto - a0) * u; }
+        if (p.sesgo !== undefined) sesgo = s0 + (p.sesgo - s0) * u;
         if (p.abat !== undefined) abat = b0 + (p.abat - b0) * u;
         dibuja();
       }
@@ -250,7 +290,7 @@
     var antes = null, abatido = false;
     function mueve(dx, dy) {
       giro += dx; if (giro > 180) giro -= 360; if (giro < -180) giro += 360;
-      alto = Math.max(-90, Math.min(90, alto + dy)); pide();
+      alto = Math.max(-90, Math.min(90, alto + dy)); sesgo = sesgo < 0.05 ? 0 : sesgo * 0.85; pide();
     }
     /* Al girar a mano se para el giro automático, pero el abatimiento termina. */
     function para() { cancelAnimationFrame(anim); if (abat !== (abatido ? 90 : 0)) lleva([{ abat: abatido ? 90 : 0, ms: 400 }]); }
@@ -261,7 +301,7 @@
       var k = { ArrowLeft: [6, 0], ArrowRight: [-6, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key];
       if (k) { para(); mueve(k[0], k[1]); e.preventDefault(); }
     });
-    bVi.forEach(function (x, i) { x.addEventListener('click', function () { var m = mira(i); if (!m) return; if (vistas[i][2] && vistas[i][2].call) vistas[i][2](); lleva([{ giro: m[0], alto: m[1], abat: abatido ? 90 : 0, ms: 700 }]); }); });
+    bVi.forEach(function (x, i) { x.addEventListener('click', function () { var m = mira(i); if (!m) return; if (vistas[i][2] && vistas[i][2].call) vistas[i][2](); lleva([{ giro: m[0], alto: m[1], sesgo: m[2], abat: abatido ? 90 : 0, ms: 700 }]); }); });
     if (bCu) bCu.addEventListener('click', function () { caja.primero = !caja.primero; bCu.setAttribute('aria-pressed', !caja.primero); escena.rehace(); pide(); });
     if (bAb) bAb.addEventListener('click', function () {
       abatido = !abatido;
@@ -389,14 +429,15 @@
   function crea(o) {
     var e = { caso: 0 }, d, fig, casos = (o.casos || []).map(function (n) { return { n: n }; }), mandos = o.mandos || [], conm = o.conmuta || [];
     mandos.forEach(function (m) { e[m.k] = m.v; });
-    function num(v) { return String(v).replace('-', '\u2212'); }
+    function num(v) { return String(v).replace('-', '\u2212').replace('.', ','); }
     function rehace() {
       d = o.hace(e, o.caja);
       mandos.forEach(function (m) { if (m.solo) fig.querySelector('[data-k="' + m.k + '"]').parentNode.hidden = m.solo.indexOf(e.caso) < 0; });
       conm.forEach(function (c) { fig.querySelector('[data-s="' + c.k + '"]').setAttribute('aria-pressed', !!e[c.k]); if (c.solo) fig.querySelector('[data-s="' + c.k + '"]').hidden = c.solo.indexOf(e.caso) < 0; });
     }
     return {
-      titulo: o.titulo, caja: o.caja, cuatro: o.cuatro, sinAbatir: o.sinAbatir, rehace: rehace,
+      titulo: o.titulo, caja: o.caja, cuatro: o.cuatro, sinAbatir: o.sinAbatir || o.triedro,
+      triedro: o.triedro && { vistas: o.triedro.vistas, sesgo: function () { return o.triedro.sesgo ? o.triedro.sesgo(e) : [0, 0]; } }, rehace: rehace,
       vistas: (o.vistas || []).map(function (v) { return [v.t, function () { return v.n(e, d); }, function () { if (v.antes) { v.antes(e); rehace(); } }]; }),
       mandos: (casos.length ? botones(casos) : '') +
         (mandos.length ? '<div class="calc visor-calc">' + mandos.map(function (m) {

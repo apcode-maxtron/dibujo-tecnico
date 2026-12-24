@@ -351,6 +351,8 @@ ul.laminas .acc{display:flex;align-items:center;flex-wrap:wrap;justify-content:f
 .v-pv,.v-ph{stroke:var(--pencil);stroke-width:.8;fill-opacity:.66}
 .v-pv{fill:#eef1f2} /* plano vertical */
 .v-ph{fill:#f0eadb} /* plano horizontal */
+.v-pf{fill:#f3efe6;stroke:var(--pencil);stroke-width:.8;fill-opacity:.66} /* tercera cara del triedro */
+.v-eje{text-anchor:middle}
 .v-pv.on{fill:#d5e4f0} /* mitades que limitan el cuadrante del punto o de la recta */
 .v-ph.on{fill:#dfe6e4}
 .v-pla{fill:rgba(47,127,193,.26);stroke:var(--blue);stroke-width:.8} /* plano α */
@@ -363,6 +365,9 @@ ul.laminas .acc{display:flex;align-items:center;flex-wrap:wrap;justify-content:f
 .v-cara{stroke:none;fill-opacity:.82} /* caras de los cuerpos: el tono lo pone la sombra */
 .v-sec{fill:rgba(184,67,47,.38);stroke:var(--red);stroke-width:2} /* sección */
 .v-proy{stroke:var(--pencil);stroke-width:.9;fill:none} /* planta y alzado sobre los planos */
+.v-cir{fill:rgba(184,67,47,.12);stroke:var(--red);stroke-width:2} /* circunferencias sobre el cubo */
+.v-cir2{fill:none;stroke:var(--red);stroke-width:2}
+.v-lin{fill:none;stroke:var(--pencil);stroke-width:1}
 .v-nada{fill:none;stroke:none}
 .visor-calc label[hidden]{display:none}
 .v-arco{stroke:var(--red);stroke-width:1.1;stroke-dasharray:3 2;fill:none}
