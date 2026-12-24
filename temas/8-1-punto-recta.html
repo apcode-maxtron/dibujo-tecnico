@@ -62,12 +62,8 @@
 <li><b>Alejamiento</b><span>Distancia del punto al plano vertical. En el papel es la distancia de P<sub>1</sub> a la línea de tierra: positiva hacia abajo.</span></li>
 </ul>
 <h2>Los cuatro cuadrantes</h2>
-<p>Los dos planos dividen el espacio en cuatro partes. Mueve los controles y fíjate en cómo cambia el papel cuando el punto pasa de un cuadrante a otro.</p>
-<figure class="fig" id="cuad">
-<div class="figs"><svg id="esp" viewBox="0 0 320 270" role="img" aria-label="Vista en el espacio de los planos horizontal y vertical con el punto P y sus proyecciones"></svg><svg id="dep" viewBox="0 0 320 270" role="img" aria-label="El mismo punto P dibujado en el papel, con sus dos proyecciones"></svg></div>
-<div class="calc"><label for="al"><span>Alejamiento: <span id="alv">20</span> mm</span><input type="range" id="al" min="-30" max="30" step="5" value="20"></label><label for="co"><span>Cota: <span id="cov">25</span> mm</span><input type="range" id="co" min="-30" max="30" step="5" value="25"></label></div>
-<p class="lectura" id="cual" aria-live="polite">Primer cuadrante</p>
-<figcaption>La primera figura es el punto en el espacio; la segunda, lo que se dibuja en el papel.</figcaption></figure>
+<p>Los dos planos dividen el espacio en cuatro partes. Gira la figura para verlas desde donde quieras. Después mueve los controles y fíjate en cómo cambia el papel cuando el punto pasa de un cuadrante a otro.</p>
+<figure class="fig" data-visor="punto"><figcaption>La primera figura es el punto en el espacio; la segunda, lo que se dibuja en el papel. Con «Abatir hasta el papel», el plano horizontal gira alrededor de la línea de tierra y se lleva consigo a P<sub>1</sub>.</figcaption></figure>
 <div class="tbl"><table>
 <thead><tr><th>Cuadrante</th><th>Cota</th><th>Alejamiento</th><th>En el papel</th></tr></thead>
 <tbody>
@@ -84,6 +80,7 @@
 <p>Una recta r queda definida por dos de sus puntos. Uniendo sus proyecciones horizontales sale r<sub>1</sub>, y uniendo las verticales, r<sub>2</sub>. Un punto está en la recta si P<sub>1</sub> está en r<sub>1</sub> y P<sub>2</sub> está en r<sub>2</sub>.</p>
 <h2>Posiciones de la recta</h2>
 <p>Reconocerlas ahorra trabajo, porque dicen en qué proyección se puede medir. En las figuras, en azul, la proyección que está en <b>verdadera magnitud</b>.</p>
+<figure class="fig" data-visor="recta"><figcaption>Elige una posición y prueba a mirarla de frente, desde arriba y de perfil. En rojo, la recta r y sus trazas; es continua en el primer cuadrante y discontinua en los demás.</figcaption></figure>
 <div class="figs tres">
 <figure class="fig"><svg viewBox="0 0 138 144"  role="img" aria-label="Recta horizontal en proyección horizontal y vertical"><line class="t-lt" x1="6" y1="72" x2="132" y2="72"/><line class="t-lt" x1="6" y1="76.8" x2="21" y2="76.8"/><line class="t-lt" x1="132" y1="76.8" x2="117" y2="76.8"/><line class="t-out" x1="21" y1="30" x2="120" y2="30"/><text class="t-p" x="63" y="22.8" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-vm" x1="21" y1="90" x2="120" y2="132"/><text class="t-p" x="63" y="99.0" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption><b>Horizontal.</b> Cota constante. Se mide en r<sub>1</sub>.</figcaption></figure>
 <figure class="fig"><svg viewBox="0 0 138 144"  role="img" aria-label="Recta frontal en proyección horizontal y vertical"><line class="t-lt" x1="6" y1="72" x2="132" y2="72"/><line class="t-lt" x1="6" y1="76.8" x2="21" y2="76.8"/><line class="t-lt" x1="132" y1="76.8" x2="117" y2="76.8"/><line class="t-vm" x1="21" y1="57" x2="120" y2="12"/><text class="t-p" x="63" y="22.5" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="21" y1="108" x2="120" y2="108"/><text class="t-p" x="63" y="100.8" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption><b>Frontal.</b> Alejamiento constante. Se mide en r<sub>2</sub>.</figcaption></figure>
@@ -168,7 +165,7 @@
 <p class="nota" id="nota-final" aria-live="polite"></p>
 </section>
 <script src="autoevaluacion.js"></script>
-<script src="cuadrantes.js"></script>
+<script src="visor3d.js"></script>
 <script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
