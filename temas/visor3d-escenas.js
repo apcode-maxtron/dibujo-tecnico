@@ -178,7 +178,7 @@
           var b = por([a.n[1], -a.n[0], 0], P), i = comun(a, b);
           D.plano(b, 'β', 1).recta(i.p, i.v, 't-aux', 'v-plo', 'i', 0.25);
         }
-        D.recta(P, a.n, 't-out', 't-hid', 'r', 0.58).punto(P, 'P').punto(Q, 'Q', 't-tra');
+        D.recta(P, a.n, 't-out', 't-hid', 'r', 0.26).punto(P, 'P').punto(Q, 'Q', 't-tra');
         var u = e.caso === 1 ? [1, 0, 0] : vec(a.n, [0, 0, 1]), w = vec(a.n, u); if (w[2] < 0) w = mas([0, 0, 0], w, -1);
         D.recto(Q, men(P, Q), u).recto(Q, men(P, Q), w);
         return D.lee(['r₁ es perpendicular a α₁, y r₂, a α₂. Q es el punto donde r corta a α', 'La recta r es de perfil: mírala de perfil para ver el ángulo recto', 'β contiene a r, que es perpendicular a α. Por eso β también lo es'][e.caso]);
