@@ -5,7 +5,8 @@
    Aquí están «punto», «recta» y «plano» (al final); las figuras de los
    temas 9, 10 y 11 están en visor3d-escenas.js, y las de axonometría y
    caballera (tema 12), en visor3d-axonometria.js, y las de perspectiva
-   cónica (tema 13), en visor3d-conica.js.
+   cónica (tema 13) y planos acotados (tema 15), en visor3d-conica.js y
+   visor3d-acotados.js.
    Coordenadas en milímetros: x a lo largo de la línea de tierra,
    y = alejamiento, z = cota. Al lado se dibuja lo mismo en el papel.
    ===================================================================== */
@@ -87,6 +88,9 @@
   function ordena(ps, planos, ojo) {
     if (!ps.length) return ps;
     // En un mismo hueco: las caras de detrás del cuerpo, sus aristas ocultas, las caras de delante y las vistas
+    if (!planos.length && ojo.prof) return ps.map(function (z) {           // un terreno: del trozo más lejano al más cercano
+      var h = 0; z.p.forEach(function (p) { h += esc(p, ojo) / z.p.length; }); return [z, h + 3 * (z.capa || 0)];
+    }).sort(function (a, b) { return a[1] - b[1]; }).map(function (x) { return x[0]; });
     if (!planos.length) return ps.map(function (z, i) { return [z, i]; }).sort(function (a, b) { return (a[0].capa || 0) - (b[0].capa || 0) || a[1] - b[1]; }).map(function (x) { return x[0]; });
     var pl = planos[0], resto = planos.slice(1), s = frente(pl.n, pl.d, ojo) >= 0 ? 1 : -1, det = [], en = [], del = [];
     ps.forEach(function (z) {
@@ -179,7 +183,7 @@
       if (con) {
         // Mirar desde V: lo que está lejos del cuadro se reduce. Lo que hay entre V y el cuadro no se dibuja
         var oj = con.ojo(), k = sesgo / oj.D, cx = (caja.x[0] + caja.x[1]) / 2, cz = (caja.z[0] + caja.z[1]) / 2, cy = (caja.y[0] + caja.y[1]) / 2 * (1 - sesgo);
-        var ax = caja.x[1] - caja.x[0], ay = caja.y[1] - caja.y[0], az = caja.z[1] - caja.z[0], E0 = Math.min(345 / Math.hypot(ax, ay), 318 / (az + 0.36 * ay), (az < 70 ? 262 : 330) / ay);
+        var ax = caja.x[1] - caja.x[0], ay = caja.y[1] - caja.y[0], az = caja.z[1] - caja.z[0], g0 = rad(vistas[0][1]), h0 = rad(vistas[0][2]), E0 = Math.min(345 / Math.hypot(ax, ay), 318 / (az + 0.36 * ay), (az < 70 ? 262 : 330) / Math.max(ay, az * Math.cos(h0) + (ax * Math.abs(Math.sin(g0)) + ay * Math.abs(Math.cos(g0))) * Math.sin(h0)));
         E = E0 + (Math.min(320 / ax, (az < 70 ? 256 : 310) / az) - E0) * sesgo; corte = sesgo > 1e-3 ? oj.D * (1 - sesgo) : 0;
         ojo.k = sesgo > 1e-3 ? k * ojo[1] : 0; ojo.P = [0, 0, oj.H];
         pant = function (p) {
@@ -189,6 +193,7 @@
       }
       function gira(p) { return [p[0], p[1] * cw, -p[1] * sw]; }        // un punto del horizontal, ya abatido
       var d = escena.datos(), ps = [], act = d.cuadrantes || [];
+      ojo.prof = d.prof;
       function hay(a, b) { return act.indexOf(a) >= 0 || act.indexOf(b) >= 0 ? ' on' : ''; }
       function pieza(p, cl, r, op, capa, tono) {
         if (con && sesgo > 1e-3) {                       // desde V, se quita lo que queda delante del cuadro
@@ -218,7 +223,7 @@
         var q = z.h ? z.p.map(gira) : z.p;
         var cl = z.cl, capa = z.capa, tono;
         if (z.cara) {                                      // cara de un cuerpo, con su sombra
-          capa = frente(z.cara, esc(z.cara, q[0]), ojo) > 0 ? 1 : -2; tono = 0.74 + 0.26 * Math.max(0, esc(z.cara, [tri ? 0.2 : -0.35, 0.55, 0.8]));
+          capa = d.prof ? 0 : frente(z.cara, esc(z.cara, q[0]), ojo) > 0 ? 1 : -2; tono = 0.74 + 0.26 * Math.max(0, esc(z.cara, [tri ? 0.2 : -0.35, 0.55, 0.8]));
         } else if (z.arista) {                             // arista: se ve si se ve alguna de sus dos caras
           var f = frente(z.arista[0], esc(z.arista[0], q[0]), ojo) > 1e-6, k = frente(z.arista[1], esc(z.arista[1], q[0]), ojo) > 1e-6;
           if (z.suave && f === k) return;
@@ -237,7 +242,7 @@
         var q = z.p.map(pant), o = z.op < 1 ? ' style="opacity:' + z.op.toFixed(2) + '"' : '';
         if (q.length === 1) return '<circle class="' + z.cl + '" cx="' + n1(q[0][0]) + '" cy="' + n1(q[0][1]) + '" r="' + (z.r || 3) + '"/>';
         if (q.length === 2) return '<line class="' + z.cl + '" x1="' + n1(q[0][0]) + '" y1="' + n1(q[0][1]) + '" x2="' + n1(q[1][0]) + '" y2="' + n1(q[1][1]) + '"/>';
-        if (z.tono) o = ' style="fill:rgb(' + [228, 217, 194].map(function (v) { return Math.round(v * z.tono + 12); }).join(',') + ')"';
+        if (z.tono) { var tn = 'rgb(' + [228, 217, 194].map(function (v) { return Math.round(v * z.tono + 12); }).join(',') + ')'; o = ' style="fill:' + tn + (z.cl === 'v-ter' ? ';stroke:' + tn : '') + '"'; }
         return '<polygon class="' + z.cl + '"' + o + ' points="' + q.map(function (p) { return n1(p[0]) + ',' + n1(p[1]); }).join(' ') + '"/>';
       }).join('');
       // Rótulos: siempre encima. Los cuadrantes, en su sitio del espacio
