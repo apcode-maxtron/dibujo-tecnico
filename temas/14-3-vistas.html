@@ -45,7 +45,7 @@
   <p class="migas"><a href="../index.html#temario">Temario</a> · <a href="tema-14-normalizacion.html">Tema 14. Normalización y acotación</a></p>
   <h1><span class="num-tema">Capítulo 14.3</span>Vistas</h1>
   <p class="lead">Las vistas de una pieza son sus proyecciones diédricas, colocadas en un orden fijo y sin línea de tierra. Con ellas se define su forma sin necesidad de una perspectiva.</p>
-  <nav class="toc" aria-label="En esta página"><a href="#seis">Las seis vistas</a><a href="#ocultas">Aristas ocultas</a><a href="#elegir">Qué vistas elegir</a><a href="#resuelto">Ejercicio resuelto</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
+  <nav class="toc" aria-label="En esta página"><a href="#seis">Las seis vistas</a><a href="#ocultas">Aristas ocultas</a><a href="#elegir">Qué vistas elegir</a><a href="#resuelto">Ejercicio resuelto</a><a href="#reto">Adivina la vista</a><a href="#lamina">Lámina</a><a href="#autoevaluacion">Autoevaluación</a></nav>
 </section>
 
 <!-- ===== 1. Teoría: las seis vistas ===== -->
@@ -61,6 +61,7 @@
 </ul>
 <p>En el <b>sistema americano</b>, o del tercer diedro, es al revés: la planta va encima del alzado y el perfil izquierdo, a la izquierda. El plano indica cuál se ha usado con un símbolo, que son dos vistas de un tronco de cono.</p>
 <figure class="fig lam"><svg viewBox="0 0 432 104"  role="img" aria-label="Símbolos de los sistemas europeo y americano"><circle class="t-out" cx="148.0" cy="40" r="24"/><circle class="t-out" cx="148.0" cy="40" r="12"/><line class="t-ref" x1="116.0" y1="40" x2="180.0" y2="40"/><line class="t-ref" x1="148.0" y1="72" x2="148.0" y2="8"/><line class="t-out" x1="52.0" y1="52" x2="52.0" y2="28"/><line class="t-out" x1="52.0" y1="28" x2="100.0" y2="16"/><line class="t-out" x1="100.0" y1="16" x2="100.0" y2="64"/><line class="t-out" x1="100.0" y1="64" x2="52.0" y2="52"/><line class="t-ref" x1="44.0" y1="40" x2="108.0" y2="40"/><text class="t-p t-halo" x="112.0" y="92" style="text-anchor:middle">Sistema europeo</text><circle class="t-out" cx="284.0" cy="40" r="24"/><circle class="t-out" cx="284.0" cy="40" r="12"/><line class="t-ref" x1="252.0" y1="40" x2="316.0" y2="40"/><line class="t-ref" x1="284.0" y1="72" x2="284.0" y2="8"/><line class="t-out" x1="332.0" y1="52" x2="332.0" y2="28"/><line class="t-out" x1="332.0" y1="28" x2="380.0" y2="16"/><line class="t-out" x1="380.0" y1="16" x2="380.0" y2="64"/><line class="t-out" x1="380.0" y1="64" x2="332.0" y2="52"/><line class="t-ref" x1="324.0" y1="40" x2="388.0" y2="40"/><text class="t-p t-halo" x="320.0" y="92" style="text-anchor:middle">Sistema americano</text></svg><figcaption>En los dos casos el círculo es la vista del cono desde la izquierda.</figcaption></figure>
+<figure class="fig" data-visor="pieza-despliegue"><figcaption>La pieza del <a href="#resuelto">ejercicio resuelto</a>, con los tres planos detrás. Mueve el mando para abrirlos hasta que queden en el plano del papel: por eso la planta va debajo del alzado y el perfil izquierdo, a su derecha. El punto A te ayuda a seguir una esquina en las tres vistas.</figcaption></figure>
 </article>
 
 <!-- ===== 2. Teoría: aristas ocultas, con figura interactiva ===== -->
@@ -71,6 +72,7 @@
 <g id="vis-i"></g><path id="vis-o" class="t-hid"/><path id="vis-v" class="t-out"/><text class="t-p t-halo" x="14" y="15">Alzado</text><text class="t-p t-halo" x="135" y="15">Perfil izquierdo</text><text class="t-p t-halo" x="14" y="196">Planta</text><circle id="vis-1" class="t-pto" r="2.4"/><circle id="vis-2" class="t-pto" r="2.4"/><circle id="vis-3" class="t-pto" r="2.4"/><circle id="vis-p" class="t-pto" r="4"/>
 </svg><p class="lectura" id="vis-t" aria-live="polite"></p><figcaption>Elige la esquina y arrastra el punto rojo de la planta para cambiar el tamaño del hueco. La perspectiva está vista desde delante y desde la izquierda.</figcaption></figure>
 <p>Cuando dos líneas coinciden se dibuja solo la más importante. El orden es arista vista, arista oculta y eje.</p>
+<figure class="fig" data-visor="pieza-vistas"><figcaption>Elige una pieza y gírala. Con «Alzado», «Planta» y «Perfil izquierdo» la miras como se dibuja cada vista. Hazla transparente para encontrar las aristas que van a trazos.</figcaption></figure>
 </article>
 
 <!-- ===== 3. Teoría: qué vistas elegir ===== -->
@@ -108,6 +110,11 @@
 </article>
 
 <!-- ===== 5. Lámina ===== -->
+<article class="sec art" id="reto">
+<h2>Adivina la vista</h2>
+<p>De cada pieza tienes dos vistas y falta una. Elige cuál de los tres dibujos es el correcto. Intenta resolverlo primero sin girar la pieza, que es como te la encontrarás en el papel, y gírala después para comprobarlo.</p>
+<figure class="fig" data-visor="pieza-reto"><figcaption>Fíjate en tres cosas: el contorno, hacia qué lado queda cada parte y qué líneas van a trazos.</figcaption></figure>
+</article>
 <section class="sec" id="lamina">
 <h2>Lámina para practicar</h2>
 <p>Dos piezas dadas en perspectiva, para dibujar sus vistas, y otra dada por su alzado y su planta, para dibujar el perfil y la perspectiva. La segunda hoja es la solución; no la mires hasta terminar.</p>
@@ -127,6 +134,9 @@
 <p class="nota" id="nota-final" aria-live="polite"></p>
 </section>
 <script src="autoevaluacion.js"></script>
+<script src="visor3d.js"></script>
+<script src="visor3d-escenas.js"></script>
+<script src="visor3d-piezas.js"></script>
 <script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">

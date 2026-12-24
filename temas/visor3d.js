@@ -97,7 +97,7 @@
       var ds = z.p.map(function (p) { return s * dist(pl, p); });
       var mi = Math.min.apply(0, ds), ma = Math.max.apply(0, ds);
       function parte(q) { return { p: q, cl: z.cl, r: z.r, op: z.op, capa: z.capa, tono: z.tono }; }
-      if (mi > -1e-6 && ma < 1e-6) en.push(z);
+      if (mi > -1e-6 && ma < 1e-6) (z.capa === 9 ? del : en).push(z);        // capa 9: aristas de una pieza, encima de las caras que tocan
       else if (mi > -1e-6) del.push(z);
       else if (ma < 1e-6) det.push(z);
       else if (z.p.length === 2) {
@@ -238,6 +238,7 @@
         }
       });
       planos = planos.concat(d.plano || [], d.planos || []);
+      if (d.canto) planos = planos.map(function (p) { return [p, p.antes ? 1e9 : Math.abs(frente(p.n, p.d, ojo))]; }).sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return x[0]; });   // los planos vistos de canto, los últimos
       var s = ordena(ps, planos, ojo).map(function (z) {
         var q = z.p.map(pant), o = z.op < 1 ? ' style="opacity:' + z.op.toFixed(2) + '"' : '';
         if (q.length === 1) return '<circle class="' + z.cl + '" cx="' + n1(q[0][0]) + '" cy="' + n1(q[0][1]) + '" r="' + (z.r || 3) + '"/>';
