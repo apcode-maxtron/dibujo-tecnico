@@ -480,3 +480,15 @@ button.btn{border:0;cursor:pointer}
   .etapa{grid-template-columns:1fr;padding-left:12px}
   .etapa ul li{padding:8px 6px 8px 0}
 }
+
+/* ---------- Errores típicos: el mismo dibujo, mal y bien ---------- */
+.error{padding:0 0 26px}
+.error h3{font-size:25px;margin:18px 0 0}
+.error .figs{margin:14px 0 16px}
+.error .fig svg{max-width:360px}
+.juicio{margin:0 0 10px!important;font:600 16px/1.2 var(--sans)}
+.juicio.mal{color:var(--red)}
+.juicio.bien{color:var(--blue)}
+.t-fallo{fill:rgba(184,67,47,.2);stroke:none} /* mancha que señala el fallo */
+.e-placa{fill:var(--card);stroke:none}
+.e-azul{stroke:var(--blue)}
