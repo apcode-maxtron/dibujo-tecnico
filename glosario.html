@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador y glosario de dibujo técnico · CEFYPO</title>
+<meta name="description" content="Busca cualquier término en los capítulos y las láminas de Dibujo Técnico II, o consulta el glosario: 141 definiciones breves, con enlace al capítulo que las explica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="icon" href="icono-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<!-- Lo que se ve al compartir el enlace por WhatsApp, correo o redes -->
+<link rel="canonical" href="https://apcode-maxtron.github.io/dibujo-tecnico/glosario.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="CEFYPO">
+<meta property="og:title" content="Buscador y glosario de dibujo técnico">
+<meta property="og:description" content="Busca cualquier término en los capítulos y las láminas de Dibujo Técnico II, o consulta el glosario: 141 definiciones breves, con enlace al capítulo que las explica.">
+<meta property="og:url" content="https://apcode-maxtron.github.io/dibujo-tecnico/glosario.html">
+<meta property="og:image" content="https://apcode-maxtron.github.io/dibujo-tecnico/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" aria-label="CEFYPO, inicio"><span class="logo-crop"><img src="cefypo-logo.jpg" alt="CEFYPO"></span></a>
+    <nav aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#temario">Temario</a>
+      <a href="laminas.html">Láminas</a>
+      <a href="geometria.html">Geometría</a>
+      <a href="normalizado.html">Dibujo normalizado</a>
+      <a href="examen.html">El examen</a>
+      <a href="index.html#dudas">Dudas</a>
+    </nav>
+    <a class="lupa" href="glosario.html#buscar"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 L17.5 17.5"/></svg>Buscar</a>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <p class="migas"><a href="index.html">Inicio</a> · Buscador y glosario</p>
+  <h1>¿Qué buscas?</h1>
+  <p class="lead">Escribe un término y verás qué significa, en qué capítulo se explica y qué láminas lo trabajan. Debajo tienes el glosario completo, con 141 términos.</p>
+  <!-- El buscador. Funciona con buscador.js; sin él, queda el glosario -->
+  <form class="busca" id="buscar" role="search" action="glosario.html">
+    <label class="oculto" for="q">Buscar en la web</label>
+    <input type="search" id="q" name="q" placeholder="afinidad, cota, limatesa…" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+    <button class="btn" type="submit">Buscar</button>
+  </form>
+  <p class="nota" id="cuenta" role="status"></p>
+</section>
+
+<!-- ===== 1. Resultados (los escribe buscador.js) ===== -->
+<div id="resultados" hidden></div>
+
+<!-- ===== 2. Glosario, por orden alfabético =====
+     Cada término es un bloque «voz»: nombre, definición y enlace a su capítulo.
+     En data-otras van otras palabras con las que también se encuentra. -->
+<div id="glosario">
+<nav class="letras" aria-label="Ir a una letra"><a href="#letra-a">A</a><a href="#letra-b">B</a><a href="#letra-c">C</a><a href="#letra-d">D</a><a href="#letra-e">E</a><a href="#letra-f">F</a><a href="#letra-g">G</a><a href="#letra-h">H</a><a href="#letra-i">I</a><a href="#letra-l">L</a><a href="#letra-m">M</a><a href="#letra-o">O</a><a href="#letra-p">P</a><a href="#letra-r">R</a><a href="#letra-s">S</a><a href="#letra-t">T</a><a href="#letra-v">V</a></nav>
+<section class="letra" id="letra-a">
+<h2>A</h2>
+<dl>
+<div class="voz" id="abatimiento" data-otras="abatir charnela"><dt>Abatimiento</dt><dd>Giro de un plano alrededor de una de sus trazas hasta apoyarlo en un plano de proyección. Sirve para ver sus figuras en verdadera magnitud. <a class="ver" href="temas/10-1-abatimientos.html#idea" aria-label="Abatimiento: ver en el capítulo 10.1">Capítulo 10.1</a></dd></div>
+<div class="voz" id="acotacion" data-otras="acotar medidas cotas norma"><dt>Acotación</dt><dd>Escribir las medidas sobre el dibujo de una pieza, siguiendo unas reglas normalizadas. <a class="ver" href="temas/14-4-cortes-acotacion.html#acotacion" aria-label="Acotación: ver en el capítulos 14.4 y 14.5">Capítulos 14.4 y 14.5</a></dd></div>
+<div class="voz" id="afinidad" data-otras="afín afines"><dt>Afinidad</dt><dd>Homología cuyo centro está en el infinito. Los puntos afines están en rectas paralelas, y las rectas afines se cortan en el eje. <a class="ver" href="temas/4-5-afinidad.html#elementos" aria-label="Afinidad: ver en el capítulo 4.5">Capítulo 4.5</a></dd></div>
+<div class="voz" id="alejamiento" data-otras="distancia al plano vertical"><dt>Alejamiento</dt><dd>En diédrico, distancia de un punto al plano vertical. En el papel se mide entre P<sub>1</sub> y la línea de tierra. <a class="ver" href="temas/8-1-punto-recta.html#punto" aria-label="Alejamiento: ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="alero" data-otras="cubierta tejado"><dt>Alero</dt><dd>Borde inferior de un faldón. Es una línea horizontal. <a class="ver" href="temas/15-2-cubiertas.html#lineas" aria-label="Alero: ver en el capítulo 15.2">Capítulo 15.2</a></dd></div>
+<div class="voz" id="alzado" data-otras="vista frontal"><dt>Alzado</dt><dd>La vista de frente. Se elige la que da más información sobre la forma de la pieza. <a class="ver" href="temas/14-3-vistas.html#elegir" aria-label="Alzado: ver en el capítulo 14.3">Capítulo 14.3</a></dd></div>
+<div class="voz" id="angulo-central" data-otras="arco"><dt>Ángulo central</dt><dd>Ángulo con el vértice en el centro de la circunferencia. Mide lo mismo que el arco que abarca. <a class="ver" href="temas/1-4-circunferencia.html#elementos" aria-label="Ángulo central: ver en el capítulo 1.4">Capítulo 1.4</a></dd></div>
+<div class="voz" id="angulo-exterior-a-una-circunferencia" data-otras="exterior"><dt>Ángulo exterior a una circunferencia</dt><dd>Ángulo con el vértice fuera de la circunferencia. Mide la mitad de la diferencia de los dos arcos que abarcan sus lados. <a class="ver" href="temas/1-2-angulos.html#circunferencia" aria-label="Ángulo exterior a una circunferencia: ver en el capítulo 1.2">Capítulo 1.2</a></dd></div>
+<div class="voz" id="angulo-inscrito" data-otras="mitad del central"><dt>Ángulo inscrito</dt><dd>Ángulo con el vértice sobre la circunferencia y cuyos lados la cortan. Mide la mitad del arco que abarca. <a class="ver" href="temas/1-2-angulos.html#circunferencia" aria-label="Ángulo inscrito: ver en el capítulo 1.2">Capítulo 1.2</a></dd></div>
+<div class="voz" id="angulo-interior-a-una-circunferencia" data-otras="interior"><dt>Ángulo interior a una circunferencia</dt><dd>Ángulo con el vértice dentro de la circunferencia. Mide la mitad de la suma del arco que abarcan sus lados y del que abarcan sus prolongaciones. <a class="ver" href="temas/1-2-angulos.html#circunferencia" aria-label="Ángulo interior a una circunferencia: ver en el capítulo 1.2">Capítulo 1.2</a></dd></div>
+<div class="voz" id="angulo-semiinscrito" data-otras="tangente"><dt>Ángulo semiinscrito</dt><dd>Ángulo con el vértice sobre la circunferencia, un lado que la corta y otro tangente a ella. Mide la mitad del arco que abarca. <a class="ver" href="temas/1-2-angulos.html#circunferencia" aria-label="Ángulo semiinscrito: ver en el capítulo 1.2">Capítulo 1.2</a></dd></div>
+<div class="voz" id="angulos-complementarios" data-otras="noventa grados"><dt>Ángulos complementarios</dt><dd>Los que suman 90°. <a class="ver" href="temas/1-2-angulos.html#relaciones" aria-label="Ángulos complementarios: ver en el capítulo 1.2">Capítulo 1.2</a></dd></div>
+<div class="voz" id="angulos-suplementarios" data-otras="ciento ochenta grados"><dt>Ángulos suplementarios</dt><dd>Los que suman 180°. <a class="ver" href="temas/1-2-angulos.html#relaciones" aria-label="Ángulos suplementarios: ver en el capítulo 1.2">Capítulo 1.2</a></dd></div>
+<div class="voz" id="antiparalelas" data-otras="inversión"><dt>Antiparalelas</dt><dd>Las rectas AB y A′B′ lo son respecto a OA y OB cuando forman con ellas los mismos ángulos, pero cambiados de lado. Es lo que pasa con dos pares de puntos inversos. <a class="ver" href="temas/4-6-inversion.html#elementos" aria-label="Antiparalelas: ver en el capítulo 4.6">Capítulo 4.6</a></dd></div>
+<div class="voz" id="apotema" data-otras="polígono"><dt>Apotema</dt><dd>Distancia del centro de un polígono regular a uno de sus lados. Es el radio de la circunferencia inscrita. <a class="ver" href="temas/3-3-poligonos-regulares.html#elementos" aria-label="Apotema: ver en el capítulo 3.3">Capítulo 3.3</a></dd></div>
+<div class="voz" id="arco-capaz" data-otras="ángulo segmento"><dt>Arco capaz</dt><dd>Lugar geométrico de los puntos del plano desde los que se ve un segmento con un ángulo dado. Son dos arcos iguales, uno a cada lado del segmento. <a class="ver" href="temas/1-3-arco-capaz.html#que-es" aria-label="Arco capaz: ver en el capítulo 1.3">Capítulo 1.3</a></dd></div>
+<div class="voz" id="arista-oculta" data-otras="línea discontinua trazos"><dt>Arista oculta</dt><dd>La que queda detrás del material desde donde se mira. Se dibuja con línea discontinua. <a class="ver" href="temas/14-3-vistas.html#ocultas" aria-label="Arista oculta: ver en el capítulo 14.3">Capítulo 14.3</a></dd></div>
+<div class="voz" id="asintota" data-otras="hipérbola"><dt>Asíntota</dt><dd>Cada una de las dos rectas que pasan por el centro de la hipérbola y a las que la curva se acerca sin llegar a tocarlas. <a class="ver" href="temas/7-2-hiperbola.html#asintotas" aria-label="Asíntota: ver en el capítulo 7.2">Capítulo 7.2</a></dd></div>
+<div class="voz" id="axonometria" data-otras="axonométrico isométrica triedro perspectiva"><dt>Axonometría</dt><dd>Sistema que representa el espacio sobre un solo plano, refiriendo el objeto a tres ejes perpendiculares entre sí: X, Y y Z. <a class="ver" href="temas/12-1-axonometria.html#triedro" aria-label="Axonometría: ver en el capítulo 12.1">Capítulo 12.1</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-b">
+<h2>B</h2>
+<dl>
+<div class="voz" id="baricentro" data-otras="centro de gravedad medianas G"><dt>Baricentro</dt><dd>Punto donde se cortan las medianas de un triángulo. Está a dos tercios de cada mediana desde el vértice. <a class="ver" href="temas/3-1-triangulos.html#notables" aria-label="Baricentro: ver en el capítulo 3.1">Capítulo 3.1</a></dd></div>
+<div class="voz" id="bisectriz" data-otras="ángulo mitad equidistan"><dt>Bisectriz</dt><dd>Semirrecta que divide un ángulo en dos partes iguales. Sus puntos equidistan de los lados. <a class="ver" href="temas/1-1-lugares-geometricos.html#lugares" aria-label="Bisectriz: ver en el capítulo 1.1">Capítulo 1.1</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-c">
+<h2>C</h2>
+<dl>
+<div class="voz" id="cajetin" data-otras="rotulación cuadro de rotulación"><dt>Cajetín</dt><dd>Recuadro con los datos del plano: título, autor, fecha, escala y número. Va abajo a la derecha. <a class="ver" href="temas/14-1-materiales-formatos-escalas.html#formatos" aria-label="Cajetín: ver en el capítulos 14.1 y 14.2">Capítulos 14.1 y 14.2</a></dd></div>
+<div class="voz" id="cambio-de-plano" data-otras="línea de tierra nueva cambios"><dt>Cambio de plano</dt><dd>En diédrico, sustituir un plano de proyección por otro perpendicular al que se queda, para que la figura se vea en una posición más cómoda. <a class="ver" href="temas/10-2-cambios-de-plano.html#idea" aria-label="Cambio de plano: ver en el capítulo 10.2">Capítulo 10.2</a></dd></div>
+<div class="voz" id="centro-radical" data-otras="potencia tres circunferencias"><dt>Centro radical</dt><dd>Punto que tiene la misma potencia respecto a tres circunferencias. Está donde se cortan sus ejes radicales. <a class="ver" href="temas/5-1-potencia.html#centro" aria-label="Centro radical: ver en el capítulo 5.1">Capítulo 5.1</a></dd></div>
+<div class="voz" id="charnela" data-otras="abatir bisagra"><dt>Charnela</dt><dd>Recta alrededor de la que se gira un plano al abatirlo. Si se abate sobre el plano horizontal, es la traza α<sub>1</sub>. <a class="ver" href="temas/10-1-abatimientos.html#idea" aria-label="Charnela: ver en el capítulo 10.1">Capítulo 10.1</a></dd></div>
+<div class="voz" id="cicloide" data-otras="ruleta cíclicas rodar"><dt>Cicloide</dt><dd>Curva que describe un punto de una circunferencia que rueda sin resbalar sobre una recta. <a class="ver" href="temas/6-2-curvas-ciclicas.html#rodar" aria-label="Cicloide: ver en el capítulo 6.2">Capítulo 6.2</a></dd></div>
+<div class="voz" id="circuncentro" data-otras="mediatrices circunscrita O"><dt>Circuncentro</dt><dd>Punto donde se cortan las mediatrices de los lados de un triángulo. Es el centro de la circunferencia circunscrita. <a class="ver" href="temas/3-1-triangulos.html#notables" aria-label="Circuncentro: ver en el capítulo 3.1">Capítulo 3.1</a></dd></div>
+<div class="voz" id="circunferencia-de-puntos-dobles" data-otras="autoinversión inversión"><dt>Circunferencia de puntos dobles</dt><dd>En una inversión positiva, la que forman los puntos que coinciden con su inverso. Su radio es la raíz cuadrada de la potencia. <a class="ver" href="temas/4-6-inversion.html#dobles" aria-label="Circunferencia de puntos dobles: ver en el capítulo 4.6">Capítulo 4.6</a></dd></div>
+<div class="voz" id="circunferencia-focal" data-otras="elipse hipérbola tangentes focos"><dt>Circunferencia focal</dt><dd>En la elipse y en la hipérbola, la que tiene centro en un foco y radio 2a. En ella están los simétricos del otro foco respecto a las tangentes. <a class="ver" href="temas/7-1-elipse.html#tangentes" aria-label="Circunferencia focal: ver en el capítulo 7.1">Capítulo 7.1</a></dd></div>
+<div class="voz" id="coeficiente-de-reduccion" data-otras="0,816 isométrica caballera"><dt>Coeficiente de reducción</dt><dd>Número por el que se multiplican las medidas sobre un eje al dibujarlas en perspectiva. En isométrica es 0,816 en los tres ejes. <a class="ver" href="temas/12-1-axonometria.html#triedro" aria-label="Coeficiente de reducción: ver en el capítulo 12.1">Capítulo 12.1</a></dd></div>
+<div class="voz" id="cono-secciones-del" data-otras="cónicas elipse parábola hipérbola corte"><dt>Cono, secciones del</dt><dd>Según la inclinación del plano que corta al cono, sale una circunferencia, una elipse, una parábola o una hipérbola. <a class="ver" href="temas/11-1-superficies.html#cono" aria-label="Cono, secciones del: ver en el capítulo 11.1">Capítulo 11.1</a></dd></div>
+<div class="voz" id="contraescala" data-otras="escala gráfica décimos"><dt>Contraescala</dt><dd>Unidad que se añade a la izquierda del cero de una escala gráfica, dividida en diez partes, para medir los décimos. <a class="ver" href="temas/2-3-escalas.html#grafica" aria-label="Contraescala: ver en el capítulo 2.3">Capítulo 2.3</a></dd></div>
+<div class="voz" id="corte" data-otras="sección hueco rayado"><dt>Corte</dt><dd>Dibujo de una pieza a la que se ha quitado una parte con un plano imaginario. Enseña la superficie cortada y lo que se ve detrás. <a class="ver" href="temas/14-4-cortes-acotacion.html#cortes" aria-label="Corte: ver en el capítulos 14.4 y 14.5">Capítulos 14.4 y 14.5</a></dd></div>
+<div class="voz" id="corte-a-un-cuarto" data-otras="media vista medio corte"><dt>Corte a un cuarto</dt><dd>Corte de una pieza simétrica a la que solo se le quita un cuarto. En el mismo dibujo se ven el exterior y el interior. <a class="ver" href="temas/14-4-cortes-acotacion.html#cortes" aria-label="Corte a un cuarto: ver en el capítulos 14.4 y 14.5">Capítulos 14.4 y 14.5</a></dd></div>
+<div class="voz" id="cota-acotacion" data-otras="medida línea de cota"><dt>Cota (acotación)</dt><dd>Medida escrita sobre el dibujo. Tiene línea de cota, líneas auxiliares, flechas y cifra. <a class="ver" href="temas/14-4-cortes-acotacion.html#acotacion" aria-label="Cota (acotación): ver en el capítulos 14.4 y 14.5">Capítulos 14.4 y 14.5</a></dd></div>
+<div class="voz" id="cota-altura-de-un-punto" data-otras="altura"><dt>Cota (altura de un punto)</dt><dd>Altura de un punto sobre el plano horizontal. En diédrico se mide entre P<sub>2</sub> y la línea de tierra; en planos acotados se escribe entre paréntesis. <a class="ver" href="temas/8-1-punto-recta.html#punto" aria-label="Cota (altura de un punto): ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="cuadrante" data-otras="diedro"><dt>Cuadrante</dt><dd>Cada una de las cuatro partes en que los dos planos de proyección dividen el espacio. <a class="ver" href="temas/8-1-punto-recta.html#punto" aria-label="Cuadrante: ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="cuarta-proporcional" data-otras="Tales proporción"><dt>Cuarta proporcional</dt><dd>La de tres segmentos a, b y c es el segmento x que cumple a / b = c / x. <a class="ver" href="temas/2-1-tales-semejanza.html#proporcionales" aria-label="Cuarta proporcional: ver en el capítulos 2.1 y 2.2">Capítulos 2.1 y 2.2</a></dd></div>
+<div class="voz" id="cuaterna-armonica" data-otras="razón doble cuarto armónico"><dt>Cuaterna armónica</dt><dd>Cuatro puntos alineados cuya razón doble vale −1. <a class="ver" href="temas/4-3-proyectividad.html#armonica" aria-label="Cuaterna armónica: ver en el capítulo 4.3">Capítulo 4.3</a></dd></div>
+<div class="voz" id="cumbrera" data-otras="cubierta caballete"><dt>Cumbrera</dt><dd>Línea horizontal en la que se juntan, en lo más alto, dos faldones con los aleros paralelos. <a class="ver" href="temas/15-2-cubiertas.html#lineas" aria-label="Cumbrera: ver en el capítulo 15.2">Capítulo 15.2</a></dd></div>
+<div class="voz" id="curva-de-nivel" data-otras="terreno topografía cota"><dt>Curva de nivel</dt><dd>Línea que une puntos del terreno con la misma cota. Sale de cortarlo con un plano horizontal. <a class="ver" href="temas/15-3-terreno.html#curvas" aria-label="Curva de nivel: ver en el capítulo 15.3">Capítulo 15.3</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-d">
+<h2>D</h2>
+<dl>
+<div class="voz" id="desabatir" data-otras="abatimiento contrario"><dt>Desabatir</dt><dd>Pasar de la figura abatida, en verdadera magnitud, a sus proyecciones. <a class="ver" href="temas/10-1-abatimientos.html#afinidad" aria-label="Desabatir: ver en el capítulo 10.1">Capítulo 10.1</a></dd></div>
+<div class="voz" id="diametros-conjugados" data-otras="elipse"><dt>Diámetros conjugados</dt><dd>Dos diámetros de la elipse tales que cada uno corta por la mitad a las cuerdas paralelas al otro. <a class="ver" href="temas/7-1-elipse.html#conjugados" aria-label="Diámetros conjugados: ver en el capítulo 7.1">Capítulo 7.1</a></dd></div>
+<div class="voz" id="directriz" data-otras="parábola"><dt>Directriz</dt><dd>Recta fija de la parábola. Cada punto de la curva está a la misma distancia de ella que del foco. <a class="ver" href="temas/7-3-parabola.html#elementos" aria-label="Directriz: ver en el capítulo 7.3">Capítulo 7.3</a></dd></div>
+<div class="voz" id="distancia-entre-rectas-que-se-cruzan" data-otras="mínima distancia perpendicular común"><dt>Distancia entre rectas que se cruzan</dt><dd>La del segmento que es perpendicular a las dos rectas a la vez. Es la más corta entre ellas. <a class="ver" href="temas/9-4-distancias.html#cruzan" aria-label="Distancia entre rectas que se cruzan: ver en el capítulo 9.4">Capítulo 9.4</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-e">
+<h2>E</h2>
+<dl>
+<div class="voz" id="eje-de-afinidad" data-otras="puntos dobles"><dt>Eje de afinidad</dt><dd>Recta donde se cortan las rectas afines. Todos sus puntos son dobles. <a class="ver" href="temas/4-5-afinidad.html#elementos" aria-label="Eje de afinidad: ver en el capítulo 4.5">Capítulo 4.5</a></dd></div>
+<div class="voz" id="eje-de-homologia" data-otras="puntos dobles"><dt>Eje de homología</dt><dd>Recta donde se cortan las rectas homólogas. Todos sus puntos son dobles. <a class="ver" href="temas/4-4-homologia.html#elementos" aria-label="Eje de homología: ver en el capítulo 4.4">Capítulo 4.4</a></dd></div>
+<div class="voz" id="eje-radical" data-otras="potencia"><dt>Eje radical</dt><dd>Recta de los puntos que tienen la misma potencia respecto a dos circunferencias. Es perpendicular a la línea de centros. <a class="ver" href="temas/5-1-potencia.html#eje-radical" aria-label="Eje radical: ver en el capítulo 5.1">Capítulo 5.1</a></dd></div>
+<div class="voz" id="elipse" data-otras="cónica focos"><dt>Elipse</dt><dd>Lugar geométrico de los puntos cuya suma de distancias a dos puntos fijos, los focos, es constante. Esa suma es el eje mayor. <a class="ver" href="temas/7-1-elipse.html#elementos" aria-label="Elipse: ver en el capítulo 7.1">Capítulo 7.1</a></dd></div>
+<div class="voz" id="enlace" data-otras="unir tangentes arcos"><dt>Enlace</dt><dd>Unión de dos líneas con un arco tangente a las dos, de forma que no se note el paso de una a otra. <a class="ver" href="temas/5-3-enlaces.html#radio" aria-label="Enlace: ver en el capítulo 5.3">Capítulo 5.3</a></dd></div>
+<div class="voz" id="epicicloide" data-otras="ruleta cíclicas rodar"><dt>Epicicloide</dt><dd>Curva que describe un punto de una circunferencia que rueda sin resbalar por fuera de otra. <a class="ver" href="temas/6-2-curvas-ciclicas.html#epicicloide" aria-label="Epicicloide: ver en el capítulo 6.2">Capítulo 6.2</a></dd></div>
+<div class="voz" id="equidistancia" data-otras="curvas de nivel"><dt>Equidistancia</dt><dd>Diferencia de cota entre dos curvas de nivel seguidas. Es la misma en todo el plano. <a class="ver" href="temas/15-3-terreno.html#curvas" aria-label="Equidistancia: ver en el capítulo 15.3">Capítulo 15.3</a></dd></div>
+<div class="voz" id="equivalencia" data-otras="equivalentes misma área superficie"><dt>Equivalencia</dt><dd>Relación entre dos figuras que tienen la misma área, aunque su forma sea distinta. <a class="ver" href="temas/2-4-equivalencias.html#triangulos" aria-label="Equivalencia: ver en el capítulo 2.4">Capítulo 2.4</a></dd></div>
+<div class="voz" id="escala" data-otras="reducción ampliación"><dt>Escala</dt><dd>Razón entre una medida del dibujo y la misma medida en la realidad. <a class="ver" href="temas/2-3-escalas.html#numerica" aria-label="Escala: ver en el capítulo 2.3">Capítulo 2.3</a></dd></div>
+<div class="voz" id="escala-de-pendiente" data-otras="planos acotados máxima pendiente"><dt>Escala de pendiente</dt><dd>Línea de máxima pendiente de un plano, graduada y dibujada con doble trazo. En planos acotados basta con ella para definir el plano. <a class="ver" href="temas/15-1-acotados-fundamentos.html#plano" aria-label="Escala de pendiente: ver en el capítulo 15.1">Capítulo 15.1</a></dd></div>
+<div class="voz" id="escala-grafica" data-otras="regla"><dt>Escala gráfica</dt><dd>Regla dibujada y graduada en unidades reales. Con ella se mide directamente en el dibujo. <a class="ver" href="temas/2-3-escalas.html#grafica" aria-label="Escala gráfica: ver en el capítulo 2.3">Capítulo 2.3</a></dd></div>
+<div class="voz" id="espiral-de-arquimedes" data-otras="paso"><dt>Espiral de Arquímedes</dt><dd>Curva que describe un punto que se aleja del centro a velocidad constante mientras gira también a velocidad constante. <a class="ver" href="temas/6-1-ovalos-ovoides-espirales.html#espirales" aria-label="Espiral de Arquímedes: ver en el capítulo 6.1">Capítulo 6.1</a></dd></div>
+<div class="voz" id="evolvente" data-otras="hilo engranaje"><dt>Evolvente</dt><dd>Curva que describe el extremo de un hilo tenso que se desenrolla de una circunferencia. <a class="ver" href="temas/6-2-curvas-ciclicas.html#evolvente" aria-label="Evolvente: ver en el capítulo 6.2">Capítulo 6.2</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-f">
+<h2>F</h2>
+<dl>
+<div class="voz" id="faldon" data-otras="cubierta tejado agua"><dt>Faldón</dt><dd>Cada uno de los planos inclinados de una cubierta. <a class="ver" href="temas/15-2-cubiertas.html#lineas" aria-label="Faldón: ver en el capítulo 15.2">Capítulo 15.2</a></dd></div>
+<div class="voz" id="foco" data-otras="elipse hipérbola parábola focos"><dt>Foco</dt><dd>Punto fijo con el que se define una cónica. La elipse y la hipérbola tienen dos; la parábola, uno. <a class="ver" href="temas/7-1-elipse.html#elementos" aria-label="Foco: ver en el capítulo 7.1">Capítulo 7.1</a></dd></div>
+<div class="voz" id="formatos-de-papel" data-otras="A4 A3 A0 serie A"><dt>Formatos de papel</dt><dd>Tamaños normalizados de la hoja. En la serie A, cada uno se obtiene cortando el anterior por la mitad de su lado mayor. <a class="ver" href="temas/14-1-materiales-formatos-escalas.html#formatos" aria-label="Formatos de papel: ver en el capítulos 14.1 y 14.2">Capítulos 14.1 y 14.2</a></dd></div>
+<div class="voz" id="frontal-del-plano" data-otras="recta frontal"><dt>Frontal del plano</dt><dd>Recta del plano que es paralela al plano vertical. Su proyección vertical es paralela a la traza α<sub>2</sub>. <a class="ver" href="temas/8-3-plano.html#contiene" aria-label="Frontal del plano: ver en el capítulo 8.3">Capítulo 8.3</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-g">
+<h2>G</h2>
+<dl>
+<div class="voz" id="giro-en-diedrico" data-otras="girar eje"><dt>Giro (en diédrico)</dt><dd>Mover una figura alrededor de un eje perpendicular a un plano de proyección, para llevarla a una posición más cómoda. <a class="ver" href="temas/10-3-giros.html#punto" aria-label="Giro (en diédrico): ver en el capítulo 10.3">Capítulo 10.3</a></dd></div>
+<div class="voz" id="giro-en-el-plano" data-otras="rotación girar"><dt>Giro (en el plano)</dt><dd>Transformación definida por un centro, un ángulo y un sentido. Cada punto recorre un arco con ese centro y ese ángulo. <a class="ver" href="temas/4-1-isometrias-homotecia.html#giro" aria-label="Giro (en el plano): ver en el capítulos 4.1 y 4.2">Capítulos 4.1 y 4.2</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-h">
+<h2>H</h2>
+<dl>
+<div class="voz" id="haz-coaxial" data-otras="haces de circunferencias"><dt>Haz coaxial</dt><dd>Conjunto de circunferencias que comparten el mismo eje radical. <a class="ver" href="temas/5-1-potencia.html#haces" aria-label="Haz coaxial: ver en el capítulo 5.1">Capítulo 5.1</a></dd></div>
+<div class="voz" id="hiperbola" data-otras="cónica focos"><dt>Hipérbola</dt><dd>Lugar geométrico de los puntos cuya diferencia de distancias a dos puntos fijos, los focos, es constante. Esa diferencia es el eje real. <a class="ver" href="temas/7-2-hiperbola.html#elementos" aria-label="Hipérbola: ver en el capítulo 7.2">Capítulo 7.2</a></dd></div>
+<div class="voz" id="hiperbola-equilatera" data-otras="asíntotas perpendiculares"><dt>Hipérbola equilátera</dt><dd>La que tiene las asíntotas perpendiculares. En ella, los dos ejes miden lo mismo. <a class="ver" href="temas/7-2-hiperbola.html#asintotas" aria-label="Hipérbola equilátera: ver en el capítulo 7.2">Capítulo 7.2</a></dd></div>
+<div class="voz" id="hipocicloide" data-otras="ruleta cíclicas rodar"><dt>Hipocicloide</dt><dd>Curva que describe un punto de una circunferencia que rueda sin resbalar por dentro de otra. <a class="ver" href="temas/6-2-curvas-ciclicas.html#epicicloide" aria-label="Hipocicloide: ver en el capítulo 6.2">Capítulo 6.2</a></dd></div>
+<div class="voz" id="homologia" data-otras="homólogos homóloga centro eje"><dt>Homología</dt><dd>Transformación con un centro y un eje. Cada punto y su homólogo están alineados con el centro, y cada recta y su homóloga se cortan en el eje. <a class="ver" href="temas/4-4-homologia.html#elementos" aria-label="Homología: ver en el capítulo 4.4">Capítulo 4.4</a></dd></div>
+<div class="voz" id="homotecia" data-otras="ampliar reducir razón"><dt>Homotecia</dt><dd>Transformación que amplía o reduce una figura desde un centro. Los segmentos homólogos son paralelos y los ángulos no cambian. <a class="ver" href="temas/4-1-isometrias-homotecia.html#homotecia" aria-label="Homotecia: ver en el capítulos 4.1 y 4.2">Capítulos 4.1 y 4.2</a></dd></div>
+<div class="voz" id="horizontal-del-plano" data-otras="recta horizontal"><dt>Horizontal del plano</dt><dd>Recta del plano que es paralela al plano horizontal. Su proyección horizontal es paralela a la traza α<sub>1</sub>. <a class="ver" href="temas/8-3-plano.html#contiene" aria-label="Horizontal del plano: ver en el capítulo 8.3">Capítulo 8.3</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-i">
+<h2>I</h2>
+<dl>
+<div class="voz" id="incentro" data-otras="bisectrices inscrita I"><dt>Incentro</dt><dd>Punto donde se cortan las bisectrices de un triángulo. Es el centro de la circunferencia inscrita. <a class="ver" href="temas/3-1-triangulos.html#notables" aria-label="Incentro: ver en el capítulo 3.1">Capítulo 3.1</a></dd></div>
+<div class="voz" id="interseccion-de-dos-planos" data-otras="corte recta común trazas"><dt>Intersección de dos planos</dt><dd>La recta que está en los dos planos a la vez. Bastan dos de sus puntos para dibujarla. <a class="ver" href="temas/9-1-intersecciones.html#planos" aria-label="Intersección de dos planos: ver en el capítulo 9.1">Capítulo 9.1</a></dd></div>
+<div class="voz" id="interseccion-de-recta-y-plano" data-otras="corte punto común"><dt>Intersección de recta y plano</dt><dd>El punto donde la recta atraviesa el plano. Se halla metiendo la recta en un plano auxiliar. <a class="ver" href="temas/9-1-intersecciones.html#recta" aria-label="Intersección de recta y plano: ver en el capítulo 9.1">Capítulo 9.1</a></dd></div>
+<div class="voz" id="intervalo" data-otras="módulo pendiente"><dt>Intervalo</dt><dd>En planos acotados, distancia horizontal que hace falta para subir 1 m. Es el inverso de la pendiente. <a class="ver" href="temas/15-1-acotados-fundamentos.html#recta" aria-label="Intervalo: ver en el capítulo 15.1">Capítulo 15.1</a></dd></div>
+<div class="voz" id="inversion" data-otras="inverso inversa polo potencia de inversión"><dt>Inversión</dt><dd>Transformación en la que cada punto y su inverso están alineados con un centro, y el producto de sus distancias a él es constante. <a class="ver" href="temas/4-6-inversion.html#elementos" aria-label="Inversión: ver en el capítulo 4.6">Capítulo 4.6</a></dd></div>
+<div class="voz" id="isometria" data-otras="movimiento traslación giro simetría"><dt>Isometría</dt><dd>Transformación que conserva las medidas. Son isometrías la traslación, el giro y la simetría. No hay que confundirla con la perspectiva isométrica. <a class="ver" href="temas/4-1-isometrias-homotecia.html#traslacion" aria-label="Isometría: ver en el capítulos 4.1 y 4.2">Capítulos 4.1 y 4.2</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-l">
+<h2>L</h2>
+<dl>
+<div class="voz" id="limahoya" data-otras="cubierta esquina entrante"><dt>Limahoya</dt><dd>Intersección de dos faldones que recoge las aguas. Sale de las esquinas entrantes. <a class="ver" href="temas/15-2-cubiertas.html#lineas" aria-label="Limahoya: ver en el capítulo 15.2">Capítulo 15.2</a></dd></div>
+<div class="voz" id="limatesa" data-otras="cubierta esquina saliente"><dt>Limatesa</dt><dd>Intersección de dos faldones que separa las aguas. Sale de las esquinas salientes. <a class="ver" href="temas/15-2-cubiertas.html#lineas" aria-label="Limatesa: ver en el capítulo 15.2">Capítulo 15.2</a></dd></div>
+<div class="voz" id="linea-de-horizonte" data-otras="LH cónica"><dt>Línea de horizonte</dt><dd>En el sistema cónico, corte del plano del cuadro con el plano horizontal que pasa por el punto de vista. Se escribe LH. <a class="ver" href="temas/13-1-conica-fundamentos.html#elementos" aria-label="Línea de horizonte: ver en el capítulo 13.1">Capítulo 13.1</a></dd></div>
+<div class="voz" id="linea-de-tierra" data-otras="LT"><dt>Línea de tierra</dt><dd>En diédrico, recta donde se cortan el plano horizontal y el vertical. En el sistema cónico, donde el suelo corta al cuadro. Se escribe LT. <a class="ver" href="temas/8-1-punto-recta.html#punto" aria-label="Línea de tierra: ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="lugar-geometrico" data-otras="lugares conjunto de puntos"><dt>Lugar geométrico</dt><dd>Conjunto de todos los puntos que cumplen una misma condición. <a class="ver" href="temas/1-1-lugares-geometricos.html#lugares" aria-label="Lugar geométrico: ver en el capítulo 1.1">Capítulo 1.1</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-m">
+<h2>M</h2>
+<dl>
+<div class="voz" id="maxima-inclinacion-recta-de" data-otras="línea r2 α2"><dt>Máxima inclinación, recta de</dt><dd>Recta del plano con el mayor ángulo respecto al plano vertical. Su proyección vertical es perpendicular a la traza α<sub>2</sub>. <a class="ver" href="temas/8-3-plano.html#contiene" aria-label="Máxima inclinación, recta de: ver en el capítulo 8.3">Capítulo 8.3</a></dd></div>
+<div class="voz" id="maxima-pendiente-recta-de" data-otras="línea r1 α1"><dt>Máxima pendiente, recta de</dt><dd>Recta del plano con el mayor ángulo respecto al plano horizontal. Su proyección horizontal es perpendicular a la traza α<sub>1</sub>. <a class="ver" href="temas/8-3-plano.html#contiene" aria-label="Máxima pendiente, recta de: ver en el capítulo 8.3">Capítulo 8.3</a></dd></div>
+<div class="voz" id="media-proporcional" data-otras="teorema de la altura cateto media geométrica"><dt>Media proporcional</dt><dd>La de dos segmentos a y b es el segmento x que cumple x² = a · b. <a class="ver" href="temas/2-1-tales-semejanza.html#media" aria-label="Media proporcional: ver en el capítulos 2.1 y 2.2">Capítulos 2.1 y 2.2</a></dd></div>
+<div class="voz" id="mediana" data-otras="baricentro"><dt>Mediana</dt><dd>Segmento que une un vértice del triángulo con el punto medio del lado opuesto. <a class="ver" href="temas/3-1-triangulos.html#notables" aria-label="Mediana: ver en el capítulo 3.1">Capítulo 3.1</a></dd></div>
+<div class="voz" id="mediatriz" data-otras="punto medio perpendicular equidistan"><dt>Mediatriz</dt><dd>Recta perpendicular a un segmento por su punto medio. Sus puntos equidistan de los dos extremos. <a class="ver" href="temas/1-1-lugares-geometricos.html#lugares" aria-label="Mediatriz: ver en el capítulo 1.1">Capítulo 1.1</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-o">
+<h2>O</h2>
+<dl>
+<div class="voz" id="ortocentro" data-otras="alturas H"><dt>Ortocentro</dt><dd>Punto donde se cortan las alturas de un triángulo. <a class="ver" href="temas/3-1-triangulos.html#notables" aria-label="Ortocentro: ver en el capítulo 3.1">Capítulo 3.1</a></dd></div>
+<div class="voz" id="ovalo" data-otras="cuatro centros"><dt>Óvalo</dt><dd>Curva cerrada con dos ejes de simetría, formada por cuatro arcos de circunferencia tangentes entre sí. Se parece a la elipse, pero no lo es. <a class="ver" href="temas/6-1-ovalos-ovoides-espirales.html#ovalo" aria-label="Óvalo: ver en el capítulo 6.1">Capítulo 6.1</a></dd></div>
+<div class="voz" id="ovalo-isometrico" data-otras="circunferencia en isométrica"><dt>Óvalo isométrico</dt><dd>Óvalo de cuatro centros con el que se sustituye la elipse que forma una circunferencia en perspectiva isométrica. <a class="ver" href="temas/12-3-axonometria-cuerpos.html#circunferencia" aria-label="Óvalo isométrico: ver en el capítulo 12.3">Capítulo 12.3</a></dd></div>
+<div class="voz" id="ovoide" data-otras="huevo"><dt>Ovoide</dt><dd>Curva cerrada de arcos tangentes con un solo eje de simetría: un extremo es más abierto que el otro. <a class="ver" href="temas/6-1-ovalos-ovoides-espirales.html#ovoide" aria-label="Ovoide: ver en el capítulo 6.1">Capítulo 6.1</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-p">
+<h2>P</h2>
+<dl>
+<div class="voz" id="parabola" data-otras="cónica foco directriz"><dt>Parábola</dt><dd>Lugar geométrico de los puntos que están a la misma distancia de un punto fijo, el foco, que de una recta fija, la directriz. <a class="ver" href="temas/7-3-parabola.html#elementos" aria-label="Parábola: ver en el capítulo 7.3">Capítulo 7.3</a></dd></div>
+<div class="voz" id="pendiente" data-otras="tanto por ciento desnivel"><dt>Pendiente</dt><dd>Desnivel entre dos puntos dividido por su distancia horizontal. Se suele dar en tanto por ciento. <a class="ver" href="temas/15-1-acotados-fundamentos.html#recta" aria-label="Pendiente: ver en el capítulo 15.1">Capítulo 15.1</a></dd></div>
+<div class="voz" id="perfil-del-terreno" data-otras="corte topográfico"><dt>Perfil del terreno</dt><dd>Sección del terreno por un plano vertical. <a class="ver" href="temas/15-3-terreno.html#perfil" aria-label="Perfil del terreno: ver en el capítulo 15.3">Capítulo 15.3</a></dd></div>
+<div class="voz" id="perfil-vista-de" data-otras="lateral izquierdo"><dt>Perfil, vista de</dt><dd>Lo que se ve de una pieza al mirarla desde un lado. Tiene la misma altura que el alzado. <a class="ver" href="temas/14-3-vistas.html#seis" aria-label="Perfil, vista de: ver en el capítulo 14.3">Capítulo 14.3</a></dd></div>
+<div class="voz" id="perspectiva-caballera" data-otras="oblicua"><dt>Perspectiva caballera</dt><dd>Perspectiva con una cara paralela al papel, que se ve en verdadera magnitud. La profundidad se dibuja inclinada y, normalmente, reducida. <a class="ver" href="temas/12-4-caballera.html#que-es" aria-label="Perspectiva caballera: ver en el capítulo 12.4">Capítulo 12.4</a></dd></div>
+<div class="voz" id="perspectiva-conica" data-otras="sistema cónico punto de vista"><dt>Perspectiva cónica</dt><dd>La que se obtiene cuando todos los rayos salen de un punto, el punto de vista. Es la que más se parece a lo que ve el ojo. <a class="ver" href="temas/13-1-conica-fundamentos.html#elementos" aria-label="Perspectiva cónica: ver en el capítulo 13.1">Capítulo 13.1</a></dd></div>
+<div class="voz" id="perspectiva-dimetrica" data-otras="axonometría"><dt>Perspectiva dimétrica</dt><dd>Axonometría con dos ángulos iguales entre los ejes y dos coeficientes de reducción iguales. <a class="ver" href="temas/12-1-axonometria.html#tipos" aria-label="Perspectiva dimétrica: ver en el capítulo 12.1">Capítulo 12.1</a></dd></div>
+<div class="voz" id="perspectiva-isometrica" data-otras="axonometría 120"><dt>Perspectiva isométrica</dt><dd>Axonometría en la que los tres ejes forman ángulos de 120° y tienen el mismo coeficiente de reducción. <a class="ver" href="temas/12-1-axonometria.html#tipos" aria-label="Perspectiva isométrica: ver en el capítulo 12.1">Capítulo 12.1</a></dd></div>
+<div class="voz" id="perspectiva-trimetrica" data-otras="axonometría"><dt>Perspectiva trimétrica</dt><dd>Axonometría con los tres ángulos entre los ejes distintos y los tres coeficientes de reducción distintos. <a class="ver" href="temas/12-1-axonometria.html#tipos" aria-label="Perspectiva trimétrica: ver en el capítulo 12.1">Capítulo 12.1</a></dd></div>
+<div class="voz" id="plano-del-cuadro" data-otras="PC cónica axonometría"><dt>Plano del cuadro</dt><dd>Plano sobre el que se forma la perspectiva. Es el papel. <a class="ver" href="temas/13-1-conica-fundamentos.html#elementos" aria-label="Plano del cuadro: ver en el capítulo 13.1">Capítulo 13.1</a></dd></div>
+<div class="voz" id="plano-geometral" data-otras="suelo cónica"><dt>Plano geometral</dt><dd>En el sistema cónico, el plano horizontal que hace de suelo. <a class="ver" href="temas/13-1-conica-fundamentos.html#elementos" aria-label="Plano geometral: ver en el capítulo 13.1">Capítulo 13.1</a></dd></div>
+<div class="voz" id="plano-oblicuo" data-otras="cualquiera"><dt>Plano oblicuo</dt><dd>En diédrico, el que tiene las dos trazas inclinadas respecto a la línea de tierra. <a class="ver" href="temas/8-3-plano.html#plano" aria-label="Plano oblicuo: ver en el capítulo 8.3">Capítulo 8.3</a></dd></div>
+<div class="voz" id="plano-proyectante" data-otras="canto horizontal vertical"><dt>Plano proyectante</dt><dd>En diédrico, el que es perpendicular a un plano de proyección. En esa proyección se ve de canto, como una recta. <a class="ver" href="temas/8-3-plano.html#plano" aria-label="Plano proyectante: ver en el capítulo 8.3">Capítulo 8.3</a></dd></div>
+<div class="voz" id="planos-acotados" data-otras="sistema acotado cota"><dt>Planos acotados</dt><dd>Sistema que representa cada punto con una sola proyección, sobre un plano horizontal, y su cota escrita al lado. <a class="ver" href="temas/15-1-acotados-fundamentos.html#recta" aria-label="Planos acotados: ver en el capítulo 15.1">Capítulo 15.1</a></dd></div>
+<div class="voz" id="planta" data-otras="vista superior desde arriba"><dt>Planta</dt><dd>Lo que se ve de una pieza al mirarla desde arriba. En el sistema europeo se dibuja debajo del alzado. <a class="ver" href="temas/14-3-vistas.html#seis" aria-label="Planta: ver en el capítulo 14.3">Capítulo 14.3</a></dd></div>
+<div class="voz" id="poliedro-regular" data-otras="tetraedro cubo hexaedro octaedro dodecaedro icosaedro platónicos"><dt>Poliedro regular</dt><dd>Poliedro convexo con todas las caras iguales, que son polígonos regulares, y el mismo número de caras en cada vértice. Hay cinco. <a class="ver" href="temas/11-2-poliedros-regulares.html#cinco" aria-label="Poliedro regular: ver en el capítulo 11.2">Capítulo 11.2</a></dd></div>
+<div class="voz" id="poligono-estrellado" data-otras="estrella paso pentagrama"><dt>Polígono estrellado</dt><dd>Figura que se obtiene al dividir la circunferencia en partes iguales y unir los puntos saltando siempre el mismo número de divisiones. <a class="ver" href="temas/3-3-poligonos-regulares.html#estrellados" aria-label="Polígono estrellado: ver en el capítulo 3.3">Capítulo 3.3</a></dd></div>
+<div class="voz" id="potencia-de-un-punto" data-otras="circunferencia producto secantes"><dt>Potencia de un punto</dt><dd>Producto de las distancias de un punto a los dos cortes de una secante con la circunferencia. Es el mismo para todas las secantes que pasan por él. <a class="ver" href="temas/5-1-potencia.html#potencia" aria-label="Potencia de un punto: ver en el capítulo 5.1">Capítulo 5.1</a></dd></div>
+<div class="voz" id="problema-de-apolonio" data-otras="tangencias tres condiciones"><dt>Problema de Apolonio</dt><dd>Hallar las circunferencias que cumplen tres condiciones, cada una de ellas pasar por un punto o ser tangente a una recta o a una circunferencia. <a class="ver" href="temas/5-2-tangencias.html#apolonio" aria-label="Problema de Apolonio: ver en el capítulo 5.2">Capítulo 5.2</a></dd></div>
+<div class="voz" id="proyectividad" data-otras="homografía"><dt>Proyectividad</dt><dd>Correspondencia entre los puntos de dos rectas que conserva la razón doble. Queda definida por tres pares de puntos homólogos. <a class="ver" href="temas/4-3-proyectividad.html#proyectividad" aria-label="Proyectividad: ver en el capítulo 4.3">Capítulo 4.3</a></dd></div>
+<div class="voz" id="punto-de-distancia" data-otras="D cónica medir"><dt>Punto de distancia</dt><dd>En el sistema cónico, punto de la línea de horizonte que está a la misma distancia del punto principal que el punto de vista del cuadro. Hay dos: D y D′. <a class="ver" href="temas/13-1-conica-fundamentos.html#elementos" aria-label="Punto de distancia: ver en el capítulo 13.1">Capítulo 13.1</a></dd></div>
+<div class="voz" id="punto-de-fuga" data-otras="fuga F cónica"><dt>Punto de fuga</dt><dd>En el sistema cónico, punto donde concurren las perspectivas de las rectas paralelas a una dirección. <a class="ver" href="temas/13-1-conica-fundamentos.html#recta" aria-label="Punto de fuga: ver en el capítulo 13.1">Capítulo 13.1</a></dd></div>
+<div class="voz" id="punto-de-tangencia" data-otras="contacto tangente"><dt>Punto de tangencia</dt><dd>Punto que comparten dos líneas tangentes. En una recta y una circunferencia, el radio en ese punto es perpendicular a la recta. <a class="ver" href="temas/1-4-circunferencia.html#tangentes" aria-label="Punto de tangencia: ver en el capítulo 1.4">Capítulo 1.4</a></dd></div>
+<div class="voz" id="punto-doble" data-otras="homología afinidad inversión eje"><dt>Punto doble</dt><dd>El que coincide con su transformado. En una homología o en una afinidad lo son todos los puntos del eje. <a class="ver" href="temas/4-3-proyectividad.html#perspectividad" aria-label="Punto doble: ver en el capítulo 4.3">Capítulo 4.3</a></dd></div>
+<div class="voz" id="punto-principal" data-otras="P cónica"><dt>Punto principal</dt><dd>En el sistema cónico, pie de la perpendicular trazada desde el punto de vista al cuadro. Está en la línea de horizonte. <a class="ver" href="temas/13-1-conica-fundamentos.html#elementos" aria-label="Punto principal: ver en el capítulo 13.1">Capítulo 13.1</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-r">
+<h2>R</h2>
+<dl>
+<div class="voz" id="rayado" data-otras="corte 45"><dt>Rayado</dt><dd>Líneas finas y paralelas, a 45°, con las que se llena la superficie cortada de una pieza. <a class="ver" href="temas/14-4-cortes-acotacion.html#cortes" aria-label="Rayado: ver en el capítulos 14.4 y 14.5">Capítulos 14.4 y 14.5</a></dd></div>
+<div class="voz" id="razon-de-semejanza" data-otras="k proporción"><dt>Razón de semejanza</dt><dd>Cociente entre un lado de una figura y su correspondiente en otra semejante. <a class="ver" href="temas/2-1-tales-semejanza.html#semejanza" aria-label="Razón de semejanza: ver en el capítulos 2.1 y 2.2">Capítulos 2.1 y 2.2</a></dd></div>
+<div class="voz" id="razon-doble" data-otras="proyectividad cuatro puntos"><dt>Razón doble</dt><dd>Cociente de dos razones simples de cuatro puntos alineados. No cambia al proyectarlos. <a class="ver" href="temas/4-3-proyectividad.html#razon-doble" aria-label="Razón doble: ver en el capítulo 4.3">Capítulo 4.3</a></dd></div>
+<div class="voz" id="recta-de-euler" data-otras="circuncentro baricentro ortocentro"><dt>Recta de Euler</dt><dd>Recta que pasa por el circuncentro, el baricentro y el ortocentro de un triángulo. <a class="ver" href="temas/3-1-triangulos.html#notables" aria-label="Recta de Euler: ver en el capítulo 3.1">Capítulo 3.1</a></dd></div>
+<div class="voz" id="recta-de-perfil" data-otras="vista de perfil tercera proyección"><dt>Recta de perfil</dt><dd>En diédrico, la que está en un plano perpendicular a los dos de proyección. Para medirla hace falta la vista de perfil. <a class="ver" href="temas/8-1-punto-recta.html#perfil" aria-label="Recta de perfil: ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="recta-de-punta" data-otras="perpendicular al plano vertical"><dt>Recta de punta</dt><dd>En diédrico, la que es perpendicular al plano vertical. Su proyección vertical es un punto. <a class="ver" href="temas/8-1-punto-recta.html#recta" aria-label="Recta de punta: ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="recta-frontal" data-otras="paralela al plano vertical"><dt>Recta frontal</dt><dd>En diédrico, la que es paralela al plano vertical. Se mide en la proyección vertical. <a class="ver" href="temas/8-1-punto-recta.html#recta" aria-label="Recta frontal: ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="recta-horizontal" data-otras="paralela al plano horizontal"><dt>Recta horizontal</dt><dd>En diédrico, la que es paralela al plano horizontal. Se mide en la proyección horizontal. <a class="ver" href="temas/8-1-punto-recta.html#recta" aria-label="Recta horizontal: ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="rectas-limite" data-otras="homología infinito L"><dt>Rectas límite</dt><dd>En una homología, las dos rectas paralelas al eje que corresponden a los puntos del infinito. El homólogo de un punto de la recta L está en el infinito. <a class="ver" href="temas/4-4-homologia.html#limite" aria-label="Rectas límite: ver en el capítulo 4.4">Capítulo 4.4</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-s">
+<h2>S</h2>
+<dl>
+<div class="voz" id="seccion" data-otras="corte plano prisma pirámide"><dt>Sección</dt><dd>Figura que resulta de cortar un cuerpo con un plano. <a class="ver" href="temas/11-1-superficies.html#secciones" aria-label="Sección: ver en el capítulo 11.1">Capítulo 11.1</a></dd></div>
+<div class="voz" id="seccion-principal" data-otras="poliedro tetraedro cubo octaedro"><dt>Sección principal</dt><dd>Sección que reúne las medidas importantes de un poliedro regular: la arista, la altura de una cara y la altura del cuerpo o la diagonal. <a class="ver" href="temas/11-2-poliedros-regulares.html#principal" aria-label="Sección principal: ver en el capítulo 11.2">Capítulo 11.2</a></dd></div>
+<div class="voz" id="semejanza" data-otras="semejantes proporcionales"><dt>Semejanza</dt><dd>Relación entre dos figuras con los ángulos iguales y los lados proporcionales: la misma forma, a distinto tamaño. <a class="ver" href="temas/2-1-tales-semejanza.html#semejanza" aria-label="Semejanza: ver en el capítulos 2.1 y 2.2">Capítulos 2.1 y 2.2</a></dd></div>
+<div class="voz" id="simetria-axial" data-otras="espejo eje"><dt>Simetría axial</dt><dd>La que tiene por eje la mediatriz de cada par de puntos simétricos. La figura queda invertida, como en un espejo. <a class="ver" href="temas/4-1-isometrias-homotecia.html#simetria" aria-label="Simetría axial: ver en el capítulos 4.1 y 4.2">Capítulos 4.1 y 4.2</a></dd></div>
+<div class="voz" id="simetria-central" data-otras="centro 180"><dt>Simetría central</dt><dd>La que tiene por centro el punto medio de cada par de puntos simétricos. Equivale a un giro de 180°. <a class="ver" href="temas/4-1-isometrias-homotecia.html#simetria" aria-label="Simetría central: ver en el capítulos 4.1 y 4.2">Capítulos 4.1 y 4.2</a></dd></div>
+<div class="voz" id="sistema-diedrico" data-otras="diedro proyección horizontal vertical planta alzado"><dt>Sistema diédrico</dt><dd>Sistema que representa el espacio con dos proyecciones, sobre un plano horizontal y otro vertical. <a class="ver" href="temas/8-1-punto-recta.html#punto" aria-label="Sistema diédrico: ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="sistema-europeo" data-otras="primer diedro americano vistas"><dt>Sistema europeo</dt><dd>Forma de colocar las vistas que se usa en España: cada una se dibuja en el lado contrario a aquel desde el que se mira la pieza. <a class="ver" href="temas/14-3-vistas.html#seis" aria-label="Sistema europeo: ver en el capítulo 14.3">Capítulo 14.3</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-t">
+<h2>T</h2>
+<dl>
+<div class="voz" id="tangencia" data-otras="tangente tangentes circunferencia"><dt>Tangencia</dt><dd>Contacto en un solo punto entre una recta y una circunferencia, o entre dos circunferencias. <a class="ver" href="temas/5-2-tangencias.html#radio" aria-label="Tangencia: ver en el capítulo 5.2">Capítulo 5.2</a></dd></div>
+<div class="voz" id="teorema-de-tales" data-otras="dividir un segmento partes iguales proporcional Thales"><dt>Teorema de Tales</dt><dd>Si varias rectas paralelas cortan a otras dos, los segmentos que determinan en una son proporcionales a los que determinan en la otra. <a class="ver" href="temas/2-1-tales-semejanza.html#tales" aria-label="Teorema de Tales: ver en el capítulos 2.1 y 2.2">Capítulos 2.1 y 2.2</a></dd></div>
+<div class="voz" id="tercera-proporcional" data-otras="Tales proporción"><dt>Tercera proporcional</dt><dd>La de dos segmentos a y b es el segmento x que cumple a / b = b / x. <a class="ver" href="temas/2-1-tales-semejanza.html#proporcionales" aria-label="Tercera proporcional: ver en el capítulos 2.1 y 2.2">Capítulos 2.1 y 2.2</a></dd></div>
+<div class="voz" id="traslacion" data-otras="desplazar mover vector"><dt>Traslación</dt><dd>Transformación en la que todos los puntos se desplazan la misma distancia, en la misma dirección y sentido. <a class="ver" href="temas/4-1-isometrias-homotecia.html#traslacion" aria-label="Traslación: ver en el capítulos 4.1 y 4.2">Capítulos 4.1 y 4.2</a></dd></div>
+<div class="voz" id="traza-de-un-plano" data-otras="trazas α1 α2"><dt>Traza de un plano</dt><dd>Recta en la que un plano corta a un plano de proyección. En diédrico, la horizontal es α<sub>1</sub> y la vertical, α<sub>2</sub>. <a class="ver" href="temas/8-3-plano.html#plano" aria-label="Traza de un plano: ver en el capítulo 8.3">Capítulo 8.3</a></dd></div>
+<div class="voz" id="traza-de-una-recta" data-otras="trazas H V"><dt>Traza de una recta</dt><dd>Punto en el que una recta corta a un plano de proyección. En diédrico, H es la horizontal y V, la vertical. <a class="ver" href="temas/8-1-punto-recta.html#recta" aria-label="Traza de una recta: ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="triangulo-de-trazas" data-otras="axonometría coeficientes"><dt>Triángulo de trazas</dt><dd>En axonometría, el que forman los cortes de los tres ejes con un plano paralelo al del cuadro. Cada lado es perpendicular al eje opuesto. <a class="ver" href="temas/12-1-axonometria.html#medir" aria-label="Triángulo de trazas: ver en el capítulo 12.1">Capítulo 12.1</a></dd></div>
+</dl>
+</section>
+<section class="letra" id="letra-v">
+<h2>V</h2>
+<dl>
+<div class="voz" id="verdadera-magnitud" data-otras="VM medida real tamaño real longitud"><dt>Verdadera magnitud</dt><dd>Tamaño y forma reales de un segmento, un ángulo o una figura, sin la deformación de las proyecciones. Para obtenerla se usan la vista de perfil, el <a href="temas/10-1-abatimientos.html">abatimiento</a>, el <a href="temas/10-2-cambios-de-plano.html">cambio de plano</a> y el <a href="temas/10-3-giros.html">giro</a>. <a class="ver" href="temas/8-1-punto-recta.html#perfil" aria-label="Verdadera magnitud: ver en el capítulos 8.1 y 8.2">Capítulos 8.1 y 8.2</a></dd></div>
+<div class="voz" id="voluta" data-otras="espiral compás"><dt>Voluta</dt><dd>Curva parecida a la espiral, formada por arcos de circunferencia. Sus centros son los vértices de un polígono regular. <a class="ver" href="temas/6-1-ovalos-ovoides-espirales.html#espirales" aria-label="Voluta: ver en el capítulo 6.1">Capítulo 6.1</a></dd></div>
+</dl>
+</section>
+</div>
+<script src="buscador-indice.js" defer></script>
+<script src="buscador.js" defer></script>
+</main>
+<footer><div class="wrap"><span>Álvaro Patrón · CEFYPO, Centro de Formación y Preparación Online</span><span>¿Dudas? <a href="index.html#dudas">Escríbeme</a></span></div></footer>
+</body>
+</html>
