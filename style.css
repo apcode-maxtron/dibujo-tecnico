@@ -353,6 +353,8 @@ ul.laminas .acc{display:flex;align-items:center;flex-wrap:wrap;justify-content:f
 .v-pv,.v-ph{stroke:var(--pencil);stroke-width:.8;fill-opacity:.66}
 .v-pv{fill:#eef1f2} /* plano vertical */
 .v-ph{fill:#f0eadb} /* plano horizontal */
+.v-cdr{fill:#e6edf2;stroke:var(--ink);stroke-width:1;fill-opacity:.5} /* plano del cuadro, en cónica */
+.v-hor{fill:rgba(184,67,47,.07);stroke:var(--red);stroke-width:.6;stroke-dasharray:4 3} /* plano paralelo que pasa por V */
 .v-pf{fill:#f3efe6;stroke:var(--pencil);stroke-width:.8;fill-opacity:.66} /* tercera cara del triedro */
 .v-eje{text-anchor:middle}
 .v-pv.on{fill:#d5e4f0} /* mitades que limitan el cuadrante del punto o de la recta */
