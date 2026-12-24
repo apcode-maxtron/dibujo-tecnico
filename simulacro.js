@@ -1,9 +1,9 @@
 /* Simulacro de examen: cronómetro y suma de la nota.
-   Los minutos (data-min) y los puntos (data-p) están en simulacro-madrid.html. */
+   Los minutos (data-min) y los puntos (data-p) están en la página de cada simulacro. */
 (function () {
   // ---------- Cronómetro. Guarda la hora de fin, así sigue bien aunque se bloquee el móvil o se recargue la página ----------
   var caja = document.getElementById('crono'), hora = document.getElementById('crono-t'), aviso = document.getElementById('crono-m');
-  var boton = document.getElementById('crono-i'), total = caja.dataset.min * 60000, CLAVE = 'cefypo-simulacro-1';
+  var boton = document.getElementById('crono-i'), total = caja.dataset.min * 60000, CLAVE = caja.dataset.clave || 'cefypo-simulacro-1';
   var estado = { queda: total, fin: 0 }, reloj;
   function guarda() { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) { /* sin permiso para guardar: sigue sin recordar */ } }
   function lee() { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { return null; } }
