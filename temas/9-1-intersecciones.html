@@ -52,6 +52,7 @@
 <article class="sec art" id="planos">
 <h2>Dos planos: una recta</h2>
 <p>Dos planos se cortan en una recta. Para dibujarla hacen falta dos puntos que estén en los dos planos a la vez, y las trazas los dan directamente.</p>
+<figure class="fig" data-visor="dos-planos"><figcaption>Gira la figura para ver cómo se cruzan α y β, en azul. La recta i, en rojo, está en los dos. «Los 4 cuadrantes» enseña cómo siguen los planos más allá de las trazas que se dibujan.</figcaption></figure>
 <figure class="fig lam"><svg id="int" viewBox="0 0 270 240" role="img" aria-label="Intersección de dos planos dados por sus trazas: al mover el plano beta cambia la recta de intersección">
 <path class="t-lt" d="M6 120 H264 M6 124.8 H21 M249 124.8 H264"/>
 <path class="t-pln" d="M24 120 L141 225.3 M24 120 L234 36"/>
@@ -79,6 +80,7 @@
 <li>Se halla la intersección i del plano auxiliar con α.</li>
 <li>Donde se cortan i<sub>2</sub> y r<sub>2</sub> está P<sub>2</sub>. Se baja a r<sub>1</sub> y se obtiene P<sub>1</sub>.</li>
 </ol>
+<figure class="fig" data-visor="recta-plano"><figcaption>Los mismos pasos en el espacio. El plano auxiliar β, en rojo, es vertical. Mírala desde arriba: r<sub>1</sub>, i<sub>1</sub> y β<sub>1</sub> son la misma línea.</figcaption></figure>
 <figure class="fig lam"><svg viewBox="0 0 270 234"  role="img" aria-label="Intersección de una recta con un plano mediante un plano auxiliar"><line class="t-lt" x1="6" y1="126" x2="264" y2="126"/><line class="t-lt" x1="6" y1="130.8" x2="21" y2="130.8"/><line class="t-lt" x1="264" y1="130.8" x2="249" y2="130.8"/><line class="t-pln" x1="24" y1="126" x2="177" y2="217.8"/><line class="t-pln" x1="24" y1="126" x2="249" y2="36.0"/><text class="t-p" x="165" y="228" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="240" y="30" style="text-anchor:start">α<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-out" x1="93" y1="195.0" x2="225" y2="129.0"/><line class="t-out" x1="93" y1="76.2" x2="225" y2="115.8"/><text class="t-p" x="210" y="150" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="84" y="70.5" style="text-anchor:start">r<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><line class="t-ref" x1="231.0" y1="126" x2="231.0" y2="43.2"/><line class="t-ref" x1="118.09" y1="126" x2="118.09" y2="182.45"/><line class="t-hd2" x1="231.0" y1="126" x2="118.09" y2="182.45"/><line class="t-sol" x1="118.09" y1="126" x2="231.0" y2="43.2"/><line class="t-ref" x1="159" y1="96.0" x2="159" y2="162"/><circle class="t-tra" cx="231.0" cy="43.2" r="2.10"/><circle class="t-tra" cx="118.09" cy="182.45" r="2.10"/><circle class="t-pto" cx="231.0" cy="126" r="2.10"/><circle class="t-pto" cx="118.09" cy="126" r="2.10"/><text class="t-p" x="207" y="78" style="text-anchor:start">i<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text><circle class="t-pto" cx="159" cy="162" r="2.10"/><circle class="t-pto" cx="159" cy="96.0" r="2.10"/><text class="t-p" x="147" y="180" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">1</tspan><tspan dy="-2.5">&#8203;</tspan></text><text class="t-p" x="150.6" y="85.2" style="text-anchor:start">P<tspan dy="2.5" font-size=".72em">2</tspan><tspan dy="-2.5">&#8203;</tspan></text></svg><figcaption>El plano auxiliar contiene a r y su traza horizontal es r<sub>1</sub>. La recta i, en rojo, es su intersección con α. P es el punto buscado.</figcaption></figure>
 </article>
 
@@ -91,6 +93,7 @@
 <li><b>En la planta se ve lo que tiene más cota</b><span>Está más arriba. El dato se lee en el alzado.</span></li>
 <li><b>La visibilidad cambia en la intersección</b><span>Una arista que está delante pasa detrás al atravesar la placa. Vuelve a verse cuando asoma por el borde.</span></li>
 </ul>
+<figure class="fig" data-visor="placas"><figcaption>Las dos placas del <a href="#resuelto">ejercicio resuelto</a>. Gíralas para ver qué parte del triángulo queda delante del rectángulo y cuál queda detrás.</figcaption></figure>
 </article>
 
 <!-- ===== 4. Ejercicio resuelto ===== -->
@@ -145,6 +148,8 @@
 <p class="nota" id="nota-final" aria-live="polite"></p>
 </section>
 <script src="autoevaluacion.js"></script>
+<script src="visor3d.js"></script>
+<script src="visor3d-escenas.js"></script>
 <script src="figuras.js"></script>
 
 <nav class="pasa" aria-label="Otros capítulos">
