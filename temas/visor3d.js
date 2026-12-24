@@ -4,7 +4,8 @@
      <figure class="fig" data-visor="punto"></figure>
    Aquí están «punto», «recta» y «plano» (al final); las figuras de los
    temas 9, 10 y 11 están en visor3d-escenas.js, y las de axonometría y
-   caballera (tema 12), en visor3d-axonometria.js.
+   caballera (tema 12), en visor3d-axonometria.js, y las de perspectiva
+   cónica (tema 13), en visor3d-conica.js.
    Coordenadas en milímetros: x a lo largo de la línea de tierra,
    y = alejamiento, z = cota. Al lado se dibuja lo mismo en el papel.
    ===================================================================== */
@@ -37,6 +38,9 @@
   /* Caja que se dibuja: L de largo, Y de alejamiento y Z de cota. Con «primero», solo el primer cuadrante. */
   var ENTERA = { L: L, Y: M, Z: M };
   function lados(c) {
+    if (c.x) return [c.x, c.y, c.z].reduce(function (l, r, i) {                // caja dada por sus límites: [mínimo, máximo] en cada eje
+      var a = [0, 0, 0], b = [0, 0, 0]; a[i] = 1; b[i] = -1; return l.concat({ n: a, d: r[0] }, { n: b, d: -r[1] });
+    }, []);
     return [{ n: [1, 0, 0], d: 0 }, { n: [-1, 0, 0], d: -c.L }, { n: [0, 1, 0], d: c.primero ? 0 : -c.Y }, { n: [0, -1, 0], d: -c.Y },
       { n: [0, 0, 1], d: c.primero ? 0 : -c.Z }, { n: [0, 0, -1], d: -c.Z }];
   }
@@ -74,13 +78,17 @@
     return pol;
   }
 
+  /* Positivo si el ojo está del lado hacia el que apunta n en el plano n·p = d. El ojo es una dirección o,
+     en las vistas cónicas (ojo.k > 0), un punto que se acerca desde el infinito */
+  function frente(n, d, ojo) { return esc(n, ojo) + (ojo.k ? ojo.k * (esc(n, ojo.P) - d) : 0); }
+
   /* Ordena las piezas de atrás hacia delante: cada plano las separa en las de
      detrás, las que contiene y las de delante, y corta las que lo atraviesan. */
   function ordena(ps, planos, ojo) {
     if (!ps.length) return ps;
     // En un mismo hueco: las caras de detrás del cuerpo, sus aristas ocultas, las caras de delante y las vistas
     if (!planos.length) return ps.map(function (z, i) { return [z, i]; }).sort(function (a, b) { return (a[0].capa || 0) - (b[0].capa || 0) || a[1] - b[1]; }).map(function (x) { return x[0]; });
-    var pl = planos[0], resto = planos.slice(1), s = esc(pl.n, ojo) >= 0 ? 1 : -1, det = [], en = [], del = [];
+    var pl = planos[0], resto = planos.slice(1), s = frente(pl.n, pl.d, ojo) >= 0 ? 1 : -1, det = [], en = [], del = [];
     ps.forEach(function (z) {
       var ds = z.p.map(function (p) { return s * dist(pl, p); });
       var mi = Math.min.apply(0, ds), ma = Math.max.apply(0, ds);
@@ -103,7 +111,7 @@
   /* «P1» se escribe con el 1 como subíndice */
   function nombre(t) {
     return t.split(' ').map(function (w) {
-      var m = /^(\(?[A-Za-zαβ][′″]?)([123])(\)?)$/.exec(w);
+      var m = /^(\(?[A-Za-zαβ][′″]?)([123αβω])(\)?)$/.exec(w);
       return m ? m[1] + '<tspan dy="3" font-size=".72em">' + m[2] + '</tspan><tspan dy="-3">\u200b' + m[3] + '</tspan>' : w;
     }).join(' ');
   }
@@ -126,17 +134,18 @@
 
   /* ---------- El visor ---------- */
   function visor(fig, escena) {
-    /* tri: la figura es un triedro de ejes X, Y, Z. sesgo: 1 en caballera, 0 en las vistas ortogonales */
-    var tri = escena.triedro, caja = escena.caja || ENTERA, vistas = (tri ? tri.vistas : VISTAS).concat(escena.vistas || []);
-    var pie = fig.innerHTML, giro = tri ? vistas[0][1] : INICIO.giro, alto = tri ? vistas[0][2] : INICIO.alto, sesgo = tri && vistas[0][3] || 0, abat = 0, anim = 0, pedido = 0;
+    /* tri: la figura es un triedro de ejes X, Y, Z. sesgo: 1 en caballera, 0 en las vistas ortogonales.
+       con: figura de perspectiva cónica; ahí, sesgo = 1 es mirar desde el punto de vista V */
+    var tri = escena.triedro, con = escena.conica, eje = tri || con, caja = escena.caja || ENTERA, vistas = (eje ? eje.vistas : VISTAS).concat(escena.vistas || []);
+    var pie = fig.innerHTML, giro = eje ? vistas[0][1] : INICIO.giro, alto = eje ? vistas[0][2] : INICIO.alto, sesgo = eje && vistas[0][3] || 0, abat = 0, anim = 0, pedido = 0;
     fig.classList.add('visor');
     fig.innerHTML = '<p class="mueve">Figura en 3D: arrástrala para girarla</p>' + (escena.mandos || '') +
-      '<div class="visor-dos"><div><svg class="visor-esp ancho" viewBox="0 0 380 344" tabindex="0" role="img" aria-label="' + escena.titulo +
+      '<div class="visor-dos"><div><svg class="visor-esp ancho" viewBox="' + (con && caja.z[1] - caja.z[0] < 70 ? '0 36 380 272' : '0 0 380 344') + '" tabindex="0" role="img" aria-label="' + escena.titulo +
       ' en el espacio, con los planos de proyección. Con las flechas del teclado se gira."></svg>' +
       '<div class="seg visor-vistas" role="group" aria-label="Punto de vista">' + vistas.map(function (v, i) { return '<button type="button" data-v="' + i + '">' + v[0] + '</button>'; }).join('') +
       (escena.sinAbatir ? '' : '<button type="button" class="visor-abate" aria-pressed="false">Abatir hasta el papel</button>') +
       (escena.cuatro ? '<button type="button" class="visor-cuatro" aria-pressed="false">Los 4 cuadrantes</button>' : '') + '</div></div>' +
-      '<div><svg class="visor-pap" viewBox="0 0 250 250" role="img" aria-label="' + escena.titulo + (tri ? ' en el papel' : ' en el papel, con sus dos proyecciones') + '"></svg></div></div>' +
+      '<div><svg class="visor-pap" viewBox="0 0 250 250" role="img" aria-label="' + escena.titulo + (eje ? ' en el papel' : ' en el papel, con sus dos proyecciones') + '"></svg></div></div>' +
       '<p class="lectura" aria-live="polite"></p>' + pie;
     var esp = fig.querySelector('.visor-esp'), pap = fig.querySelector('.visor-pap'), lec = fig.querySelector('.lectura'), bAb = fig.querySelector('.visor-abate'), bCu = fig.querySelector('.visor-cuatro');
     var bVi = [].slice.call(fig.querySelectorAll('[data-v]'));
@@ -166,16 +175,35 @@
         E = 330 / Math.sqrt(LX * LX + Y * Y + Z * Z);
         pant = function (p) { var q = [p[0] - LX / 2, p[1] - Y / 2, p[2] - Z / 2]; return [CX + E * esc(q, R), CY - E * esc(q, U)]; };
       }
+      var corte = 0;
+      if (con) {
+        // Mirar desde V: lo que está lejos del cuadro se reduce. Lo que hay entre V y el cuadro no se dibuja
+        var oj = con.ojo(), k = sesgo / oj.D, cx = (caja.x[0] + caja.x[1]) / 2, cz = (caja.z[0] + caja.z[1]) / 2, cy = (caja.y[0] + caja.y[1]) / 2 * (1 - sesgo);
+        var ax = caja.x[1] - caja.x[0], ay = caja.y[1] - caja.y[0], az = caja.z[1] - caja.z[0], E0 = Math.min(345 / Math.hypot(ax, ay), 318 / (az + 0.36 * ay), (az < 70 ? 262 : 330) / ay);
+        E = E0 + (Math.min(320 / ax, (az < 70 ? 256 : 310) / az) - E0) * sesgo; corte = sesgo > 1e-3 ? oj.D * (1 - sesgo) : 0;
+        ojo.k = sesgo > 1e-3 ? k * ojo[1] : 0; ojo.P = [0, 0, oj.H];
+        pant = function (p) {
+          var v = 1 - k * p[1], x = p[0] / v - cx, y = p[1] / v - cy, z = oj.H + (p[2] - oj.H) / v - cz;
+          return [CX - 10 * sesgo + E * (x * cg - y * sg), CY - E * (-x * sg * sh - y * cg * sh + z * ch)];
+        };
+      }
       function gira(p) { return [p[0], p[1] * cw, -p[1] * sw]; }        // un punto del horizontal, ya abatido
       var d = escena.datos(), ps = [], act = d.cuadrantes || [];
       function hay(a, b) { return act.indexOf(a) >= 0 || act.indexOf(b) >= 0 ? ' on' : ''; }
-      function pieza(p, cl, r, op, capa, tono) { ps.push({ p: p, cl: cl, r: r, op: op, capa: capa, tono: tono }); }
+      function pieza(p, cl, r, op, capa, tono) {
+        if (con && sesgo > 1e-3) {                       // desde V, se quita lo que queda delante del cuadro
+          var pc = { n: [0, 1, 0], d: corte + 1e-6 }, a = dist(pc, p[0]), b = p.length === 2 ? dist(pc, p[1]) : a;
+          if (cl === 'v-hor') return;
+          if (p.length > 2) p = recorta(p, pc, -1); else if (a > 0 && b > 0) return; else if (a * b < 0) p = a > 0 ? [entre(p[0], p[1], a / (a - b)), p[1]] : [p[0], entre(p[0], p[1], a / (a - b))];
+          if (!p.length) return;
+        }
+        ps.push({ p: p, cl: cl, r: r, op: op, capa: capa, tono: tono }); }
       if (tri) {
         pieza([[0, 0, 0], [LX, 0, 0], [LX, Y, 0], [0, Y, 0]], 'v-ph');
         pieza([[0, 0, 0], [LX, 0, 0], [LX, 0, Z], [0, 0, Z]], 'v-pv');
         pieza([[0, 0, 0], [0, Y, 0], [0, Y, Z], [0, 0, Z]], 'v-pf');
         [[LX, 0, 0], [0, Y, 0], [0, 0, Z]].forEach(function (p) { pieza([[0, 0, 0], p], 't-lt'); });
-      } else {
+      } else if (!con) {
       // Los dos planos, cada uno en dos mitades
       pieza([[0, 0, 0], [LX, 0, 0], [LX, 0, Z], [0, 0, Z]], 'v-pv' + hay(1, 2));
       pieza([[0, 0, 0], [LX, 0, 0], [LX, Y, 0], [0, Y, 0]].map(gira), 'v-ph' + hay(1, 4));
@@ -185,21 +213,21 @@
       }
       pieza([[0, 0, 0], [LX, 0, 0]], 't-lt');
       }
-      var rot = [], planos = [{ n: [0, 1, 0], d: 0 }, { n: [0, sw, cw], d: 0 }].concat(tri ? { n: [1, 0, 0], d: 0 } : []);
+      var rot = [], planos = (con ? [] : [{ n: [0, 1, 0], d: 0 }, { n: [0, sw, cw], d: 0 }]).concat(tri ? { n: [1, 0, 0], d: 0 } : []);
       (d.piezas || []).forEach(function (z) {
         var q = z.h ? z.p.map(gira) : z.p;
         var cl = z.cl, capa = z.capa, tono;
         if (z.cara) {                                      // cara de un cuerpo, con su sombra
-          capa = esc(z.cara, ojo) > 0 ? 1 : -2; tono = 0.74 + 0.26 * Math.max(0, esc(z.cara, [tri ? 0.2 : -0.35, 0.55, 0.8]));
+          capa = frente(z.cara, esc(z.cara, q[0]), ojo) > 0 ? 1 : -2; tono = 0.74 + 0.26 * Math.max(0, esc(z.cara, [tri ? 0.2 : -0.35, 0.55, 0.8]));
         } else if (z.arista) {                             // arista: se ve si se ve alguna de sus dos caras
-          var f = esc(z.arista[0], ojo) > 1e-6, k = esc(z.arista[1], ojo) > 1e-6;
+          var f = frente(z.arista[0], esc(z.arista[0], q[0]), ojo) > 1e-6, k = frente(z.arista[1], esc(z.arista[1], q[0]), ojo) > 1e-6;
           if (z.suave && f === k) return;
           capa = f || k ? 2 : -1; cl = f || k ? 't-out' : 't-hid';
         }
         if (z.capaCara) { if (esc(z.capaCara, ojo) <= 0) return; capa = 3; }                       // dibujo sobre una cara: solo se ve si se ve la cara
         if (z.lado && esc(z.lado, ojo) <= 0) { cl = 't-soh'; }                                      // lado de una sección en una cara que no se ve
         pieza(q, cl, z.r, /^v-pla/.test(cl) ? 1 - 0.75 * abat / 90 : 1, capa, tono);
-        if (z.t) rot.push({ p: pant(z.en ? (z.h ? gira(z.en) : z.en) : q[0]), t: z.t, cl: z.tc, pto: q.length === 1 });
+        if (z.t && !(corte && (z.en || q[0])[1] > corte + 1e-3)) rot.push({ p: pant(z.en ? (z.h ? gira(z.en) : z.en) : q[0]), t: z.t, cl: z.tc, pto: q.length === 1 });
         if (z.arco && abat > 0) for (var i = 0; i < 12; i++) {       // camino que recorre P1 al abatir
           pieza([i, i + 1].map(function (k) { var a = w * k / 12; return [z.p[0][0], z.p[0][1] * Math.cos(a), -z.p[0][1] * Math.sin(a)]; }), 'v-arco');
         }
@@ -213,19 +241,19 @@
         return '<polygon class="' + z.cl + '"' + o + ' points="' + q.map(function (p) { return n1(p[0]) + ',' + n1(p[1]); }).join(' ') + '"/>';
       }).join('');
       // Rótulos: siempre encima. Los cuadrantes, en su sitio del espacio
-      if (abat < 1 && !pri && !tri) [[1, 1, 1], [2, -1, 1], [3, -1, -1], [4, 1, -1]].forEach(function (c) {
+      if (abat < 1 && !pri && !eje) [[1, 1, 1], [2, -1, 1], [3, -1, -1], [4, 1, -1]].forEach(function (c) {
         if (alto > 80 || alto < -80 || (Math.abs(alto) < 8 && Math.abs(sg) < 0.14)) return;  // de frente o desde arriba se tapan entre sí
         var q = pant([LX - 1, c[1] * Y * 0.68, c[2] * Z * 0.68]);
         s += '<text class="v-cua' + (act.indexOf(c[0]) >= 0 ? ' on' : '') + '" x="' + n1(q[0]) + '" y="' + n1(q[1] + 5) + '">' + c[0] + '.º</text>';
       });
-      var a = pant([LX * 0.05, 0, Z - LX * 0.07]), b = pant(gira([LX * 0.05, Y - LX * 0.07, 0]));
+      var a = !con && pant([LX * 0.05, 0, Z - LX * 0.07]), b = !con && pant(gira([LX * 0.05, Y - LX * 0.07, 0]));
       if (tri) {
         [['X', 0], ['Y', 1], ['Z', 2]].forEach(function (e) {
           var v = Math.hypot(R[e[1]], U[e[1]]); if (v < 0.12) return;       // el eje se ve de punta
           var q = [0, 0, 0]; q[e[1]] = [LX, Y, Z][e[1]]; q = pant(q);
           s += '<text class="t-p t-halo v-eje" x="' + n1(q[0] + 11 * R[e[1]] / v) + '" y="' + n1(q[1] - 11 * U[e[1]] / v + 5) + '">' + e[0] + '</text>';
         });
-      } else {
+      } else if (!con) {
       if (Math.abs(cg * ch) > 0.12) s += rotulo(a[0], a[1], 'PV', 't-sua');
       if (Math.abs(esc([0, sw, cw], ojo)) > 0.12) s += rotulo(b[0], b[1], 'PH', 't-sua');
       }
@@ -246,7 +274,7 @@
     function papel(d) {
       var K = Math.min(217 / caja.L, 232 / (caja.Y + caja.Z)), X = 125 - caja.L * K / 2, Y = 125 + (caja.Z - caja.Y) * K / 2, jun = [];
       var s = '<path class="t-lt" d="M' + n1(X) + ' ' + n1(Y) + 'h' + n1(caja.L * K) + 'M' + n1(X) + ' ' + n1(Y + 4.6) + 'h15M' + n1(X + caja.L * K) + ' ' + n1(Y + 4.6) + 'h-15"/>';
-      if (tri) {
+      if (eje) {
         // marco = [x mínima, x máxima, y mínima, y máxima]. Sin él se dibujan las tres caras desplegadas alrededor de O
         var m = d.marco || [-caja.L, caja.Y, -caja.Y, caja.Z];
         K = Math.min(224 / (m[1] - m[0]), 224 / (m[3] - m[2])); X = 125 - (m[0] + m[1]) / 2 * K; Y = 125 + (m[2] + m[3]) / 2 * K; s = '';
@@ -424,6 +452,7 @@
      o.mandos   controles deslizantes: k (clave), t (texto), min, max, paso, v (valor), u (unidad), solo (casos en los que sale)
      o.conmuta  botones de sí o no: k (clave), t (texto), solo
      o.vistas   puntos de vista propios: t (texto), n (normal del plano que se mira de cara)
+     o.conica   perspectiva cónica: vistas y ojo(e), que da la altura H y la distancia D del punto de vista
      o.cuatro   pone el botón «Los 4 cuadrantes»
      o.hace(e, caja)  devuelve lo que hay que dibujar según el estado «e» */
   function crea(o) {
@@ -436,7 +465,8 @@
       conm.forEach(function (c) { fig.querySelector('[data-s="' + c.k + '"]').setAttribute('aria-pressed', !!e[c.k]); if (c.solo) fig.querySelector('[data-s="' + c.k + '"]').hidden = c.solo.indexOf(e.caso) < 0; });
     }
     return {
-      titulo: o.titulo, caja: o.caja, cuatro: o.cuatro, sinAbatir: o.sinAbatir || o.triedro,
+      titulo: o.titulo, caja: o.caja, cuatro: o.cuatro, sinAbatir: o.sinAbatir || o.triedro || o.conica,
+      conica: o.conica && { vistas: o.conica.vistas, ojo: function () { return o.conica.ojo(e); } },
       triedro: o.triedro && { vistas: o.triedro.vistas, sesgo: function () { return o.triedro.sesgo ? o.triedro.sesgo(e) : [0, 0]; } }, rehace: rehace,
       vistas: (o.vistas || []).map(function (v) { return [v.t, function () { return v.n(e, d); }, function () { if (v.antes) { v.antes(e); rehace(); } }]; }),
       mandos: (casos.length ? botones(casos) : '') +
