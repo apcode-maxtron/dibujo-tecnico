@@ -2,16 +2,18 @@
    Visor 3D del sistema diédrico.
    Se pone en una página con una sola línea:
      <figure class="fig" data-visor="punto"></figure>
-   y puede ser «punto», «recta» o «plano» (los ejemplos están al final).
+   Aquí están «punto», «recta» y «plano» (al final); las figuras de los
+   temas 9, 10 y 11 están en visor3d-escenas.js.
    Coordenadas en milímetros: x a lo largo de la línea de tierra,
    y = alejamiento, z = cota. Al lado se dibuja lo mismo en el papel.
    ===================================================================== */
 (function () {
   var L = 70, M = 34;                       // largo de la línea de tierra y medio ancho de los planos
-  var ESC = 3.2, CX = 190, CY = 172;        // escala y centro del dibujo en 3D
+  var CX = 190, CY = 172;                   // centro del dibujo en 3D
   var INICIO = { giro: 34, alto: 24 };
   var VISTAS = [['En el espacio', 34, 24], ['De frente', 0, 0], ['Desde arriba', 0, 90], ['De perfil', -90, 0]];
   var ORDINAL = ['', 'primero', 'segundo', 'tercero', 'cuarto'];
+  var movil = window.matchMedia && matchMedia('(max-width:640px)');
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   /* ---------- Geometría ---------- */
@@ -31,16 +33,22 @@
     });
     return out;
   }
-  var CAJA = [{ n: [1, 0, 0], d: 0 }, { n: [-1, 0, 0], d: -L }, { n: [0, 1, 0], d: -M }, { n: [0, -1, 0], d: -M }, { n: [0, 0, 1], d: -M }, { n: [0, 0, -1], d: -M }];
+  /* Caja que se dibuja: L de largo, Y de alejamiento y Z de cota. Con «primero», solo el primer cuadrante. */
+  var ENTERA = { L: L, Y: M, Z: M };
+  function lados(c) {
+    return [{ n: [1, 0, 0], d: 0 }, { n: [-1, 0, 0], d: -c.L }, { n: [0, 1, 0], d: c.primero ? 0 : -c.Y }, { n: [0, -1, 0], d: -c.Y },
+      { n: [0, 0, 1], d: c.primero ? 0 : -c.Z }, { n: [0, 0, -1], d: -c.Z }];
+  }
 
   /* Trozo de la recta que pasa por p con dirección v dentro de la caja, cortado donde cambia de cuadrante. */
-  function trozos(p, v) {
+  function trozos(p, v, caja) {
     var a = -1e3, b = 1e3;
-    CAJA.forEach(function (c) {
+    lados(caja || ENTERA).forEach(function (c) {
       var k = esc(c.n, v), h = dist(c, p);
-      if (Math.abs(k) < 1e-9) return;
+      if (Math.abs(k) < 1e-9) { if (h < -1e-9) b = -2e3; return; }      // paralela a esa cara y fuera de la caja
       if (k > 0) a = Math.max(a, -h / k); else b = Math.min(b, -h / k);
     });
+    if (b - a < 1e-6) return [];
     var ts = [a, b];
     [1, 2].forEach(function (i) { if (v[i]) { var t = -p[i] / v[i]; if (t > a + 1e-6 && t < b - 1e-6) ts.push(t); } });
     ts.sort(function (x, y) { return x - y; });
@@ -53,15 +61,29 @@
     return res;
   }
 
+  /* Parte de un plano (n·p = d) que cabe en la caja: un cuadrado muy grande, recortado. */
+  function planoEn(pl, caja) {
+    var n = pl.n, k = pl.d / esc(n, n), o = n.map(function (v) { return v * k; });
+    var u = Math.abs(n[0]) < 1e-9 ? [1, 0, 0] : [-n[1], n[0], 0];
+    if (!esc(u, u)) u = [0, 1, 0];
+    var w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+    var lu = 400 / Math.sqrt(esc(u, u)), lw = 400 / Math.sqrt(esc(w, w));
+    var pol = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(function (q) { return [0, 1, 2].map(function (i) { return o[i] + q[0] * lu * u[i] + q[1] * lw * w[i]; }); });
+    lados(caja || ENTERA).forEach(function (b) { if (pol.length) pol = recorta(pol, b, 1); });
+    return pol;
+  }
+
   /* Ordena las piezas de atrás hacia delante: cada plano las separa en las de
      detrás, las que contiene y las de delante, y corta las que lo atraviesan. */
   function ordena(ps, planos, ojo) {
-    if (!planos.length || !ps.length) return ps;
+    if (!ps.length) return ps;
+    // En un mismo hueco: las caras de detrás del cuerpo, sus aristas ocultas, las caras de delante y las vistas
+    if (!planos.length) return ps.map(function (z, i) { return [z, i]; }).sort(function (a, b) { return (a[0].capa || 0) - (b[0].capa || 0) || a[1] - b[1]; }).map(function (x) { return x[0]; });
     var pl = planos[0], resto = planos.slice(1), s = esc(pl.n, ojo) >= 0 ? 1 : -1, det = [], en = [], del = [];
     ps.forEach(function (z) {
       var ds = z.p.map(function (p) { return s * dist(pl, p); });
       var mi = Math.min.apply(0, ds), ma = Math.max.apply(0, ds);
-      function parte(q) { return { p: q, cl: z.cl, r: z.r, op: z.op }; }
+      function parte(q) { return { p: q, cl: z.cl, r: z.r, op: z.op, capa: z.capa, tono: z.tono }; }
       if (mi > -1e-6 && ma < 1e-6) en.push(z);
       else if (mi > -1e-6) del.push(z);
       else if (ma < 1e-6) det.push(z);
@@ -80,91 +102,131 @@
   /* «P1» se escribe con el 1 como subíndice */
   function nombre(t) {
     return t.split(' ').map(function (w) {
-      var m = /^([A-Za-zα])([12])$/.exec(w);
-      return m ? m[1] + '<tspan dy="3" font-size=".72em">' + m[2] + '</tspan><tspan dy="-3">\u200b</tspan>' : w;
+      var m = /^(\(?[A-Za-zαβ][′″]?)([123])(\)?)$/.exec(w);
+      return m ? m[1] + '<tspan dy="3" font-size=".72em">' + m[2] + '</tspan><tspan dy="-3">\u200b' + m[3] + '</tspan>' : w;
     }).join(' ');
   }
   function rotulo(x, y, t, cl) { return '<text class="t-p t-halo ' + (cl || '') + '" x="' + n1(x) + '" y="' + n1(y) + '">' + nombre(t) + '</text>'; }
+  /* Pone cada rótulo junto a su punto. Si pisa a otro, prueba debajo, a la izquierda y más lejos. */
+  function coloca(rs, k) {
+    var ya = [];
+    return rs.slice().sort(function (a, b) { return !!b.pto - !!a.pto; }).map(function (r) {
+      var w = (4 + 6 * r.t.length) * k, h = 13 * k, q;
+      [[7, -6], [7, 15], [-3 - w, -6], [-3 - w, 15], [16, 4], [7, -18], [7, 27]].some(function (o) {
+        var c = [r.p[0] + o[0], r.p[1] + o[1]]; q = q || c;
+        if (ya.some(function (y) { return c[0] < y[0] + y[2] && y[0] < c[0] + w && Math.abs(c[1] - y[1]) < h; })) return false;
+        q = c; return true;
+      });
+      ya.push([q[0], q[1], w]);
+      return rotulo(q[0], q[1], r.t, r.cl);
+    }).join('');
+  }
   function lista(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
 
   /* ---------- El visor ---------- */
   function visor(fig, escena) {
+    var caja = escena.caja || ENTERA, vistas = VISTAS.concat(escena.vistas || []);
     var pie = fig.innerHTML, giro = INICIO.giro, alto = INICIO.alto, abat = 0, anim = 0, pedido = 0;
     fig.classList.add('visor');
     fig.innerHTML = '<p class="mueve">Figura en 3D: arrástrala para girarla</p>' + (escena.mandos || '') +
       '<div class="visor-dos"><div><svg class="visor-esp ancho" viewBox="0 0 380 344" tabindex="0" role="img" aria-label="' + escena.titulo +
-      ' en el espacio, con los planos de proyección y los cuatro cuadrantes. Con las flechas del teclado se gira."></svg>' +
-      '<div class="seg visor-vistas" role="group" aria-label="Punto de vista">' + VISTAS.map(function (v, i) { return '<button type="button" data-v="' + i + '">' + v[0] + '</button>'; }).join('') +
-      '<button type="button" class="visor-abate" aria-pressed="false">Abatir hasta el papel</button></div></div>' +
+      ' en el espacio, con los planos de proyección. Con las flechas del teclado se gira."></svg>' +
+      '<div class="seg visor-vistas" role="group" aria-label="Punto de vista">' + vistas.map(function (v, i) { return '<button type="button" data-v="' + i + '">' + v[0] + '</button>'; }).join('') +
+      (escena.sinAbatir ? '' : '<button type="button" class="visor-abate" aria-pressed="false">Abatir hasta el papel</button>') +
+      (escena.cuatro ? '<button type="button" class="visor-cuatro" aria-pressed="false">Los 4 cuadrantes</button>' : '') + '</div></div>' +
       '<div><svg class="visor-pap" viewBox="0 0 250 250" role="img" aria-label="' + escena.titulo + ' en el papel, con sus dos proyecciones"></svg></div></div>' +
       '<p class="lectura" aria-live="polite"></p>' + pie;
-    var esp = fig.querySelector('.visor-esp'), pap = fig.querySelector('.visor-pap'), lec = fig.querySelector('.lectura'), bAb = fig.querySelector('.visor-abate');
+    var esp = fig.querySelector('.visor-esp'), pap = fig.querySelector('.visor-pap'), lec = fig.querySelector('.lectura'), bAb = fig.querySelector('.visor-abate'), bCu = fig.querySelector('.visor-cuatro');
     var bVi = [].slice.call(fig.querySelectorAll('[data-v]'));
+
+    /* Dirección de una vista: fija, o la que mira de cara a un plano de la figura (se da su normal). */
+    function mira(i) {
+      var v = vistas[i]; if (typeof v[1] === 'number') return [v[1], v[2]];
+      var n = v[1](); if (!n) return null;
+      var m = Math.sqrt(esc(n, n)), s = n[2] < -1e-6 || (n[2] < 1e-6 && n[1] < 0) ? -1 : 1, al = Math.asin(s * n[2] / m) * 180 / Math.PI;
+      return [al > 89.9 ? 0 : Math.atan2(s * n[0], s * n[1]) * 180 / Math.PI, al];
+    }
 
     function dibuja() {
       pedido = 0;
       var g = rad(giro), h = rad(alto), sg = Math.sin(g), cg = Math.cos(g), sh = Math.sin(h), ch = Math.cos(h);
       var ojo = [sg * ch, cg * ch, sh], w = rad(abat), cw = Math.cos(w), sw = Math.sin(w);
-      function pant(p) { var x = p[0] - L / 2; return [CX + ESC * (x * cg - p[1] * sg), CY - ESC * (-x * sg * sh - p[1] * cg * sh + p[2] * ch)]; }
+      var LX = caja.L, Y = caja.Y, Z = caja.Z, pri = caja.primero;
+      var E = Math.min(312 / Math.hypot(LX, pri ? Y : 2 * Y), 312 / (Y + Z));
+      var my = pri ? Y / 2 * (1 - abat / 90) : 0, mz = pri ? Z / 2 - Y / 2 * abat / 90 : 0;   // centro de lo dibujado
+      function pant(p) { var x = p[0] - LX / 2, y = p[1] - my, z = p[2] - mz; return [CX + E * (x * cg - y * sg), CY - E * (-x * sg * sh - y * cg * sh + z * ch)]; }
       function gira(p) { return [p[0], p[1] * cw, -p[1] * sw]; }        // un punto del horizontal, ya abatido
       var d = escena.datos(), ps = [], act = d.cuadrantes || [];
       function hay(a, b) { return act.indexOf(a) >= 0 || act.indexOf(b) >= 0 ? ' on' : ''; }
-      function pieza(p, cl, r, op) { ps.push({ p: p, cl: cl, r: r, op: op }); }
+      function pieza(p, cl, r, op, capa, tono) { ps.push({ p: p, cl: cl, r: r, op: op, capa: capa, tono: tono }); }
       // Los dos planos, cada uno en dos mitades
-      pieza([[0, 0, 0], [L, 0, 0], [L, 0, M], [0, 0, M]], 'v-pv' + hay(1, 2));
-      pieza([[0, 0, 0], [L, 0, 0], [L, 0, -M], [0, 0, -M]], 'v-pv' + hay(3, 4));
-      pieza([[0, 0, 0], [L, 0, 0], [L, M, 0], [0, M, 0]].map(gira), 'v-ph' + hay(1, 4));
-      pieza([[0, 0, 0], [L, 0, 0], [L, -M, 0], [0, -M, 0]].map(gira), 'v-ph' + hay(2, 3));
-      pieza([[0, 0, 0], [L, 0, 0]], 't-lt');
+      pieza([[0, 0, 0], [LX, 0, 0], [LX, 0, Z], [0, 0, Z]], 'v-pv' + hay(1, 2));
+      pieza([[0, 0, 0], [LX, 0, 0], [LX, Y, 0], [0, Y, 0]].map(gira), 'v-ph' + hay(1, 4));
+      if (!pri) {
+        pieza([[0, 0, 0], [LX, 0, 0], [LX, 0, -Z], [0, 0, -Z]], 'v-pv' + hay(3, 4));
+        pieza([[0, 0, 0], [LX, 0, 0], [LX, -Y, 0], [0, -Y, 0]].map(gira), 'v-ph' + hay(2, 3));
+      }
+      pieza([[0, 0, 0], [LX, 0, 0]], 't-lt');
       var rot = [], planos = [{ n: [0, 1, 0], d: 0 }, { n: [0, sw, cw], d: 0 }];
       (d.piezas || []).forEach(function (z) {
         var q = z.h ? z.p.map(gira) : z.p;
-        pieza(q, z.cl, z.r, z.cl === 'v-pla' ? 1 - 0.75 * abat / 90 : 1);
-        if (z.t) rot.push({ p: pant(z.en ? (z.h ? gira(z.en) : z.en) : q[0]), t: z.t, cl: z.tc });
-        if (z.h && z.arco && abat > 0) for (var i = 0; i < 12; i++) {       // camino que recorre P1 al abatir
+        var cl = z.cl, capa = z.capa, tono;
+        if (z.cara) {                                      // cara de un cuerpo, con su sombra
+          capa = esc(z.cara, ojo) > 0 ? 1 : -2; tono = 0.74 + 0.26 * Math.max(0, esc(z.cara, [-0.35, 0.55, 0.76]));
+        } else if (z.arista) {                             // arista: se ve si se ve alguna de sus dos caras
+          var f = esc(z.arista[0], ojo) > 1e-6, k = esc(z.arista[1], ojo) > 1e-6;
+          if (z.suave && f === k) return;
+          capa = f || k ? 2 : -1; cl = f || k ? 't-out' : 't-hid';
+        }
+        pieza(q, cl, z.r, /^v-pla/.test(cl) ? 1 - 0.75 * abat / 90 : 1, capa, tono);
+        if (z.t) rot.push({ p: pant(z.en ? (z.h ? gira(z.en) : z.en) : q[0]), t: z.t, cl: z.tc, pto: q.length === 1 });
+        if (z.arco && abat > 0) for (var i = 0; i < 12; i++) {       // camino que recorre P1 al abatir
           pieza([i, i + 1].map(function (k) { var a = w * k / 12; return [z.p[0][0], z.p[0][1] * Math.cos(a), -z.p[0][1] * Math.sin(a)]; }), 'v-arco');
         }
       });
-      if (d.plano) planos.push(d.plano);
+      planos = planos.concat(d.plano || [], d.planos || []);
       var s = ordena(ps, planos, ojo).map(function (z) {
         var q = z.p.map(pant), o = z.op < 1 ? ' style="opacity:' + z.op.toFixed(2) + '"' : '';
         if (q.length === 1) return '<circle class="' + z.cl + '" cx="' + n1(q[0][0]) + '" cy="' + n1(q[0][1]) + '" r="' + (z.r || 3) + '"/>';
         if (q.length === 2) return '<line class="' + z.cl + '" x1="' + n1(q[0][0]) + '" y1="' + n1(q[0][1]) + '" x2="' + n1(q[1][0]) + '" y2="' + n1(q[1][1]) + '"/>';
+        if (z.tono) o = ' style="fill:rgb(' + [228, 217, 194].map(function (v) { return Math.round(v * z.tono + 12); }).join(',') + ')"';
         return '<polygon class="' + z.cl + '"' + o + ' points="' + q.map(function (p) { return n1(p[0]) + ',' + n1(p[1]); }).join(' ') + '"/>';
       }).join('');
       // Rótulos: siempre encima. Los cuadrantes, en su sitio del espacio
-      if (abat < 1) [[1, 1, 1], [2, -1, 1], [3, -1, -1], [4, 1, -1]].forEach(function (c) {
+      if (abat < 1 && !pri) [[1, 1, 1], [2, -1, 1], [3, -1, -1], [4, 1, -1]].forEach(function (c) {
         if (alto > 80 || alto < -80 || (Math.abs(alto) < 8 && Math.abs(sg) < 0.14)) return;  // de frente o desde arriba se tapan entre sí
-        var q = pant([L - 1, c[1] * 23, c[2] * 23]);
+        var q = pant([LX - 1, c[1] * Y * 0.68, c[2] * Z * 0.68]);
         s += '<text class="v-cua' + (act.indexOf(c[0]) >= 0 ? ' on' : '') + '" x="' + n1(q[0]) + '" y="' + n1(q[1] + 5) + '">' + c[0] + '.º</text>';
       });
-      var a = pant([4, 0, M - 5]), b = pant(gira([4, M - 5, 0]));
+      var a = pant([LX * 0.05, 0, Z - LX * 0.07]), b = pant(gira([LX * 0.05, Y - LX * 0.07, 0]));
       if (Math.abs(cg * ch) > 0.12) s += rotulo(a[0], a[1], 'PV', 't-sua');
       if (Math.abs(esc([0, sw, cw], ojo)) > 0.12) s += rotulo(b[0], b[1], 'PH', 't-sua');
       // Si dos puntos se ven uno sobre otro, se rotulan juntos: P ≡ P2
       var jun = [];
       rot.forEach(function (r) {
-        var j = jun.filter(function (k) { return Math.hypot(k.p[0] - r.p[0], k.p[1] - r.p[1]) < 3; })[0];
-        if (j) j.t += ' ≡ ' + r.t; else jun.push({ p: r.p, t: r.t, cl: r.cl });
+        var j = jun.filter(function (k) { return (k.pto && r.pto) && Math.hypot(k.p[0] - r.p[0], k.p[1] - r.p[1]) < 3; })[0];
+        if (j) j.t += ' ≡ ' + r.t; else jun.push(r);
       });
-      jun.forEach(function (r) { s += rotulo(r.p[0] + 7, r.p[1] - 6, r.t, r.cl); });
+      s += coloca(jun, movil && movil.matches ? 1.3 : 1);
       esp.innerHTML = s;
-      bVi.forEach(function (x, i) { x.setAttribute('aria-pressed', Math.abs(giro - VISTAS[i][1]) < 0.5 && Math.abs(alto - VISTAS[i][2]) < 0.5); });
+      bVi.forEach(function (x, i) { x.hidden = !mira(i); x.setAttribute('aria-pressed', !!mira(i) && Math.abs(giro - mira(i)[0]) < 0.5 && Math.abs(alto - mira(i)[1]) < 0.5); });
       if (d !== dibuja.ult) { papel(d); if (lec.textContent !== d.lectura) lec.textContent = d.lectura; dibuja.ult = d; }
     }
 
     function papel(d) {
-      var K = 3.1, X = 16, Y = 125, s = '<path class="t-lt" d="M' + X + ' 125h' + L * K + 'M' + X + ' 129.6h15M' + (X + L * K) + ' 129.6h-15"/>', jun = [];
+      var K = Math.min(217 / caja.L, 232 / (caja.Y + caja.Z)), X = 125 - caja.L * K / 2, Y = 125 + (caja.Z - caja.Y) * K / 2, jun = [];
+      var s = '<path class="t-lt" d="M' + n1(X) + ' ' + n1(Y) + 'h' + n1(caja.L * K) + 'M' + n1(X) + ' ' + n1(Y + 4.6) + 'h15M' + n1(X + caja.L * K) + ' ' + n1(Y + 4.6) + 'h-15"/>';
       function q(p) { return [X + p[0] * K, Y - p[1] * K]; }
       (d.papel || []).forEach(function (z) {
         var a = q(z.p[0]), b = z.p[1] && q(z.p[1]);
-        s += b ? '<line class="' + z.cl + '" x1="' + n1(a[0]) + '" y1="' + n1(a[1]) + '" x2="' + n1(b[0]) + '" y2="' + n1(b[1]) + '"/>'
+        if (z.p.length > 2) s += '<' + (z.abierta ? 'polyline' : 'polygon') + ' class="' + z.cl + '" points="' + z.p.map(q).map(function (p) { return n1(p[0]) + ',' + n1(p[1]); }).join(' ') + '"/>';
+        else s += b ? '<line class="' + z.cl + '" x1="' + n1(a[0]) + '" y1="' + n1(a[1]) + '" x2="' + n1(b[0]) + '" y2="' + n1(b[1]) + '"/>'
           : z.cl ? '<circle class="' + z.cl + '" cx="' + n1(a[0]) + '" cy="' + n1(a[1]) + '" r="3"/>' : '';
         if (!z.t) return;
-        var e = z.en ? q(z.en) : a, j = jun.filter(function (k) { return Math.hypot(k.p[0] - e[0], k.p[1] - e[1]) < 3; })[0];
-        if (j) j.t += ' ≡ ' + z.t; else jun.push({ p: e, t: z.t });
+        var e = z.en ? q(z.en) : a, j = jun.filter(function (k) { return k.pto && !b && Math.hypot(k.p[0] - e[0], k.p[1] - e[1]) < 3; })[0];
+        if (j) j.t += ' ≡ ' + z.t; else jun.push({ p: e, t: z.t, pto: !b });
       });
-      pap.innerHTML = s + jun.map(function (r) { return rotulo(r.p[0] + 7, r.p[1] - 5, r.t); }).join('');
+      pap.innerHTML = s + coloca(jun, 1);
     }
 
     function pide() { if (!pedido) pedido = requestAnimationFrame(dibuja); }
@@ -199,8 +261,9 @@
       var k = { ArrowLeft: [6, 0], ArrowRight: [-6, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key];
       if (k) { para(); mueve(k[0], k[1]); e.preventDefault(); }
     });
-    bVi.forEach(function (x, i) { x.addEventListener('click', function () { lleva([{ giro: VISTAS[i][1], alto: VISTAS[i][2], abat: abatido ? 90 : 0, ms: 700 }]); }); });
-    bAb.addEventListener('click', function () {
+    bVi.forEach(function (x, i) { x.addEventListener('click', function () { var m = mira(i); if (!m) return; if (vistas[i][2] && vistas[i][2].call) vistas[i][2](); lleva([{ giro: m[0], alto: m[1], abat: abatido ? 90 : 0, ms: 700 }]); }); });
+    if (bCu) bCu.addEventListener('click', function () { caja.primero = !caja.primero; bCu.setAttribute('aria-pressed', !caja.primero); escena.rehace(); pide(); });
+    if (bAb) bAb.addEventListener('click', function () {
       abatido = !abatido;
       bAb.setAttribute('aria-pressed', abatido); bAb.textContent = abatido ? 'Volver al espacio' : 'Abatir hasta el papel';
       lleva(abatido ? [{ giro: INICIO.giro, alto: INICIO.alto, ms: 400 }, { abat: 90, ms: 1500 }, { giro: 0, alto: 0, ms: 900 }]
@@ -297,13 +360,7 @@
       { n: 'Paralelo a LT', pl: { n: [0, 24, 26], d: 624 }, t: 'las dos trazas son paralelas a la línea de tierra' },
       { n: 'De perfil', pl: { n: [1, 0, 0], d: 35 }, t: 'las dos trazas son perpendiculares a la línea de tierra' }], d;
     function calcula(c) {
-      var n = c.pl.n, k = c.pl.d / esc(n, n), o = n.map(function (v) { return v * k; });
-      // Un cuadrado muy grande sobre el plano, recortado a la caja
-      var u = Math.abs(n[0]) < 1e-9 ? [1, 0, 0] : [-n[1], n[0], 0], w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
-      if (!esc(u, u)) u = [0, 1, 0];
-      function esq(a, b) { var lu = 400 / Math.sqrt(esc(u, u)), lw = 400 / Math.sqrt(esc(w, w)); return [0, 1, 2].map(function (i) { return o[i] + a * lu * u[i] + b * lw * w[i]; }); }
-      var pol = [esq(1, 1), esq(-1, 1), esq(-1, -1), esq(1, -1)];
-      CAJA.forEach(function (b) { pol = recorta(pol, b, 1); });
+      var n = c.pl.n, pol = planoEn(c.pl);
       d = { plano: c.pl, piezas: [{ p: pol, cl: 'v-pla' }], papel: [], lectura: c.n + ': ' + c.t };
       // Traza con el horizontal (i = 1, alejamiento) y con el vertical (i = 2, cota)
       [1, 2].forEach(function (i) {
@@ -322,6 +379,45 @@
     return { titulo: 'Plano α', mandos: botones(casos), datos: function () { return d; }, prepara: function (fig, pide) { calcula(casos[0]); elige(fig, casos, function (c) { calcula(c); pide(); }); } };
   }
 
+  /* ---------- Escena con mandos: la forma corta de hacer una figura nueva ----------
+     o.casos    nombres de los botones de arriba
+     o.mandos   controles deslizantes: k (clave), t (texto), min, max, paso, v (valor), u (unidad), solo (casos en los que sale)
+     o.conmuta  botones de sí o no: k (clave), t (texto), solo
+     o.vistas   puntos de vista propios: t (texto), n (normal del plano que se mira de cara)
+     o.cuatro   pone el botón «Los 4 cuadrantes»
+     o.hace(e, caja)  devuelve lo que hay que dibujar según el estado «e» */
+  function crea(o) {
+    var e = { caso: 0 }, d, fig, casos = (o.casos || []).map(function (n) { return { n: n }; }), mandos = o.mandos || [], conm = o.conmuta || [];
+    mandos.forEach(function (m) { e[m.k] = m.v; });
+    function num(v) { return String(v).replace('-', '\u2212'); }
+    function rehace() {
+      d = o.hace(e, o.caja);
+      mandos.forEach(function (m) { if (m.solo) fig.querySelector('[data-k="' + m.k + '"]').parentNode.hidden = m.solo.indexOf(e.caso) < 0; });
+      conm.forEach(function (c) { fig.querySelector('[data-s="' + c.k + '"]').setAttribute('aria-pressed', !!e[c.k]); if (c.solo) fig.querySelector('[data-s="' + c.k + '"]').hidden = c.solo.indexOf(e.caso) < 0; });
+    }
+    return {
+      titulo: o.titulo, caja: o.caja, cuatro: o.cuatro, sinAbatir: o.sinAbatir, rehace: rehace,
+      vistas: (o.vistas || []).map(function (v) { return [v.t, function () { return v.n(e, d); }, function () { if (v.antes) { v.antes(e); rehace(); } }]; }),
+      mandos: (casos.length ? botones(casos) : '') +
+        (mandos.length ? '<div class="calc visor-calc">' + mandos.map(function (m) {
+          return '<label><span>' + m.t + ': <span data-l="' + m.k + '">' + num(m.v) + '</span>' + (m.u || '') + '</span><input type="range" data-k="' + m.k + '" min="' + m.min + '" max="' + m.max + '" step="' + (m.paso || 1) + '" value="' + m.v + '"></label>';
+        }).join('') + '</div>' : '') +
+        (conm.length ? '<div class="seg">' + conm.map(function (c) { return '<button type="button" data-s="' + c.k + '" aria-pressed="false">' + c.t + '</button>'; }).join('') + '</div>' : ''),
+      datos: function () { return d; },
+      prepara: function (f, pide) {
+        fig = f; rehace();
+        elige(fig, casos, function (c) { e.caso = casos.indexOf(c); rehace(); pide(); });
+        mandos.forEach(function (m) {
+          fig.querySelector('[data-k="' + m.k + '"]').addEventListener('input', function () { e[m.k] = +this.value; fig.querySelector('[data-l="' + m.k + '"]').textContent = num(this.value); rehace(); pide(); });
+        });
+        conm.forEach(function (c) { fig.querySelector('[data-s="' + c.k + '"]').addEventListener('click', function () { e[c.k] = !e[c.k]; rehace(); pide(); }); });
+      }
+    };
+  }
+
   var ESCENAS = { punto: punto, recta: recta, plano: plano };
-  [].forEach.call(document.querySelectorAll('[data-visor]'), function (f) { visor(f, ESCENAS[f.dataset.visor]()); });
+  window.Visor3D = { escenas: ESCENAS, crea: crea, esc: esc, entre: entre, dist: dist, recorta: recorta, trozos: trozos, planoEn: planoEn };
+  document.addEventListener('DOMContentLoaded', function () {
+    [].forEach.call(document.querySelectorAll('[data-visor]'), function (f) { visor(f, ESCENAS[f.dataset.visor]()); });
+  });
 })();

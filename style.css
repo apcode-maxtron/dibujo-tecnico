@@ -355,6 +355,16 @@ ul.laminas .acc{display:flex;align-items:center;flex-wrap:wrap;justify-content:f
 .v-ph.on{fill:#dfe6e4}
 .v-pla{fill:rgba(47,127,193,.26);stroke:var(--blue);stroke-width:.8} /* plano α */
 .v-plo{stroke:var(--blue);stroke-width:1.4;stroke-dasharray:5 3;fill:none} /* su traza, fuera del primer cuadrante */
+.v-pla2{fill:rgba(184,67,47,.16);stroke:var(--red);stroke-width:.8} /* segundo plano */
+.v-tr2{stroke:var(--red);stroke-width:2;fill:none}
+.v-tri{fill:rgba(184,67,47,.14);stroke:none} /* triángulos que dan una medida o un ángulo */
+.v-placa{fill:#e9dfc8;stroke:none}
+.v-placa2{fill:#cfe0ee;stroke:none}
+.v-cara{stroke:none;fill-opacity:.82} /* caras de los cuerpos: el tono lo pone la sombra */
+.v-sec{fill:rgba(184,67,47,.38);stroke:var(--red);stroke-width:2} /* sección */
+.v-proy{stroke:var(--pencil);stroke-width:.9;fill:none} /* planta y alzado sobre los planos */
+.v-nada{fill:none;stroke:none}
+.visor-calc label[hidden]{display:none}
 .v-arco{stroke:var(--red);stroke-width:1.1;stroke-dasharray:3 2;fill:none}
 .v-cua{font:600 13px var(--sans);fill:var(--pencil);text-anchor:middle;paint-order:stroke;stroke:#fffefa;stroke-width:3px}
 .v-cua.on{fill:var(--blue);font-size:15px}
