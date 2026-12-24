@@ -13,6 +13,7 @@
   var INICIO = { giro: 34, alto: 24 };
   var VISTAS = [['En el espacio', 34, 24], ['De frente', 0, 0], ['Desde arriba', 0, 90], ['De perfil', -90, 0]];
   var ORDINAL = ['', 'primero', 'segundo', 'tercero', 'cuarto'];
+  var movil = window.matchMedia && matchMedia('(max-width:640px)');
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   /* ---------- Geometría ---------- */
@@ -106,6 +107,20 @@
     }).join(' ');
   }
   function rotulo(x, y, t, cl) { return '<text class="t-p t-halo ' + (cl || '') + '" x="' + n1(x) + '" y="' + n1(y) + '">' + nombre(t) + '</text>'; }
+  /* Pone cada rótulo junto a su punto. Si pisa a otro, prueba debajo, a la izquierda y más lejos. */
+  function coloca(rs, k) {
+    var ya = [];
+    return rs.slice().sort(function (a, b) { return !!b.pto - !!a.pto; }).map(function (r) {
+      var w = (4 + 6 * r.t.length) * k, h = 13 * k, q;
+      [[7, -6], [7, 15], [-3 - w, -6], [-3 - w, 15], [16, 4], [7, -18], [7, 27]].some(function (o) {
+        var c = [r.p[0] + o[0], r.p[1] + o[1]]; q = q || c;
+        if (ya.some(function (y) { return c[0] < y[0] + y[2] && y[0] < c[0] + w && Math.abs(c[1] - y[1]) < h; })) return false;
+        q = c; return true;
+      });
+      ya.push([q[0], q[1], w]);
+      return rotulo(q[0], q[1], r.t, r.cl);
+    }).join('');
+  }
   function lista(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
 
   /* ---------- El visor ---------- */
@@ -192,7 +207,7 @@
         var j = jun.filter(function (k) { return (k.pto && r.pto) && Math.hypot(k.p[0] - r.p[0], k.p[1] - r.p[1]) < 3; })[0];
         if (j) j.t += ' ≡ ' + r.t; else jun.push(r);
       });
-      jun.forEach(function (r) { s += rotulo(r.p[0] + 7, r.p[1] - 6, r.t, r.cl); });
+      s += coloca(jun, movil && movil.matches ? 1.3 : 1);
       esp.innerHTML = s;
       bVi.forEach(function (x, i) { x.hidden = !mira(i); x.setAttribute('aria-pressed', !!mira(i) && Math.abs(giro - mira(i)[0]) < 0.5 && Math.abs(alto - mira(i)[1]) < 0.5); });
       if (d !== dibuja.ult) { papel(d); if (lec.textContent !== d.lectura) lec.textContent = d.lectura; dibuja.ult = d; }
@@ -211,7 +226,7 @@
         var e = z.en ? q(z.en) : a, j = jun.filter(function (k) { return k.pto && !b && Math.hypot(k.p[0] - e[0], k.p[1] - e[1]) < 3; })[0];
         if (j) j.t += ' ≡ ' + z.t; else jun.push({ p: e, t: z.t, pto: !b });
       });
-      pap.innerHTML = s + jun.map(function (r) { return rotulo(r.p[0] + 7, r.p[1] - 5, r.t); }).join('');
+      pap.innerHTML = s + coloca(jun, 1);
     }
 
     function pide() { if (!pedido) pedido = requestAnimationFrame(dibuja); }
