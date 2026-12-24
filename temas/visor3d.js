@@ -4,7 +4,7 @@
      <figure class="fig" data-visor="punto"></figure>
    y puede ser «punto», «recta» o «plano» (los ejemplos están al final).
    Coordenadas en milímetros: x a lo largo de la línea de tierra,
-   y = alejamiento, z = cota. A la derecha se dibuja lo mismo en el papel.
+   y = alejamiento, z = cota. Al lado se dibuja lo mismo en el papel.
    ===================================================================== */
 (function () {
   var L = 70, M = 34;                       // largo de la línea de tierra y medio ancho de los planos
