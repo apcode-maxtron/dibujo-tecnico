@@ -385,3 +385,39 @@ ul.laminas .acc{display:flex;align-items:center;flex-wrap:wrap;justify-content:f
   .fig .visor-dos{grid-template-columns:1fr}
   .visor-pap{max-width:300px!important}
 }
+
+/* ---------- Simulacro de examen: cronómetro, soluciones plegadas y corrección ---------- */
+.crono{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 30px;max-width:640px;margin:28px 0;padding:18px 22px;background:var(--card);border:1px solid var(--rule);border-radius:3px}
+.crono[hidden]{display:none}
+.crono b{display:block;font:500 46px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.crono span{font-size:16px;color:var(--soft)}
+.crono.fin b{color:var(--red)}
+button.btn{border:0;cursor:pointer}
+.btn[hidden]{display:none}
+.btn.claro{background:none;color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.btn.claro:hover{background:#e6eff7}
+.opc+.opc{margin-top:44px;padding-top:36px;border-top:1px dashed var(--rule)}
+.opc h3{font-size:25px;margin-bottom:6px}
+.fig.sim{overflow-x:auto}
+.fig.sim svg{max-width:460px}
+.fig.ancha svg{max-width:560px}
+@media (max-width:640px){.fig.ancha svg{min-width:440px}} /* en el móvil, estas figuras se deslizan de lado */
+.sol>summary{cursor:pointer;width:fit-content;font:600 16px/1.4 var(--sans);color:var(--blue);padding:8px 0}
+.elige{border:0;margin:34px 0 0;padding:0;min-width:0}
+.elige legend{padding:0;margin-bottom:6px;font-weight:600}
+.elige label{display:flex;gap:10px;align-items:baseline;padding:5px 0;cursor:pointer}
+.elige input{accent-color:var(--blue)}
+.corr{max-width:760px}
+.corr table{min-width:0}
+.corr[hidden]{display:none}
+.corr select{font:400 15px/1.2 var(--sans);padding:7px 6px;border:1px solid var(--pencil);border-radius:3px;background:#fff;color:var(--ink)}
+.total{margin:26px 0 0;padding:16px 20px;background:#e6eff7;border-left:5px solid var(--blue);font-size:23px}
+
+/* ---------- Qué cae en Madrid: barras del recuento ---------- */
+.barras{max-width:760px}
+.barras table{min-width:0}
+.barras td:first-child{width:46%}
+.barras td div{display:flex;align-items:center;gap:12px}
+.barra{flex:1;height:14px;background:#eee8da;border-radius:2px}
+.barra i{display:block;height:100%;background:var(--blue);border-radius:2px}
+.barras td b{width:1.6em;font:600 16px/1 var(--sans);font-variant-numeric:tabular-nums}
