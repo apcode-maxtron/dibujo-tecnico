@@ -756,6 +756,33 @@
     },function(dx,dy){pon(a+dx,c+dy*.05);});
   })();
 
+  /* ---------- Militar: A gira la planta y C cambia el coeficiente de las alturas ---------- */
+  (function(){
+    var svg=$('mil'); if(!svg) return;
+    var OX=135, OY=106, L=70, G=Math.PI/180;                       /* origen y arista del cubo en el dibujo */
+    var a=30, c=1;                                                 /* giro de la planta en grados y coeficiente de Z */
+    function dibuja(){
+      var co=Math.cos(a*G), si=Math.sin(a*G);
+      function q(x,y,z){return [OX+L*(y*si-x*co),OY+L*(x*si+y*co-c*z)];}
+      function l(m,n){return linea(m[0],m[1],n[0],n[1]);}
+      var O=q(0,0,0), X=q(1,0,0), Y=q(0,1,0), Z=q(0,0,1), XY=q(1,1,0), XZ=q(1,0,1), YZ=q(0,1,1), V=q(1,1,1), K=q(.5,.5,1), ex=q(1.3,0,0), ey=q(0,1.3,0);
+      $('mil-e').setAttribute('d',l(X,ex)+l(Y,ey)+l(Z,[OX,12]));
+      $('mil-o').setAttribute('d',l(O,X)+l(O,Y)+l(O,Z));
+      $('mil-v').setAttribute('d',l(X,XY)+l(XY,Y)+l(X,XZ)+l(Y,YZ)+l(XY,V));
+      $('mil-f').setAttribute('d',l(Z,XZ)+l(XZ,V)+l(V,YZ)+l(YZ,Z));
+      pos($('mil-k'),K[0],K[1]); $('mil-k').setAttribute('r',L/2);
+      pos($('mil-a'),X[0],X[1]); txt($('mil-al'),X[0]-16,X[1]-6);
+      pos($('mil-c'),Z[0],Z[1]); txt($('mil-cl'),Z[0]-18,Z[1]-6);
+      txt($('mil-xl'),ex[0]-12,ex[1]+8); txt($('mil-yl'),ey[0]+5,ey[1]+8);
+      $('mil-t').textContent='Planta girada '+a+'° · Coeficiente de Z\u00a0=\u00a0'+c.toFixed(2).replace('.',',')+'\nXOY\u00a0=\u00a090° · XOZ\u00a0=\u00a0'+(90+a)+'° · YOZ\u00a0=\u00a0'+(180-a)+'°';
+    }
+    function gira(g){a=lim(Math.round(g),15,75);[30,45,60].forEach(function(k){if(Math.abs(a-k)<2) a=k;});dibuja();}
+    function alto(k){c=lim(Math.round(k*20)/20,.5,1);dibuja();}
+    dibuja();
+    arrastrable(svg,$('mil-a'),'A',function(q){gira(Math.atan2(q.y-OY,OX-q.x)/G);},function(dx,dy){a=lim(a+(dx+dy>0?1:-1),15,75);dibuja();});
+    arrastrable(svg,$('mil-c'),'C',function(q){alto((OY-q.y)/L);},function(dx,dy){alto(c+(dx-dy)*.05);});
+  })();
+
   /* ---------- Caballera: intersección de dos planos ---------- */
   (function(){
     var svg=$('cin'); if(!svg) return;

@@ -174,9 +174,9 @@
       var R, U;
       if (tri) {                                       // R y U: lo que avanza cada eje hacia la derecha y hacia arriba del papel
         var ob = tri.sesgo ? tri.sesgo() : [0, 0];
-        R = [-sg, cg + sesgo * ob[0], 0]; U = [-cg * sh, -sg * sh - sesgo * ob[1], ch];
+        R = [-sg, cg + sesgo * ob[0], 0]; U = [-cg * sh, -sg * sh - sesgo * ob[1], ch + sesgo * (ob[2] || 0)];
         ojo = [R[1] * U[2] - R[2] * U[1], R[2] * U[0] - R[0] * U[2], R[0] * U[1] - R[1] * U[0]];
-        E = 330 / Math.sqrt(LX * LX + Y * Y + Z * Z);
+        E = 330 * (tri.escala || 1) / Math.sqrt(LX * LX + Y * Y + Z * Z);
         pant = function (p) { var q = [p[0] - LX / 2, p[1] - Y / 2, p[2] - Z / 2]; return [CX + E * esc(q, R), CY - E * esc(q, U)]; };
       }
       var corte = 0;
@@ -473,7 +473,7 @@
     return {
       titulo: o.titulo, caja: o.caja, cuatro: o.cuatro, sinAbatir: o.sinAbatir || o.triedro || o.conica,
       conica: o.conica && { vistas: o.conica.vistas, ojo: function () { return o.conica.ojo(e); } },
-      triedro: o.triedro && { vistas: o.triedro.vistas, sesgo: function () { return o.triedro.sesgo ? o.triedro.sesgo(e) : [0, 0]; } }, rehace: rehace,
+      triedro: o.triedro && { vistas: o.triedro.vistas, escala: o.triedro.escala, sesgo: function () { return o.triedro.sesgo ? o.triedro.sesgo(e) : [0, 0]; } }, rehace: rehace,
       vistas: (o.vistas || []).map(function (v) { return [v.t, function () { return v.n(e, d); }, function () { if (v.antes) { v.antes(e); rehace(); } }]; }),
       mandos: (casos.length ? botones(casos) : '') +
         (mandos.length ? '<div class="calc visor-calc">' + mandos.map(function (m) {
