@@ -537,3 +537,21 @@ button.btn{border:0;cursor:pointer}
 .repaso p{margin:0 0 12px;font-size:18px}
 .t-neg{fill:currentColor} /* flecha negra, para señalar una vista */
 .aviso-b{display:flex;flex:none;gap:10px}
+
+/* ---------- Vídeos (videos.html y portada) ---------- */
+ul.videos{list-style:none;margin:20px 0 26px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 26px}
+a.mini{position:relative;display:block;padding-top:42px;color:var(--ink);text-decoration:none}
+a.mini img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:3px;background:var(--card)}
+a.mini::before{content:"";position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M15 11.5 L27 19 L15 26.5 Z' fill='white'/%3E%3C/svg%3E")} /* el botón de reproducir */
+a.mini:hover img{border-color:var(--blue)}
+a.mini b{display:block;margin-top:10px;font-weight:500;font-size:21px;line-height:1.25}
+a.mini:hover b{text-decoration:underline;text-underline-offset:3px}
+a.mini .tiempo{position:absolute;left:44px;top:9px;font:500 14px/1.2 var(--sans);color:var(--soft)}
+ul.videos p{margin:4px 0 0;font-size:16.5px;color:var(--soft)}
+ul.videos .donde{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:8px;font:500 14px/1.4 var(--sans)}
+.visor-video{width:min(94vw,calc(100vh - 150px),760px);padding:14px 16px;border:1px solid var(--rule);border-radius:3px;background:var(--paper);color:var(--ink)} /* 760px: tamaño máximo del vídeo */
+.visor-video::backdrop{background:rgba(34,37,43,.6)}
+.visor-video .barra{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;font-size:20px}
+.visor-video .barra b{font-weight:500}
+.visor-video video{display:block;width:100%;height:auto;aspect-ratio:1}
+.visor-video p{margin:10px 0 0;font:500 15px/1.4 var(--sans)}
