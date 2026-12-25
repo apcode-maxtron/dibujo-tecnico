@@ -1,5 +1,5 @@
 /* =====================================================================
-   Figuras 3D del tema 12: axonometría y caballera.
+   Figuras 3D del tema 12: axonometría, caballera y militar.
    El motor está en visor3d.js, y las cuentas y los cuerpos, en
    visor3d-escenas.js. Los ejes van como en los apuntes: X hacia la
    izquierda, Y hacia la derecha y Z hacia arriba. Un punto es [x, y, z], en mm.
@@ -16,6 +16,11 @@
   function caballera(ang, k) {                                                // ángulo XOY y coeficiente
     var g = ang * Math.PI / 180;
     return { vistas: [['Caballera', 90, 0, 1], ['Isométrica', 45, ISO]].concat(CARAS), sesgo: function (e) { return [-k * Math.cos(g), k * Math.sin(g)]; } };
+  }
+
+  /* La militar se mira desde arriba, con la planta girada «a» grados; ahí el sesgo levanta las alturas */
+  function militar(a, k) {
+    return { vistas: [['Militar', 90 - a, 90, 1], ['Isométrica', 45, ISO]].concat(CARAS), escala: 0.76, sesgo: function () { return [0, 0, k]; } };
   }
 
   /* ---------- Las tres caras: XOY, XOZ e YOZ ----------
@@ -200,6 +205,25 @@
     });
   };
 
+  /* 12.7 La militar como sombra: rayos inclinados sobre la cara XOY */
+  E['militar'] = function () {
+    return crea({
+      titulo: 'Cubo y su perspectiva militar sobre la cara XOY', caja: { L: 46, Y: 46, Z: 46, primero: 1 },
+      triedro: { vistas: [['En el espacio', 48, 24]].concat(CARAS) },
+      mandos: [{ k: 'g', t: 'Giro de la planta', min: 30, max: 60, paso: 15, v: 30, u: '°' }, { k: 'c', t: 'Coeficiente de las alturas', min: 0.5, max: 1, paso: 0.1, v: 1 }],
+      hace: function (e, caja) {
+        var D = hoja(caja), g = e.g * Math.PI / 180, s = Math.sin(g), c = Math.cos(g), a = e.c * s, b = e.c * c, l = 16, o = [27, 27, 12], vs = caja8(o, [l, l, l]);
+        function som(p) { return [p[0] - a * p[2], p[1] - b * p[2], 0]; }     // dónde llega el rayo que pasa por p
+        function pp(p) { return [-p[0] * c + p[1] * s, -p[0] * s - p[1] * c + e.c * p[2]]; }
+        var q = B.cuerpo(vs), ojo = [a, b, 1]; D.caras = []; B.pinta(D, q);
+        q.aristas.forEach(function (x) { var ve = esc(x.n[0], ojo) > 1e-6 || esc(x.n[1], ojo) > 1e-6; D.esp(x.p.map(som), ve ? 't-sol' : 't-soh').pap(x.p.map(pp), ve ? 't-sol' : 't-soh'); });
+        vs.forEach(function (p) { D.esp([p, som(p)], 'v-arco'); });
+        var m = pp([o[0] + l / 2, o[1] + l / 2, o[2] + l / 2]); D.d.marco = [m[0] - 22, m[0] + 22, m[1] - 24, m[1] + 24];
+        return D.lee('El cubo mide ' + l + ' mm de arista. En el papel, las alturas miden ' + mm(l * e.c) + ' mm' + (e.c === 1 ? ', sin reducir' : '') + '\nLos rayos, a trazos, llegan inclinados a la cara XOY');
+      }
+    });
+  };
+
   /* =====================================================================
      12.2 y 12.5  Rectas y planos
      ===================================================================== */
@@ -289,6 +313,8 @@
   }
   E['circulos-axo'] = circunferencias(AXO, 'Las tres circunferencias son iguales. Mira de frente, desde arriba y de perfil: cada vez se ve una sin deformar');
   E['circulos-cab'] = circunferencias(caballera(135, 0.5), 'En la caballera, la circunferencia de la cara frontal se ve sin deformar. Las otras dos son elipses');
+
+  E['circulos-mil'] = circunferencias(militar(30, 1), 'En la militar, la circunferencia de la cara de arriba se ve sin deformar. Las otras dos son elipses');
 
   function cuerpos(tri, cab) {
     return function () {
